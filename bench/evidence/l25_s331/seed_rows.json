@@ -1,0 +1,666 @@
+[
+ {
+  "id": "t01_parse_duration",
+  "scores": [
+   0.3333,
+   0.8333,
+   0.3333
+  ],
+  "med": 0.3333,
+  "why": "通过 2/6；失败: assert parse_duration('1h30m') == 5400 ⇒ AssertionError | assert parse_duration('45s') == 45 ⇒ AssertionError | assert parse_duration('2h') == 7200 ⇒ AssertionError",
+  "vec": [
+   false,
+   false,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t02_dedupe",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t03_commas",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t04_merge_ranges",
+  "scores": [
+   1.0,
+   0.3333,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 6/6",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t05_top_k",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 4/4",
+  "vec": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t06_rle",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7t1_split_top_level",
+  "scores": [
+   0.2,
+   0.6,
+   1.0
+  ],
+  "med": 0.6,
+  "why": "通过 3/5；失败: assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b'] ⇒ AssertionError | assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b'] ⇒ AssertionError",
+  "vec": [
+   true,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7t2_parse_pairs",
+  "scores": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "med": 0.6,
+  "why": "通过 3/5；失败: assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '} ⇒ AssertionError | assert parse_pairs('a=1;;b=2') == {'a': '1', 'b': '2'} ⇒ AssertionError",
+  "vec": [
+   true,
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "g7t3_encode_attrs",
+  "scores": [
+   1.0,
+   0.8,
+   0.4
+  ],
+  "med": 0.8,
+  "why": "通过 4/5；失败: assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"' ⇒ AssertionError",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "g7t4_quote_join",
+  "scores": [
+   0.0,
+   1.0,
+   0.6
+  ],
+  "med": 0.6,
+  "why": "通过 3/5；失败: assert quote_join(['a,b']) == '\"a,b\"' ⇒ TypeError: replace() takes at least 2 positional arguments (1 given) | assert quote_join(['a\"b']) == '\"a\"\"b\"' ⇒ TypeError: replace() takes at least 2",
+  "vec": [
+   true,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7n1_split_amount",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7n2_next_permutation",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7n3_spiral_order",
+  "scores": [
+   1.0,
+   1.0,
+   0.2
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7n4_min_meeting_rooms",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7s1_flatten_nested",
+  "scores": [
+   0.2,
+   0.2,
+   0.8
+  ],
+  "med": 0.2,
+  "why": "通过 1/5；失败: assert flatten_nested({'a': 1}) == {'a': 1} ⇒ AssertionError | assert flatten_nested({'a': {'b': 2}}) == {'a.b': 2} ⇒ AssertionError | assert flatten_nested({'a': [10, 20]}) == {'a[0]': 10,",
+  "vec": [
+   false,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "g7s2_parse_headers",
+  "scores": [
+   0.4,
+   0.4,
+   0.8
+  ],
+  "med": 0.4,
+  "why": "通过 2/5；失败: assert parse_headers('a: \"x;y\"') == {'a': 'x;y'} ⇒ ValueError: not enough values to unpack (expected 2, got 1) | assert parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'} ⇒ Assertion",
+  "vec": [
+   true,
+   false,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "g7s3_csv_row",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "g7s4_xml_escape_attrs",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "y01_roman_to_int",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "y02_is_valid_brackets",
+  "scores": [
+   1.0,
+   0.8333,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 6/6",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "y03_base_convert",
+  "scores": [
+   0.8333,
+   0.5,
+   0.6667
+  ],
+  "med": 0.6667,
+  "why": "通过 4/6；失败: assert base_convert('0', 10, 16) == '0' ⇒ AssertionError | assert base_convert('-FF', 16, 10) == '-255' ⇒ AssertionError",
+  "vec": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "y04_gcd_lcm",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "y05_median",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "z01_flatten",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "z02_to_csv",
+  "scores": [
+   0.0,
+   0.0,
+   0.8
+  ],
+  "med": 0.0,
+  "why": "通过 0/5；失败: assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2' ⇒ AssertionError | assert to_csv([], ['a']) == 'a' ⇒ AssertionError | assert to_csv([{'a': 'x,y', 'b': None}], ['a', 'b']) == 'a,",
+  "vec": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "id": "z03_parse_query",
+  "scores": [
+   1.0,
+   0.2,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "z04_deep_get",
+  "scores": [
+   1.0,
+   1.0,
+   0.8
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "z05_group_by",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "s01_kv_expiry",
+  "scores": [
+   1.0,
+   0.25,
+   0.5
+  ],
+  "med": 0.5,
+  "why": "通过 2/4；失败: s = KV()\ns.put('a', 1, now=0)\ns.put('b', 2, now=0)\nassert s.get('a', n ⇒ AssertionError | s = KV()\ns.put('a', 1, now=0, ttl=5)\ns.put('b', 2, now=0, ttl=100)\ns.p ⇒ AssertionError",
+  "vec": [
+   false,
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "s02_limiter",
+  "scores": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "med": 0.5,
+  "why": "通过 2/4；失败: L = Limiter(2, 10)\nassert L.hit('a', 0) is True\nassert L.hit('a', 5) i ⇒ AssertionError | L = Limiter(1, 5)\nassert L.hit('a', 0) is True\nassert L.hit('a', 5) is ⇒ AssertionError",
+  "vec": [
+   true,
+   false,
+   true,
+   false
+  ]
+ },
+ {
+  "id": "s03_tx_journal",
+  "scores": [
+   1.0,
+   0.0,
+   0.8
+  ],
+  "med": 0.8,
+  "why": "通过 4/5；失败: t = Tx()\nt.begin()\nt.put('a', 5)\nassert t.get('a') == 5\nassert t.scan( ⇒ AssertionError",
+  "vec": [
+   true,
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "m01_records",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 4/4",
+  "vec": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "m02_vfs",
+  "scores": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "med": 0.0,
+  "why": "通过 0/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').writ ⇒ AttributeError: 'VFS' object has no attribute 'children' | import sys, os\nfor _fn, _src in FILES.items():\n    open(_",
+  "vec": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "id": "m03_tiered",
+  "scores": [
+   0.2,
+   0.2,
+   1.0
+  ],
+  "med": 0.2,
+  "why": "通过 1/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').writ ⇒ RecursionError: maximum recursion depth exceeded | import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w')",
+  "vec": [
+   false,
+   false,
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "id": "x01_slugify",
+  "scores": [
+   0.1667,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 6/6",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "x02_mask_email",
+  "scores": [
+   1.0,
+   1.0,
+   0.4
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "x03_word_freq",
+  "scores": [
+   1.0,
+   0.8,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "x04_truncate",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "x05_normalize_ws",
+  "scores": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "med": 1.0,
+  "why": "通过 5/5",
+  "vec": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+]

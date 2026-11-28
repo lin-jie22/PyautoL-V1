@@ -1,0 +1,223 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  suite9  n=9  suite_sha=97e39d40fe2f3f92e53746db9b71f8d0
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=9/9
+  m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  s01_kv_expiry: oracle=1.0000 partial=0.2500 null=0.0000 ✅
+  s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000 ✅
+  g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  理由: 全部 9 条两极可分，其中 9 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=041235b154fca51e
+  [观察]
+    - m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000
+    - z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000
+    - g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000
+    - m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000
+    - t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000
+    - g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000
+    - s01_kv_expiry: oracle=1.0000 partial=0.2500 null=0.0000
+    - s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000
+    - g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 9 条任务上两极可分
+    - 中段有序检查 9 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=97e39d40fe2f；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=with-others（with-others=本题1条+别题尾2条 / self-only=只放本题）
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）  预算档=1x  repeat=1 ---
+22:18:50 ▶ 任务开始: 实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：
+① node.py：类 `File(name, content="")` 与 `Dir(name)`
+22:18:50   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:19:38   [1] 通道=深 候选=2 种类=2
+22:19:40       ↳ finish ok=True 实现 node.py 文件
+22:19:40   ⏭ 交付成功 ⇒ 本轮剩余 1 个候选未轮到：recall×1
+22:19:40   ✅ 收尾: ```python
+FILES = {
+    'node.py': '''\
+class File:
+    def __init__(self, name, content=""):
+        self.name = name
+ 
+22:19:40 ■ done 验收=ANSWER(无约定产物) ⚠️题面点的输入不存在:node.py,vfs.py | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=1） 尾=1 | guard_blocked=0 | 预演=1 检验=1 命中=1 命中率=1.0 失配=0(成败0/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.107 memory>reason=n/a reason>act=0.5] 回流=n/a | 语义记忆=0 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=1项(非空)
+22:19:41 ▶ 任务开始: 写一个函数 to_csv(rows, cols)：rows 是 dict 列表，cols 是列名列表。输出 CSV 文本：第一行是表头，按 cols 顺序取值；缺失的键输出空串；None 输出空串；单元格含逗号/双引号/换行时用双引号包裹，
+22:19:41   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:19:41   🧹 题边界：清掉上一题残留的工作记忆 1 条
+22:19:59   [1] 通道=深 候选=3 种类=3
+22:20:02       ↳ finish ok=True 实现函数逻辑
+22:20:02       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：编译失败 line 4: unexpected character after line continuation character ⇒ return f'"{s.replace(\"\", "\"\"")}"'
+22:20:02       ↪ 交付被打回 ⇒ 让位给候选 2/3（不重规划，直接用已有的）
+22:20:02       ✋ [guard:goal_hijack] 拦截 —— 动作与目标无公共词：['53', 'confidence', 'note', 'source']
+22:20:04       ↳ recall ok=True 阅读相关文档
+22:20:04       ↪ 让位救回一个**步骤**（非交付动作）：recall
+22:20:04   ↻ 打回报文进下一轮提问（让位成功也没把它冲掉）：自检未通过：1/5 项未过：编译失败 line 4: unexpected character after line continuation character ⇒ return f'"{s.rep
+22:20:12   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 414 字符）
+22:20:12   [2] 通道=深 候选=1 种类=1
+22:20:24       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+22:20:24       ↳ finish ok=True 打回后按交付协议重写
+22:20:24       ✎ 重写的答案与被打回那版**不同**（模型改了）
+22:20:24       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：编译失败 line 4: unexpected character after line continuation character ⇒ return f'"{cell.replace(\"\", "\"")}"'
+22:20:24   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+22:20:32   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 449 字符）
+22:20:32   [3] 通道=深 候选=1 种类=1
+22:20:35       ↳ finish ok=True 打回后按交付协议重写
+22:20:35       ✎ 重写的答案与被打回那版**不同**（模型改了）
+22:20:36       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+22:20:36       🔁 失配[outcome] finish({'answer': '```python\ndef to_csv(rows, cols):\n    d 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+22:20:36       📎 回看 b#5 因由=mismatch 窗=whole 460/460 字
+22:20:36   ⚠️ 收尾（未通过自检）: ```python
+def to_csv(rows, cols):
+    def quote_str(s):
+        if s is None:
+            return ''
+
+22:20:36 ■ done_unverified 验收=ANSWER(无约定产物) | steps=5 执行=4下发/4成/0败（交付=3/步骤=1/未轮到=0） 尾=2 | guard_blocked=1 | 预演=5 检验=4 命中=3 命中率=0.75 失配=1(成败1/文本0) | 价值判定=4 否决=0(-) | 通量[perceive>memory=0.915 memory>reason=1.0 reason>act=0.8] 回流=1.0 | 语义记忆=1 | 题边界清空工作记忆=1条 | 回看=1次/460字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 to_csv/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+22:20:36 ▶ 任务开始: 写一个函数 flatten_nested(d)：把嵌套结构展平成单层 dict。嵌套 dict 用 '.' 连接键（如 {'a':{'b':1}} → {'a.b':1}）；嵌套 list 用 '[i]' 下标（如 {'a':[10,20]
+22:20:36   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:20:36   🧹 题边界：清掉上一题残留的工作记忆 4 条
+22:20:50   ⚠️ 模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文片段: '{"candidates": [{"intent": "实现 flatten_nested 函数", "tool": "finish", "args": {}, "rationale": "直接实现题目要求的功能，无需外部工具"}], {"intent": "检查已有的错误类型", "tool": "note", "args": {"text": "检查 AssertionError, Attri'
+22:20:50   [1] 通道=深 候选=1 种类=1
+22:20:53       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+22:21:13   [2] 通道=深 候选=2 种类=2
+22:21:17       ↳ finish ok=True 直接实现所需功能
+22:21:17   ⏭ 交付成功 ⇒ 本轮剩余 1 个候选未轮到：run_shell×1
+22:21:17   ✅ 收尾: ```python
+def flatten_nested(d):
+    def flatten(item, parent_key=''):
+        for k, v in item.items():
+            new
+22:21:17 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=1） 尾=1 | guard_blocked=1 | 预演=7 检验=6 命中=5 命中率=0.833 失配=1(成败1/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.68 memory>reason=0.333 reason>act=0.667] 回流=1.0 | 语义记忆=1 | 题边界清空工作记忆=4条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 flatten_nested/语言标签/可编译/结构检查)
+22:21:18 ▶ 任务开始: 实现一个两级缓存小系统，**用 `FILES` 字典交付**两个文件（键 'lru.py'、'tiered.py'，值是文件源码字符串）：
+① lru.py：类 `LRU(capacity)` —— 方法 `get(k)`（命中则把 k 刷
+22:21:18   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:21:18   🧹 题边界：清掉上一题残留的工作记忆 2 条
+22:21:51   [1] 通道=深 候选=1 种类=1
+22:21:54       ↳ finish ok=True 直接finish代码
+22:21:54   ✅ 收尾: ```python
+FILES = {
+    'lru.py': '''\
+class LRU:
+    def __init__(self, capacity):
+        self.capacity = capacity
+   
+22:21:54 ■ done 验收=ANSWER(无约定产物) ⚠️题面点的输入不存在:lru.py,tiered.py | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=1 | 预演=8 检验=7 命中=6 命中率=0.857 失配=1(成败1/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.239 memory>reason=0.0 reason>act=1.0] 回流=n/a | 语义记忆=1 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=1项(非空)
+22:21:54 ▶ 任务开始: 写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2h'、'10m' 这类字符串解析为总秒数（int）。空串或无法解析时返回 None。只输出代码，函数名必须是 parse_duration。
+22:21:54   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:21:54   🧹 题边界：清掉上一题残留的工作记忆 1 条
+22:22:14   ⚠️ 模型输出被**截断**（⇒ 调大 max_tokens，当前 2048）；原文片段: 'uration(\\"45s\\")); print(parse_duration(\\"2h\\")); print(parse_duration(\\"10m\\"))}\'", "rationale": "手动实现并测试，验证是否符合要求。"}]}'
+22:22:14   [1] 通道=深 候选=1 种类=1
+22:22:17       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+22:22:17       🔁 失配[outcome] recall({'query': "写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+22:22:17       📎 回看 b#9 因由=mismatch 窗=whole 23/23 字
+22:22:38   [2] 通道=深 候选=1 种类=1
+22:22:38       ✋ [guard:tool_misuse] 拦截 —— shell 未开启（需显式 --allow-shell）
+22:22:38   ⛔ 全部候选被拦 (1 次连续失败)
+22:22:38   ↻ 带错误原文重规划（连续失败 1 次）：全部候选均被 guard 拦截
+22:22:53   [3] 通道=深 候选=1 种类=1
+22:22:57       ↳ finish ok=True 直接实现 parse_duration 函数
+22:22:57   ✅ 收尾: ```python
+def parse_duration(s):
+    if not s:
+        return None
+    try:
+        duration = 0
+        units = {'h': 3
+22:22:57 ■ done 验收=ANSWER(无约定产物) | steps=3 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=0） 尾=0 | guard_blocked=2 | 预演=10 检验=9 命中=7 命中率=0.778 失配=2(成败2/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.769 memory>reason=0.286 reason>act=0.667] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=1次/23字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 parse_duration/语言标签/可编译/结构检查)
+22:22:58 ▶ 任务开始: 写一个函数 parse_headers(s)，解析 'k1: v1; k2: v2' 形式的头字符串。规则：条目用 ';' 分隔；键值用第一个 ':' 分隔；键和未加引号的值都要去掉首尾空白；值若用**双引号包住**，则引号内的 ';' 与
+22:22:58   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:22:58   🧹 题边界：清掉上一题残留的工作记忆 2 条
+22:23:22   [1] 通道=深 候选=3 种类=3
+22:23:26       ↳ finish ok=True 直接实现函数
+22:23:26   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：note×1、run_shell×1
+22:23:26   ✅ 收尾: ```python
+def parse_headers(s):
+    headers = {}
+    parts = s.split(';')
+    for part in parts:
+        key_value = par
+22:23:26 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=2 | 预演=11 检验=10 命中=8 命中率=0.8 失配=2(成败2/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.8 memory>reason=0.0 reason>act=0.333] 回流=n/a | 语义记忆=2 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 parse_headers/语言标签/可编译/结构检查)
+22:23:26 ▶ 任务开始: 实现一个带过期时间的键值库类 KV。构造 `KV()` 无参；方法：
+① `put(k, v, now, ttl=None)`：写入/覆盖 k=v。now 是当前时刻（数字，调用方给出）；ttl 是存活秒数，None 表示永不过期。覆盖时按
+22:23:26   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:23:26   🧹 题边界：清掉上一题残留的工作记忆 1 条
+22:23:54   [1] 通道=深 候选=1 种类=1
+22:23:58       ↳ finish ok=True 实现带过期时间的键值库类 KV，包含 put, get, keys, delete 方法
+22:23:58   ✅ 收尾: ```python
+class KV:
+    def __init__(self):
+        self.data = {}
+
+    def put(self, k, v, now, ttl=None):
+        self
+22:23:58 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=2 | 预演=12 检验=11 命中=9 命中率=0.818 失配=2(成败2/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.545 memory>reason=0.0 reason>act=1.0] 回流=n/a | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=3项(非空/可编译/结构检查)
+22:23:58 ▶ 任务开始: 实现滑动窗口限流器类 Limiter。构造 `Limiter(limit, window)`：每个 key 在任意长度为 window 的时间窗内最多放行 limit 次。方法：
+① `hit(key, now)`：统计 key 在半开区间
+22:23:58   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:23:58   🧹 题边界：清掉上一题残留的工作记忆 1 条
+22:24:12   ⚠️ 模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文片段: '{"candidates": [{"intent": "实现滑动窗口限流器类 Limiter，通过字典存储每个 key 的命中记录，并使用一个时间戳来维护窗口内的状态", "tool": "finish", "args": {}, "rationale": "根据目标描述，可以直接实现所需功能，无需调用其他工具。"}], "candidates": [{"intent": "检查是否已经见过 Li'
+22:24:12   [1] 通道=深 候选=1 种类=1
+22:24:16       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+22:24:38   [2] 通道=深 候选=1 种类=1
+22:24:41       ↳ finish ok=True 实现 Limiter 类
+22:24:41   ✅ 收尾: ```python
+class Limiter:
+    def __init__(self, limit, window):
+        self.limit = limit
+        self.window = window
+
+22:24:41 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=0） 尾=0 | guard_blocked=2 | 预演=14 检验=13 命中=11 命中率=0.846 失配=2(成败2/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.425 memory>reason=0.2 reason>act=1.0] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=3项(非空/可编译/结构检查)
+22:24:42 ▶ 任务开始: 写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]',
+22:24:42   budget[1x] steps=0/12 llm=0/200 cand=0(宽3) wall=0.0s/3600s | llm_kind=http | 外部能力 0 个
+22:24:42   🧹 题边界：清掉上一题残留的工作记忆 2 条
+22:24:54   [1] 通道=深 候选=1 种类=1
+22:24:57       ↳ finish ok=True 实现 split_top_level 函数
+22:24:57   ✅ 收尾: ```python
+def split_top_level(s):
+    stack = []
+    part = ''
+    for char in s:
+        if char in '([':
+            i
+22:24:57 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=2 | 预演=15 检验=14 命中=12 命中率=0.857 失配=2(成败2/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.706 memory>reason=0.0 reason>act=1.0] 回流=n/a | 语义记忆=2 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 split_top_level/语言标签/可编译/结构检查)
+  内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）@1x n=1 mean=0.3000 std=0.0000 [0.3000,0.3000] 极差=0.0000
+  attempted=9 recorded=9 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=9 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  血缘      llm_of_record=http 外部能力=0 个
+  世界模型  预演=15 检验=14 命中=12 命中率=0.857 失配=2(成败2/文本0) 混淆={'ok_ok': 11, 'ok_fail': 0, 'fail_ok': 2, 'fail_fail': 1} 奖励[写=0 读=91 挡自己=15 挡成功=137 拒=0+0]
+  规划器    调用=13 失败=3（json=2 截断响应=1 无工具=0 空计划=0） 率=0.231 重问=0 补救=8/0 修复=0/0（补完=0）
+  候选宽度  收=21 条 截断=0 条 进执行器=21 条（截断率=0.0 轮数=15 不适配=0）
+  候选让位  开关=1 用=1 救回=答案0/步骤1（finish=1 外部=0） 答案率=0.0 ｜代价：额外失败=0 无弹药=1
+
+--- 第 3 步  口径闸（尺子不能随退化下移）---
+  本次口径  sig=48d64731dc896651 scorer=6062bd622cc5 suite=97e39d40fe2f repeat=1 budget=1x temperature=0.8 fresh=False memory_scope=shared_db memory_seed=(0, 39) limits=d0160f762c llm_cond=dfd788fefb max_tokens=2048 tool_catalog_sha=8decb60895d4
+  读数已落盘 /private/tmp/v261_R1/bench/runs.jsonl
+  答案已落盘 /private/tmp/v261_R1/bench/answers.jsonl  9 条  共 8027 字符  最长 3013 字符  截断 0 条答案
+  判据      分母=1 道闸（读数可否用于判定）  可信=True
+::VERDICT:: GREEN  PASS=1  FAIL=0
+  读数复核  VERIFIED  — 重算 0.30000000000000004 == 写下的值（9 条明细 / 1 轮 / 分母 9）
+──────────────────────────────────────────────────────────────────────────
+  判据读回  GREEN  — 全部 1 条断言通过，退出码 0；账本已钉 GREEN
+  运行日志  /private/tmp/v261_R1/bench/last_run.log  （判据行唯一；同目录 `runs.jsonl` 是账本）

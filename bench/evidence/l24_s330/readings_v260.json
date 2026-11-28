@@ -1,0 +1,364 @@
+{
+  "passes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "provenance": {
+    "A": {
+      "model": "qwen2.5:7b",
+      "temperature": 0.0,
+      "llm_kind": "http",
+      "budget": "1x",
+      "attempted": 39,
+      "recorded": 39,
+      "skipped": 0,
+      "failed": 0
+    },
+    "B": {
+      "model": "qwen2.5:7b",
+      "temperature": 0.8,
+      "llm_kind": "http",
+      "budget": "1x",
+      "attempted": 39,
+      "recorded": 39,
+      "skipped": 0,
+      "failed": 0
+    },
+    "C": {
+      "model": "qwen2.5:7b",
+      "temperature": 0.8,
+      "llm_kind": "http",
+      "budget": "1x",
+      "attempted": 39,
+      "recorded": 39,
+      "skipped": 0,
+      "failed": 0
+    },
+    "D": {
+      "model": "qwen2.5:7b",
+      "temperature": 0.8,
+      "llm_kind": "http",
+      "budget": "1x",
+      "attempted": 39,
+      "recorded": 39,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "per_cell": {
+    "g7n1_split_amount": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "g7n2_next_permutation": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "g7n3_spiral_order": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 0.2,
+      "mean08": 0.7333333333333334
+    },
+    "g7n4_min_meeting_rooms": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "g7s1_flatten_nested": {
+      "A": 0.8,
+      "B": 0.2,
+      "C": 0.2,
+      "D": 0.8,
+      "mean08": 0.4
+    },
+    "g7s2_parse_headers": {
+      "A": 0.4,
+      "B": 0.4,
+      "C": 0.4,
+      "D": 0.8,
+      "mean08": 0.5333333333333333
+    },
+    "g7s3_csv_row": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "g7s4_xml_escape_attrs": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "g7t1_split_top_level": {
+      "A": 0.6,
+      "B": 0.2,
+      "C": 0.6,
+      "D": 1.0,
+      "mean08": 0.6
+    },
+    "g7t2_parse_pairs": {
+      "A": 0.0,
+      "B": 0.6,
+      "C": 0.6,
+      "D": 0.6,
+      "mean08": 0.6
+    },
+    "g7t3_encode_attrs": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.8,
+      "D": 0.4,
+      "mean08": 0.7333333333333334
+    },
+    "g7t4_quote_join": {
+      "A": 1.0,
+      "B": 0.0,
+      "C": 1.0,
+      "D": 0.6,
+      "mean08": 0.5333333333333333
+    },
+    "m01_records": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "m02_vfs": {
+      "A": 0.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0,
+      "mean08": 0.0
+    },
+    "m03_tiered": {
+      "A": 0.0,
+      "B": 0.2,
+      "C": 0.2,
+      "D": 1.0,
+      "mean08": 0.4666666666666667
+    },
+    "s01_kv_expiry": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.25,
+      "D": 0.5,
+      "mean08": 0.5833333333333334
+    },
+    "s02_limiter": {
+      "A": 0.0,
+      "B": 0.25,
+      "C": 0.5,
+      "D": 1.0,
+      "mean08": 0.5833333333333334
+    },
+    "s03_tx_journal": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.0,
+      "D": 0.8,
+      "mean08": 0.6
+    },
+    "t01_parse_duration": {
+      "A": 0.8333,
+      "B": 0.3333,
+      "C": 0.8333,
+      "D": 0.3333,
+      "mean08": 0.49996666666666667
+    },
+    "t02_dedupe": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "t03_commas": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "t04_merge_ranges": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.3333,
+      "D": 1.0,
+      "mean08": 0.7777666666666667
+    },
+    "t05_top_k": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "t06_rle": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "x01_slugify": {
+      "A": 1.0,
+      "B": 0.1667,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 0.7222333333333333
+    },
+    "x02_mask_email": {
+      "A": 0.4,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 0.4,
+      "mean08": 0.8
+    },
+    "x03_word_freq": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.8,
+      "D": 1.0,
+      "mean08": 0.9333333333333333
+    },
+    "x04_truncate": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "x05_normalize_ws": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "y01_roman_to_int": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "y02_is_valid_brackets": {
+      "A": 0.8333,
+      "B": 1.0,
+      "C": 0.8333,
+      "D": 1.0,
+      "mean08": 0.9444333333333333
+    },
+    "y03_base_convert": {
+      "A": 0.6667,
+      "B": 0.8333,
+      "C": 0.5,
+      "D": 0.6667,
+      "mean08": 0.6666666666666666
+    },
+    "y04_gcd_lcm": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "y05_median": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "z01_flatten": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    },
+    "z02_to_csv": {
+      "A": 0.6,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.8,
+      "mean08": 0.26666666666666666
+    },
+    "z03_parse_query": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 0.2,
+      "D": 1.0,
+      "mean08": 0.7333333333333334
+    },
+    "z04_deep_get": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 0.8,
+      "mean08": 0.9333333333333333
+    },
+    "z05_group_by": {
+      "A": 1.0,
+      "B": 1.0,
+      "C": 1.0,
+      "D": 1.0,
+      "mean08": 1.0
+    }
+  },
+  "aggregate_mean08": 0.7858,
+  "cells_full": [
+    "g7n1_split_amount",
+    "g7n2_next_permutation",
+    "g7n4_min_meeting_rooms",
+    "g7s3_csv_row",
+    "g7s4_xml_escape_attrs",
+    "m01_records",
+    "t02_dedupe",
+    "t03_commas",
+    "t05_top_k",
+    "t06_rle",
+    "x04_truncate",
+    "x05_normalize_ws",
+    "y01_roman_to_int",
+    "y04_gcd_lcm",
+    "y05_median",
+    "z01_flatten",
+    "z05_group_by"
+  ],
+  "cells_zero": [
+    "m02_vfs"
+  ],
+  "low13_still_low": [
+    "g7s1_flatten_nested",
+    "g7s2_parse_headers",
+    "g7t1_split_top_level",
+    "g7t2_parse_pairs",
+    "g7t4_quote_join",
+    "m02_vfs",
+    "m03_tiered",
+    "s02_limiter",
+    "t01_parse_duration",
+    "t04_merge_ranges",
+    "y02_is_valid_brackets",
+    "y03_base_convert",
+    "z02_to_csv"
+  ],
+  "low13_now_full": []
+}

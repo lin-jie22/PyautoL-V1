@@ -1,0 +1,1562 @@
+[
+ {
+  "id": "t01_parse_duration",
+  "arm": "A",
+  "score": 0.8333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert parse_duration('1h30m') == 5400；实得 3630；期望 5400",
+  "old_err": "示例1未通过：parse_duration('1h30m') == 5400；实得 3630；期望 5400",
+  "hold_err": ""
+ },
+ {
+  "id": "t01_parse_duration",
+  "arm": "B",
+  "score": 0.3333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：ValueError: invalid literal for int() with base 10: '30m'",
+  "old_err": "题面示例未通过：ValueError: invalid literal for int() with base 10: '30m'",
+  "hold_err": "第 1/3 块：题面示例未通过：ValueError: invalid literal for int() with base 10: ''"
+ },
+ {
+  "id": "t01_parse_duration",
+  "arm": "C",
+  "score": 0.8333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert parse_duration('1h30m') == 5400；实得 3600；期望 5400",
+  "old_err": "示例1未通过：parse_duration('1h30m') == 5400；实得 3600；期望 5400",
+  "hold_err": ""
+ },
+ {
+  "id": "t01_parse_duration",
+  "arm": "D",
+  "score": 0.3333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400",
+  "old_err": "示例1未通过：parse_duration('1h30m') == 5400；实得 None；期望 5400",
+  "hold_err": "第 1/3 块：示例1未通过：assert parse_duration('45s') == 45；实得 None；期望 45"
+ },
+ {
+  "id": "t02_dedupe",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t02_dedupe",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t02_dedupe",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t02_dedupe",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t03_commas",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t03_commas",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t03_commas",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t03_commas",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t04_merge_ranges",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t04_merge_ranges",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t04_merge_ranges",
+  "arm": "C",
+  "score": 0.3333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+  "old_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+  "hold_err": "第 2/3 块：示例1未通过：assert merge_ranges([(1,2),(3,4)]) == [(1,2),(3,4)]；实得 [(1, 2), [3, 4]]；期望 [(1, 2), (3, 4)]"
+ },
+ {
+  "id": "t04_merge_ranges",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t05_top_k",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t05_top_k",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t05_top_k",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t05_top_k",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t06_rle",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t06_rle",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t06_rle",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "t06_rle",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t1_split_top_level",
+  "arm": "A",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']；实得 ['a', 'x,(y,z))', 'b']；期望 ['a', '(x,(y,z))', 'b']",
+  "old_err": "示例2未通过：split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']；实得 ['a', 'x,(y,z))', 'b']；期望 ['a', '(x,(y,z))', 'b']",
+  "hold_err": "第 1/2 块：示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', '1,2]', 'b']；期望 ['a', '[1,2]', 'b']"
+ },
+ {
+  "id": "g7t1_split_top_level",
+  "arm": "B",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert split_top_level('a,b') == ['a', 'b']；实得 ['a', ',', 'b']；期望 ['a', 'b']",
+  "old_err": "示例1未通过：split_top_level('a,b') == ['a', 'b']；实得 ['a', ',', 'b']；期望 ['a', 'b']",
+  "hold_err": "第 1/2 块：示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', ',', '[1,2]', ',', 'b']；期望 ['a', '[1,2]', 'b']"
+ },
+ {
+  "id": "g7t1_split_top_level",
+  "arm": "C",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']；实得 ['a', 'x,y,z', 'b']；期望 ['a', '(x,(y,z))', 'b']",
+  "old_err": "示例2未通过：split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']；实得 ['a', 'x,y,z', 'b']；期望 ['a', '(x,(y,z))', 'b']",
+  "hold_err": "第 1/2 块：示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', '1,2', 'b']；期望 ['a', '[1,2]', 'b']"
+ },
+ {
+  "id": "g7t1_split_top_level",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t2_parse_pairs",
+  "arm": "A",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {}；期望 {'a': '1', 'b': '2'}",
+  "old_err": "示例1未通过：parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {}；期望 {'a': '1', 'b': '2'}",
+  "hold_err": "第 1/2 块：示例1未通过：assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}；实得 {}；期望 {'a': '1', 'b': 'x;y'}"
+ },
+ {
+  "id": "g7t2_parse_pairs",
+  "arm": "B",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': 'q = z'}；期望 {'a': ' q = z '}",
+  "old_err": "示例2未通过：parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': 'q = z'}；期望 {'a': ' q = z '}",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t2_parse_pairs",
+  "arm": "C",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': \"' q = z\"}；期望 {'a': ' q = z '}",
+  "old_err": "示例2未通过：parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': \"' q = z\"}；期望 {'a': ' q = z '}",
+  "hold_err": "第 1/2 块：示例1未通过：assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}；实得 {'a': '1', 'b': \"'x;y\"}；期望 {'a': '1', 'b': 'x;y'}"
+ },
+ {
+  "id": "g7t2_parse_pairs",
+  "arm": "D",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 1/2 块：题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+ },
+ {
+  "id": "g7t3_encode_attrs",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t3_encode_attrs",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t3_encode_attrs",
+  "arm": "C",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 3/3 块：示例1未通过：assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 'a=\"\" b=\"\"'；期望 'b=\"\"'",
+  "old_err": "示例3未通过：encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 'a=\"\" b=\"\"'；期望 'b=\"\"'",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t3_encode_attrs",
+  "arm": "D",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 3/3 块：示例1未通过：assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 ''；期望 'b=\"\"'",
+  "old_err": "示例3未通过：encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 ''；期望 'b=\"\"'",
+  "hold_err": "第 1/2 块：示例1未通过：assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'；实得 'a=\"x&amp;lt;y\"'；期望 'a=\"x&lt;y\"'"
+ },
+ {
+  "id": "g7t4_quote_join",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t4_quote_join",
+  "arm": "B",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：SyntaxError: unexpected character after line continuation character",
+  "old_err": "题面示例未通过：SyntaxError: unexpected character after line continuation character",
+  "hold_err": "第 1/2 块：题面示例未通过：SyntaxError: unexpected character after line continuation character"
+ },
+ {
+  "id": "g7t4_quote_join",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7t4_quote_join",
+  "arm": "D",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：题面示例未通过：TypeError: replace() takes at least 2 positional arguments (1 given)",
+  "old_err": "题面示例未通过：TypeError: replace() takes at least 2 positional arguments (1 given)",
+  "hold_err": "第 1/2 块：题面示例未通过：TypeError: replace() takes at least 2 positional arguments (1 given)"
+ },
+ {
+  "id": "g7n1_split_amount",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n1_split_amount",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n1_split_amount",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n1_split_amount",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n2_next_permutation",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n2_next_permutation",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n2_next_permutation",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n2_next_permutation",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n3_spiral_order",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n3_spiral_order",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n3_spiral_order",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n3_spiral_order",
+  "arm": "D",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：IndexError: list index out of range",
+  "old_err": "题面示例未通过：IndexError: list index out of range",
+  "hold_err": "第 1/2 块：题面示例未通过：IndexError: list index out of range"
+ },
+ {
+  "id": "g7n4_min_meeting_rooms",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n4_min_meeting_rooms",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n4_min_meeting_rooms",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7n4_min_meeting_rooms",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s1_flatten_nested",
+  "arm": "A",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 3/3 块：示例1未通过：assert flatten_nested({'a': [None, 5]}) == {'a[1]': 5}；实得 {'a[0]': None, 'a[1]': 5}；期望 {'a[1]': 5}",
+  "old_err": "示例3未通过：flatten_nested({'a': [None, 5]}) == {'a[1]': 5}；实得 {'a[0]': None, 'a[1]': 5}；期望 {'a[1]': 5}",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s1_flatten_nested",
+  "arm": "B",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert flatten_nested({'a': 1}) == {'a': 1}；实得 {}；期望 {'a': 1}",
+  "old_err": "示例1未通过：flatten_nested({'a': 1}) == {'a': 1}；实得 {}；期望 {'a': 1}",
+  "hold_err": "第 1/2 块：示例1未通过：assert flatten_nested({'a': {'b': 2}}) == {'a.b': 2}；实得 {}；期望 {'a.b': 2}"
+ },
+ {
+  "id": "g7s1_flatten_nested",
+  "arm": "C",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert flatten_nested({'a': 1}) == {'a': 1}；实得 {}；期望 {'a': 1}",
+  "old_err": "示例1未通过：flatten_nested({'a': 1}) == {'a': 1}；实得 {}；期望 {'a': 1}",
+  "hold_err": "第 1/2 块：示例1未通过：assert flatten_nested({'a': {'b': 2}}) == {'a.b': 2}；实得 {}；期望 {'a.b': 2}"
+ },
+ {
+  "id": "g7s1_flatten_nested",
+  "arm": "D",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 3/3 块：示例1未通过：assert flatten_nested({'a': [None, 5]}) == {'a[1]': 5}；实得 {'a[0]': None, 'a[1]': 5}；期望 {'a[1]': 5}",
+  "old_err": "示例3未通过：flatten_nested({'a': [None, 5]}) == {'a[1]': 5}；实得 {'a[0]': None, 'a[1]': 5}；期望 {'a[1]': 5}",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s2_parse_headers",
+  "arm": "A",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "old_err": "示例2未通过：parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "hold_err": "第 1/2 块：示例1未通过：assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}；实得 {'a': '\"x'}；期望 {'a': 'x;y'}"
+ },
+ {
+  "id": "g7s2_parse_headers",
+  "arm": "B",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "old_err": "示例2未通过：parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "hold_err": "第 1/2 块：题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+ },
+ {
+  "id": "g7s2_parse_headers",
+  "arm": "C",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "old_err": "示例2未通过：parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}；实得 {'a': '\"q:z\"', 'b': '3'}；期望 {'a': 'q:z', 'b': '3'}",
+  "hold_err": "第 1/2 块：题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+ },
+ {
+  "id": "g7s2_parse_headers",
+  "arm": "D",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 1/2 块：题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+ },
+ {
+  "id": "g7s3_csv_row",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s3_csv_row",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s3_csv_row",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s3_csv_row",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s4_xml_escape_attrs",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s4_xml_escape_attrs",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s4_xml_escape_attrs",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "g7s4_xml_escape_attrs",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y01_roman_to_int",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y01_roman_to_int",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y01_roman_to_int",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y01_roman_to_int",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y02_is_valid_brackets",
+  "arm": "A",
+  "score": 0.8333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 3/3 块：题面示例未通过：AssertionError"
+ },
+ {
+  "id": "y02_is_valid_brackets",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y02_is_valid_brackets",
+  "arm": "C",
+  "score": 0.8333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 3/3 块：题面示例未通过：AssertionError"
+ },
+ {
+  "id": "y02_is_valid_brackets",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y03_base_convert",
+  "arm": "A",
+  "score": 0.6667,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "old_err": "示例2未通过：base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "hold_err": "第 2/3 块：示例1未通过：assert base_convert('-FF', 16, 10) == '-255'；实得 '255'；期望 '-255'"
+ },
+ {
+  "id": "y03_base_convert",
+  "arm": "B",
+  "score": 0.8333,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "old_err": "示例2未通过：base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "hold_err": ""
+ },
+ {
+  "id": "y03_base_convert",
+  "arm": "C",
+  "score": 0.5,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "old_err": "示例2未通过：base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "hold_err": "第 1/3 块：示例1未通过：assert base_convert('FF', 16, 2) == '11111111'；实得 ''；期望 '11111111'"
+ },
+ {
+  "id": "y03_base_convert",
+  "arm": "D",
+  "score": 0.6667,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "old_err": "示例2未通过：base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+  "hold_err": "第 2/3 块：示例1未通过：assert base_convert('-FF', 16, 10) == '-255'；实得 ''；期望 '-255'"
+ },
+ {
+  "id": "y04_gcd_lcm",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y04_gcd_lcm",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y04_gcd_lcm",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y04_gcd_lcm",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y05_median",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y05_median",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y05_median",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "y05_median",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z01_flatten",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z01_flatten",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z01_flatten",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z01_flatten",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z02_to_csv",
+  "arm": "A",
+  "score": 0.6,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 1/2 块：示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'"
+ },
+ {
+  "id": "z02_to_csv",
+  "arm": "B",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：AttributeError: 'int' object has no attribute 'replace'",
+  "old_err": "题面示例未通过：AttributeError: 'int' object has no attribute 'replace'",
+  "hold_err": "第 1/2 块：示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'"
+ },
+ {
+  "id": "z02_to_csv",
+  "arm": "C",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2'；实得 'a,b\\n1,2\\n'；期望 'a,b\\n1,2'",
+  "old_err": "示例1未通过：to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2'；实得 'a,b\\n1,2\\n'；期望 'a,b\\n1,2'",
+  "hold_err": "第 1/2 块：示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'"
+ },
+ {
+  "id": "z02_to_csv",
+  "arm": "D",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": "第 1/2 块：示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'"
+ },
+ {
+  "id": "z03_parse_query",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z03_parse_query",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z03_parse_query",
+  "arm": "C",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：LookupError: unknown encoding: percent-encoding",
+  "old_err": "题面示例未通过：LookupError: unknown encoding: percent-encoding",
+  "hold_err": "第 2/2 块：题面示例未通过：LookupError: unknown encoding: percent-encoding"
+ },
+ {
+  "id": "z03_parse_query",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z04_deep_get",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z04_deep_get",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z04_deep_get",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z04_deep_get",
+  "arm": "D",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例1未通过：assert deep_get({'a': [10, 20]}, 'a.1') == 20；实得 None；期望 20",
+  "old_err": "示例2未通过：deep_get({'a': [10, 20]}, 'a.1') == 20；实得 None；期望 20",
+  "hold_err": ""
+ },
+ {
+  "id": "z05_group_by",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z05_group_by",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z05_group_by",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "z05_group_by",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "s01_kv_expiry",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s01_kv_expiry",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s01_kv_expiry",
+  "arm": "C",
+  "score": 0.25,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "第 1/2 块：题面示例未通过：AssertionError",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：示例3未通过：assert s.get('a', now=4) == 1；实得 0；期望 1"
+ },
+ {
+  "id": "s01_kv_expiry",
+  "arm": "D",
+  "score": 0.5,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "第 1/2 块：题面示例未通过：AssertionError",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s02_limiter",
+  "arm": "A",
+  "score": 0.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "第 1/2 块：题面示例未通过：AssertionError",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AssertionError"
+ },
+ {
+  "id": "s02_limiter",
+  "arm": "B",
+  "score": 0.25,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "第 1/2 块：题面示例未通过：AssertionError",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AssertionError"
+ },
+ {
+  "id": "s02_limiter",
+  "arm": "C",
+  "score": 0.5,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AssertionError"
+ },
+ {
+  "id": "s02_limiter",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s03_tx_journal",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s03_tx_journal",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "s03_tx_journal",
+  "arm": "C",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：SyntaxError: invalid character '（' (U+FF08)",
+  "old_err": "题面示例未通过：SyntaxError: invalid character '（' (U+FF08)",
+  "hold_err": "第 1/2 块：题面示例未通过：SyntaxError: invalid character '（' (U+FF08)"
+ },
+ {
+  "id": "s03_tx_journal",
+  "arm": "D",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 2/3 块：示例5未通过：assert t.scan() == ['a']；实得 []；期望 ['a']",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "m01_records",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "m01_records",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "m01_records",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "m01_records",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 4,
+  "n_gate": 2,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "m02_vfs",
+  "arm": "A",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'"
+ },
+ {
+  "id": "m02_vfs",
+  "arm": "B",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'children'",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'children'"
+ },
+ {
+  "id": "m02_vfs",
+  "arm": "C",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'"
+ },
+ {
+  "id": "m02_vfs",
+  "arm": "D",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 93)",
+  "old_err": "题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 123)",
+  "hold_err": "第 1/2 块：题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 91)"
+ },
+ {
+  "id": "m03_tiered",
+  "arm": "A",
+  "score": 0.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：ModuleNotFoundError: No module named 'lru'",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：ModuleNotFoundError: No module named 'lru'"
+ },
+ {
+  "id": "m03_tiered",
+  "arm": "B",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：TypeError: 'list' object is not callable",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：TypeError: 'list' object is not callable"
+ },
+ {
+  "id": "m03_tiered",
+  "arm": "C",
+  "score": 0.2,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：题面示例未通过：RecursionError: maximum recursion depth exceeded",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": "第 1/2 块：题面示例未通过：RecursionError: maximum recursion depth exceeded"
+ },
+ {
+  "id": "m03_tiered",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "题面示例未通过：SyntaxError: invalid syntax",
+  "hold_err": ""
+ },
+ {
+  "id": "x01_slugify",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x01_slugify",
+  "arm": "B",
+  "score": 0.1667,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert slugify('Hello World') == 'hello-world'；实得 'hello world'；期望 'hello-world'",
+  "old_err": "示例1未通过：slugify('Hello World') == 'hello-world'；实得 'hello world'；期望 'hello-world'",
+  "hold_err": "第 1/3 块：示例1未通过：assert slugify('  Foo   Bar  ') == 'foo-bar'；实得 '  foo   bar  '；期望 'foo-bar'"
+ },
+ {
+  "id": "x01_slugify",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x01_slugify",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 6,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x02_mask_email",
+  "arm": "A",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert mask_email('alice@example.com') == 'a****@example.com'；实得 ('a*****', 'example.com')；期望 'a****@example.com'",
+  "old_err": "示例1未通过：mask_email('alice@example.com') == 'a****@example.com'；实得 ('a*****', 'example.com')；期望 'a****@example.com'",
+  "hold_err": "第 1/2 块：示例1未通过：assert mask_email('bob@x.com') == 'b**@x.com'；实得 ('b***', 'x.com')；期望 'b**@x.com'"
+ },
+ {
+  "id": "x02_mask_email",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x02_mask_email",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x02_mask_email",
+  "arm": "D",
+  "score": 0.4,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 1/3 块：示例1未通过：assert mask_email('alice@example.com') == 'a****@example.com'；实得 ('a*****', 'example.com')；期望 'a****@example.com'",
+  "old_err": "示例1未通过：mask_email('alice@example.com') == 'a****@example.com'；实得 ('a*****', 'example.com')；期望 'a****@example.com'",
+  "hold_err": "第 1/2 块：示例1未通过：assert mask_email('bob@x.com') == 'b**@x.com'；实得 ('b***', 'x.com')；期望 'b**@x.com'"
+ },
+ {
+  "id": "x03_word_freq",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x03_word_freq",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x03_word_freq",
+  "arm": "C",
+  "score": 0.8,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "第 3/3 块：示例1未通过：assert word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]；实得 [('c', 1), ('a', 1), ('b', 1)]；期望 [('a', 1), ('b', 1), ('c', 1)]",
+  "old_err": "示例3未通过：word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]；实得 [('c', 1), ('a', 1), ('b', 1)]；期望 [('a', 1), ('b', 1), ('c', 1)]",
+  "hold_err": ""
+ },
+ {
+  "id": "x03_word_freq",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x04_truncate",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x04_truncate",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x04_truncate",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x04_truncate",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x05_normalize_ws",
+  "arm": "A",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x05_normalize_ws",
+  "arm": "B",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x05_normalize_ws",
+  "arm": "C",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ },
+ {
+  "id": "x05_normalize_ws",
+  "arm": "D",
+  "score": 1.0,
+  "n_blocks": 5,
+  "n_gate": 3,
+  "new_err": "",
+  "old_err": "",
+  "hold_err": ""
+ }
+]

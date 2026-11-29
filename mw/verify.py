@@ -242,14 +242,22 @@ def example_asserts(goal: str) -> tuple[str, ...]:
     return tuple(out)
 
 
-def _split_eq(s: str) -> tuple[str, str] | None:
-    """在**顶层**（括号外、引号外）找第一个 `==`，切成 `(左, 右)`。
+_WORD = re.compile(r"[A-Za-z_]\w*")
+
+
+def _top_marks(s: str) -> tuple[list[int], set[str], bool]:
+    """扫一遍，返回**顶层**（括号外、引号外）的 `==` 下标、出现的标识符、有没有逗号。
 
     ⛔ 不能用 `s.split("==")`：`commas(0) == '='` 里的 `'='` 会把右值切碎；
-    `f(x) == g(y == z)` 里的第二个 `==` 是**内层**的，切在那儿就成了语法错。
+       `f(x) == g(y == z)` 里的第二个 `==` 是**内层**的，切在那儿就成了语法错。
+       ⇒ 必须逐字符扫，维护括号深度与引号状态（含 `\\` 转义）。
+    ⛔ 这里与 `_split_eq_strict` 是**同一份规则**，所以只留这一处扫描（V266 合并）。
     """
     depth, quote, i = 0, "", 0
-    while i < len(s) - 1:
+    eqs: list[int] = []
+    words: set[str] = set()
+    comma = False
+    while i < len(s):
         ch = s[i]
         if quote:
             if ch == "\\":
@@ -257,16 +265,62 @@ def _split_eq(s: str) -> tuple[str, str] | None:
                 continue
             if ch == quote:
                 quote = ""
-        elif ch in "'\"":
+            i += 1
+            continue
+        if ch in "'\"":
             quote = ch
-        elif ch in "([{":
+            i += 1
+            continue
+        if ch in "([{":
             depth += 1
-        elif ch in ")]}":
+            i += 1
+            continue
+        if ch in ")]}":
             depth -= 1
-        elif ch == "=" and s[i + 1] == "=" and depth == 0:
-            return s[:i].strip(), s[i + 2:].strip()
+            i += 1
+            continue
+        if depth == 0:
+            if ch == "=" and s[i + 1:i + 2] == "=":
+                eqs.append(i)
+                i += 2
+                continue
+            if ch == ",":
+                comma = True
+            m = _WORD.match(s, i)
+            if m:
+                words.add(m.group())
+                i = m.end()
+                continue
         i += 1
-    return None
+    return eqs, words, comma
+
+
+def _split_eq_strict(s: str) -> tuple[str, str] | None:
+    """只有在「整条就是一个顶层 `==` 的**简单比较**」时才切；否则 `None`。
+
+    ⛔ V266（§336）为什么必须收紧：`assert A == 1 and B == 2` 按第一个 `==` 切，
+       会变成 `_v1_chk(..., A, 1 and B == 2)` —— `1 and (…)` 求值成 bool 再与 `A` 比，
+       **语义完全不同**。题集里这种形态有 6 处（`s01/s02/s03/m01/m03`）。
+       旧路径没通电时它是隐患，补上"能吃多语句块"之后它就变成真错误。
+    ⛔ 代价是这类断言失败时不给「实得/期望」（只剩 `AssertionError`）。
+       **宁可少给信息，不可判错** —— 判错会把好答案打回，比看不见糟得多。
+    """
+    eqs, words, comma = _top_marks(s)
+    if len(eqs) != 1 or comma:
+        return None
+    if words & {"and", "or", "not", "if", "else", "lambda", "for", "in"}:
+        return None
+    i = eqs[0]
+    return s[:i].strip(), s[i + 2:].strip()
+
+
+def _is_expr(s: str) -> bool:
+    """这段文本能不能当**表达式**求值（`eval`）—— 用来把语句与断言分开。"""
+    try:
+        compile(s, "<expr>", "eval")
+        return True
+    except SyntaxError:
+        return False
 
 
 #: 跑示例的**外壳**。为什么不用裸 `assert`：裸 assert 的报错只有 `AssertionError`，
@@ -283,6 +337,48 @@ def _v1_chk(n, src, got, want):
 '''
 
 
+def _rewrite_asserts(asserts: str) -> str:
+    """把一段「断言/语句」文本重写成可执行源码。
+
+    ⛔ V266（§336）：这里以前是「按行 `strip()`、把不是断言的行包成 `assert`」，
+       于是 **多语句块**（`s = KV()` → `s.put(...)` → `assert ...`）会被写成
+       `assert s = KV()` ⇒ `SyntaxError`。那不是模型错，是装置错（纪律 261/312）。
+       现在分三支，**保留缩进**（多语句块的 `for`/`with` 体必须留原样）：
+
+       ① `assert <expr>` 且是简单比较 ⇒ `_v1_chk(n, src, 左, 右)`（给实得/期望）
+       ② 裸表达式且是简单比较        ⇒ `assert <原文>`（老路径，逐字保留）
+       ③ 其余（语句、复合语句、`and`/`or` 复合断言）⇒ **原行原样保留**
+
+    ⚠️ `n` 只数**非空行** —— 与旧实现一致，否则历史 `示例N未通过` 的编号会整体漂移。
+    """
+    out: list[str] = []
+    n = 0
+    for line in asserts.splitlines():
+        if not line.strip():
+            out.append(line)
+            continue
+        n += 1
+        indent = line[: len(line) - len(line.lstrip())]
+        body = line.strip()
+        if body.startswith("assert "):
+            expr = body[len("assert "):].strip()
+            eq = _split_eq_strict(expr) if _is_expr(expr) else None
+            if eq is not None:
+                left, right = eq
+                out.append(f"{indent}_v1_chk({n}, {body!r}, {left}, {right})")
+            else:
+                out.append(line)          # ③ 原样（含 `and` 复合断言、链式比较）
+        elif _is_expr(body):
+            eq = _split_eq_strict(body)
+            if eq is not None:
+                out.append(f"{indent}assert {body}")   # ② 老路径
+            else:
+                out.append(line)          # ③ 裸表达式但不是简单比较
+        else:
+            out.append(line)              # ③ 语句 / 复合语句（新增能力）
+    return "\n".join(out)
+
+
 def run_example(code: str, asserts: str) -> str:
     """把**答案代码 + 题面示例**放一个独立目录里跑一次。通过 ⇒ `""`。
 
@@ -295,18 +391,8 @@ def run_example(code: str, asserts: str) -> str:
     """
     if not (code or "").strip():
         return "抽不出可执行代码"
-    calls: list[str] = []
-    for n, line in enumerate([x for x in asserts.splitlines() if x.strip()], 1):
-        body = line.strip()
-        if body.startswith("assert "):
-            body = body[len("assert "):].strip()
-        eq = _split_eq(body)
-        if eq is None:
-            calls.append(f"assert {body}")
-        else:
-            left, right = eq
-            calls.append(f"_v1_chk({n}, {body!r}, {left}, {right})")
-    src = (code.rstrip("\n") + "\n" + _EX_HARNESS + "\n" + "\n".join(calls) + "\n")
+    calls = _rewrite_asserts(asserts)
+    src = (code.rstrip("\n") + "\n" + _EX_HARNESS + "\n" + calls + "\n")
     tmp = tempfile.mkdtemp(prefix="v1ex-")
     try:
         path = Path(tmp) / "answer.py"
@@ -330,6 +416,31 @@ def run_example(code: str, asserts: str) -> str:
         return f"题面示例未通过：{tail}"
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def run_blocks(code: str, blocks) -> str:
+    """**逐块**跑一组测试块（题集 `tests` 的形态）。全过 ⇒ `""`。
+
+    ⛔ 为什么逐块、而不是拼成一段：
+       打分器 `bench/scorers/code_exec.py:125` 就是 `for t in tests: run_one(code, t)`，
+       每块**独立子进程 + 独立 tempdir**。闸的执行器必须与打分器**同构**，
+       否则「闸的判据 ⊆ 打分器的判据」不成立 —— 而那是"满分样本不该被判错"的前提
+       （纪律 313）。拼成一段还会让 `m01~m03` 的 `import` 撞 `sys.modules` 缓存、
+       让 `s01~s03` 前三块失败时后两块根本不被执行。
+
+    ⚠️ 与 `run_example` 共用同一个执行壳与 timeout；差别只在调度粒度。
+    """
+    if not (code or "").strip():
+        return "抽不出可执行代码"
+    blocks = [b for b in (blocks or []) if (b or "").strip()]
+    if not blocks:
+        return "抽不出可执行代码"
+    total = len(blocks)
+    for k, blk in enumerate(blocks, 1):
+        err = run_example(code, blk)
+        if err:
+            return err if total == 1 else f"第 {k}/{total} 块：{err}"
+    return ""
 
 
 @dataclass(frozen=True)

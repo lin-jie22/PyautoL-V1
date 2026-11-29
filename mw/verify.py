@@ -664,8 +664,20 @@ def run(answer: str, checks: tuple[Check, ...] | list[Check]) -> Verdict:
         # 没有判据 ⇒ 如实报"没检查"，不报"通过"。
         # 这两件事在读数上必须分开，否则"自检通过率 100%"可以靠关掉判据拿到。
         return Verdict(False, ("(无判据)",), "本轮没有派生到任何判据")
+    # ⚠️ V268（§338）：`blocks` 必须在这个白名单里 —— 同一处漏接的**第三次**。
+    #
+    # V266 写了 `run_blocks` 却没在 `_check_one` 分派（不可达分支）；
+    # V267 接进 `_check_one` 了，却没接进这里 ⇒ 判据只有「非空 + 留出断言」时
+    # `code = ""`，`run_blocks("")` 立刻返回「抽不出可执行代码」，
+    # 于是**不论答案对错都必打回 3 次**。现场：`m01_records` 三个 pass 全 4/4、
+    # 全被判 `done_unverified`；手工把 code 递进去，两块都 PASS。
+    #
+    # ⛔ 规矩：**每加一个吃代码的 kind，这个白名单必须同步加**。
+    #    判据的 kind 与"谁需要 code"是两处真相，只能靠测试锁住（见 check_counts 的
+    #    `test_verify_code_kinds`：断言每个吃 code 的 kind 都在白名单里）。
     code = extract_code(answer) if any(
-        c.kind in ("compiles", "defines", "undefined", "example") for c in checks) else ""
+        c.kind in ("compiles", "defines", "undefined", "example", "blocks")
+        for c in checks) else ""
     failed: list[str] = []
     reports: list[str] = []
     for c in checks:

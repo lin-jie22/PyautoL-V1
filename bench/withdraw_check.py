@@ -2664,6 +2664,18 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
                 for k, v in _V242_EXTRA.items()})''',
      '''COUPLED.update({k: frozenset(v)  # 撤回态：覆盖而不是合并
                 for k, v in _V242_EXTRA.items()})'''),
+    #: ★V268（§338）：闸的 code 通道 —— 同一条不变量的两面。
+    #:   a 测**集合**（吃 code 的 kind 必须都在白名单）；b 测**结局**（只带 blocks 时
+    #:   对的实现也得过）。⚠️ 两条用不同的锚点，所以互不连带：撤 a 是少一个 kind
+    #:   （b 只用 blocks，不受影响）；撤 b 是把空串递给 `run_blocks`（a 的集合没变）。
+    #:   ⛔ 为什么不能只有 a：集合对但传参错（把 "" 递进去）a 看不见 —— V268 的现场
+    #:   正是「白名单缺一项」，而下一个坑很可能是「算出来了却没传」。
+    ("AZ172a", "mw/verify.py",
+     'c.kind in ("compiles", "defines", "undefined", "example", "blocks")',
+     'c.kind in ("defines", "undefined", "example", "blocks")'),
+    ("AZ172b", "mw/verify.py",
+     'return run_blocks(code, (c.arg or "").split("\\x1f"))',
+     'return run_blocks("", (c.arg or "").split("\\x1f"))'),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。

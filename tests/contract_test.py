@@ -17698,6 +17698,82 @@ check(RS, "AZ170d `off` 档对**裸**起点逐字节不改输入：代码槽里�
       and ("```python\n" + _az169_start[:30]) not in (_az170_stub2.seen or ""),
       f"代码槽被围栏包裹={'```python' + chr(10) + _az169_start[:12] in (_az170_stub2.seen or '')}")
 
+# ═══════════ V268（§338）：闸的 code 通道 —— 「吃 code 的 kind」必须全在白名单 ═══════════
+#
+# 同一处漏接踩了三次（纪律 269 / 314）：
+#   V266 写了 `run_blocks` 却没在 `_check_one` 分派 ⇒ 不可达分支；
+#   V267 接进了 `_check_one`，却没接进 `run()` 的 code 白名单；
+#   ⇒ 判据只有「非空 + 留出断言」时 `code = ""`，`run_blocks("")` 立刻返回
+#     「抽不出可执行代码」，**不论答案对错必打回**。现场：`m01_records` 三个 pass
+#     全 4/4 却被判 `done_unverified`。
+#
+# 为什么必须机械化：这条不变量横跨**两处真相**（kind 的分支体 vs `run()` 的白名单），
+# 靠读代码看不见 —— 三次都是人眼漏的。
+import ast as _az172_ast                                        # noqa: E402
+
+_az172_src = (V1 / "mw" / "verify.py").read_text(encoding="utf-8")
+_az172_tree = _az172_ast.parse(_az172_src)
+
+
+def _az172_fn(name):
+    for n in _az172_ast.walk(_az172_tree):
+        if isinstance(n, _az172_ast.FunctionDef) and n.name == name:
+            return n
+    return None
+
+
+# ① `_check_one` 里每个 `if c.kind == "x":` 的分支体，是否引用了 `code`
+_az172_need = set()
+for _n in _az172_ast.walk(_az172_fn("_check_one")):
+    if not isinstance(_n, _az172_ast.If):
+        continue
+    _t = _n.test
+    if not (isinstance(_t, _az172_ast.Compare) and len(_t.ops) == 1
+            and isinstance(_t.ops[0], _az172_ast.Eq)
+            and isinstance(_t.left, _az172_ast.Attribute) and _t.left.attr == "kind"
+            and isinstance(_t.comparators[0], _az172_ast.Constant)):
+        continue
+    _body = "".join(_az172_ast.dump(x) for x in _n.body)
+    if "id='code'" in _body:
+        _az172_need.add(_t.comparators[0].value)
+
+# ② `run()` 里 `c.kind in (...)` 的字面量集合
+_az172_allow = set()
+for _n in _az172_ast.walk(_az172_fn("run")):
+    if isinstance(_n, _az172_ast.Compare):
+        for _op, _c in zip(_n.ops, _n.comparators):
+            if isinstance(_op, _az172_ast.In) and isinstance(_c, _az172_ast.Tuple):
+                _az172_allow |= {e.value for e in _c.elts
+                                 if isinstance(e, _az172_ast.Constant)}
+
+check(RS, "AZ172a ★「吃 code 的判据」必须全在 `run()` 的 code 白名单里：\n"
+          "              `_check_one` 的每个 kind 分支若引用了 `code`，`run()` 就必须为它算 code。\n"
+          "              撤回语义：把 `\"blocks\"` 从白名单删掉 ⇒ `blocks` 落进 diff ⇒ 必须红",
+      bool(_az172_need) and _az172_need <= _az172_allow,
+      f"吃code={sorted(_az172_need)} 缺={sorted(_az172_need - _az172_allow)}")
+
+# ③ 行为断言：只有「非空 + blocks」时，正确的答案也必须能过闸
+#
+# ⚠️ 这一条比 ② 更强：它钉的是**结局**而不是集合。集合对但传参错（比如把空串递给
+#    `run_blocks`）照样红 —— 而那种错 ② 看不见。
+import mw.verify as _az172_vfy                                    # noqa: E402
+
+_az172_ans = "```python\ndef add(a, b):\n    return a + b\n```"
+_az172_v = _az172_vfy.run(
+    _az172_ans,
+    (_az172_vfy.Check("非空", "nonempty"),
+     _az172_vfy.Check("留出断言x1", "blocks", "assert add(1, 2) == 3")))
+_az172_v_bad = _az172_vfy.run(
+    "```python\ndef add(a, b):\n    return a - b\n```",
+    (_az172_vfy.Check("非空", "nonempty"),
+     _az172_vfy.Check("留出断言x1", "blocks", "assert add(1, 2) == 3")))
+check(RS, "AZ172b ★`blocks` 判据在**只有它自己**时也能拿到 code：\n"
+          "              对的实现过、错的实现不过（且带实得）—— 撤回语义：\n"
+          "              白名单漏 `blocks` ⇒ code=\"\" ⇒ 对的那个也报「抽不出可执行代码」⇒ 必须红",
+      _az172_v.ok is True and _az172_v_bad.ok is False,
+      f"good={_az172_v.report[:40]!r} bad_ok={_az172_v_bad.ok}")
+
+
 print()
 print("=" * 74)
 print(f"V1 契约测试汇总  {RS.summary_line()}")# ⛔ `finish()` 必须在**打印判据行之前**调：它声明的就是「我已经跑到这里了」。

@@ -639,6 +639,19 @@ def _check_one(c: Check, answer: str, code: str) -> str:
         except Exception as e:                       # noqa: BLE001
             return f"{EXEC_FAULT}{type(e).__name__}: {e}"
 
+    if c.kind == "blocks":
+        # ★ V267（§337）：把 V266 已经写好的 `run_blocks` **接上线**。
+        #
+        # ⚠️ 自踩：V266 加了 `run_blocks` 却忘了在 `_check_one` 里分派 ⇒ 它是
+        #    **不可达分支**（纪律 269）。审计脚本直接调它所以没暴露，生产路径一次没走过。
+        #
+        # `arg` 是多个测试块，用 `\x1f`（unit separator）分隔 —— 不能换行，
+        # 因为 `Check.as_line()` 会把换行压成空格，读数行就分不清块边界了。
+        try:
+            return run_blocks(code, (c.arg or "").split("\x1f"))
+        except Exception as e:                       # noqa: BLE001
+            return f"{EXEC_FAULT}{type(e).__name__}: {e}"
+
     # 未知 kind：**显式失败**，不静默放行。
     # 一个静默放行的判据比没有判据更坏 —— 它让"检查过了"变成谎话。
     return f"未知判据类型 {c.kind!r}（未实现 ⇒ 不能算通过）"

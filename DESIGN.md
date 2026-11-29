@@ -41005,6 +41005,15 @@ B 臂打回 2 次后仍 `cascade`，因为 `2-1=1 ≥ 1`。**「豁免一次」�
 306. ⭐⭐⭐ **裁题集会改变现象复现率**：V264 把 39 题裁成 3 题，`cascade` 从 V260 的 3/156
      变成 **0/6**。⇒ "某现象只在全量顺序下出现"必须作为读数报出来，
      不能把裁剪实验当复现，也不能把"复现失败"读成"修好了"。
+307. ⭐⭐ **`cancelled` 的 run 对该提交是零读数**：`ci.yml` 有
+     `concurrency: group=ci-${{ github.ref }}` + `cancel-in-progress: true`，
+     连推两个提交时中间那跑会显示 `completed / cancelled`（V264 收尾的 run 272 就是这样）。
+     ⇒ ⛔ 不能记成红，也⛔ 不能记成绿；判绿必须**按 HEAD sha 查"现在最靠后那跑"**，
+     不能假定"最大 run 号 = 最新提交"（run 号与提交顺序可能错位）。
+308. ⭐ **`/bin/sh` 的 `echo` 会解释反斜杠 ⇒ 别用它传 JSON**：V264 轮询脚本
+     `echo "$out" | python3` 把 API 响应里的 `\n` 转成真换行，报
+     `Invalid control character at line 84` —— 被误读成"API 挂了"。
+     传 JSON 用 `printf '%s' "$out"` 或干脆纯 Python（`urllib` + `json`）。
 
 ---
 

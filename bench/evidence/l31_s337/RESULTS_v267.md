@@ -151,3 +151,14 @@ B 救活 6 个**（`t04` 0.33→1.00、`m03` 0.07→0.47、`y03` 0.78→0.94、`
 
 `run_tests.sh` **EXIT=0**｜契约 **858/0**｜锚层 **100/0**｜撤回态 **383**｜`check_counts` 11 处 0 漂移。
 `harness_sha` `894b31e4…` → **`bc158a8a…`**（`mw/verify.py` 加了 `blocks` 分支）。
+
+## 10. CI 核验（跑后补，按 run 号）
+
+| 项 | 读数 |
+|---|---|
+| 推送 | `ef251a9..870da2c  main -> main` |
+| **run 277（`870da2c` = V267）** | **`completed / success`**，py3.11 / 3.12 / 3.13 三个 job 全 `success` |
+| run 276（`ef251a9` = V266） | success（同一轮基线） |
+
+⚠️ 3.11 这档是本轮的关键：V267 改了 `mw/verify.py`（新增 `blocks` 分支），
+而 3.11 正是历史上因 PEP 701 f-string 整文件崩掉、连红 15 次的那档（run 234~248）。

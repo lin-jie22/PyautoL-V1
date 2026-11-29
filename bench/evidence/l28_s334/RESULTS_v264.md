@@ -140,12 +140,12 @@ V260~V264 五个提交在本地堆了 5 天。本轮补齐推送并重查：
 | 远端 HEAD | `23cd2d87cf878c2408cce8456ca9ec20a0a637aa` = 本地 HEAD |
 | run 269（`0ac5bf3`） | `completed / success` |
 | **run 270（`23cd2d8` = V264）** | **`completed / success`**，py3.11 / 3.12 / 3.13 三个 job 全 `success` |
+| run 271（`a15c828` = README CI 行） | `completed / success`，三档同样全绿 |
 
 ⚠️ 记一条口径：**只有 run 号是证据**。V260~V263 四轮期间 README 的 CI 行停在 run 268，
 那段时间的「本地 `run_tests.sh` EXIT=0」对 CI 是**零信息**（纪律 238），
 且本轮 3.11 job 通过是**新信息** —— V264 改了 `mw/core.py`，而 3.11 正是历史上唯一会
 因语法差异整文件崩掉的那档（run 234~248 连红 15 次）。
-| run 271（`a15c828` = 本文件 §8 + README CI 行） | `completed / success`，三档同样全绿 |
 
 ⚠️ **自我指涉**：把 run 号写回文件会再触发一个 run，故**只追到改动生产代码的那一跑**
 （270 = V264 的 `mw/core.py`）。文档提交自身的 run 不再逐个回写 ——

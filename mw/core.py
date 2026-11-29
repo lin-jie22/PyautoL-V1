@@ -1248,7 +1248,13 @@ class Core:
                     return self._close_out(goal, history, _done)
 
                 # ⑦ 熔断（级联失败）
-                v = self.guard.check_cascade(consecutive_failures)
+                # ★ V264（§334）：自检打回**不占熔断预算** —— 它有自己的上限
+                #   （`verify_retries`）。若两条上限都从同一个计数扣，就先到者胜；
+                #   V260 实测胜的永远是熔断（`exhausted` 156 样本 0 次，
+                #   而 3 例"交付未过自检"全是 `cascade`）。
+                # ⚠️ 只在这里做减法，`consecutive_failures` 原值不动（见 `_vfy_rejects`）。
+                _cf_for_guard = consecutive_failures - self._vfy_rejects
+                v = self.guard.check_cascade(_cf_for_guard)
                 if not v.allow:
                     self.log(f"  ✋ {v.as_line()}")
                     return _done("cascade", "", v.reason)
@@ -1960,6 +1966,9 @@ class Core:
                         executed = True
                         break
                     consecutive_failures = 0
+                    # ★ V264（§334）：成功一次 ⇒ 打回欠下的豁免额度一起作废。
+                    #   不重置会把熔断**永久禁用**（`_vfy_rejects` 只增不减）。
+                    self._vfy_rejects = 0
                     last_error = ""
 
                     if _produces:
@@ -2287,6 +2296,10 @@ class Core:
         self.log(f"      🧪 自检未过（第 {self.verify_stats['failed']}/{cap} 次打回）"
                  f" ⇒ 退回重写：{v.report[:120]}")
         _err = f"自检未通过：{v.report}"
+        # ★ V264（§334）：这一次打回**不占**熔断预算（熔断读取时按此数做减法）。
+        # ⛔ 与下面的 `reject_carry` 无关：那一档管的是"报错原文进不进下一轮提问"，
+        #    这一格管的是"这次失败算不算进熔断"。两者可以同时开、也可以只开一个。
+        self._vfy_rejects += 1
         # ★ V62（§128）：留一份**欠账**。它会活过"让位候选成功"的清零（`core.py:1687`），
         #   在下一轮规划处被 `replan(error=…)` 取走 —— 一次，然后清空。
         if int(self.s.limits.reject_carry):
@@ -2568,6 +2581,22 @@ class Core:
         self._reject_carry: str = ""
         #: ★ V62（§128）：本题**是否已经被打回过**（用于"打回之后的交付尝试"分母）。
         self._rejected_once: int = 0
+        #: ★ V264（§334）：**本题**累计有多少次连续失败是"自检打回"（熔断闸要扣掉它）。
+        #:
+        #: 病因（V260 的 156 个样本里量到的）：`_gate_finish` 把"自检打回"折成
+        #: `ToolResult(ok=False)` ⇒ 主循环 `consecutive_failures += 1` ⇒ 这**同一个**
+        #: 计数同时喂熔断闸（阈值 3）和"带错误原文重规划"。而自检自己还有
+        #: `verify_retries=2` 的上限。两个上限叠加 ⇒ **先到者胜**，先到的是熔断：
+        #: `exhausted` 在 156 个样本里 **0 次**，3 例"交付未过自检"全是 `cascade`。
+        #: ⛔ 为什么要累计、而不是"只豁免一次"（V264 第一版就错在这里）：
+        #:    阈值=1 的探针上，扣 1 之后 `2-1=1` 仍然 ≥1 ⇒ 第 2 次打回还是被熔断。
+        #:    语义上"打回不占熔断预算"必须是**每一条**打回都不占。
+        #: ⛔ `consecutive_failures` 本身**不动** —— 它还喂 `looks_complex`（1264）
+        #:    与 `elif consecutive_failures and last_error`（1326），改它等于同时改三条语义；
+        #:    这里只在**熔断读取的那一刻**做减法。
+        #: ⚠️ 成功一次就清 0（与 `consecutive_failures = 0` 同处），每题开始也清
+        #:    （`_reset_verify`），否则它会把熔断永久禁用。
+        self._vfy_rejects: int = 0
         #: ★ V62（§128）：**打回 → 重写**这条边的读数。全部是**次**，不是题。
         #:   `carried`     —— 被打回的报错原文**真的进了下一次提问**（装置通不通）
         #:   `redelivered` —— 打回之后**又交了一次**（这条边存不存在）

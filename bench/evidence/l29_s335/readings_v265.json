@@ -1,0 +1,1906 @@
+{
+ "rows": [
+  {
+   "id": "t01_parse_duration",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 parse_duration",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 parse_duration",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.8333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.3333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.8333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.3333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "t02_dedupe",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 dedupe",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 dedupe",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "t03_commas",
+   "n0": 4,
+   "n1": 5,
+   "names0": [
+    "非空",
+    "函数名 commas",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 commas",
+    "语言标签",
+    "可编译",
+    "示例可跑×3"
+   ],
+   "has_example": true,
+   "asserts": [
+    "assert commas(1234567) == '1,234,567'",
+    "assert commas(0) == '0'",
+    "assert commas(999) == '999'"
+   ],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "t04_merge_ranges",
+   "n0": 4,
+   "n1": 5,
+   "names0": [
+    "非空",
+    "函数名 merge_ranges",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 merge_ranges",
+    "语言标签",
+    "可编译",
+    "示例可跑×1"
+   ],
+   "has_example": true,
+   "asserts": [
+    "assert merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6),(8,10)]"
+   ],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.3333,
+     "ok1": false,
+     "ok0": true,
+     "why1": "1/5 项未过：题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+     "failed1": [
+      "示例可跑×1"
+     ]
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "t05_top_k",
+   "n0": 4,
+   "n1": 5,
+   "names0": [
+    "非空",
+    "函数名 top_k",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 top_k",
+    "语言标签",
+    "可编译",
+    "示例可跑×1"
+   ],
+   "has_example": true,
+   "asserts": [
+    "assert top_k(['a','b','a'], 1) == [('a', 2)]"
+   ],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "t06_rle",
+   "n0": 4,
+   "n1": 5,
+   "names0": [
+    "非空",
+    "函数名 rle",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 rle",
+    "语言标签",
+    "可编译",
+    "示例可跑×2"
+   ],
+   "has_example": true,
+   "asserts": [
+    "assert rle('aaabbc') == '3a2b1c'",
+    "assert rle('') == ''"
+   ],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7t1_split_top_level",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 split_top_level",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 split_top_level",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7t2_parse_pairs",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 parse_pairs",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 parse_pairs",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7t3_encode_attrs",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 encode_attrs",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 encode_attrs",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7t4_quote_join",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 quote_join",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 quote_join",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.0,
+     "ok1": false,
+     "ok0": false,
+     "why1": "1/4 项未过：编译失败 line 4: unexpected character after line continuation character ⇒ return ','.join(f'\"{item.replace(\\\"\\\", \"\\\\\\\"\")}\"' if ',' in item or '\"' in item ",
+     "failed1": [
+      "可编译"
+     ]
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7n1_split_amount",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 split_amount",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 split_amount",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7n2_next_permutation",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 next_permutation",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 next_permutation",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7n3_spiral_order",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 spiral_order",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 spiral_order",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7n4_min_meeting_rooms",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 min_meeting_rooms",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 min_meeting_rooms",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7s1_flatten_nested",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 flatten_nested",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 flatten_nested",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7s2_parse_headers",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 parse_headers",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 parse_headers",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7s3_csv_row",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 csv_row",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 csv_row",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "g7s4_xml_escape_attrs",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 xml_escape_attrs",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 xml_escape_attrs",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "y01_roman_to_int",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 roman_to_int",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 roman_to_int",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "y02_is_valid_brackets",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 is_valid_brackets",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 is_valid_brackets",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.8333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.8333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "y03_base_convert",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 base_convert",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 base_convert",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.6667,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.8333,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.5,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.6667,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "y04_gcd_lcm",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 gcd_lcm",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 gcd_lcm",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "y05_median",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 median",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 median",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "z01_flatten",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 flatten",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 flatten",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "z02_to_csv",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 to_csv",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 to_csv",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.6,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "z03_parse_query",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 parse_query",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 parse_query",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "z04_deep_get",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 deep_get",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 deep_get",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "z05_group_by",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 group_by",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 group_by",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "s01_kv_expiry",
+   "n0": 2,
+   "n1": 2,
+   "names0": [
+    "非空",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.25,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.5,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "s02_limiter",
+   "n0": 2,
+   "n1": 2,
+   "names0": [
+    "非空",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.25,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.5,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "s03_tx_journal",
+   "n0": 2,
+   "n1": 2,
+   "names0": [
+    "非空",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.0,
+     "ok1": false,
+     "ok0": false,
+     "why1": "1/2 项未过：编译失败 line 1: invalid character '（' (U+FF08) ⇒ （规划降级：模型输出不可解析，未能形成有效计划）",
+     "failed1": [
+      "可编译"
+     ]
+    },
+    "D": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "m01_records",
+   "n0": 1,
+   "n1": 1,
+   "names0": [
+    "非空"
+   ],
+   "names1": [
+    "非空"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "m02_vfs",
+   "n0": 1,
+   "n1": 1,
+   "names0": [
+    "非空"
+   ],
+   "names1": [
+    "非空"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "m03_tiered",
+   "n0": 1,
+   "n1": 1,
+   "names0": [
+    "非空"
+   ],
+   "names1": [
+    "非空"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.2,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "x01_slugify",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 slugify",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 slugify",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 0.1667,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "x02_mask_email",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 mask_email",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 mask_email",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 0.4,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "x03_word_freq",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 word_freq",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 word_freq",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 0.8,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "x04_truncate",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 truncate",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 truncate",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  },
+  {
+   "id": "x05_normalize_ws",
+   "n0": 4,
+   "n1": 4,
+   "names0": [
+    "非空",
+    "函数名 normalize_ws",
+    "语言标签",
+    "可编译"
+   ],
+   "names1": [
+    "非空",
+    "函数名 normalize_ws",
+    "语言标签",
+    "可编译"
+   ],
+   "has_example": false,
+   "asserts": [],
+   "arms": {
+    "A": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "B": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "C": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    },
+    "D": {
+     "score": 1.0,
+     "ok1": true,
+     "ok0": true,
+     "why1": "",
+     "failed1": []
+    }
+   }
+  }
+ ]
+}

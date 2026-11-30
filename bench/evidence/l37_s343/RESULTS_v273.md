@@ -118,4 +118,8 @@ red/summary moved: []
 
 ## 9. CI
 
-（提交后补 run 号）
+run **46478509238**（提交 `e063f28`）：`run_tests.sh (py3.11 / 3.12 / 3.13)` 三个 job 全部
+`completed / success`。按 HEAD sha 查，不认绿勾（纪律 307/308）。
+
+本地门禁：`EXIT=0`｜契约 860 / 锚层 100 / 撤回态 385｜`check_counts` 11 处声明 0 漂移。
+`harness_sha` 不变（`93ef83b7…`，本轮零改 `mw/*.py`）。

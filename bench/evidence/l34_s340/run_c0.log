@@ -1,0 +1,25 @@
+model=qwen2.5:7b T=0.8 n=23 chunk=0
+[1/23] B1v267   g7s2_parse_headers     old=0.00 A=0.80 D=0.00 Q=0.00 D_same=False
+[2/23] B1v268   g7t1_split_top_level   old=0.00 A=0.00 D=0.00 Q=0.00 D_same=False
+[3/23] B2v267   g7t1_split_top_level   old=0.00 A=0.00 D=0.00 Q=0.00 D_same=True
+[4/23] B3v267   g7t1_split_top_level   old=0.40 A=0.60 D=0.40 Q=0.20 D_same=True
+[5/23] B1v267   g7t2_parse_pairs       old=0.60 A=0.80 D=0.60 Q=0.00 D_same=True
+[6/23] B1v268   g7t2_parse_pairs       old=0.20 A=0.80 D=0.20 Q=0.60 D_same=False
+[7/23] B2v267   g7t2_parse_pairs       old=0.20 A=0.60 D=0.00 Q=0.60 D_same=False
+[8/23] B3v267   g7t2_parse_pairs       old=0.20 A=0.00 D=0.20 Q=0.20 D_same=True
+[9/23] B3v267   g7t3_encode_attrs      old=0.40 A=1.00 D=0.40 Q=0.80 D_same=False
+[10/23] B1v267   m02_vfs                old=0.00 A=0.00 D=0.00 Q=0.00 D_same=False
+[11/23] B1v268   m02_vfs                old=0.00 A=0.20 D=0.00 Q=0.00 D_same=False
+[12/23] B2v267   m02_vfs                old=0.00 A=0.00 D=0.00 Q=0.40 D_same=True
+[13/23] B3v267   m02_vfs                old=0.00 A=0.60 D=0.00 Q=0.60 D_same=True
+[14/23] B1v267   m03_tiered             old=0.20 A=0.20 D=0.20 Q=0.20 D_same=False
+[15/23] B1v268   m03_tiered             old=0.20 A=0.00 D=0.20 Q=0.20 D_same=False
+[16/23] B2v267   m03_tiered             old=0.20 A=0.20 D=0.40 Q=0.40 D_same=False
+[17/23] B1v267   t01_parse_duration     old=0.83 A=0.33 D=0.83 Q=0.83 D_same=False
+[18/23] B1v268   t01_parse_duration     old=0.83 A=0.83 D=0.83 Q=0.50 D_same=True
+[19/23] B2v267   t01_parse_duration     old=0.33 A=0.33 D=0.33 Q=0.67 D_same=True
+[20/23] B1v268   t04_merge_ranges       old=0.33 A=1.00 D=0.33 Q=0.33 D_same=False
+[21/23] B3v267   x03_word_freq          old=0.80 A=0.80 D=1.00 Q=1.00 D_same=False
+[22/23] B2v267   z02_to_csv             old=0.00 A=0.00 D=0.60 Q=0.00 D_same=False
+[23/23] B3v267   z02_to_csv             old=0.00 A=0.00 D=0.00 Q=0.00 D_same=False
+chunk=0 new=23 secs=1234.8

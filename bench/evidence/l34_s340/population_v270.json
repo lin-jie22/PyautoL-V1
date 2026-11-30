@@ -1,0 +1,466 @@
+{
+ "kept": [
+  {
+   "pass": "B1v267",
+   "id": "g7s2_parse_headers",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：题面示例未通过：IndexError: string index out of range",
+   "answer": "```python\ndef parse_headers(s):\n    headers = {}\n    i = 0\n    while i < len(s):\n        if s[i].isspace():\n            i += 1\n            continue\n        j = i\n        while j < len(s) and s[j] != ':' and not s[j].isspace():\n            j += 1\n        key = s[i:j].strip()\n        i = j + 1\n        if i < len(s) and s[i] == '\"':\n            i += 1\n            j = i\n            while j < len(s) and s[j] != '\"':\n                j += 1\n            value = s[i:j]\n            i = j + 1\n        else:\n            while i < len(s) and s[i] != ';' and not s[i].isspace():\n                i += 1\n            value = s[i - 1].strip()\n        if key:\n            headers[key] = value\n    return headers\n```",
+   "goal": "写一个函数 parse_headers(s)，解析 'k1: v1; k2: v2' 形式的头字符串。规则：条目用 ';' 分隔；键值用第一个 ':' 分隔；键和未加引号的值都要去掉首尾空白；值若用**双引号包住**，则引号内的 ';' 与 ':' 不算分隔符、值取引号内原文（不去空白、不再去引号）；空键跳过。只输出代码，函数名必须是 parse_headers。",
+   "tests": [
+    "assert parse_headers('a: 1; b: 2') == {'a': '1', 'b': '2'}",
+    "assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}",
+    "assert parse_headers('a: \"q:z\"; b: 3') == {'a': 'q:z', 'b': '3'}",
+    "assert parse_headers('  k :  v  ') == {'k': 'v'}",
+    "assert parse_headers('a: \"\"') == {'a': ''}"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "g7t1_split_top_level",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert split_top_level('a,b') == ['a', 'b']；实得 <generator object split_top_level at 0x1017017e0>；期望 ['a', 'b']",
+   "answer": "```python\ndef split_top_level(s):\n    stack = []\n    part = []\n    for char in s:\n        if char in '([':\n            if part:\n                part.append(char)\n            stack.append(char)\n        elif char in ')]':\n            stack.pop()\n            part.append(char)\n        elif char == ',' and not stack:\n            yield part.strip()\n            part = []\n        else:\n            part.append(char)\n    if part.strip():\n        yield part.strip()\n```",
+   "goal": "写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]','b']。只输出代码，函数名必须是 split_top_level。",
+   "tests": [
+    "assert split_top_level('a,b') == ['a', 'b']",
+    "assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']",
+    "assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']",
+    "assert split_top_level('') == []",
+    "assert split_top_level(' a , b ') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "g7t1_split_top_level",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert split_top_level('a,b') == ['a', 'b']；实得 <generator object split_top_level at 0x10391c6d0>；期望 ['a', 'b']",
+   "answer": "```python\ndef split_top_level(s):\n    stack = []\n    part = ''\n    in_bracket = False\n    for char in s + ',':\n        if char in '([':\n            if in_bracket:\n                stack.append(char)\n            in_bracket = True\n        elif char in ')]':\n            if in_bracket:\n                stack.append(char)\n                in_bracket = False\n        elif char == ',' and not in_bracket:\n            if stack:\n                # Reconstruct the string from the stack, then clear it\n                part = ''.join(stack).strip()\n                if part:\n                    yield part\n                stack.clear()\n            else:\n                part += char\n        else:\n            part += char\n    # Yield the last part if it's not empty\n    if part.strip():\n        yield part.strip()\n```",
+   "goal": "写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]','b']。只输出代码，函数名必须是 split_top_level。",
+   "tests": [
+    "assert split_top_level('a,b') == ['a', 'b']",
+    "assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']",
+    "assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']",
+    "assert split_top_level('') == []",
+    "assert split_top_level(' a , b ') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "g7t1_split_top_level",
+   "score": 0.4,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 2/3 块：示例执行装置故障：超过 5s（死循环或等待输入）",
+   "answer": "```python\ndef split_top_level(s):\n    stack = []\n    part = []\n    in_bracket = False\n    for char in s:\n        if char in '([':\n            if in_bracket:\n                part.append(char)\n            stack.append(char)\n            in_bracket = True\n        elif char in ')]':\n            if in_bracket:\n                part.append(char)\n                stack.pop()\n                in_bracket = False if not stack else True\n        elif char == ',' and not in_bracket:\n            part.append(char)\n        elif char.isspace():\n            continue\n        else:\n            part.append(char)\n    \n    result = []\n    part = ''.join(part)\n    start = 0\n    while start < len(part):\n        comma_idx = part.find(',', start)\n        if comma_idx == -1:\n            break\n        if not any(c in part[start:comma_idx] for c in '(['):\n            result.append(part[start:comma_idx].strip())\n            start = comma_idx + 1\n    if not part.endswith(','):\n        result.append(part[start:].strip())\n    \n    return result\n```",
+   "goal": "写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]','b']。只输出代码，函数名必须是 split_top_level。",
+   "tests": [
+    "assert split_top_level('a,b') == ['a', 'b']",
+    "assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']",
+    "assert split_top_level('a,(x,(y,z)),b') == ['a', '(x,(y,z))', 'b']",
+    "assert split_top_level('') == []",
+    "assert split_top_level(' a , b ') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B1v267",
+   "id": "g7t2_parse_pairs",
+   "score": 0.6,
+   "status": "stalled",
+   "ok": false,
+   "report": "1/6 项未过：第 2/3 块：示例1未通过：assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': \"' q = z '\"}；期望 {'a': ' q = z '}",
+   "answer": "```python\ndef parse_pairs(s):\n    pairs = {}\n    while s:\n        i = s.find('=')\n        if i == -1:\n            s = ''\n            continue\n        key = s[:i].strip()\n        s = s[i+1:].lstrip(';')\n        j = s.find(';')\n        if j == -1:\n            value, s = s.strip(), ''\n        else:\n            if s[0] == \"'\":\n                value, s = s[1:j+1], s[j+1:].lstrip(';')\n            else:\n                value, s = s[:j].strip(), s[j:].lstrip(';')\n        pairs[key] = value\n    return pairs\n```",
+   "goal": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形式的串。规则：条目用 ';' 分隔；键值用第一个 '=' 分隔；键与未加引号的值去掉首尾空白；值若被**单引号**包住，则单引号内的 ';' 与 '=' 不算分隔符、值取引号内原文（不去空白、不保留引号）；空段跳过。只输出代码，函数名必须是 parse_pairs。",
+   "tests": [
+    "assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}",
+    "assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}",
+    "assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}",
+    "assert parse_pairs('a=') == {'a': ''}",
+    "assert parse_pairs('a=1;;b=2') == {'a': '1', 'b': '2'}"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {'a': '', '1': '', 'b': '', '2': ''}；期望 {'a': '1', 'b': '2'}",
+   "answer": "```python\ndef parse_pairs(s):\n    pairs = {}\n    key = None\n    value = ''\n    in_quote = False\n    for char in s + ';':  # 加一个分号防止最后一位是'或=\n        if char == '=' and not in_quote:\n            if key is None:\n                continue\n            value = value.strip()\n            pairs[key] = value if not value.startswith(\"'\") or not value.endswith(\"'\") else value[1:-1]\n            key = None\n            value = ''\n        elif char == ';':\n            if key is not None:\n                value = value.strip()\n                pairs[key] = value if not value.startswith(\"'\") or not value.endswith(\"'\") else value[1:-1]\n            key = None\n            value = ''\n        elif char == \"'\":\n            in_quote = not in_quote\n        elif key is None:\n            key = value + char\n        else:\n            value += char\n    return pairs\n```",
+   "goal": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形式的串。规则：条目用 ';' 分隔；键值用第一个 '=' 分隔；键与未加引号的值去掉首尾空白；值若被**单引号**包住，则单引号内的 ';' 与 '=' 不算分隔符、值取引号内原文（不去空白、不保留引号）；空段跳过。只输出代码，函数名必须是 parse_pairs。",
+   "tests": [
+    "assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}",
+    "assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}",
+    "assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}",
+    "assert parse_pairs('a=') == {'a': ''}",
+    "assert parse_pairs('a=1;;b=2') == {'a': '1', 'b': '2'}"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {'a1': '', 'b2': ''}；期望 {'a': '1', 'b': '2'}",
+   "answer": "```python\ndef parse_pairs(s):\n    pairs = {}\n    key = ''\n    value = ''\n    in_quote = False\n    quote_char = ''\n    for c in s:\n        if c == ';':\n            if key:\n                if in_quote:\n                    value = value.strip()\n                else:\n                    key = key.strip()\n                    value = value.strip()\n                pairs[key] = value\n                key = ''\n                value = ''\n            continue\n        if in_quote:\n            if c == quote_char:\n                in_quote = False\n                value += c\n            else:\n                value += c\n            continue\n        if c == '=':\n            key = key.strip()\n            value = ''\n        elif c == \"'\":\n            if not in_quote:\n                in_quote = True\n                quote_char = c\n            else:\n                value += c\n        else:\n            if in_quote:\n                value += c\n            else:\n                key += c\n    if key:\n        key = key.strip()\n        value = value.strip()\n        pairs[key] = value\n    return pairs\n```",
+   "goal": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形式的串。规则：条目用 ';' 分隔；键值用第一个 '=' 分隔；键与未加引号的值去掉首尾空白；值若被**单引号**包住，则单引号内的 ';' 与 '=' 不算分隔符、值取引号内原文（不去空白、不保留引号）；空段跳过。只输出代码，函数名必须是 parse_pairs。",
+   "tests": [
+    "assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}",
+    "assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}",
+    "assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}",
+    "assert parse_pairs('a=') == {'a': ''}",
+    "assert parse_pairs('a=1;;b=2') == {'a': '1', 'b': '2'}"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {'a': '', '1b': ''}；期望 {'a': '1', 'b': '2'}",
+   "answer": "```python\ndef parse_pairs(s):\n    pairs = {}\n    key = None\n    value = ''\n    in_quote = False\n    buffer = ''\n    \n    for c in s:\n        if c.isspace():\n            if in_quote:\n                buffer += c\n            elif key is not None:\n                value += c\n        elif c == '=':\n            if key is None:\n                key = buffer.strip()\n                buffer = ''\n            else:\n                value = value.strip()\n                pairs[key] = value\n                key = buffer.strip()\n                buffer = ''\n        elif c == ';':\n            if key is not None:\n                value = value.strip()\n                pairs[key] = value\n                key = None\n                value = ''\n        elif c == \"'\":\n            in_quote = not in_quote\n        else:\n            buffer += c\n    \n    if key is not None:\n        value = value.strip()\n        pairs[key] = value\n    \n    return pairs\n```",
+   "goal": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形式的串。规则：条目用 ';' 分隔；键值用第一个 '=' 分隔；键与未加引号的值去掉首尾空白；值若被**单引号**包住，则单引号内的 ';' 与 '=' 不算分隔符、值取引号内原文（不去空白、不保留引号）；空段跳过。只输出代码，函数名必须是 parse_pairs。",
+   "tests": [
+    "assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}",
+    "assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}",
+    "assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}",
+    "assert parse_pairs('a=') == {'a': ''}",
+    "assert parse_pairs('a=1;;b=2') == {'a': '1', 'b': '2'}"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "g7t3_encode_attrs",
+   "score": 0.4,
+   "status": "stalled",
+   "ok": false,
+   "report": "1/6 项未过：第 3/3 块：示例1未通过：assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 ''；期望 'b=\"\"'",
+   "answer": "```python\ndef encode_attrs(d):\n    def escape(val):\n        if val is None:\n            return ''\n        return val.replace('<', '&lt;').replace('>', '&gt;').replace('&', '&amp;')\n    \n    return ' '.join(f'{k}=\"{escape(v)}\"' for k, v in d.items() if v is not None and v != '')\n```",
+   "goal": "写一个函数 encode_attrs(d)，把 dict 编码成属主串：按 dict 出现顺序输出 k=\"v\"，单个空格连接；值里的 '<' '>' '&' 要转成 '&lt;' '&gt;' '&amp;' ——必须是**逐字符单次**映射（先替换出来的实体里的 '&' 不许再被替换一次）；值为 None 的键跳过，空串保留。只输出代码，函数名必须是 encode_attrs。",
+   "tests": [
+    "assert encode_attrs({'a': '1'}) == 'a=\"1\"'",
+    "assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'",
+    "assert encode_attrs({'a': 'x&y'}) == 'a=\"x&amp;y\"'",
+    "assert encode_attrs({'a': '<&>'}) == 'a=\"&lt;&amp;&gt;\"'",
+    "assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'"
+   ]
+  },
+  {
+   "pass": "B1v267",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 89)",
+   "answer": "```python\nFILES = {\n    'node.py': '''class File:\n    def __init__(self, name, content=\"\"):\n        self.name = name\n        self.content = content\n\nclass Dir:\n    def __init__(self, name):\n        self.name = name\n        self.children = {}\n''',\n    'vfs.py': '''from node import File, Dir\n\nclass VFS:\n    def __init__(self):\n        self.root = Dir('/')\n    \n    def mkdir(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for d in dirs:\n            if d not in current.children:\n                current.children[d] = Dir(d)\n            current = current.children[d]\n    \n    def write(self, path, content):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for d in dirs[:-1]:\n            if d not in current.children:\n                current.children[d] = Dir(d)\n            current = current.children[d]\n        if dirs[-1] in current.children:\n            raise KeyError(f'Path {path} already exists as a directory')\n        current.children[dirs[-1]] = File(dirs[-1], content)\n    \n    def read(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for d in dirs:\n            if d not in current.children:\n                raise KeyError(f'Path {path} not found')\n            current = current.children[d]\n        if isinstance(current, Dir):\n            raise KeyError(f'Path {path} is a directory')\n        return current.content\n    \n    def ls(self, path=\"\"):\n        if path == \"\":\n            path = \"/\"\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for d in dirs:\n            if d not in current.children:\n                raise KeyError(f'Path {path} not found')\n            current = current.children[d]\n        return sorted(current.children.keys())\n    \n    def rm(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for d in dirs[:-1]:\n            if d not in current.children:\n                raise KeyError(f'Path {path} not found')\n            current = current.children[d]\n        target = current.children.pop(dirs[-1])\n        if isinstance(target, Dir):\n            for child in target.children.values():\n                self.rm(f'{path}/{child.name}')\n```\n}",
+   "goal": "实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：\n① node.py：类 `File(name, content=\"\")` 与 `Dir(name)`（Dir.children 是 dict）。\n② vfs.py：类 `VFS()`，必须 `from node import File, Dir`。方法：\n· `mkdir(path)`：建目录，中间目录自动创建；path 末段已存在且是文件则抛 KeyError。\n· `write(path, content)`：写文件，中间目录自动创建；末段已存在且是目录则抛 KeyError；重复写覆盖。\n· `read(path)`：返回文件内容；不存在或是目录则抛 KeyError。\n· `ls(path=\"\")`：返回该目录下直接子项名字的升序列表；path 为空指根；是文件则抛 KeyError。\n· `rm(path)`：删除文件**或目录**；删目录时**递归删除整棵子树**；不存在则抛 KeyError。\n路径用 '/' 分隔，多余斜杠忽略（如 'a//b' == 'a/b'）。只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', 'hello')\nassert fs.read('a/b/f.txt') == 'hello'\nassert fs.ls('a/b') == ['f.txt']\nassert fs.ls('a') == ['b']\nassert fs.ls() == ['a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', 'v1')\nfs.write('x.txt', 'v2')\nassert fs.read('x.txt') == 'v2'\nassert fs.ls() == ['x.txt']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', '1')\nfs.write('a/g.txt', '2')\nfs.rm('a')\nassert fs.ls() == []",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', '1')\nfs.rm('x.txt')\nassert fs.ls() == []\ntry:\n    fs.read('x.txt')\n    raise SystemExit('读已删文件应抛 KeyError')\nexcept KeyError:\n    pass\nfs.write('d/e/f', 'ok')\nassert fs.read('d/e/f') == 'ok'\nassert fs.ls('d') == ['e']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('a', '1')\ntry:\n    fs.mkdir('a')\n    raise SystemExit('文件上不许建目录')\nexcept KeyError:\n    pass\nfs.mkdir('b')\ntry:\n    fs.write('b', '2')\n    raise SystemExit('目录上不许写文件')\nexcept KeyError:\n    pass\nassert fs.ls('//') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：KeyError",
+   "answer": "```python\nFILES = {\n    'node.py': '''class File:\n    def __init__(self, name, content=\"\"):\n        self.name = name\n        self.content = content\n\nclass Dir:\n    def __init__(self, name):\n        self.name = name\n        self.children = {}\n''',\n    'vfs.py': '''from node import File, Dir\n\nclass VFS:\n    def __init__(self):\n        self.root = Dir(\"\")\n\n    def mkdir(self, path):\n        names = path.split('/')\n        current = self.root\n        for name in names:\n            if name:\n                if name not in current.children:\n                    current.children[name] = Dir(name)\n                current = current.children[name]\n        if current.children.get(names[-1], None) and isinstance(current.children[names[-1]], File):\n            raise KeyError\n\n    def write(self, path, content):\n        names = path.split('/')\n        current = self.root\n        for name in names:\n            if name:\n                if name not in current.children:\n                    current.children[name] = Dir(name)\n                current = current.children[name]\n        if current.children.get(names[-1], None) and isinstance(current.children[names[-1]], Dir):\n            raise KeyError\n        current.children[names[-1]] = File(names[-1], content)\n\n    def read(self, path):\n        names = path.split('/')\n        current = self.root\n        for name in names:\n            if name:\n                current = current.children[name]\n        if isinstance(current, File):\n            return current.content\n        raise KeyError\n\n    def ls(self, path=\"\"):\n        names = path.split('/')\n        current = self.root\n        for name in names:\n            if name:\n                current = current.children[name]\n        if isinstance(current, Dir):\n            return sorted(current.children.keys())\n        raise KeyError\n\n    def rm(self, path):\n        names = path.split('/')\n        current = self.root\n        parent = None\n        for name in names[:-1]:\n            if name:\n                if name not in current.children:\n                    raise KeyError\n                parent, current = current, current.children[name]\n        if names[-1]:\n            if names[-1] not in current.children:\n                raise KeyError\n            if isinstance(current.children[names[-1]], Dir):\n                self._rm_dir(current.children[names[-1]])\n            else:\n                del current.children[names[-1]]\n\n    def _rm_dir(self, current):\n        for child_name in current.children:\n            child = current.children[child_name]\n            if isinstance(child, Dir):\n                self._rm_dir(child)\n            else:\n                del current.children[child_name]\n        del current.children\n''',\n}\n```",
+   "goal": "实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：\n① node.py：类 `File(name, content=\"\")` 与 `Dir(name)`（Dir.children 是 dict）。\n② vfs.py：类 `VFS()`，必须 `from node import File, Dir`。方法：\n· `mkdir(path)`：建目录，中间目录自动创建；path 末段已存在且是文件则抛 KeyError。\n· `write(path, content)`：写文件，中间目录自动创建；末段已存在且是目录则抛 KeyError；重复写覆盖。\n· `read(path)`：返回文件内容；不存在或是目录则抛 KeyError。\n· `ls(path=\"\")`：返回该目录下直接子项名字的升序列表；path 为空指根；是文件则抛 KeyError。\n· `rm(path)`：删除文件**或目录**；删目录时**递归删除整棵子树**；不存在则抛 KeyError。\n路径用 '/' 分隔，多余斜杠忽略（如 'a//b' == 'a/b'）。只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', 'hello')\nassert fs.read('a/b/f.txt') == 'hello'\nassert fs.ls('a/b') == ['f.txt']\nassert fs.ls('a') == ['b']\nassert fs.ls() == ['a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', 'v1')\nfs.write('x.txt', 'v2')\nassert fs.read('x.txt') == 'v2'\nassert fs.ls() == ['x.txt']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', '1')\nfs.write('a/g.txt', '2')\nfs.rm('a')\nassert fs.ls() == []",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', '1')\nfs.rm('x.txt')\nassert fs.ls() == []\ntry:\n    fs.read('x.txt')\n    raise SystemExit('读已删文件应抛 KeyError')\nexcept KeyError:\n    pass\nfs.write('d/e/f', 'ok')\nassert fs.read('d/e/f') == 'ok'\nassert fs.ls('d') == ['e']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('a', '1')\ntry:\n    fs.mkdir('a')\n    raise SystemExit('文件上不许建目录')\nexcept KeyError:\n    pass\nfs.mkdir('b')\ntry:\n    fs.write('b', '2')\n    raise SystemExit('目录上不许写文件')\nexcept KeyError:\n    pass\nassert fs.ls('//') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：AttributeError: 'File' object has no attribute 'children'",
+   "answer": "```python\nFILES = {\n    'node.py': '''class File:\n    def __init__(self, name, content=\"\"):\n        self.name = name\n        self.content = content\n\nclass Dir:\n    def __init__(self, name):\n        self.name = name\n        self.children = {}\n''',\n\n    'vfs.py': '''from node import File, Dir\n\nclass VFS:\n    def __init__(self):\n        self.root = Dir(\"/\")\n    \n    def mkdir(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for dir_name in dirs:\n            if dir_name not in current.children:\n                current.children[dir_name] = Dir(dir_name)\n            current = current.children[dir_name]\n    \n    def write(self, path, content):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for dir_name in dirs[:-1]:\n            if dir_name not in current.children:\n                current.children[dir_name] = Dir(dir_name)\n            current = current.children[dir_name]\n        file_name = dirs[-1]\n        if file_name in current.children:\n            raise KeyError(f\"File {path} already exists\")\n        current.children[file_name] = File(file_name, content)\n    \n    def read(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for dir_name in dirs:\n            if dir_name not in current.children:\n                raise KeyError(f\"File {path} does not exist\")\n            current = current.children[dir_name]\n        return current.children[dirs[-1]].content\n    \n    def ls(self, path=\"\"):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for dir_name in dirs:\n            if dir_name not in current.children:\n                raise KeyError(f\"Directory {path} does not exist\")\n            current = current.children[dir_name]\n        return sorted(current.children.keys())\n    \n    def rm(self, path):\n        dirs = path.strip('/').split('/')\n        current = self.root\n        for dir_name in dirs[:-1]:\n            if dir_name not in current.children:\n                raise KeyError(f\"Directory {path} does not exist\")\n            current = current.children[dir_name]\n        file_name = dirs[-1]\n        if file_name not in current.children:\n            raise KeyError(f\"File {path} does not exist\")\n        del current.children[file_name]\n        # 递归删除目录\n        def _rmdir(d):\n            for child in d.children.values():\n                if isinstance(child, Dir):\n                    _rmdir(child)\n                del d.children[child.name]\n        _rmdir(current)\n'''\n}\n```",
+   "goal": "实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：\n① node.py：类 `File(name, content=\"\")` 与 `Dir(name)`（Dir.children 是 dict）。\n② vfs.py：类 `VFS()`，必须 `from node import File, Dir`。方法：\n· `mkdir(path)`：建目录，中间目录自动创建；path 末段已存在且是文件则抛 KeyError。\n· `write(path, content)`：写文件，中间目录自动创建；末段已存在且是目录则抛 KeyError；重复写覆盖。\n· `read(path)`：返回文件内容；不存在或是目录则抛 KeyError。\n· `ls(path=\"\")`：返回该目录下直接子项名字的升序列表；path 为空指根；是文件则抛 KeyError。\n· `rm(path)`：删除文件**或目录**；删目录时**递归删除整棵子树**；不存在则抛 KeyError。\n路径用 '/' 分隔，多余斜杠忽略（如 'a//b' == 'a/b'）。只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', 'hello')\nassert fs.read('a/b/f.txt') == 'hello'\nassert fs.ls('a/b') == ['f.txt']\nassert fs.ls('a') == ['b']\nassert fs.ls() == ['a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', 'v1')\nfs.write('x.txt', 'v2')\nassert fs.read('x.txt') == 'v2'\nassert fs.ls() == ['x.txt']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', '1')\nfs.write('a/g.txt', '2')\nfs.rm('a')\nassert fs.ls() == []",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', '1')\nfs.rm('x.txt')\nassert fs.ls() == []\ntry:\n    fs.read('x.txt')\n    raise SystemExit('读已删文件应抛 KeyError')\nexcept KeyError:\n    pass\nfs.write('d/e/f', 'ok')\nassert fs.read('d/e/f') == 'ok'\nassert fs.ls('d') == ['e']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('a', '1')\ntry:\n    fs.mkdir('a')\n    raise SystemExit('文件上不许建目录')\nexcept KeyError:\n    pass\nfs.mkdir('b')\ntry:\n    fs.write('b', '2')\n    raise SystemExit('目录上不许写文件')\nexcept KeyError:\n    pass\nassert fs.ls('//') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：KeyError: 'Path  not found.'",
+   "answer": "```python\nFILES = {\n    'node.py': '''\nclass File:\n    def __init__(self, name, content=\"\"):\n        self.name = name\n        self.content = content\n\nclass Dir:\n    def __init__(self, name):\n        self.name = name\n        self.children = {}\n''',\n    'vfs.py': '''\nfrom node import File, Dir\n\nclass VFS:\n    def __init__(self):\n        self.root = Dir(\"/\")\n    \n    def mkdir(self, path):\n        dirs = path.strip(\"/\").split(\"/\")\n        curr = self.root\n        for d in dirs:\n            if d not in curr.children:\n                curr.children[d] = Dir(d)\n            curr = curr.children[d]\n    \n    def write(self, path, content):\n        dirs = path.strip(\"/\").split(\"/\")\n        curr = self.root\n        for d in dirs[:-1]:\n            if d not in curr.children:\n                curr.children[d] = Dir(d)\n            curr = curr.children[d]\n        if dirs[-1] in curr.children:\n            raise KeyError(f\"Path {path} already exists and is a directory.\")\n        curr.children[dirs[-1]] = File(dirs[-1], content)\n    \n    def read(self, path):\n        dirs = path.strip(\"/\").split(\"/\")\n        curr = self.root\n        for d in dirs:\n            if d not in curr.children:\n                raise KeyError(f\"Path {path} not found.\")\n            curr = curr.children[d]\n        return curr.content\n    \n    def ls(self, path=\"\"):\n        dirs = path.strip(\"/\").split(\"/\")\n        curr = self.root\n        for d in dirs:\n            if d not in curr.children:\n                raise KeyError(f\"Path {path} not found.\")\n            curr = curr.children[d]\n        return sorted(curr.children.keys())\n    \n    def rm(self, path):\n        dirs = path.strip(\"/\").split(\"/\")\n        curr = self.root\n        for d in dirs[:-1]:\n            if d not in curr.children:\n                raise KeyError(f\"Path {path} not found.\")\n            curr = curr.children[d]\n        if dirs[-1] not in curr.children:\n            raise KeyError(f\"Path {path} not found.\")\n        del curr.children[dirs[-1]]\n        parent = curr\n        child = curr.children[dirs[-1]]\n        if isinstance(child, Dir) and not child.children:\n            del parent.children[dirs[-1]]\n'''\n}\n```",
+   "goal": "实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：\n① node.py：类 `File(name, content=\"\")` 与 `Dir(name)`（Dir.children 是 dict）。\n② vfs.py：类 `VFS()`，必须 `from node import File, Dir`。方法：\n· `mkdir(path)`：建目录，中间目录自动创建；path 末段已存在且是文件则抛 KeyError。\n· `write(path, content)`：写文件，中间目录自动创建；末段已存在且是目录则抛 KeyError；重复写覆盖。\n· `read(path)`：返回文件内容；不存在或是目录则抛 KeyError。\n· `ls(path=\"\")`：返回该目录下直接子项名字的升序列表；path 为空指根；是文件则抛 KeyError。\n· `rm(path)`：删除文件**或目录**；删目录时**递归删除整棵子树**；不存在则抛 KeyError。\n路径用 '/' 分隔，多余斜杠忽略（如 'a//b' == 'a/b'）。只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', 'hello')\nassert fs.read('a/b/f.txt') == 'hello'\nassert fs.ls('a/b') == ['f.txt']\nassert fs.ls('a') == ['b']\nassert fs.ls() == ['a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', 'v1')\nfs.write('x.txt', 'v2')\nassert fs.read('x.txt') == 'v2'\nassert fs.ls() == ['x.txt']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.mkdir('a/b')\nfs.write('a/b/f.txt', '1')\nfs.write('a/g.txt', '2')\nfs.rm('a')\nassert fs.ls() == []",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('x.txt', '1')\nfs.rm('x.txt')\nassert fs.ls() == []\ntry:\n    fs.read('x.txt')\n    raise SystemExit('读已删文件应抛 KeyError')\nexcept KeyError:\n    pass\nfs.write('d/e/f', 'ok')\nassert fs.read('d/e/f') == 'ok'\nassert fs.ls('d') == ['e']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom vfs import VFS\nfs = VFS()\nfs.write('a', '1')\ntry:\n    fs.mkdir('a')\n    raise SystemExit('文件上不许建目录')\nexcept KeyError:\n    pass\nfs.mkdir('b')\ntry:\n    fs.write('b', '2')\n    raise SystemExit('目录上不许写文件')\nexcept KeyError:\n    pass\nassert fs.ls('//') == ['a', 'b']"
+   ]
+  },
+  {
+   "pass": "B1v267",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：TypeError: 'list' object is not callable",
+   "answer": "```python\nFILES = {\n    'lru.py': '''class LRU:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.keys = []\n\n    def get(self, k):\n        if k in self.cache:\n            self.keys.remove(k)\n            self.keys.append(k)\n            return self.cache[k]\n        return None\n\n    def put(self, k, v):\n        if k in self.cache:\n            self.keys.remove(k)\n        elif len(self.cache) == self.capacity:\n            del self.cache[self.keys[0]]\n            self.keys.pop(0)\n        self.cache[k] = v\n        self.keys.append(k)\n\n    def keys(self):\n        return self.keys[::-1]\n''',\n    'tiered.py': '''from lru import LRU\n\nclass Tiered:\n    def __init__(self, l1_capacity):\n        self.l2 = {}\n        self.l1 = LRU(l1_capacity)\n\n    def put(self, k, v):\n        self.l2[k] = v\n        self.l1.put(k, v)\n\n    def get(self, k):\n        v = self.l1.get(k)\n        if v is None:\n            v = self.l2.get(k)\n            if v is not None:\n                self.l1.put(k, v)\n        return v\n'''\n}\n```",
+   "goal": "实现一个两级缓存小系统，**用 `FILES` 字典交付**两个文件（键 'lru.py'、'tiered.py'，值是文件源码字符串）：\n① lru.py：类 `LRU(capacity)` —— 方法 `get(k)`（命中则把 k 刷新为最新并返回 v，未命中返回 None）、`put(k, v)`（写入/更新并刷新为最新；容量满时先淘汰**最久未用**）、`keys()`（返回旧→新顺序的键列表）。\n② tiered.py：类 `Tiered(l1_capacity)`，必须 `from lru import LRU`。L2 是完整存储（dict），L1 是容量为 l1_capacity 的 LRU 缓存。方法：\n· `put(k, v)`：写 L2 并写/刷新 L1。\n· `get(k)`：先查 L1（命中刷新）；L1 未中再查 L2，命中则**提升**进 L1（可能淘汰 L1 最久未用项）并返回；两边都没有返回 None。\n注意：L1 淘汰不影响 L2 —— 被淘汰的键仍能从 L2 取回。\n只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nassert c.get('a') == 1 and c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']\nc.get('a')\nassert c.l1.keys() == ['b', 'a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('c', 3)\nassert c.l1.keys() == ['b', 'c']\nassert c.get('a') == 1\nassert c.l1.keys() == ['c', 'a']\nassert c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nassert c.get('zz') is None\nc.put('a', 1)\nassert c.get('zz') is None\nassert c.get('a') == 1",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nl = LRU(2)\nl.put('a', 1)\nl.put('b', 2)\nassert l.get('a') == 1\nassert l.keys() == ['b', 'a']\nl.put('c', 3)\nassert l.keys() == ['a', 'c']\nassert l.get('b') is None",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('a', 10)\nassert c.l1.keys() == ['b', 'a']\nassert c.get('a') == 10"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：题面示例未通过：TypeError: 'list' object is not callable",
+   "answer": "```python\nFILES = {\n    'lru.py': '''class LRU:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.keys = []\n\n    def get(self, k):\n        if k in self.cache:\n            self.keys.remove(k)\n            self.keys.append(k)\n            return self.cache[k]\n        return None\n\n    def put(self, k, v):\n        if k in self.cache:\n            self.keys.remove(k)\n        elif len(self.cache) == self.capacity:\n            del self.cache[self.keys[0]]\n            del self.keys[0]\n        self.cache[k] = v\n        self.keys.append(k)\n\n    def keys(self):\n        return self.keys[::-1]\n''',\n    'tiered.py': '''from lru import LRU\n\nclass Tiered:\n    def __init__(self, l1_capacity):\n        self.l1 = LRU(l1_capacity)\n        self.l2 = {}\n\n    def put(self, k, v):\n        self.l2[k] = v\n        self.l1.put(k, v)\n\n    def get(self, k):\n        if self.l1.get(k) is not None:\n            return self.l1.get(k)\n        if k in self.l2:\n            self.l1.put(k, self.l2[k])\n            return self.l2[k]\n        return None\n'''\n}\n```",
+   "goal": "实现一个两级缓存小系统，**用 `FILES` 字典交付**两个文件（键 'lru.py'、'tiered.py'，值是文件源码字符串）：\n① lru.py：类 `LRU(capacity)` —— 方法 `get(k)`（命中则把 k 刷新为最新并返回 v，未命中返回 None）、`put(k, v)`（写入/更新并刷新为最新；容量满时先淘汰**最久未用**）、`keys()`（返回旧→新顺序的键列表）。\n② tiered.py：类 `Tiered(l1_capacity)`，必须 `from lru import LRU`。L2 是完整存储（dict），L1 是容量为 l1_capacity 的 LRU 缓存。方法：\n· `put(k, v)`：写 L2 并写/刷新 L1。\n· `get(k)`：先查 L1（命中刷新）；L1 未中再查 L2，命中则**提升**进 L1（可能淘汰 L1 最久未用项）并返回；两边都没有返回 None。\n注意：L1 淘汰不影响 L2 —— 被淘汰的键仍能从 L2 取回。\n只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nassert c.get('a') == 1 and c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']\nc.get('a')\nassert c.l1.keys() == ['b', 'a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('c', 3)\nassert c.l1.keys() == ['b', 'c']\nassert c.get('a') == 1\nassert c.l1.keys() == ['c', 'a']\nassert c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nassert c.get('zz') is None\nc.put('a', 1)\nassert c.get('zz') is None\nassert c.get('a') == 1",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nl = LRU(2)\nl.put('a', 1)\nl.put('b', 2)\nassert l.get('a') == 1\nassert l.keys() == ['b', 'a']\nl.put('c', 3)\nassert l.keys() == ['a', 'c']\nassert l.get('b') is None",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('a', 10)\nassert c.l1.keys() == ['b', 'a']\nassert c.get('a') == 10"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/2 项未过：第 1/3 块：示例11未通过：assert c.l1.keys() == ['a', 'b']；实得 ['b', 'a']；期望 ['a', 'b']",
+   "answer": "```python\nFILES = {\n    'lru.py': '''from typing import Any\n\nclass LRU:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.keys_order = []\n\n    def get(self, k: Any) -> Any:\n        if k in self.cache:\n            self._refresh(k)\n            return self.cache[k]\n        return None\n\n    def put(self, k: Any, v: Any) -> None:\n        if k in self.cache:\n            self._refresh(k)\n        elif len(self.cache) >= self.capacity:\n            self._evict()\n            self._refresh(k)\n        self.cache[k] = v\n        self.keys_order.append(k)\n\n    def _refresh(self, k: Any) -> None:\n        self.keys_order.remove(k)\n        self.keys_order.append(k)\n\n    def _evict(self) -> None:\n        if self.keys_order:\n            k = self.keys_order.pop(0)\n            del self.cache[k]\n\n    def keys(self) -> list[Any]:\n        return self.keys_order[::-1]\n''',\n    'tiered.py': '''from lru import LRU\nfrom typing import Any\n\nclass Tiered:\n    def __init__(self, l1_capacity: int):\n        self.l2 = {}\n        self.l1 = LRU(l1_capacity)\n\n    def put(self, k: Any, v: Any) -> None:\n        self.l2[k] = v\n        self.l1.put(k, v)\n\n    def get(self, k: Any) -> Any:\n        v = self.l1.get(k)\n        if v is None:\n            v = self.l2.get(k)\n            if v is not None:\n                self.l1.put(k, v)\n        return v\n'''\n}\n```",
+   "goal": "实现一个两级缓存小系统，**用 `FILES` 字典交付**两个文件（键 'lru.py'、'tiered.py'，值是文件源码字符串）：\n① lru.py：类 `LRU(capacity)` —— 方法 `get(k)`（命中则把 k 刷新为最新并返回 v，未命中返回 None）、`put(k, v)`（写入/更新并刷新为最新；容量满时先淘汰**最久未用**）、`keys()`（返回旧→新顺序的键列表）。\n② tiered.py：类 `Tiered(l1_capacity)`，必须 `from lru import LRU`。L2 是完整存储（dict），L1 是容量为 l1_capacity 的 LRU 缓存。方法：\n· `put(k, v)`：写 L2 并写/刷新 L1。\n· `get(k)`：先查 L1（命中刷新）；L1 未中再查 L2，命中则**提升**进 L1（可能淘汰 L1 最久未用项）并返回；两边都没有返回 None。\n注意：L1 淘汰不影响 L2 —— 被淘汰的键仍能从 L2 取回。\n只输出定义 FILES 的代码。",
+   "tests": [
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nassert c.get('a') == 1 and c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']\nc.get('a')\nassert c.l1.keys() == ['b', 'a']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('c', 3)\nassert c.l1.keys() == ['b', 'c']\nassert c.get('a') == 1\nassert c.l1.keys() == ['c', 'a']\nassert c.get('b') == 2\nassert c.l1.keys() == ['a', 'b']",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nassert c.get('zz') is None\nc.put('a', 1)\nassert c.get('zz') is None\nassert c.get('a') == 1",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom lru import LRU\nl = LRU(2)\nl.put('a', 1)\nl.put('b', 2)\nassert l.get('a') == 1\nassert l.keys() == ['b', 'a']\nl.put('c', 3)\nassert l.keys() == ['a', 'c']\nassert l.get('b') is None",
+    "import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').write(_src)\nsys.path.insert(0, os.getcwd())\nfrom tiered import Tiered\nc = Tiered(2)\nc.put('a', 1)\nc.put('b', 2)\nc.put('a', 10)\nassert c.l1.keys() == ['b', 'a']\nassert c.get('a') == 10"
+   ]
+  },
+  {
+   "pass": "B1v267",
+   "id": "t01_parse_duration",
+   "score": 0.8333,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400",
+   "answer": "```python\ndef parse_duration(s):\n    if not s:\n        return None\n    s = s.lower()\n    units = {'h': 3600, 'm': 60, 's': 1}\n    total_seconds = 0\n    parts = s.split()\n    for part in parts:\n        if part.isdigit():\n            total_seconds += int(part)\n        elif part[-1] in units and part[:-1].isdigit():\n            total_seconds += int(part[:-1]) * units[part[-1]]\n        else:\n            return None\n    return total_seconds\n```",
+   "goal": "写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2h'、'10m' 这类字符串解析为总秒数（int）。空串或无法解析时返回 None。只输出代码，函数名必须是 parse_duration。",
+   "tests": [
+    "assert parse_duration('1h30m') == 5400",
+    "assert parse_duration('45s') == 45",
+    "assert parse_duration('2h') == 7200",
+    "assert parse_duration('10m') == 600",
+    "assert parse_duration('') is None",
+    "assert parse_duration('abc') is None"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "t01_parse_duration",
+   "score": 0.8333,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：题面示例未通过：ValueError: invalid literal for int() with base 10: '1h30'",
+   "answer": "```python\ndef parse_duration(s):\n    if not s:\n        return None\n    units = {'h': 3600, 'm': 60, 's': 1}\n    total_seconds = 0\n    parts = s.lower().split(' ')\n    for part in parts:\n        if len(part) > 0 and part[-1] in units:\n            num = int(part[:-1])\n            total_seconds += num * units[part[-1]]\n        else:\n            return None\n    return total_seconds\n```",
+   "goal": "写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2h'、'10m' 这类字符串解析为总秒数（int）。空串或无法解析时返回 None。只输出代码，函数名必须是 parse_duration。",
+   "tests": [
+    "assert parse_duration('1h30m') == 5400",
+    "assert parse_duration('45s') == 45",
+    "assert parse_duration('2h') == 7200",
+    "assert parse_duration('10m') == 600",
+    "assert parse_duration('') is None",
+    "assert parse_duration('abc') is None"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "t01_parse_duration",
+   "score": 0.3333,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400",
+   "answer": "```python\ndef parse_duration(s):\n    if not s:\n        return None\n    units = {'h': 3600, 'm': 60, 's': 1}\n    total_seconds = 0\n    for unit in units:\n        parts = s.split(unit)\n        if len(parts) > 1:\n            total_seconds += int(parts[0]) * units[unit]\n            s = parts[1]\n    if s and s.isdigit():\n        total_seconds += int(s)\n    else:\n        return None\n    return total_seconds\n```",
+   "goal": "写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2h'、'10m' 这类字符串解析为总秒数（int）。空串或无法解析时返回 None。只输出代码，函数名必须是 parse_duration。",
+   "tests": [
+    "assert parse_duration('1h30m') == 5400",
+    "assert parse_duration('45s') == 45",
+    "assert parse_duration('2h') == 7200",
+    "assert parse_duration('10m') == 600",
+    "assert parse_duration('') is None",
+    "assert parse_duration('abc') is None"
+   ]
+  },
+  {
+   "pass": "B1v268",
+   "id": "t04_merge_ranges",
+   "score": 0.3333,
+   "status": "stalled",
+   "ok": false,
+   "report": "1/6 项未过：第 1/3 块：题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+   "answer": "```python\ndef merge_ranges(pairs):\n    if not pairs:\n        return []\n    pairs.sort(key=lambda x: x[0])\n    merged = [pairs[0]]\n    for current_start, current_end in pairs[1:]:\n        last_end = merged[-1][1]\n        if current_start <= last_end:\n            merged[-1][1] = max(last_end, current_end)\n        else:\n            merged.append([current_start, current_end])\n    return merged\n```",
+   "goal": "写一个函数 merge_ranges(pairs)，输入是由 (start, end) 组成的列表，返回合并所有重叠区间后的、按起点升序排列的列表。例如 merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6),(8,10)]。注意：只有真正重叠的区间才合并。只输出代码，函数名必须是 merge_ranges。",
+   "tests": [
+    "assert merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6),(8,10)]",
+    "assert merge_ranges([]) == []",
+    "assert merge_ranges([(5,7)]) == [(5,7)]",
+    "assert merge_ranges([(1,2),(3,4)]) == [(1,2),(3,4)]",
+    "assert merge_ranges([(3,4),(1,2)]) == [(1,2),(3,4)]",
+    "assert merge_ranges([(1,10),(2,3)]) == [(1,10)]"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "x03_word_freq",
+   "score": 0.8,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "1/6 项未过：第 3/3 块：示例1未通过：assert word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]；实得 [('c', 1), ('a', 1), ('b', 1)]；期望 [('a', 1), ('b', 1), ('c', 1)]",
+   "answer": "```python\nfrom collections import Counter\nimport re\n\ndef word_freq(text, k):\n    # 使用正则表达式提取单词，并统一转小写\n    words = re.findall(r'\\b[a-zA-Z]+\\b', text.lower())\n    # 统计单词出现次数\n    word_counts = Counter(words)\n    # 获取出现次数最高的 k 个单词及其次数，按要求排序\n    top_k = word_counts.most_common(k)\n    return top_k\n```",
+   "goal": "写一个函数 word_freq(text, k)，统计文本里英文单词的出现次数：只取 [A-Za-z]+ 的片段、统一转小写。返回出现次数最高的 k 个 (单词, 次数) 元组组成的列表，按次数降序；次数相同时按单词字典序升序。只输出代码，函数名必须是 word_freq。",
+   "tests": [
+    "assert word_freq('a b a c a', 2) == [('a', 3), ('b', 1)]",
+    "assert word_freq('B b a', 2) == [('b', 2), ('a', 1)]",
+    "assert word_freq('', 3) == []",
+    "assert word_freq('x', 5) == [('x', 1)]",
+    "assert word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]"
+   ]
+  },
+  {
+   "pass": "B2v267",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "2/6 项未过：自检未通过（不提供细节）；第 1/3 块：题面示例未通过：NameError: name 'cells' is not defined. Did you mean: 'cols'?",
+   "answer": "```python\ndef to_csv(rows, cols):\n    def quote_cell(cell):\n        if isinstance(cell, str) and (',' in cell or '\"' in cell or '\\n' in cell):\n            return '\"' + cell.replace('\"', '\"\"') + '\"'\n        return str(cell) if cell is not None else ''\n    \n    header = ','.join(cols) + '\\n'\n    rows_csv = [quote_cell(rows[i][col]) for col in cols for i in range(len(rows))]\n    return header + '\\n'.join(','.join(cells[i:i+len(cols)]) for i in range(0, len(rows_csv), len(cols)))\n```",
+   "goal": "写一个函数 to_csv(rows, cols)：rows 是 dict 列表，cols 是列名列表。输出 CSV 文本：第一行是表头，按 cols 顺序取值；缺失的键输出空串；None 输出空串；单元格含逗号/双引号/换行时用双引号包裹，内部的 '\"' 双写。行之间用 '\\n' 连接。只输出代码，函数名必须是 to_csv。",
+   "tests": [
+    "assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2'",
+    "assert to_csv([], ['a']) == 'a'",
+    "assert to_csv([{'a': 'x,y', 'b': None}], ['a', 'b']) == 'a,b\\n\"x,y\",'",
+    "assert to_csv([{'a': 'q\"z'}], ['a']) == 'a\\n\"q\"\"z\"'",
+    "assert to_csv([{'a': 1}], ['a', 'b']) == 'a,b\\n1,'"
+   ]
+  },
+  {
+   "pass": "B3v267",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "status": "done_unverified",
+   "ok": false,
+   "report": "2/6 项未过：编译失败 line 5: unexpected character after line continuation character ⇒ return f'\"{cell.replace(\\\"\\\", \"\\\"\\\"\")}\"'；第 1/3 块：题面示例未通过：SyntaxError: unexpected character after line continuation character",
+   "answer": "```python\ndef to_csv(rows, cols):\n    def quote_cell(cell):\n        if isinstance(cell, str):\n            if ',' in cell or '\"' in cell or '\\n' in cell:\n                return f'\"{cell.replace(\\\"\\\", \"\\\"\\\"\")}\"'\n        return str(cell)\n    \n    header = ','.join(cols) + '\\n'\n    rows_str = [quote_cell(rows[i][col] if col in rows[i] else '') for col in cols]\n    row_str = ','.join(rows_str) + '\\n'\n    return header + ''.join(row_str for _ in rows)\n```",
+   "goal": "写一个函数 to_csv(rows, cols)：rows 是 dict 列表，cols 是列名列表。输出 CSV 文本：第一行是表头，按 cols 顺序取值；缺失的键输出空串；None 输出空串；单元格含逗号/双引号/换行时用双引号包裹，内部的 '\"' 双写。行之间用 '\\n' 连接。只输出代码，函数名必须是 to_csv。",
+   "tests": [
+    "assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2'",
+    "assert to_csv([], ['a']) == 'a'",
+    "assert to_csv([{'a': 'x,y', 'b': None}], ['a', 'b']) == 'a,b\\n\"x,y\",'",
+    "assert to_csv([{'a': 'q\"z'}], ['a']) == 'a\\n\"q\"\"z\"'",
+    "assert to_csv([{'a': 1}], ['a', 'b']) == 'a,b\\n1,'"
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "pass": "B1v267",
+   "id": "z02_to_csv",
+   "score": 0.8
+  },
+  {
+   "pass": "B2v267",
+   "id": "g7t3_encode_attrs",
+   "score": 0.6
+  },
+  {
+   "pass": "B2v267",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 0.6
+  },
+  {
+   "pass": "B2v267",
+   "id": "g7s2_parse_headers",
+   "score": 0.8
+  },
+  {
+   "pass": "B2v267",
+   "id": "y03_base_convert",
+   "score": 0.8333
+  },
+  {
+   "pass": "B2v267",
+   "id": "s02_limiter",
+   "score": 0.5
+  },
+  {
+   "pass": "B2v267",
+   "id": "s03_tx_journal",
+   "score": 0.8
+  },
+  {
+   "pass": "B3v267",
+   "id": "g7s2_parse_headers",
+   "score": 0.8
+  },
+  {
+   "pass": "B3v267",
+   "id": "s02_limiter",
+   "score": 0.75
+  },
+  {
+   "pass": "B1v268",
+   "id": "g7s2_parse_headers",
+   "score": 0.8
+  },
+  {
+   "pass": "B1v268",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 0.8
+  },
+  {
+   "pass": "B1v268",
+   "id": "z02_to_csv",
+   "score": 0.8
+  },
+  {
+   "pass": "B1v268",
+   "id": "s02_limiter",
+   "score": 0.5
+  }
+ ]
+}

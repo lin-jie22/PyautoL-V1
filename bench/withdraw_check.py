@@ -2675,7 +2675,16 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
      'c.kind in ("defines", "undefined", "example", "blocks")'),
     ("AZ172b", "mw/verify.py",
      'return run_blocks(code, (c.arg or "").split("\\x1f"))',
-     'return run_blocks("", (c.arg or "").split("\\x1f"))'),
+     'return run_blocks("", (c.arg or "").split("\\x1f"))'),    #: AZ173（V275 §345）：doctest 是**闸的期望值来源**，两条分开撤：
+    #:   a 撤「状态连续」（把 setup 丢出执行段 ⇒ 对的实现也 NameError）；
+    #:   b 撤「题面有 >>> 就算要交代码」（m01~m03 的现场：那组词一个不匹配）。
+    #:   ⚠️ 两条锚在不同行，互不连带：a 只动 body 的拼接，b 只动 derive 的开关。
+    ("AZ173a", "mw/verify.py",
+     "            body.extend(stmts)",
+     "            body.extend(())"),
+    ("AZ173b", "mw/verify.py",
+     'if _CODE_ONLY.search(goal or "") or ">>>" in (goal or ""):',
+     'if _CODE_ONLY.search(goal or ""):'),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。

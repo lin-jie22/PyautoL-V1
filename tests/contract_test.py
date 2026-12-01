@@ -17774,6 +17774,55 @@ check(RS, "AZ172b ★`blocks` 判据在**只有它自己**时也能拿到 code�
       f"good={_az172_v.report[:40]!r} bad_ok={_az172_v_bad.ok}")
 
 
+# ── AZ173（V275 §345）：题面 doctest 是**闸的期望值来源** ──────────────────
+#
+# 为什么单独立两条：`example` 判据此前只认题面散文里的内联 `f(x) == y`，
+# V265 量过那条路召回 16.4%；V270 §11 又盘出这套题集 `>>>` 0/39。
+# 换 doctest 后，闸能不能从题面读出期望值，只由这两条锁住。
+_az173_vfy = _az172_vfy
+_az173_goal = ("实现一个键值类 K。只输出代码。\n\n【示例】\n"
+               ">>> k = K()\n"
+               ">>> k.put('a', 1)\n"
+               ">>> k.get('a')\n"
+               "1\n"
+               ">>> k.get('zz')\n"
+               "None\n")
+_az173_ex = _az173_vfy.example_asserts(_az173_goal)
+#: ① setup 必须**在同一段里**、且在检查之前 —— 状态连续是 doctest 的语义本身
+_az173_block = "\n".join(_az173_ex)
+_az173_ok = ("class K:\n"
+             "    def __init__(self): self.d = {}\n"
+             "    def put(self, k, v): self.d[k] = v\n"
+             "    def get(self, k): return self.d.get(k)\n")
+_az173_bad = ("class K:\n"
+              "    def __init__(self): self.d = {}\n"
+              "    def put(self, k, v): self.d[k] = v\n"
+              "    def get(self, k): return 0\n")
+_az173_v = _az173_vfy.run(_az173_ok, _az173_vfy.derive(_az173_goal, 0, 1))
+_az173_vb = _az173_vfy.run(_az173_bad, _az173_vfy.derive(_az173_goal, 0, 1))
+check(RS, "AZ173a ★题面 doctest 必须折成「setup + assert」**一段**，且状态连续：\n"
+          "              对的实现过、错的实现不过（带实得/期望）。撤回语义：\n"
+          "              把 setup 行丢掉 ⇒ `k` 未定义 ⇒ 对的那个也红", 
+      _az173_block.count("assert ") == 2
+      and "k = K()" in _az173_block.split("assert ")[0]
+      and _az173_v.ok is True and _az173_vb.ok is False,
+      f"块={_az173_block.replace(chr(10), ' | ')[:80]!r} good={_az173_v.ok} "
+      f"bad={_az173_vb.report[:60]!r}")
+
+#: ② 题面只有 `>>>`、没有「只输出代码」这组词时，**也必须派 code 判据**。
+#:    现场是 `m01/m02/m03`（题面写「只输出定义 FILES 的代码」⇒ 那组词一个不匹配）。
+_az173_goal2 = "实现一个函数 f(x)，返回是否为真。\n【示例】\n>>> f(1)\nTrue\n"
+_az173_kinds = [c.kind for c in _az173_vfy.derive(_az173_goal2, 0, 1)]
+_az173_t = _az173_vfy.run("def f(x):\n    return 1\n",
+                          _az173_vfy.derive(_az173_goal2, 0, 1))
+check(RS, "AZ173b ★题面带 `>>>` 就是「要交代码」的声明：没有「只输出代码」也要派\n"
+          "              `compiles` 与 `example`，且 `True` 必须按 `is` 判\n"
+          "              （返回 `1` 不算过）。撤回语义：只按 `_CODE_ONLY` 判 ⇒ kinds 里没 compiles ⇒ 红",
+      "compiles" in _az173_kinds and "example" in _az173_kinds
+      and _az173_t.ok is False,
+      f"kinds={_az173_kinds} 返回1的ok={_az173_t.ok}")
+
+
 print()
 print("=" * 74)
 print(f"V1 契约测试汇总  {RS.summary_line()}")# ⛔ `finish()` 必须在**打印判据行之前**调：它声明的就是「我已经跑到这里了」。

@@ -97,6 +97,7 @@ V60 的实测把"再做一层"这条线**走完了**：放开 `--allow-shell` �
 
 from __future__ import annotations
 
+import ast
 import builtins
 import os
 import re
@@ -159,6 +160,10 @@ _EX_LEAD = re.compile(r"^\s*(?:例如|比如|如|示例[:：]?)\s*")
 
 #: 一个函数调用的开头。⚠️ 前面**允许有别的字**：`…带千分位逗号的字符串：commas(1234567) == '1,234,567'`。
 _EX_CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+
+#: doctest 输入行。⚠️ 只认行首（允许缩进）的 `>>>`：题面正文里偶尔出现
+#: 行内的 `>>>`（讲 REPL 的题），那不是示例 —— 行首锚定能把它挡掉。
+_DT_IN = re.compile(r"^\s*>>>\s?(.*)$")
 
 #: 一题最多抽几条。设上限不是洁癖：题面可以很长，`assert` 越多，
 #: 超时与"一条挂死全盘不算"的面越大。
@@ -224,7 +229,18 @@ def example_asserts(goal: str) -> tuple[str, ...]:
 
     ⚠️ `()` 的语义是**"这题没有可比对的期望值"**，不是"示例通过了"。
     两者在读数上必须分得开（同 `undefined_names` 的 `None` / `()` 之分）。
+
+    ★ V275（§345）：**doctest 优先**。题面里只要出现 `>>> ` 块，就按 doctest 语义
+    解析（`>>> 调用` + 下一行 `期望`），不再走内联 `f(x) == y` 那条。
+    理由：V265 量过内联示例的召回只有 16.4%（题面散文里很少写 `==`），
+    V270 §11 又盘点出这套题集里 `>>>` / 类型标注 / `assert` 全是 0/39 ——
+    唯一能稳定承载期望值的形态就是出题人写给做题人的 doctest。
+    ⛔ doctest 与内联**不混抽**：混抽会让"这条判据的期望值来自哪一行"说不清，
+       而读数必须能追到来源。
     """
+    dt = doctest_asserts(goal)
+    if dt:
+        return dt
     out: list[str] = []
     for chunk in _EX_SPLIT.split(goal or ""):
         s = _EX_LEAD.sub("", chunk.strip()).strip()
@@ -240,6 +256,73 @@ def example_asserts(goal: str) -> tuple[str, ...]:
         if len(out) >= _EX_MAX:
             break
     return tuple(out)
+
+
+#: 一题最多抽几条 doctest 检查。与 `_EX_MAX` 同一条理由（超时面有界）。
+_DT_MAX = 6
+
+
+def doctest_asserts(goal: str) -> tuple[str, ...]:
+    """把题面里的 doctest 折成**一段**可执行代码：`setup 语句 + assert`。
+
+    为什么折成一段而不是每条一个：doctest 的语义是**状态连续**的
+    （`k = KV()` → `k.put(...)` → `k.get(...)`）。逐条独立跑的话，
+    第二条起就丢掉了 setup，读到的是 `NameError` —— 那是装置造假失败。
+    `run_example` 本来就把「答案 + 这段」拼成一个文件跑一次，正好同构。
+
+    三条规矩：
+      ① 紧随 `>>>` 之后、不以 `>>>` 开头的非空行 = 期望输出；
+      ② 期望能当**字面量**读出来才核对（`True`/`False` 用 `is`，其余用 `==`）——
+         读不出来的（`<obj at 0x…>`、多行 pprint）**当语句保留，不核对**：
+         丢掉它会改变后续状态，那是另一类错；
+      ③ 一条都核不了 ⇒ 返回 `()`（"没有期望值"必须与"示例通过"分开）。
+    """
+    lines = (goal or "").splitlines()
+    stmts: list[str] = []          # 还没落盘的 setup（状态连续）
+    body: list[str] = []
+    n_chk = 0
+    i = 0
+    while i < len(lines):
+        m = _DT_IN.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        src = m.group(1).rstrip()
+        exp: list[str] = []
+        j = i + 1
+        while j < len(lines) and not _DT_IN.match(lines[j]) and lines[j].strip():
+            exp.append(lines[j].strip())
+            j += 1
+        if not src:
+            i = j
+            continue
+        if not exp:
+            stmts.append(src)
+            i = j if j > i + 1 else i + 1
+            continue
+        text = "\n".join(exp)
+        verdict: str | None = None
+        if text in ("True", "False"):
+            verdict = f"assert {src} is {text}"
+        else:
+            try:
+                ast.literal_eval(text)
+                verdict = f"assert {src} == {text}"
+            except (ValueError, SyntaxError):
+                verdict = None
+        if verdict is None:
+            stmts.append(src)      # 核不了 ⇒ 当语句保留（状态不能丢）
+        else:
+            body.extend(stmts)
+            stmts.clear()
+            body.append(verdict)
+            n_chk += 1
+            if n_chk >= _DT_MAX:
+                break
+        i = j
+    if not n_chk:
+        return ()
+    return ("\n".join(body),)
 
 
 _WORD = re.compile(r"[A-Za-z_]\w*")
@@ -546,7 +629,12 @@ def derive(goal: str, static: int = 0, exec_: int = 0) -> tuple[Check, ...]:
     m = _FUNC_NAME.search(goal or "")
     if m:
         checks.append(Check(f"函数名 {m.group(1)}", "defines", m.group(1)))
-    if _CODE_ONLY.search(goal or ""):
+    # ★ V275（§345）：题面自带 doctest 时，**它本身就是"要交代码"的声明**。
+    #   ⚠️ 现场：`m01/m02/m03` 的题面写的是「只输出定义 FILES 的代码」，
+    #   `_CODE_ONLY` 那组词（只输出代码/只要代码/…）一个都不匹配 ⇒ 这三题
+    #   连「可编译」都没有，闸只剩「非空」一条 —— 这正是 V265 的「闸盲」。
+    #   判据来源必须是**题面**，所以这条不能靠题集里的 tests 兜底。
+    if _CODE_ONLY.search(goal or "") or ">>>" in (goal or ""):
         # 语言标签排在编译之前：标签错时"编译失败"的报错是无信息的，
         # 而"你写了 ```c"是可直接改的。**报错的价值在于能据此改动作。**
         if _PY_CONTEXT.search(goal or ""):
@@ -569,7 +657,13 @@ def derive(goal: str, static: int = 0, exec_: int = 0) -> tuple[Check, ...]:
         if int(exec_) > 0:
             _ex = example_asserts(goal)
             if _ex:
-                checks.append(Check(f"示例可跑×{len(_ex)}", "example", "\n".join(_ex)))
+                # ⚠️ 名字里的条数 = **里面有几条 `assert`**，不是"有几个块"：
+                #    doctest 折成一个块（状态连续），条数却可能是 2~6。
+                #    按块数报会让"这一轮抽到几条期望值"这件事在读数上消失。
+                _text = "\n".join(_ex)
+                _n = sum(1 for ln in _text.splitlines()
+                         if ln.strip().startswith("assert "))
+                checks.append(Check(f"示例可跑×{_n}", "example", _text))
     return tuple(checks)
 
 

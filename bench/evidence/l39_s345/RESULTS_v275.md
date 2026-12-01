@@ -177,8 +177,9 @@ CI（按 **HEAD sha** 查，⛔ 不看绿勾）：
 
 | run | sha | py3.11 | py3.12 | py3.13 |
 |---|---|---|---|---|
-| **46726336404** | `0931a09` | `completed/success` | `completed/success` | `completed/success` |
+| **46726336404** | `0931a09`（实验本体） | `completed/success` | `completed/success` | `completed/success` |
+| **46728118678** | `24617b2`（补门禁/CI 记录） | `completed/success` | `completed/success` | `completed/success` |
 
-⚠️ 该 run 首次查询时只有 py3.11 完成、另两档 `in_progress` ⇒ 等到 run 级
+⚠️ 46726336404 首次查询时只有 py3.11 完成、另两档 `in_progress` ⇒ 等到 run 级
 `completed/success` 后才落这行（纪律：`in_progress` 既不是红也不是绿，是零读数）。
 

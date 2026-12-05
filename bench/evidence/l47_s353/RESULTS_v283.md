@@ -131,5 +131,6 @@ V282 的表：
 
 契约 **862/0**、锚层 **100/0**、`check_counts` 11 处 0 漂移、`EXIT=0`。
 `harness_sha('mw')` = **`bd1aca7e530cdf8b`（未变）** ⇒ 本轮零改生产的机器证据。
+CI run **47549920798**（`39cd790`）：py3.11 / 3.12 / 3.13 三档全 `completed` / `success`。
 新增文件全在 `bench/evidence/l47_s353/`：`probe_v283_freeze.py`、`probe_v283_example.py`、
 `readings_v283.json`、`readings_v283_example.json`、`RESULTS_v283.md`。

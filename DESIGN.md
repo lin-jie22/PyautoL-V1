@@ -43115,6 +43115,8 @@ V282 按 `calls` 分组报 `t04`，换成 `calls × vec` 交叉表（同一份 `
 
 契约 **862/0**、锚层 **100/0**、`check_counts` 11 处 0 漂移、`EXIT=0`。
 `harness_sha('mw')` = **`bd1aca7e530cdf8b`（未变）** ⇒ 零改生产的机器证据。
+CI run **47549920798**（`39cd790`）：py3.11 / 3.12 / 3.13 三档全 `completed` / `success`。
+⚠️ 首查 `in_progress` ⇒ 记**零读数**，等 run 级 `completed + success` 才落账。
 
 ### 353.10 新增纪律
 

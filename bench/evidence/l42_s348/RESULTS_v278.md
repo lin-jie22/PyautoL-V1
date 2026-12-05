@@ -153,7 +153,21 @@ grep -c "不足以判断" run_W2.log  ->  0
 
 ## §7 门禁与 CI
 
-（见 §7.1 / §7.2，提交后补）
+### 7.1 本地门禁（`./run_tests.sh`）
+
+`EXIT=0`｜契约 **862/0**、锚层 **100/0**、撤回态 **387**、`check_counts` 核对 **11 处声明 / 0 处漂移**。
+
+⚠️ 这三个数与 V277 逐字相同 —— **它本身就是「零改生产」的机器证据**：
+若哪一个变了，就说明我在文档里写「没改生产」而实际改了。
+
+### 7.2 CI（按 run 号 + HEAD sha 核）
+
+| run | sha | py3.11 | py3.12 | py3.13 |
+|---|---|---|---|---|
+| **47498909974** | `02bdb9e` | `completed/success` | `completed/success` | `completed/success` |
+
+首查时该 run 是 `queued` → `in_progress`，按纪律记**零读数**（既不红也不绿），
+等到 run 级 `completed/success` 并逐档核过才落这行。
 
 ---
 

@@ -145,6 +145,9 @@ B  sig=f8c8ee235a208c82  limits=36194a33e8  max_tokens=2048  T=0.8  suite=521aff
 `harness_sha` 与 `mw/`、`run.py` 均未动（`./run_tests.sh`：EXIT=0、契约 862/0、锚层 100/0、
 `check_counts` 11 处 0 漂移）。
 
+CI run **47531090859**（`06ffb3b`）：py3.13 / 3.12 / 3.11 三档全 `completed` / `success`。
+⚠️ 首查 4 次均为 `in_progress` ⇒ 记**零读数**，等 run 级 `completed + success` 才落账。
+
 证据：`PREREG_v281.md`、`run_v281.sh`、`run_A.log`、`run_B.log`、`run_A_void.log`、
 `run_B_void.log`、`runs_A.jsonl`、`runs_B.jsonl`、`analyse_v281.py`、`readings_v281.json`、
 `timeline.txt`。

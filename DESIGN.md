@@ -42819,6 +42819,10 @@ python3 bench/evidence/l45_s351/analyse_v281.py
 
 零改生产：`harness_sha` 未变、`git status` 只含文档 + 新证据目录。
 
+零改生产：`harness_sha` = **`bd1aca7e530cdf8b` 未变**。门禁 `EXIT=0`（契约 862/0、锚层 100/0、
+`check_counts` 11 处 0 漂移）。CI run **47531090859**（`06ffb3b`）三档全绿；
+首查 4 次 `in_progress` 记零读数。
+
 388. ⭐⭐⭐ **算「运行时判什么」必须用运行时那个字段**：`looks_complex` 的入参是
      `core.run(t.prompt, …)`，不是题集里的长文本字段。V280 实测：拿 `statement`
      算与拿 `prompt` 算巧合同为 39/39，**若某题两字段长度跨过 120 阈值，结论会反**。

@@ -408,6 +408,10 @@ check_counts 11 处声明 / 0 处漂移
 
 `harness_sha`：**`bd1aca7e530cdf8b`**（V275 后首次变化 ⇒ 跨轮锚作废，纪律 237）。
 
+CI run **47522530460**（`16f53d9`）：py3.11 / 3.12 / 3.13 三档全 `completed` / `success`。
+⚠️ 首查时是 `queued` / `in_progress`（job 级同样），一律记**零读数**，等到 run 级
+`completed + conclusion=success` 才落账。
+
 改动的文件（本轮**不是**零改生产）：
 
 ```

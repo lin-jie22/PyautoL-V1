@@ -1,0 +1,352 @@
+{
+  "n_tasks": 39,
+  "full": {
+    "A": 29,
+    "B": 24,
+    "C": 30
+  },
+  "info": {
+    "A": 10,
+    "B": 15,
+    "C": 9
+  },
+  "diff_ab": [
+    "g7t1_split_top_level",
+    "z04_deep_get",
+    "s01_kv_expiry",
+    "s02_limiter",
+    "s03_tx_journal"
+  ],
+  "diff_ac": [
+    "t01_parse_duration",
+    "g7t1_split_top_level",
+    "g7t2_parse_pairs",
+    "g7t3_encode_attrs",
+    "g7s1_flatten_nested",
+    "z02_to_csv",
+    "z04_deep_get",
+    "s02_limiter",
+    "m03_tiered"
+  ],
+  "cases": [
+    {
+      "task": "g7s1_flatten_nested",
+      "A": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert flatten_nested({'a': [None, 5]}) == {'a[1]",
+        "state_sha": "6dd42f889fde26d0",
+        "state_len": 530,
+        "line": "[medium/g7s1_flatten_nested] 0.80 — 通过 4/5；失败: assert flatten_nested({'a': [None, 5]}) == {'a[1]': 5} ⇒ AssertionError",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert flatten_nested({'a': [None, 5]}) == {'a[1]",
+        "state_sha": "6dd42f889fde26d0",
+        "state_len": 530,
+        "line": "[medium/g7s1_flatten_nested] 0.80 — 通过 4/5；失败: assert flatten_nested({'a': [None, 5]}) == {'a[1]': 5} ⇒ AssertionError",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "72e5ec73c99751a0",
+        "state_len": 454,
+        "line": "[medium/g7s1_flatten_nested] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "g7t1_split_top_level",
+      "A": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "34390cee46e6d6c2",
+        "state_len": 371,
+        "line": "[medium/g7t1_split_top_level] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "B": {
+        "score": 0.2,
+        "why": "通过 1/5；失败: assert split_top_level('a,b') == ['a', 'b'] ⇒ Ass",
+        "state_sha": "9bb8150dff68b803",
+        "state_len": 468,
+        "line": "[medium/g7t1_split_top_level] 0.20 — 通过 1/5；失败: assert split_top_level('a,b') == ['a', 'b'] ⇒ AssertionError | assert split_top_level('a,[1,2],b') == ['a', '",
+        "has_fail": true
+      },
+      "C": {
+        "score": 0.2,
+        "why": "通过 1/5；失败: assert split_top_level('a,b') == ['a', 'b'] ⇒ Ass",
+        "state_sha": "9bb8150dff68b803",
+        "state_len": 468,
+        "line": "[medium/g7t1_split_top_level] 0.20 — 通过 1/5；失败: assert split_top_level('a,b') == ['a', 'b'] ⇒ AssertionError | assert split_top_level('a,[1,2],b') == ['a', '",
+        "has_fail": true
+      },
+      "ab": "DIFF",
+      "ac": "DIFF"
+    },
+    {
+      "task": "g7t2_parse_pairs",
+      "A": {
+        "score": 0.4,
+        "why": "通过 2/5；失败: assert parse_pairs('a=1;b=2') == {'a': '1', 'b': ",
+        "state_sha": "336123203202e97b",
+        "state_len": 504,
+        "line": "[medium/g7t2_parse_pairs] 0.40 — 通过 2/5；失败: assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'} ⇒ AssertionError | assert parse_pairs(\"a=1;b='x;y'\") ==",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.4,
+        "why": "通过 2/5；失败: assert parse_pairs('a=1;b=2') == {'a': '1', 'b': ",
+        "state_sha": "336123203202e97b",
+        "state_len": 504,
+        "line": "[medium/g7t2_parse_pairs] 0.40 — 通过 2/5；失败: assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'} ⇒ AssertionError | assert parse_pairs(\"a=1;b='x;y'\") ==",
+        "has_fail": true
+      },
+      "C": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert parse_pairs(\"a=' q = z '\") == {'a': ' q = ",
+        "state_sha": "f624aaead9da5052",
+        "state_len": 478,
+        "line": "[medium/g7t2_parse_pairs] 0.80 — 通过 4/5；失败: assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '} ⇒ AssertionError",
+        "has_fail": true
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "g7t3_encode_attrs",
+      "A": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert encode_attrs({'a': None, 'b': ''}) == 'b=\"",
+        "state_sha": "e69308ccebc190b5",
+        "state_len": 472,
+        "line": "[medium/g7t3_encode_attrs] 0.80 — 通过 4/5；失败: assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"' ⇒ AssertionError",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert encode_attrs({'a': None, 'b': ''}) == 'b=\"",
+        "state_sha": "e69308ccebc190b5",
+        "state_len": 472,
+        "line": "[medium/g7t3_encode_attrs] 0.80 — 通过 4/5；失败: assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"' ⇒ AssertionError",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "8d4a8e123d81a82f",
+        "state_len": 399,
+        "line": "[medium/g7t3_encode_attrs] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "m03_tiered",
+      "A": {
+        "score": 0.2,
+        "why": "通过 1/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n  ",
+        "state_sha": "7569edc2d97b85fb",
+        "state_len": 945,
+        "line": "[medium/m03_tiered] 0.20 — 通过 1/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').writ ⇒ TypeError: 'list' object is not call",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.2,
+        "why": "通过 1/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n  ",
+        "state_sha": "7569edc2d97b85fb",
+        "state_len": 945,
+        "line": "[medium/m03_tiered] 0.20 — 通过 1/5；失败: import sys, os\nfor _fn, _src in FILES.items():\n    open(_fn, 'w').writ ⇒ TypeError: 'list' object is not call",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "75f6a73b91475aaa",
+        "state_len": 838,
+        "line": "[medium/m03_tiered] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "s01_kv_expiry",
+      "A": {
+        "score": 1.0,
+        "why": "通过 4/4",
+        "state_sha": "dccfd2cbb1ef4140",
+        "state_len": 554,
+        "line": "[medium/s01_kv_expiry] 1.00 — 通过 4/4",
+        "has_fail": false
+      },
+      "B": {
+        "score": 0.25,
+        "why": "通过 1/4；失败: s = KV()\ns.put('a', 1, now=0)\ns.put('b', 2, now=0",
+        "state_sha": "af3dd49e5540ff9e",
+        "state_len": 658,
+        "line": "[medium/s01_kv_expiry] 0.25 — 通过 1/4；失败: s = KV()\ns.put('a', 1, now=0)\ns.put('b', 2, now=0)\nassert s.get('a', n ⇒ AssertionError | s = KV()\ns.put('a',",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 4/4",
+        "state_sha": "dccfd2cbb1ef4140",
+        "state_len": 554,
+        "line": "[medium/s01_kv_expiry] 1.00 — 通过 4/4",
+        "has_fail": false
+      },
+      "ab": "DIFF",
+      "ac": "SAME"
+    },
+    {
+      "task": "s02_limiter",
+      "A": {
+        "score": 1.0,
+        "why": "通过 4/4",
+        "state_sha": "ea58bcbc1d74ef94",
+        "state_len": 616,
+        "line": "[medium/s02_limiter] 1.00 — 通过 4/4",
+        "has_fail": false
+      },
+      "B": {
+        "score": 0.0,
+        "why": "通过 0/4；失败: L = Limiter(3, 10)\nassert L.hit('a', 0) is True\na",
+        "state_sha": "c9e3fc2fdb4b36a2",
+        "state_len": 722,
+        "line": "[medium/s02_limiter] 0.00 — 通过 0/4；失败: L = Limiter(3, 10)\nassert L.hit('a', 0) is True\nassert L.hit('a', 1) i ⇒ AssertionError | L = Limiter(2, 10)\n",
+        "has_fail": true
+      },
+      "C": {
+        "score": 0.5,
+        "why": "通过 2/4；失败: L = Limiter(2, 10)\nassert L.hit('a', 0) is True\na",
+        "state_sha": "9f1f146512cee140",
+        "state_len": 722,
+        "line": "[medium/s02_limiter] 0.50 — 通过 2/4；失败: L = Limiter(2, 10)\nassert L.hit('a', 0) is True\nassert L.hit('a', 5) i ⇒ AssertionError | L = Limiter(1, 5)\na",
+        "has_fail": true
+      },
+      "ab": "DIFF",
+      "ac": "DIFF"
+    },
+    {
+      "task": "s03_tx_journal",
+      "A": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "73e38db2daa49350",
+        "state_len": 639,
+        "line": "[medium/s03_tx_journal] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "B": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: t = Tx()\nt.begin()\nt.put('a', 1)\nt.commit()\nt.beg",
+        "state_sha": "4c050f12c784fba9",
+        "state_len": 731,
+        "line": "[medium/s03_tx_journal] 0.80 — 通过 4/5；失败: t = Tx()\nt.begin()\nt.put('a', 1)\nt.commit()\nt.begin()\nt.delete('a')\nt. ⇒ AssertionError",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "73e38db2daa49350",
+        "state_len": 639,
+        "line": "[medium/s03_tx_journal] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "ab": "DIFF",
+      "ac": "SAME"
+    },
+    {
+      "task": "t01_parse_duration",
+      "A": {
+        "score": 0.6667,
+        "why": "通过 4/6；失败: assert parse_duration('1h30m') == 5400 ⇒ Assertio",
+        "state_sha": "0dae82ff4121671f",
+        "state_len": 403,
+        "line": "[medium/t01_parse_duration] 0.67 — 通过 4/6；失败: assert parse_duration('1h30m') == 5400 ⇒ AssertionError | assert parse_duration('abc') is None ⇒ AssertionErr",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.6667,
+        "why": "通过 4/6；失败: assert parse_duration('1h30m') == 5400 ⇒ Assertio",
+        "state_sha": "0dae82ff4121671f",
+        "state_len": 403,
+        "line": "[medium/t01_parse_duration] 0.67 — 通过 4/6；失败: assert parse_duration('1h30m') == 5400 ⇒ AssertionError | assert parse_duration('abc') is None ⇒ AssertionErr",
+        "has_fail": true
+      },
+      "C": {
+        "score": 1.0,
+        "why": "通过 6/6",
+        "state_sha": "3577401a22c2a70a",
+        "state_len": 304,
+        "line": "[medium/t01_parse_duration] 1.00 — 通过 6/6",
+        "has_fail": false
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "z02_to_csv",
+      "A": {
+        "score": 0.0,
+        "why": "通过 0/5；失败: assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == ",
+        "state_sha": "ed88c30fff082bd2",
+        "state_len": 469,
+        "line": "[medium/z02_to_csv] 0.00 — 通过 0/5；失败: assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2' ⇒ NameError: name 'row' is not defined. Did you m",
+        "has_fail": true
+      },
+      "B": {
+        "score": 0.0,
+        "why": "通过 0/5；失败: assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == ",
+        "state_sha": "ed88c30fff082bd2",
+        "state_len": 469,
+        "line": "[medium/z02_to_csv] 0.00 — 通过 0/5；失败: assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2' ⇒ NameError: name 'row' is not defined. Did you m",
+        "has_fail": true
+      },
+      "C": {
+        "score": 0.4,
+        "why": "通过 2/5；失败: assert to_csv([], ['a']) == 'a' ⇒ AssertionError ",
+        "state_sha": "d33ca44b992d6cd9",
+        "state_len": 469,
+        "line": "[medium/z02_to_csv] 0.40 — 通过 2/5；失败: assert to_csv([], ['a']) == 'a' ⇒ AssertionError | assert to_csv([{'a': 'x,y', 'b': None}], ['a', 'b']) == 'a",
+        "has_fail": true
+      },
+      "ab": "SAME",
+      "ac": "DIFF"
+    },
+    {
+      "task": "z04_deep_get",
+      "A": {
+        "score": 1.0,
+        "why": "通过 5/5",
+        "state_sha": "c414147682b13da0",
+        "state_len": 353,
+        "line": "[medium/z04_deep_get] 1.00 — 通过 5/5",
+        "has_fail": false
+      },
+      "B": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert deep_get({'a': [10, 20]}, 'a.1') == 20 ⇒ A",
+        "state_sha": "ed8b9ce6f0c279b2",
+        "state_len": 420,
+        "line": "[medium/z04_deep_get] 0.80 — 通过 4/5；失败: assert deep_get({'a': [10, 20]}, 'a.1') == 20 ⇒ AssertionError",
+        "has_fail": true
+      },
+      "C": {
+        "score": 0.8,
+        "why": "通过 4/5；失败: assert deep_get({'a': [10, 20]}, 'a.1') == 20 ⇒ A",
+        "state_sha": "ed8b9ce6f0c279b2",
+        "state_len": 420,
+        "line": "[medium/z04_deep_get] 0.80 — 通过 4/5；失败: assert deep_get({'a': [10, 20]}, 'a.1') == 20 ⇒ AssertionError",
+        "has_fail": true
+      },
+      "ab": "DIFF",
+      "ac": "DIFF"
+    }
+  ]
+}

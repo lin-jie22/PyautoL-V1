@@ -1,0 +1,68 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  v281_cap9  n=9  suite_sha=521aff7fb8678d2e85a0704d5827fa8a
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=9/9
+  t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7t2_parse_pairs: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z03_parse_query: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000 ✅
+  s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  理由: 全部 9 条两极可分，其中 9 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=b10e7d2f5726a9cd
+  [观察]
+    - t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000
+    - g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7t2_parse_pairs: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000
+    - z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000
+    - z03_parse_query: oracle=1.0000 partial=0.6000 null=0.0000
+    - s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000
+    - s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000
+    - m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 9 条任务上两极可分
+    - 中段有序检查 9 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=521aff7fb867；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=with-others（with-others=本题1条+别题尾2条 / self-only=只放本题）
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=真模型直连 qwen2.5:7b T=0.8  预算档=1x  repeat=1 ---
+  真模型直连 qwen2.5:7b T=0.8@1x n=1 mean=0.4222 std=0.0000 [0.4222,0.4222] 极差=0.0000
+  attempted=9 recorded=9 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=9 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  血缘      llm_of_record=http-direct 外部能力=0 个
+  规划器    调用=0 失败=0（json=0 截断响应=0 无工具=0 空计划=0） 率=n/a 重问=0 补救=0/0 修复=0/0（补完=0）
+  候选宽度  收=0 条 截断=0 条 进执行器=0 条（截断率=n/a 轮数=0 不适配=0）
+  候选让位  开关=0 用=0 救回=答案0/步骤0（finish=0 外部=0） 答案率=n/a ｜代价：额外失败=0 无弹药=0
+
+--- 第 3 步  口径闸（尺子不能随退化下移）---
+  本次口径  sig=5f6a5244f40b88e0 scorer=6062bd622cc5 suite=521aff7fb867 repeat=1 budget=1x temperature=0.8 fresh=True memory_scope=per_task_fresh memory_seed=(0, 0) limits=49d4d2b253 llm_cond=b34eac73ad max_tokens=512 tool_catalog_sha=8decb60895d4 family_field=suite
+  读数已落盘 /private/tmp/v281/A/bench/runs.jsonl
+  判据      分母=1 道闸（读数可否用于判定）  可信=True
+::VERDICT:: GREEN  PASS=1  FAIL=0
+  读数复核  VERIFIED  — 重算 0.4222222222222222 == 写下的值（9 条明细 / 1 轮 / 分母 9）
+──────────────────────────────────────────────────────────────────────────
+  判据读回  GREEN  — 全部 1 条断言通过，退出码 0；账本已钉 GREEN
+  运行日志  /private/tmp/v281/A/bench/last_run.log  （判据行唯一；同目录 `runs.jsonl` 是账本）

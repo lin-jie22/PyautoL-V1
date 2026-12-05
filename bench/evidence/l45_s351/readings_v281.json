@@ -1,0 +1,200 @@
+{
+ "A": {
+  "一次过": 4,
+  "打回后过": 1,
+  "达上限放弃": 4,
+  "stalled(未跑完)": 0,
+  "runs_hist": {
+   "1": 4,
+   "3": 5
+  },
+  "n": 9,
+  "runs_total": 19
+ },
+ "B": {
+  "一次过": 3,
+  "打回后过": 2,
+  "达上限放弃": 3,
+  "stalled(未跑完)": 1,
+  "runs_hist": {
+   "5": 3,
+   "4": 1,
+   "1": 3,
+   "2": 1,
+   "3": 1
+  },
+  "n": 9,
+  "runs_total": 27
+ },
+ "per_task": {
+  "t01_parse_duration": {
+   "A": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "easy",
+    "stalled": false
+   },
+   "B": {
+    "runs": 5,
+    "passed_gate": 0,
+    "rejected": 5,
+    "gave_up": 1,
+    "family": "easy",
+    "stalled": false
+   }
+  },
+  "g7t1_split_top_level": {
+   "A": {
+    "runs": 3,
+    "passed_gate": 0,
+    "rejected": 3,
+    "gave_up": 1,
+    "family": "medium",
+    "stalled": false
+   },
+   "B": {
+    "runs": 4,
+    "passed_gate": 1,
+    "rejected": 3,
+    "gave_up": 0,
+    "family": "medium",
+    "stalled": false
+   }
+  },
+  "g7t2_parse_pairs": {
+   "A": {
+    "runs": 3,
+    "passed_gate": 0,
+    "rejected": 3,
+    "gave_up": 1,
+    "family": "hard",
+    "stalled": false
+   },
+   "B": {
+    "runs": 5,
+    "passed_gate": 0,
+    "rejected": 5,
+    "gave_up": 1,
+    "family": "hard",
+    "stalled": false
+   }
+  },
+  "g7s2_parse_headers": {
+   "A": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   },
+   "B": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   }
+  },
+  "z02_to_csv": {
+   "A": {
+    "runs": 3,
+    "passed_gate": 0,
+    "rejected": 3,
+    "gave_up": 1,
+    "family": "hard",
+    "stalled": false
+   },
+   "B": {
+    "runs": 2,
+    "passed_gate": 0,
+    "rejected": 2,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": true
+   }
+  },
+  "z03_parse_query": {
+   "A": {
+    "runs": 3,
+    "passed_gate": 0,
+    "rejected": 3,
+    "gave_up": 1,
+    "family": "medium",
+    "stalled": false
+   },
+   "B": {
+    "runs": 5,
+    "passed_gate": 0,
+    "rejected": 5,
+    "gave_up": 1,
+    "family": "medium",
+    "stalled": false
+   }
+  },
+  "s02_limiter": {
+   "A": {
+    "runs": 3,
+    "passed_gate": 1,
+    "rejected": 2,
+    "gave_up": 0,
+    "family": "medium",
+    "stalled": false
+   },
+   "B": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "medium",
+    "stalled": false
+   }
+  },
+  "s03_tx_journal": {
+   "A": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   },
+   "B": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   }
+  },
+  "m02_vfs": {
+   "A": {
+    "runs": 1,
+    "passed_gate": 1,
+    "rejected": 0,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   },
+   "B": {
+    "runs": 3,
+    "passed_gate": 1,
+    "rejected": 2,
+    "gave_up": 0,
+    "family": "hard",
+    "stalled": false
+   }
+  }
+ },
+ "criteria": {
+  "P0": true,
+  "P1": true,
+  "P2": false,
+  "gap_gave_up": 1
+ },
+ "verdict": "MIXED: P0 过但 P1/P2 冲突"
+}

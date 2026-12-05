@@ -1,0 +1,403 @@
+{
+ "source": "V275 runs_*.jsonl report.per_task（零生成）",
+ "passed_rule": "score == 1.0",
+ "n_perm": 512,
+ "min_power_sessions": 4,
+ "level": {
+  "N": {
+   "profile": {
+    "families": {
+     "easy": {
+      "rates": [
+       0.909,
+       0.909
+      ],
+      "drift": 0.0,
+      "mean": 0.909
+     },
+     "hard": {
+      "rates": [
+       0.222,
+       0.444
+      ],
+      "drift": 0.222,
+      "mean": 0.333
+     },
+     "medium": {
+      "rates": [
+       0.632,
+       0.737
+      ],
+      "drift": 0.105,
+      "mean": 0.684
+     }
+    },
+    "spread": 0.576,
+    "max_drift": 0.222
+   },
+   "fwd": {
+    "delta": 0.0818,
+    "mae_model": 0.368,
+    "mae_base": 0.4499,
+    "n_future": 39,
+    "noise_std": 0.026,
+    "noise_mean_abs": 0.0208,
+    "margin": 0.0521,
+    "snr": 1.571
+   },
+   "rev": {
+    "delta": 0.0816,
+    "mae_model": 0.3681,
+    "mae_base": 0.4497,
+    "n_future": 39,
+    "noise_std": 0.036,
+    "noise_mean_abs": 0.0286,
+    "margin": 0.072,
+    "snr": 1.133
+   },
+   "power_state": "UNKNOWN",
+   "power_reason": "",
+   "advise_confident": false,
+   "advise_basis": "族 easy 有 22 个样本，但「分族」在本账本上未测出预测力（Δ=n/a ≤ 阈值 0.02，UNKNOWN）⇒ 一律用默认值，不按族调整"
+  },
+  "D": {
+   "profile": {
+    "families": {
+     "easy": {
+      "rates": [
+       1.0,
+       0.909
+      ],
+      "drift": 0.091,
+      "mean": 0.955
+     },
+     "hard": {
+      "rates": [
+       0.556,
+       0.222
+      ],
+      "drift": 0.334,
+      "mean": 0.389
+     },
+     "medium": {
+      "rates": [
+       0.684,
+       0.789
+      ],
+      "drift": 0.105,
+      "mean": 0.737
+     }
+    },
+    "spread": 0.566,
+    "max_drift": 0.334
+   },
+   "fwd": {
+    "delta": 0.0663,
+    "mae_model": 0.3399,
+    "mae_base": 0.4062,
+    "n_future": 39,
+    "noise_std": 0.0384,
+    "noise_mean_abs": 0.0312,
+    "margin": 0.0768,
+    "snr": 0.863
+   },
+   "rev": {
+    "delta": 0.0666,
+    "mae_model": 0.3399,
+    "mae_base": 0.4065,
+    "n_future": 39,
+    "noise_std": 0.0253,
+    "noise_mean_abs": 0.0205,
+    "margin": 0.0507,
+    "snr": 1.314
+   },
+   "power_state": "UNKNOWN",
+   "power_reason": "",
+   "advise_confident": false,
+   "advise_basis": "族 easy 有 22 个样本，但「分族」在本账本上未测出预测力（Δ=n/a ≤ 阈值 0.02，UNKNOWN）⇒ 一律用默认值，不按族调整"
+  }
+ },
+ "tag": {
+  "N": {
+   "profile": {
+    "families": {
+     "counting": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "formatting": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "intervals": {
+      "rates": [
+       0.0,
+       0.0
+      ],
+      "drift": 0.0,
+      "mean": 0.0
+     },
+     "logic": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "multifile": {
+      "rates": [
+       0.333,
+       0.333
+      ],
+      "drift": 0.0,
+      "mean": 0.333
+     },
+     "numeric": {
+      "rates": [
+       0.75,
+       0.875
+      ],
+      "drift": 0.125,
+      "mean": 0.812
+     },
+     "parsing": {
+      "rates": [
+       0.0,
+       0.0
+      ],
+      "drift": 0.0,
+      "mean": 0.0
+     },
+     "sequence": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "stateful": {
+      "rates": [
+       0.333,
+       0.333
+      ],
+      "drift": 0.0,
+      "mean": 0.333
+     },
+     "string": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "struct": {
+      "rates": [
+       0.462,
+       0.692
+      ],
+      "drift": 0.23,
+      "mean": 0.577
+     },
+     "text": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     }
+    },
+    "spread": 1.0,
+    "max_drift": 0.23
+   },
+   "fwd": {
+    "delta": 0.065,
+    "mae_model": 0.3849,
+    "mae_base": 0.4499,
+    "n_future": 39,
+    "noise_std": 0.035,
+    "noise_mean_abs": 0.0279,
+    "margin": 0.0701,
+    "snr": 0.927
+   },
+   "rev": {
+    "delta": 0.0727,
+    "mae_model": 0.377,
+    "mae_base": 0.4497,
+    "n_future": 39,
+    "noise_std": 0.0314,
+    "noise_mean_abs": 0.0256,
+    "margin": 0.0627,
+    "snr": 1.159
+   },
+   "power_state": "UNKNOWN",
+   "power_reason": "",
+   "advise_confident": false,
+   "advise_basis": "族 counting 样本 2 < 3 ⇒ 不足以判断"
+  },
+  "D": {
+   "profile": {
+    "families": {
+     "counting": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "formatting": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "intervals": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "logic": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "multifile": {
+      "rates": [
+       0.667,
+       0.333
+      ],
+      "drift": 0.334,
+      "mean": 0.5
+     },
+     "numeric": {
+      "rates": [
+       0.875,
+       0.875
+      ],
+      "drift": 0.0,
+      "mean": 0.875
+     },
+     "parsing": {
+      "rates": [
+       1.0,
+       0.0
+      ],
+      "drift": 1.0,
+      "mean": 0.5
+     },
+     "sequence": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "stateful": {
+      "rates": [
+       0.333,
+       0.333
+      ],
+      "drift": 0.0,
+      "mean": 0.333
+     },
+     "string": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     },
+     "struct": {
+      "rates": [
+       0.538,
+       0.538
+      ],
+      "drift": 0.0,
+      "mean": 0.538
+     },
+     "text": {
+      "rates": [
+       1.0,
+       1.0
+      ],
+      "drift": 0.0,
+      "mean": 1.0
+     }
+    },
+    "spread": 0.667,
+    "max_drift": 1.0
+   },
+   "fwd": {
+    "delta": 0.0602,
+    "mae_model": 0.3459,
+    "mae_base": 0.4062,
+    "n_future": 39,
+    "noise_std": 0.03,
+    "noise_mean_abs": 0.0239,
+    "margin": 0.06,
+    "snr": 1.003
+   },
+   "rev": {
+    "delta": 0.0637,
+    "mae_model": 0.3428,
+    "mae_base": 0.4065,
+    "n_future": 39,
+    "noise_std": 0.0311,
+    "noise_mean_abs": 0.0246,
+    "margin": 0.0621,
+    "snr": 1.026
+   },
+   "power_state": "UNKNOWN",
+   "power_reason": "",
+   "advise_confident": false,
+   "advise_basis": "族 counting 样本 2 < 3 ⇒ 不足以判断"
+  }
+ },
+ "mixed_reference": {
+  "caliber_mixed": true,
+  "delta": 0.0831,
+  "mae_model": 0.3441,
+  "mae_base": 0.4272,
+  "n_future": 78,
+  "noise_std": 0.0209,
+  "noise_mean_abs": 0.0166,
+  "margin": 0.0418,
+  "snr": 1.988,
+  "sessions": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "n_hist": 78,
+  "n_fut": 78,
+  "power_state": "PRESENT",
+  "power_delta": 0.0831,
+  "power_margin": 0.0418,
+  "power_snr": 1.988,
+  "power_usable": true,
+  "reason": ""
+ }
+}

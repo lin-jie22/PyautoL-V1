@@ -131,7 +131,15 @@ CALIBER_KEYS: tuple[str, ...] = ("scorer_sha", "suite_sha", "repeat",
                                  "budget_tag", "temperature", "fresh",
                                  "memory_scope", "memory_seed",
                                  "limits", "llm_cond", "max_tokens",
-                                 "tool_catalog_sha")
+                                 "tool_catalog_sha",
+                                 # ★ V279：族标签的**粒度**。取值决定账本行的 `family`
+                                 #   写什么（`suite` = 题集名，`level` = 题自带难度族，
+                                 #   `tag` = 题自带 tags 首段）。
+                                 #   ⛔ 必须进签名：族定义变了，旧账本的行就不能再算
+                                 #   "同口径历史" —— 否则「suite_dt39」与「hard」会被
+                                 #   读成两个族，而那只是同一批题换了标签
+                                 #   （纪律 376：字段集的形状是第二把版本证据）。
+                                 "family_field")
 
 
 @dataclass(frozen=True)
@@ -174,6 +182,16 @@ class Caliber:
     #:    这与 `temperature` / `memory_scope` 两次是同一个病：**不是尺子坏了，
     #:    是尺子量错了对象**。
     tool_catalog_sha: Any = _MISSING
+    #: 族标签的**粒度**（V279）。`suite` = 账本行的 `family` 写题集名（历史行为）；
+    #: `level` / `tag` = 写题自带 `meta.level` / `meta.tags` 首段。
+    #:
+    #: ⛔ 为什么它必须进签名而不是只当 CLI 开关：
+    #:    `family` 是自我模型**唯一**的分组轴。粒度一变，「hard 族历史通过率 0.33」
+    #:    这句话的指称对象就变了；旧账本里那些 `family="suite_dt39"` 的行
+    #:    若被当成同口径历史并进来，`measure_family_power` 会看到「两个族」，
+    #:    而实际上是一批题换了个标签（假读数）。签名变 ⇒ 旧行自动被
+    #:    `diff_caliber_sig` 拒绝，隔离由机制执行，不靠人记得。
+    family_field: Any = _MISSING
 
     def as_dict(self) -> dict:
         return {k: _val(getattr(self, k)) for k in CALIBER_KEYS}

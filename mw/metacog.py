@@ -554,29 +554,45 @@ def measure_family_power(rows: Sequence[dict], *,
     """
     hist, fut, sessions = _split_sessions(rows, history_ratio=history_ratio)
     n_sessions = len(sessions)
+    # ⚠️ V279：这四处**必须用关键字传参**。此前它们全是位置传参，而
+    #    `FamilyPower` 的第 11 个位置是 `n_controls`、第 12 个才是 `reason`
+    #    ⇒ 那句「会话数 N < 4」一直被写进了 `n_controls`，而 `reason` 恒为 ""。
+    #    实测后果（本轮）：三道闸关着时 `as_dict()` 里
+    #      `n_controls` 是个**字符串**、`reason` 是空串
+    #    ⇒ 只打印 state 的话，**三种沉默（会话不够 / 历史太少 / 只有 1 族）
+    #      长得一模一样**，而这正是纪律 377 要禁止的（必须逐条说是哪条闸关着）。
     if n_sessions < MIN_POWER_SESSIONS:
-        return FamilyPower("UNKNOWN", None, None, None, 0.0, 0.0, POWER_MARGIN_FLOOR,
-                           len(hist) + len(fut), 0, n_sessions,
-                           f"会话数 {n_sessions} < {MIN_POWER_SESSIONS}（且需带 session 字段）"
-                           f" ⇒ 做不了时序切分")
+        return FamilyPower(
+            state="UNKNOWN", delta=None, mae_model=None, mae_base=None,
+            noise_floor=0.0, noise_mean=0.0, margin=POWER_MARGIN_FLOOR,
+            n_history=len(hist) + len(fut), n_future=0, n_sessions=n_sessions,
+            reason=f"会话数 {n_sessions} < {MIN_POWER_SESSIONS}"
+                   f"（且需带 session 字段）⇒ 做不了时序切分")
 
     if len(hist) < MIN_SAMPLES:
-        return FamilyPower("UNKNOWN", None, None, None, 0.0, 0.0, POWER_MARGIN_FLOOR,
-                           len(hist), len(fut), n_sessions,
-                           f"历史 {len(hist)} 条 < {MIN_SAMPLES}")
+        return FamilyPower(
+            state="UNKNOWN", delta=None, mae_model=None, mae_base=None,
+            noise_floor=0.0, noise_mean=0.0, margin=POWER_MARGIN_FLOOR,
+            n_history=len(hist), n_future=len(fut), n_sessions=n_sessions,
+            reason=f"历史 {len(hist)} 条 < {MIN_SAMPLES}")
     if len(fut) < MIN_FUTURE_ROWS:
-        return FamilyPower("UNKNOWN", None, None, None, 0.0, 0.0, POWER_MARGIN_FLOOR,
-                           len(hist), len(fut), n_sessions,
-                           f"未来 {len(fut)} 条 < {MIN_FUTURE_ROWS}"
-                           f"（会话数 {n_sessions} 偏少 ⇒ 外推不可靠）")
+        return FamilyPower(
+            state="UNKNOWN", delta=None, mae_model=None, mae_base=None,
+            noise_floor=0.0, noise_mean=0.0, margin=POWER_MARGIN_FLOOR,
+            n_history=len(hist), n_future=len(fut), n_sessions=n_sessions,
+            reason=f"未来 {len(fut)} 条 < {MIN_FUTURE_ROWS}"
+                   f"（会话数 {n_sessions} 偏少 ⇒ 外推不可靠）")
 
     # 只有一个族 ⇒ 「分族」这个划分在物理上不存在（族率恒等于全局率，
     # Δ 恒为 0）。这时不能报 ABSENT（那是在说"我测过了，没有"），
     # 要报 UNKNOWN（"这个账本上根本没有可测的划分"）。
     if len({str(r.get("family") or "") for r in hist}) < 2:
-        return FamilyPower("UNKNOWN", None, None, None, 0.0, 0.0, POWER_MARGIN_FLOOR,
-                           len(hist), len(fut), n_sessions,
-                           f"只有 1 个能力族 ⇒ 无从谈『族间差异』")
+        return FamilyPower(
+            state="UNKNOWN", delta=None, mae_model=None, mae_base=None,
+            noise_floor=0.0, noise_mean=0.0, margin=POWER_MARGIN_FLOOR,
+            n_history=len(hist), n_future=len(fut), n_sessions=n_sessions,
+            reason=(f"历史里只有 {len({str(r.get('family') or '') for r in hist})}"
+                    f" 个能力族 ⇒ 无从谈『族间差异』"))
 
     main = _predict_errors(hist, fut)
     sd, mean_abs, n_ctrl = _noise_floor(hist, fut, N_CONTROL_PERMS)

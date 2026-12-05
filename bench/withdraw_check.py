@@ -78,7 +78,14 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
      '''def derive(goal: str, static: int = 0, exec_: int = 0) -> tuple[Check, ...]:''',
      '''def derive(goal: str, static: int = 0, exec_: int = 0, answer: str = "") -> tuple[Check, ...]:'''),
     # ── AS4：散文题不许派生 compiles ──────────────────────────────────
-    ("AS4", "mw/verify.py", 'if _CODE_ONLY.search(goal or ""):', "if True:"),
+    # ⚠️ V279 补登记：V275 把这一行改成了
+    #     `if _CODE_ONLY.search(goal or "") or ">>>" in (goal or ""):`
+    #   （题面带 doctest 示例的题要能派生 compiles），而**撤回态锚点没同步**
+    #   ⇒ 本轮全量复跑时 AS4 报「变异锚点出现 [0] 次」。
+    #   这不是新 bug，是「改 `mw/*.py` 必须同动撤回态」那条纪律的漏做。
+    #   锚点更新的语义不变：条件整体换成 `True` ⇒ 散文题也强制走代码提取分支。
+    ("AS4", "mw/verify.py",
+     'if _CODE_ONLY.search(goal or "") or ">>>" in (goal or ""):', "if True:"),
     # ── AS5：没有判据不许报通过 ───────────────────────────────────────
     ("AS5", "mw/verify.py",
      'return Verdict(False, ("(无判据)",), "本轮没有派生到任何判据")',

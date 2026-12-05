@@ -2388,11 +2388,37 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
                           wire_external=not getattr(args, "no_external", False),
                           agents_path=s.paths.root / "agents.json",
                           workspace=s.paths.workspace,
-                          allow_note=s.limits.allow_note))
+                          allow_note=s.limits.allow_note),
+                      # ★ V279：族标签粒度。**必须进账本签名**（它不在
+                      #   `LEDGER_SIG_EXCLUDE` 里）—— 旧行写的是
+                      #   `family="<题集名>"`，新行写的是题自带的族；若两者
+                      #   同签名混在一个账本里，`measure_family_power` 会把
+                      #   「同一批题换了个标签」读成「两个族」（假读数）。
+                      #   代价：旧生产账本会被 `diff_caliber_sig` 拒绝 ⇒
+                      #   自省从新账本起算；旧行留在文件里可复核，不删。
+                      family_field=str(getattr(args, "family_field", "suite") or "suite"))
     # 账本签名与基线签名**不是同一把**（见 mw.ledger.LEDGER_SIG_EXCLUDE）：
     # 基线要钉死题目集（"同一个候选有没有变好"）；
     # 自我模型要跨题目集（"我在哪些族上弱"）—— 钉死了就没这个问题可问。
     _cal_sig = ledger_sig_of(caliber.as_dict())
+
+    # ── ★ V279：族标签的取值映射 —— **一次算，三处用** ──────────────────
+    # 三处 = 内核 `family=` 参数（`--fresh` 与非 `--fresh` 两个 solver 分支）
+    #      + 账本写入那一行。
+    # ⚠️ 只改账本不改传参，会让内核 `advise()` 去查一个**账本里不存在**的族名
+    #    ⇒ 永远「样本 0 < 3」⇒ 闸开着也没人采纳。本轮 P2 实测 `影响=0/3`
+    #    就是这么来的（先改写侧、忘了读侧）。同一事实只声明一处。
+    _ff = str(getattr(args, "family_field", "suite") or "suite")
+    _fam_of: dict[str, str] = {}
+    if _ff != "suite":
+        for _t in suite.tasks:
+            _m = dict(_t.meta)
+            if _ff == "level":
+                _v = str(_m.get("level") or "")
+            else:                       # tag
+                _v = str(_m.get("tags") or "").replace(";", ",").split(",")[0].strip()
+            if _v:
+                _fam_of[_t.id] = _v
 
     # ── 跨会话分数账本：自我模型的证据来源 ──────────────────────────────
     # ⚠️ 内核**只读**它（起跑冻结，见 mw/ledger.py 模块头）；写入发生在
@@ -2475,7 +2501,7 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
                                    critique_ledger=_crit_for_kernel,
                                    score_ledger=_ledger, caliber_sig=_cal_sig)
                         out = c.run(t.prompt, budget_factor=args.budget,
-                                    task_id=t.id, family=suite.name,
+                                    task_id=t.id, family=_fam_of.get(t.id, suite.name),
                                     scorer_sha=scorer.sha(), suite_sha=suite.sha(),
                                     features=_feat_of.get(t.id))
                         _kwm_absorb(_kwm, out.stats["worldmodel"], c)
@@ -2530,7 +2556,7 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
 
             def solver(t):                                         # type: ignore[misc]
                 out = _core.run(t.prompt, budget_factor=args.budget,
-                                task_id=t.id, family=suite.name,
+                                task_id=t.id, family=_fam_of.get(t.id, suite.name),
                                 scorer_sha=scorer.sha(), suite_sha=suite.sha(),
                                 features=_feat_of.get(t.id))
                 _kwm_absorb(_kwm, out.stats["worldmodel"], _core)
@@ -2823,9 +2849,16 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
         #    分数是在什么预算下跑的 —— 而同一套 struct_convert 在 1024 与
         #    1536 tokens 下能差出近一倍（0.400 vs 0.7600）。证据必须自描述。
         _cal_fields = ledger_caliber_of(caliber.as_dict())
+        # ★ V279：`family` 的取值来源（`--family-field`）。映射**已在上面算好**
+        #   （`_fam_of`，与内核 `family=` 参数共用同一份）；这里只做一个事实：
+        #   哪些题**没有**族标签因而退回了题集名 —— 退回条数必须单独念出来，
+        #   静默退回会让同一账本里同时存在两种粒度的"族"（假读数的入口）。
+        _fam_fallback = (sum(1 for r in rep.per_task if r["id"] not in _fam_of)
+                         if _ff != "suite" else 0)
         _rows = []
         for r in rep.per_task:
-            row = {"session": _sess, "family": suite.name, "task_id": r["id"],
+            row = {"session": _sess, "family": _fam_of.get(r["id"], suite.name),
+                   "task_id": r["id"],
                    "score": r["score"], "passed": is_passed(r["score"]),
                    "caliber_sig": _cal_sig, "caliber": _cal_fields,
                    "candidate": label}
@@ -2850,6 +2883,11 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
             print(f"  分数账本  会话#{_sess} 追加 {_w['added']} 行"
                   f"（拒绝 {_w['rejected']} 行{_dup}{_nc}）"
                   f" ⇒ 下一次起跑时自我模型可读")
+            if _ff != "suite":
+                # 族粒度与兜底条数必须一起念：只念"追加 39 行"会盖掉
+                # 「其中 3 行退回题集名」这个事实（两种粒度混族 = 假读数）。
+                print(f"  族粒度  family_field={_ff}  族数="
+                      f"{len({v for v in _fam_of.values()})}  退回题集名={_fam_fallback}")
 
     # ── 外部奖励：把**外部打分器**给的分数写进记忆（只读通道，§17-5）────
     #
@@ -3996,6 +4034,14 @@ def main() -> int:
                    help="跨会话分数账本路径（默认 $V1_STATE_DIR/score_ledger.jsonl）")
     p.add_argument("--no-ledger", action="store_true",
                    help="本轮不读写分数账本（自我模型空着起跑，用于对照）")
+    # ★ V279：族标签粒度。默认 `suite` = 历史行为（账本 `family` 写题集名）。
+    #   `level` / `tag` 写题自带先验标签 ⇒ 同一题集能给出 >=2 族，
+    #   这是「分族有没有预测力」那道闸（`metacog.measure_family_power`）
+    #   能成立的必要条件之一。⛔ 它进 `caliber_sig`：换粒度就是换口径，
+    #   旧账本会被拒绝（见 `bench.Caliber.family_field` 的注释）。
+    p.add_argument("--family-field", default="suite", choices=("suite", "level", "tag"),
+                   help="账本 `family` 的取值来源：suite=题集名（默认）/ "
+                        "level=题的 meta.level / tag=题的 meta.tags 首段")
     p.add_argument("--no-answers", action="store_true",
                    help="不落答案本体（默认落 `bench_out/answers.jsonl`）。"
                         "⛔ 关掉它就等于放弃「错在哪一行」的复核能力 —— 见 "

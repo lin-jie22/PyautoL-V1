@@ -1,0 +1,474 @@
+{
+  "runs": {
+    "A": 38,
+    "B": 38,
+    "B2": 38,
+    "D1": 3,
+    "D2": 3,
+    "E1": 7,
+    "E2": 38
+  },
+  "means": {
+    "A": 0.8886,
+    "B": 0.914,
+    "B2": 0.914,
+    "D1": 0.3333,
+    "D2": 0.3333,
+    "E1": 0.3952,
+    "E2": 0.9184
+  },
+  "p0": {
+    "label": "P0 D1 vs D2（确定性）",
+    "note": "",
+    "n": 3,
+    "n_up": 0,
+    "n_down": 0,
+    "n_same": 3,
+    "up": [],
+    "down": [],
+    "same": [
+      "g7n1_split_amount",
+      "g7t1_split_top_level",
+      "m02_vfs"
+    ],
+    "delta": 0.0,
+    "detail": {},
+    "vec_changed": []
+  },
+  "repro": {
+    "label": "复现性 B vs B2（同臂同序重跑）",
+    "note": "",
+    "n": 38,
+    "n_up": 0,
+    "n_down": 0,
+    "n_same": 38,
+    "up": [],
+    "down": [],
+    "same": [
+      "g7n1_split_amount",
+      "g7n2_next_permutation",
+      "g7n3_spiral_order",
+      "g7n4_min_meeting_rooms",
+      "g7s1_flatten_nested",
+      "g7s2_parse_headers",
+      "g7s4_xml_escape_attrs",
+      "g7t1_split_top_level",
+      "g7t2_parse_pairs",
+      "g7t3_encode_attrs",
+      "g7t4_quote_join",
+      "m01_records",
+      "m02_vfs",
+      "m03_tiered",
+      "s01_kv_expiry",
+      "s02_limiter",
+      "s03_tx_journal",
+      "t01_parse_duration",
+      "t02_dedupe",
+      "t03_commas",
+      "t04_merge_ranges",
+      "t05_top_k",
+      "t06_rle",
+      "x01_slugify",
+      "x02_mask_email",
+      "x03_word_freq",
+      "x04_truncate",
+      "x05_normalize_ws",
+      "y01_roman_to_int",
+      "y02_is_valid_brackets",
+      "y03_base_convert",
+      "y04_gcd_lcm",
+      "y05_median",
+      "z01_flatten",
+      "z02_to_csv",
+      "z03_parse_query",
+      "z04_deep_get",
+      "z05_group_by"
+    ],
+    "delta": 0.0,
+    "detail": {},
+    "vec_changed": []
+  },
+  "repro_identical": true,
+  "main": {
+    "label": "主对比 A(off) → B(prev-self, raw)",
+    "note": "",
+    "n": 38,
+    "n_up": 3,
+    "n_down": 2,
+    "n_same": 33,
+    "up": [
+      "g7t1_split_top_level",
+      "y03_base_convert",
+      "z02_to_csv"
+    ],
+    "down": [
+      "g7t2_parse_pairs",
+      "g7t4_quote_join"
+    ],
+    "same": [
+      "g7n1_split_amount",
+      "g7n2_next_permutation",
+      "g7n3_spiral_order",
+      "g7n4_min_meeting_rooms",
+      "g7s1_flatten_nested",
+      "g7s2_parse_headers",
+      "g7s4_xml_escape_attrs",
+      "g7t3_encode_attrs",
+      "m01_records",
+      "m02_vfs",
+      "m03_tiered",
+      "s01_kv_expiry",
+      "s02_limiter",
+      "s03_tx_journal",
+      "t01_parse_duration",
+      "t02_dedupe",
+      "t03_commas",
+      "t04_merge_ranges",
+      "t05_top_k",
+      "t06_rle",
+      "x01_slugify",
+      "x02_mask_email",
+      "x03_word_freq",
+      "x04_truncate",
+      "x05_normalize_ws",
+      "y01_roman_to_int",
+      "y02_is_valid_brackets",
+      "y04_gcd_lcm",
+      "y05_median",
+      "z01_flatten",
+      "z03_parse_query",
+      "z04_deep_get",
+      "z05_group_by"
+    ],
+    "delta": 0.0254,
+    "detail": {
+      "g7t1_split_top_level": [
+        0.0,
+        1.0
+      ],
+      "y03_base_convert": [
+        0.6667,
+        0.8333
+      ],
+      "z02_to_csv": [
+        0.0,
+        0.6
+      ],
+      "g7t2_parse_pairs": [
+        0.6,
+        0.0
+      ],
+      "g7t4_quote_join": [
+        1.0,
+        0.8
+      ]
+    },
+    "vec_changed": [
+      "g7t1_split_top_level",
+      "g7t2_parse_pairs",
+      "g7t4_quote_join",
+      "t01_parse_duration",
+      "y03_base_convert",
+      "z02_to_csv"
+    ]
+  },
+  "full_tasks": [
+    "g7n1_split_amount",
+    "g7n2_next_permutation",
+    "g7n3_spiral_order",
+    "g7n4_min_meeting_rooms",
+    "g7s1_flatten_nested",
+    "g7s2_parse_headers",
+    "g7s4_xml_escape_attrs",
+    "g7t3_encode_attrs",
+    "g7t4_quote_join",
+    "m01_records",
+    "m03_tiered",
+    "s01_kv_expiry",
+    "s02_limiter",
+    "s03_tx_journal",
+    "t02_dedupe",
+    "t03_commas",
+    "t04_merge_ranges",
+    "t05_top_k",
+    "t06_rle",
+    "x01_slugify",
+    "x02_mask_email",
+    "x03_word_freq",
+    "x04_truncate",
+    "x05_normalize_ws",
+    "y01_roman_to_int",
+    "y02_is_valid_brackets",
+    "y04_gcd_lcm",
+    "y05_median",
+    "z01_flatten",
+    "z03_parse_query",
+    "z04_deep_get",
+    "z05_group_by"
+  ],
+  "nonfull_tasks": [
+    "g7t1_split_top_level",
+    "g7t2_parse_pairs",
+    "m02_vfs",
+    "t01_parse_duration",
+    "y03_base_convert",
+    "z02_to_csv"
+  ],
+  "full": {
+    "label": "A=满分组（32 题，只能掉）",
+    "note": "",
+    "n": 32,
+    "n_up": 0,
+    "n_down": 1,
+    "n_same": 31,
+    "up": [],
+    "down": [
+      "g7t4_quote_join"
+    ],
+    "same": [
+      "g7n1_split_amount",
+      "g7n2_next_permutation",
+      "g7n3_spiral_order",
+      "g7n4_min_meeting_rooms",
+      "g7s1_flatten_nested",
+      "g7s2_parse_headers",
+      "g7s4_xml_escape_attrs",
+      "g7t3_encode_attrs",
+      "m01_records",
+      "m03_tiered",
+      "s01_kv_expiry",
+      "s02_limiter",
+      "s03_tx_journal",
+      "t02_dedupe",
+      "t03_commas",
+      "t04_merge_ranges",
+      "t05_top_k",
+      "t06_rle",
+      "x01_slugify",
+      "x02_mask_email",
+      "x03_word_freq",
+      "x04_truncate",
+      "x05_normalize_ws",
+      "y01_roman_to_int",
+      "y02_is_valid_brackets",
+      "y04_gcd_lcm",
+      "y05_median",
+      "z01_flatten",
+      "z03_parse_query",
+      "z04_deep_get",
+      "z05_group_by"
+    ],
+    "delta": -0.0062,
+    "detail": {
+      "g7t4_quote_join": [
+        1.0,
+        0.8
+      ]
+    },
+    "vec_changed": [
+      "g7t4_quote_join"
+    ]
+  },
+  "nonfull": {
+    "label": "A<满分组（6 题，只能涨）",
+    "note": "",
+    "n": 6,
+    "n_up": 3,
+    "n_down": 1,
+    "n_same": 2,
+    "up": [
+      "g7t1_split_top_level",
+      "y03_base_convert",
+      "z02_to_csv"
+    ],
+    "down": [
+      "g7t2_parse_pairs"
+    ],
+    "same": [
+      "m02_vfs",
+      "t01_parse_duration"
+    ],
+    "delta": 0.1944,
+    "detail": {
+      "g7t1_split_top_level": [
+        0.0,
+        1.0
+      ],
+      "y03_base_convert": [
+        0.6667,
+        0.8333
+      ],
+      "z02_to_csv": [
+        0.0,
+        0.6
+      ],
+      "g7t2_parse_pairs": [
+        0.6,
+        0.0
+      ]
+    },
+    "vec_changed": [
+      "g7t1_split_top_level",
+      "g7t2_parse_pairs",
+      "t01_parse_duration",
+      "y03_base_convert",
+      "z02_to_csv"
+    ]
+  },
+  "leak": {
+    "label": "泄漏对照 B(raw) → E2(shape)",
+    "note": "",
+    "n": 38,
+    "n_up": 2,
+    "n_down": 1,
+    "n_same": 35,
+    "up": [
+      "g7t4_quote_join",
+      "t01_parse_duration"
+    ],
+    "down": [
+      "z02_to_csv"
+    ],
+    "same": [
+      "g7n1_split_amount",
+      "g7n2_next_permutation",
+      "g7n3_spiral_order",
+      "g7n4_min_meeting_rooms",
+      "g7s1_flatten_nested",
+      "g7s2_parse_headers",
+      "g7s4_xml_escape_attrs",
+      "g7t1_split_top_level",
+      "g7t2_parse_pairs",
+      "g7t3_encode_attrs",
+      "m01_records",
+      "m02_vfs",
+      "m03_tiered",
+      "s01_kv_expiry",
+      "s02_limiter",
+      "s03_tx_journal",
+      "t02_dedupe",
+      "t03_commas",
+      "t04_merge_ranges",
+      "t05_top_k",
+      "t06_rle",
+      "x01_slugify",
+      "x02_mask_email",
+      "x03_word_freq",
+      "x04_truncate",
+      "x05_normalize_ws",
+      "y01_roman_to_int",
+      "y02_is_valid_brackets",
+      "y03_base_convert",
+      "y04_gcd_lcm",
+      "y05_median",
+      "z01_flatten",
+      "z03_parse_query",
+      "z04_deep_get",
+      "z05_group_by"
+    ],
+    "delta": 0.0044,
+    "detail": {
+      "g7t4_quote_join": [
+        0.8,
+        1.0
+      ],
+      "t01_parse_duration": [
+        0.5,
+        0.6667
+      ],
+      "z02_to_csv": [
+        0.6,
+        0.4
+      ]
+    },
+    "vec_changed": [
+      "g7t4_quote_join",
+      "t01_parse_duration",
+      "z02_to_csv"
+    ]
+  },
+  "leak_on_nonfull": {
+    "g7t1_split_top_level": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "g7t2_parse_pairs": [
+      0.6,
+      0.0,
+      0.0
+    ],
+    "m02_vfs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "t01_parse_duration": [
+      0.5,
+      0.5,
+      0.6667
+    ],
+    "y03_base_convert": [
+      0.6667,
+      0.8333,
+      0.8333
+    ],
+    "z02_to_csv": [
+      0.0,
+      0.6,
+      0.4
+    ]
+  },
+  "invalid_e1": {
+    "label": "⚠️ 无效：E1(7题子集) vs B(39题全序)",
+    "note": "前缀上下文不同，不可当复现判据",
+    "n": 7,
+    "n_up": 2,
+    "n_down": 3,
+    "n_same": 2,
+    "up": [
+      "g7t2_parse_pairs",
+      "g7t4_quote_join"
+    ],
+    "down": [
+      "g7t1_split_top_level",
+      "y03_base_convert",
+      "z02_to_csv"
+    ],
+    "same": [
+      "m02_vfs",
+      "t01_parse_duration"
+    ],
+    "delta": -0.1381,
+    "detail": {
+      "g7t2_parse_pairs": [
+        0.0,
+        0.6
+      ],
+      "g7t4_quote_join": [
+        0.8,
+        1.0
+      ],
+      "g7t1_split_top_level": [
+        1.0,
+        0.0
+      ],
+      "y03_base_convert": [
+        0.8333,
+        0.6667
+      ],
+      "z02_to_csv": [
+        0.6,
+        0.0
+      ]
+    },
+    "vec_changed": [
+      "g7t1_split_top_level",
+      "g7t2_parse_pairs",
+      "g7t4_quote_join",
+      "t01_parse_duration",
+      "y03_base_convert",
+      "z02_to_csv"
+    ]
+  }
+}

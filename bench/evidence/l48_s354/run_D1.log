@@ -1,0 +1,133 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  mini3  n=3  suite_sha=d120b60277e1c8365bf82cb73df74566
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=3/3
+  g7n1_split_amount: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  理由: 全部 3 条两极可分，其中 3 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=07aa4fccad7542af
+  [观察]
+    - g7n1_split_amount: oracle=1.0000 partial=0.4000 null=0.0000
+    - g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000
+    - m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 3 条任务上两极可分
+    - 中段有序检查 3 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=d120b60277e1；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=with-others（with-others=本题1条+别题尾2条 / self-only=只放本题）
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）  预算档=1x  repeat=1 ---
+02:37:07 ▶ 任务开始: 写一个函数 split_amount(total, n)：把非负整数 total 分成 n 份非负整数，各份相差不超过 1，**较大的份排在前面**。如 total=10, n=3 → [4, 3, 3]；分不完时末尾补 0（total=3
+02:37:07   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+02:37:12   [1] 通道=深 候选=1 种类=1
+02:37:13       ↳ finish ok=True 直接实现所需功能
+02:37:13   ✅ 收尾: ```python
+def split_amount(total, n):
+    base, remainder = divmod(total, n)
+    return [base + 1] * remainder + [base] 
+02:37:13 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=1 检验=1 命中=1 命中率=1.0 失配=0(成败0/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.158 memory>reason=n/a reason>act=1.0] 回流=n/a | 语义记忆=0 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=6项(非空/函数名 split_amount/语言标签/可编译/结构检查/示例可跑×2)
+02:37:14 ▶ 任务开始: 写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]',
+02:37:14   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+02:37:14   🧹 题边界：清掉上一题残留的工作记忆 1 条
+02:37:34   [1] 通道=深 候选=1 种类=1
+02:37:38       ↳ finish ok=True 实现 split_top_level 函数
+02:37:38       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/6 项未过：示例1未通过：assert split_top_level('a,') == ['a']；实得 <generator object split_top_level at 0x102eed7e0>；期望 ['a']
+02:37:38       🔁 失配[outcome] finish({'answer': "```python\ndef split_top_level(s):\n    s 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+02:37:38       📎 回看 b#2 因由=mismatch 窗=whole 138/138 字
+02:37:38   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+02:37:48   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 581 字符）
+02:37:48   [2] 通道=深 候选=1 种类=1
+02:37:52       ↳ finish ok=True 打回后按交付协议重写
+02:37:52       ✎ 重写的答案与被打回那版**不同**（模型改了）
+02:37:52       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/6 项未过：题面示例未通过：UnboundLocalError: cannot access local variable 'start' where it is not associated with a value
+02:37:52   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+02:38:01   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 581 字符）
+02:38:01   [3] 通道=深 候选=1 种类=1
+02:38:01       ⏭ 打回之后重提的答案**逐字相同** ⇒ 被重复闸跳过（模型没改）
+02:38:01   🧊 本轮 1 个候选全部是已试过的动作 ⇒ 停滞 1/2
+02:38:01   ↻ 带错误原文重规划（连续失败 2 次）：自检未通过：1/6 项未过：题面示例未通过：UnboundLocalError: cannot access local variable 'start' where it is not associ
+02:38:21   [4] 通道=深 候选=1 种类=1
+02:38:26       ↳ finish ok=True 直接给出正确实现的代码
+02:38:26       ✎ 重写的答案与被打回那版**不同**（模型改了）
+02:38:26       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+02:38:26       🔁 失配[outcome] finish({'answer': "```python\ndef split_top_level(s):\n    s 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+02:38:26       📎 回看 b#4 因由=mismatch 窗=whole 395/395 字
+02:38:26   ⚠️ 收尾（未通过自检）: ```python
+def split_top_level(s):
+    stack = []
+    part = ''
+    for i, char in enumerate(s):
+    
+02:38:26 ■ done_unverified 验收=ANSWER(无约定产物) | steps=4 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=4 检验=4 命中=2 命中率=0.5 失配=2(成败2/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.966 memory>reason=0.625 reason>act=0.75] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=2次/533字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=6项(非空/函数名 split_top_level/语言标签/可编译/结构检查/示例可跑×2) ⚠️本次交付未过自检
+02:38:26 ▶ 任务开始: 实现一个内存文件系统小系统，**用 `FILES` 字典交付**两个文件（键 'node.py'、'vfs.py'，值是文件源码字符串）：
+① node.py：类 `File(name, content="")` 与 `Dir(name)`
+02:38:26   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+02:38:26   🧹 题边界：清掉上一题残留的工作记忆 3 条
+02:39:28   [1] 通道=深 候选=1 种类=1
+02:39:35       ↳ finish ok=True 编写 node.py 文件
+02:39:35       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/4 项未过：题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'
+02:39:35       🔁 失配[outcome] finish({'answer': '```python\nFILES = {\n    \'node.py\': \' 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+02:39:35       📎 回看 b#5 因由=mismatch 窗=whole 92/92 字
+02:39:35   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+02:40:09   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1741 字符）
+02:40:09   [2] 通道=深 候选=1 种类=1
+02:40:12       ↳ finish ok=True 打回后按交付协议重写
+02:40:12       ✎ 重写的答案与被打回那版**不同**（模型改了）
+02:40:12       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/4 项未过：题面示例未通过：KeyError
+02:40:12       🔁 失配[outcome] finish({'answer': '```python\nFILES = {\n    \'node.py\': \' 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+02:40:12       📎 回看 b#6 因由=mismatch 窗=whole 48/48 字
+02:40:12   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+02:40:41   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1741 字符）
+02:40:41   [3] 通道=深 候选=1 种类=1
+02:40:41       ⏭ 打回之后重提的答案**逐字相同** ⇒ 被重复闸跳过（模型没改）
+02:40:41   🧊 本轮 1 个候选全部是已试过的动作 ⇒ 停滞 1/2
+02:40:41   ↻ 带错误原文重规划（连续失败 2 次）：自检未通过：1/4 项未过：题面示例未通过：KeyError
+02:41:41   [4] 通道=深 候选=1 种类=1
+02:41:44       ↳ finish ok=True 直接finish已知内容
+02:41:44       ✎ 重写的答案与被打回那版**不同**（模型改了）
+02:41:44       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+02:41:44   ⚠️ 收尾（未通过自检）: ```python
+FILES = {
+    'node.py': '''class File:
+    def __init__(self, name, content=""):
+        
+02:41:44 ■ done_unverified 验收=FAIL(0/1，缺 x/y/n.txt) ⚠️题面点的输入不存在:node.py,vfs.py | steps=4 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=7 检验=7 命中=3 命中率=0.429 失配=4(成败4/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.215 memory>reason=0.385 reason>act=0.75] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=3条 | 回看=2次/140字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=4项(非空/可编译/结构检查/示例可跑×2) ⚠️本次交付未过自检
+  内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）@1x n=1 mean=0.3333 std=0.0000 [0.3333,0.3333] 极差=0.0000
+  attempted=3 recorded=3 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=3 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  血缘      llm_of_record=http 外部能力=0 个
+  世界模型  预演=7 检验=7 命中=3 命中率=0.429 失配=4(成败4/文本0) 混淆={'ok_ok': 2, 'ok_fail': 3, 'fail_ok': 1, 'fail_fail': 1}
+  规划器    调用=5 失败=0（json=0 截断响应=0 无工具=0 空计划=0） 率=0.0 重问=2 补救=5/0 修复=0/0（补完=0）
+  候选宽度  收=9 条 截断=0 条 进执行器=9 条（截断率=0.0 轮数=9 不适配=0）
+  候选让位  开关=1 用=0 救回=答案0/步骤0（finish=0 外部=0） 答案率=n/a ｜代价：额外失败=0 无弹药=4
+
+--- 第 3 步  口径闸（尺子不能随退化下移）---
+  本次口径  sig=675de98a3ca34b0d scorer=6062bd622cc5 suite=d120b60277e1 repeat=1 budget=1x temperature=0.0 fresh=False memory_scope=shared_db memory_seed=(0, 0) limits=ac68776544 llm_cond=b34eac73ad max_tokens=2048 tool_catalog_sha=8decb60895d4 family_field=level
+  读数已落盘 /private/tmp/v284/D1/bench/runs.jsonl
+  答案已落盘 /private/tmp/v284/D1/bench/answers.jsonl  3 条  共 2748 字符  最长 2223 字符  截断 0 条答案
+  判据      分母=1 道闸（读数可否用于判定）  可信=True
+::VERDICT:: GREEN  PASS=1  FAIL=0
+  读数复核  VERIFIED  — 重算 0.3333333333333333 == 写下的值（3 条明细 / 1 轮 / 分母 3）
+──────────────────────────────────────────────────────────────────────────
+  判据读回  GREEN  — 全部 1 条断言通过，退出码 0；账本已钉 GREEN
+  运行日志  /private/tmp/v284/D1/bench/last_run.log  （判据行唯一；同目录 `runs.jsonl` 是账本）

@@ -1,0 +1,146 @@
+{
+  "n_tasks": 39,
+  "pass_means": {
+    "S1": 0.865,
+    "S2": 0.8372,
+    "S3": 0.8675,
+    "S4": 0.8641
+  },
+  "cross_pass_spread": 0.0303,
+  "first_pass_mean": 0.865,
+  "last_pass_mean": 0.8641,
+  "oracle_mean": 0.9752,
+  "worst_mean": 0.7423,
+  "gain_vs_last": 0.1111,
+  "gain_vs_first": 0.1103,
+  "n_const": 25,
+  "n_const_full": 24,
+  "n_const_nonfull": 1,
+  "const_nonfull": [
+    [
+      "y03_base_convert",
+      0.8333
+    ]
+  ],
+  "n_var": 14,
+  "adjacent_pairs": 42,
+  "n_drop": 13,
+  "n_up": 15,
+  "var_sequences": {
+    "g7s1_flatten_nested": [
+      1.0,
+      0.6,
+      0.8,
+      0.8
+    ],
+    "g7s2_parse_headers": [
+      0.0,
+      1.0,
+      1.0,
+      0.2
+    ],
+    "g7t1_split_top_level": [
+      0.0,
+      0.2,
+      1.0,
+      1.0
+    ],
+    "g7t2_parse_pairs": [
+      0.8,
+      0.0,
+      0.2,
+      0.4
+    ],
+    "g7t3_encode_attrs": [
+      1.0,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "g7t4_quote_join": [
+      0.8,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "m02_vfs": [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "m03_tiered": [
+      1.0,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "s01_kv_expiry": [
+      1.0,
+      0.25,
+      1.0,
+      1.0
+    ],
+    "s02_limiter": [
+      0.5,
+      0.5,
+      0.0,
+      1.0
+    ],
+    "s03_tx_journal": [
+      1.0,
+      0.0,
+      0.8,
+      1.0
+    ],
+    "t01_parse_duration": [
+      1.0,
+      0.6667,
+      1.0,
+      0.6667
+    ],
+    "z02_to_csv": [
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ],
+    "z04_deep_get": [
+      0.8,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "tasks_all_full": [
+    "g7n1_split_amount",
+    "g7n2_next_permutation",
+    "g7n3_spiral_order",
+    "g7n4_min_meeting_rooms",
+    "g7s3_csv_row",
+    "g7s4_xml_escape_attrs",
+    "m01_records",
+    "t02_dedupe",
+    "t03_commas",
+    "t04_merge_ranges",
+    "t05_top_k",
+    "t06_rle",
+    "x01_slugify",
+    "x02_mask_email",
+    "x03_word_freq",
+    "x04_truncate",
+    "x05_normalize_ws",
+    "y01_roman_to_int",
+    "y02_is_valid_brackets",
+    "y04_gcd_lcm",
+    "y05_median",
+    "z01_flatten",
+    "z03_parse_query",
+    "z05_group_by"
+  ],
+  "tasks_never_full": [
+    "g7t2_parse_pairs",
+    "y03_base_convert",
+    "z02_to_csv"
+  ]
+}

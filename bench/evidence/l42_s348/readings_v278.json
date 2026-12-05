@@ -1,0 +1,79 @@
+{
+ "passes": {
+  "W1": {
+   "mean": 0.888,
+   "n_full": 32,
+   "elapsed_s": 1619.888,
+   "errors": 0,
+   "reject": 14,
+   "giveup": 3,
+   "unverified": 3,
+   "load": null,
+   "model": "qwen2.5:7b",
+   "temperature": 0.8
+  },
+  "W2": {
+   "mean": 0.859,
+   "n_full": 28,
+   "elapsed_s": 1872.703,
+   "errors": 0,
+   "reject": 27,
+   "giveup": 7,
+   "unverified": 7,
+   "load": [
+    39,
+    39
+   ],
+   "model": "qwen2.5:7b",
+   "temperature": 0.8
+  }
+ },
+ "ledger": {
+  "exists": true,
+  "total": 78,
+  "by_session": {
+   "0": {
+    "rows": 39,
+    "with_impl": 39,
+    "with_vec": 39,
+    "key_missing": 0,
+    "none_val": 0,
+    "sigs": [
+     "51f13b33442c899a"
+    ],
+    "tasks": 39,
+    "candidate": "内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）",
+    "scores_mean": 0.888
+   },
+   "1": {
+    "rows": 39,
+    "with_impl": 39,
+    "with_vec": 39,
+    "key_missing": 0,
+    "none_val": 0,
+    "sigs": [
+     "51f13b33442c899a"
+    ],
+    "tasks": 39,
+    "candidate": "内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）",
+    "scores_mean": 0.859
+   }
+  }
+ },
+ "load": {
+  "W1": null,
+  "W2": [
+   39,
+   39
+  ]
+ },
+ "paired": {
+  "up": 5,
+  "down": 7,
+  "same": 27,
+  "mean": -0.0291,
+  "mde": 0.1353
+ },
+ "P4": true,
+ "P5": false
+}

@@ -42720,7 +42720,11 @@ python3 bench/evidence/l44_s350/probe_v280_advice_noop.py --check
 python3 bench/evidence/l44_s350/probe_v280_advice_noop.py
 ```
 
-**没有一次生成**；门禁与 `harness_sha` 本轮不动（零改生产）。
+**没有一次生成**；门禁 `EXIT=0`（契约 862/0、锚层 100/0、`check_counts` 11 处 0 漂移）；
+`harness_sha` = **`bd1aca7e530cdf8b` 未变** ⇒ 零改生产的机器证据
+（`git status` 只含 `DESIGN.md` / `README.md` + 新证据目录）。
+CI run **47525202151**（`7fd674c`）三档（3.13/3.12/3.11）全 `completed` / `success`；
+首查 `in_progress` 记零读数。
 
 388. ⭐⭐⭐ **算「运行时判什么」必须用运行时那个字段**：`looks_complex` 的入参是
      `core.run(t.prompt, …)`，不是题集里的长文本字段。V280 实测：拿 `statement`

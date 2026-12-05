@@ -152,3 +152,15 @@ python3 bench/evidence/l44_s350/probe_v280_advice_noop.py           # 五项读�
 
 读数落 `readings_v280.json`。数据源：`l39_s345/suite_dt39.jsonl`（39 题）、
 `l43_s349/run_S{1..4}.log`（156 行 `■ done`）。**没有一次生成。**
+
+## 8. 门禁与 CI
+
+`./run_tests.sh`：**EXIT=0**、契约 **862/0**、锚层 **100/0**、
+`check_counts` **11 处 0 漂移**。
+
+`harness_sha` = **`bd1aca7e530cdf8b`（未变）** ⇒ 本轮零改生产的机器证据
+（`git status` 只有 `DESIGN.md` / `README.md` + 新证据目录，无 `mw/`、无 `run.py`）。
+
+CI run **47525202151**（`7fd674c`）：py3.13 / 3.12 / 3.11 三档全 `completed` / `success`。
+⚠️ 首查 `in_progress` ⇒ 记**零读数**，等 run 级 `completed + success` 才落账。
+

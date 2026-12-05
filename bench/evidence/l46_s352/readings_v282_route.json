@@ -1,0 +1,106 @@
+{
+  "v279_ledger": {
+    "n_rows": 156,
+    "calls_dist": {
+      "0": 156
+    },
+    "verdict": "INVALID_DEVICE",
+    "why": "4 个 pass 全部带 --no-external（run_v279.sh 第 87 行）⇒ calls=0 是装置决定"
+  },
+  "prod_ledger": {
+    "path": "/Users/linshaojie/V1/bench_out/runs.jsonl",
+    "n_task_rows": 1738,
+    "n_sigs": 77,
+    "usable_sigs_with_varying_calls": {
+      "7685172db73a": {
+        "t04_merge_ranges": {
+          "3": {
+            "n": 5,
+            "mean": 0.8,
+            "distinct_vecs": 3,
+            "is_deterministic": false
+          },
+          "5": {
+            "n": 5,
+            "mean": 1.0,
+            "distinct_vecs": 1,
+            "is_deterministic": true
+          }
+        }
+      },
+      "f57fff266f5b": {
+        "t01_parse_duration": {
+          "0": {
+            "n": 1,
+            "mean": 0.8333,
+            "distinct_vecs": 1,
+            "is_deterministic": true
+          },
+          "1": {
+            "n": 11,
+            "mean": 0.6364,
+            "distinct_vecs": 4,
+            "is_deterministic": false
+          },
+          "2": {
+            "n": 72,
+            "mean": 0.6042,
+            "distinct_vecs": 4,
+            "is_deterministic": false
+          }
+        },
+        "t04_merge_ranges": {
+          "0": {
+            "n": 1,
+            "mean": 0.3333,
+            "distinct_vecs": 1,
+            "is_deterministic": true
+          },
+          "1": {
+            "n": 11,
+            "mean": 0.6363,
+            "distinct_vecs": 2,
+            "is_deterministic": false
+          },
+          "2": {
+            "n": 72,
+            "mean": 1.0,
+            "distinct_vecs": 1,
+            "is_deterministic": true
+          }
+        }
+      },
+      "f992d8f718d0": {
+        "t01_parse_duration": {
+          "1": {
+            "n": 3,
+            "mean": 0.5556,
+            "distinct_vecs": 3,
+            "is_deterministic": false
+          },
+          "2": {
+            "n": 70,
+            "mean": 0.6572,
+            "distinct_vecs": 8,
+            "is_deterministic": false
+          }
+        },
+        "t04_merge_ranges": {
+          "1": {
+            "n": 3,
+            "mean": 0.6667,
+            "distinct_vecs": 3,
+            "is_deterministic": false
+          },
+          "2": {
+            "n": 70,
+            "mean": 0.9286,
+            "distinct_vecs": 3,
+            "is_deterministic": false
+          }
+        }
+      }
+    }
+  },
+  "verdict_note": "同口径内 calls 不同 ⇒ 可判签名。`is_deterministic=True` 且 mean 随 calls 单调 ⇒ 确定性签名；同 calls 下多种 vec ⇒ 噪声 ≥ 信号。"
+}

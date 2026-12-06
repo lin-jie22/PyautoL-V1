@@ -1280,6 +1280,17 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     ("AZ99", "mw/core.py",
      "            pick = ([self_c[-1]] + others[-(3 - 1):]) if self_c else crit[-3:]",
      "            pick = crit[-3:]  # 撤回态：自评又被字典序切掉"),
+    # ── AZ99b（V286 §356）：`critique_mix` 的**默认值**必须钉住（双向）────────
+    #: 撤的是 `Core.__init__` 的**签名默认**：`self-only` → `with-others`。
+    #: 效果：AZ99 仍绿（它**显式传** `with-others` ⇒ 测的是该档的语义，不是默认）、
+    #:   只有 AZ99b 红（它的 ① 签名默认 与 ② 默认行为 一起变；两个子判据在
+    #:   同一条 check 里 ⇒ 驱动器看到的仍然是「只有 AZ99b 红」）。
+    #: ⚠️ 为什么不撤 `run.py` 的 CLI 默认：那一处只影响命令行入口，而 AZ99b 是
+    #:   直接构造 `Core` 读签名默认 ⇒ 撤 `run.py` 不会转红，那将是一条**恒绿**的
+    #:   撤回态（= 断言恒真的镜像，纪律 346）。
+    ("AZ99b", "mw/core.py",
+     '        critique_mix: str = "self-only",',
+     '        critique_mix: str = "with-others",'),
     # ── AZ100：进 prompt 的记忆索引不许带 `b#N`（第 127 轮 / §101）───────────
     #: 撤的是 `core.py` 的索引行：把 `handle.ref` 加回 format string。
     #: 效果：产物里重新出现 `[b#N …]` ⇒ ①（`b#` 出现 0 次）与 ③（索引行 regex
@@ -3148,7 +3159,17 @@ _V242_EXTRA: dict[str, set[str]] = {
     "AZ110": {"AZ117", "AZ119", "AZ120"},
     "AZ117": {"AZ120"},
     "AZ118": {"AZ119"},
-    "AZ123": {"AZ124", "AZ146"},
+    #: ★V286（§356）：`critique_mix` 默认改成 `self-only` 之后补的两条连带 ——
+    #:   · AZ99 撤的是「自评占名额」那一行 `pick = (...)`；AZ99b 的 ③ 断的是
+    #:     **同一行的** with-others 档（1 条自评 + 别题尾 2 条）⇒ 撤了自评名额，
+    #:     AZ99b 的「块里有 t1」一起翻。同一处实现的两个面，解不开。
+    #:   · AZ123 撤的是 `run_example` 恒返回 ""（示例判据永远通过）；AZ173a/b
+    #:     断的正是「错的实现必须不过」⇒ 同一判决的两个面。
+    #:     ⚠️ V275 加 AZ173a/b 后**没跑过全量**（只单跑），本轮首次全量才暴露
+    #:     ⇒ 属**旧账补登记**，不是本轮改默认引入的新伤。
+    #:   ⚠️ 实测（V286 全量 388 条）：全量日志里只有这 3 条是多红，登记后为空。
+    "AZ99": frozenset({"AZ99b"}),
+    "AZ123": frozenset({"AZ124", "AZ146", "AZ171", "AZ173a", "AZ173b"}),
     "AZ124": {"AZ146"},
     "AZ128f": {"AZ129c", "AZ129g"},
     "AZ132d": {"AZ134e", "AZ161b"},

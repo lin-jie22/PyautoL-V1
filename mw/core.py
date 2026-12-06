@@ -692,7 +692,7 @@ class Core:
         caliber_sig: str = "",
         memory_mode: str = "raw",
         external_handoff: str = "off",
-        critique_mix: str = "with-others",
+        critique_mix: str = "self-only",
         critique_carry_code: bool = False,
         critique_reflect: bool = False,
         lessons: dict[str, Any] | None = None,
@@ -717,13 +717,19 @@ class Core:
         self._handoff_txt: str = ""
         #: ★ V222（§294）：`[外部评审]` 块里**除了本题那条，还要不要掺别的题**。
         #:
-        #:   "with-others"（默认）`[本题 1 条] + [别的题尾 2 条]` —— 旧行为一字不改。
-        #:   "self-only"  本题有记录时**只放它自己**；没有记录时仍按 `crit[-3:]`。
+        #:   "self-only"  （**默认，V286/§356 起**）本题有记录时**只放它自己**；
+        #:                本题没有记录时仍按 `crit[-3:]`（那时别人的教训是唯一信息）。
+        #:   "with-others"（V222~V285 的旧默认）`[本题 1 条] + [别的题尾 2 条]`。
         #:
         #: 为什么需要这根旋钮：V221 实测 `t04` 本来 6/6，只因附言里掺了一条
         #:   `t01` 的失败断言就掉到 4/6（同一段 195 字同时喂给两题）。
-        #:   ⛔ 但「掺了会掉分」只在一个题上一次读数里看到，不许据此改默认
-        #:   （AZ99 钉住的是 with-others 的语义，默认必须保持它）。
+        #: 为什么 V286 才改默认：V221 那只是「一个题一次读数」，按纪律 252 是待验假设。
+        #:   V285 的 F 臂把**生产默认档**真跑了一遍（T=0 确定性装置、39 题、同序）：
+        #:   `with-others` **−0.0333（1 涨 5 跌）**、打掉 4 道满分题（`t04` 1.0→0.333）；
+        #:   同一装置的 `self-only` 是 **+0.0298（4 涨 1 跌）**。
+        #:   ⚠️ 置信度有限：只 5 题动、符号检验 p≈0.16 ⇒ 它是**部署决策**（用户拍板），
+        #:   不是「已证明更优」。AZ99 钉的是 with-others **档的语义**（显式传参），
+        #:   AZ99b 钉的是**这个默认值本身**（双向：改回去即红）。
         self.critique_mix: str = str(critique_mix)
         if self.critique_mix not in ("with-others", "self-only"):
             raise ValueError(
@@ -2442,6 +2448,8 @@ class Core:
             #   就掉 2 格 —— 而它自己那条是 `1.00 — 通过 6/6`，没有任何失败可自省。
             #   ⚠️ 本题**没有**记录时仍走 `crit[-3:]`：那时「给别人的教训」
             #   是唯一可用的信息，且这条路径与旧口径逐元素相同。
+            #   ⚠️ `self_c` 为空时（含 `allow_self=False`）**两档走同一条路径** ⇒
+            #   改默认在那种情形下逐字节无差；默认变更只在「本题有记录」时才有牙。
             if self_c and self.critique_mix == "self-only":
                 pick = [self_c[-1]]
             else:

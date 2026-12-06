@@ -11426,13 +11426,17 @@ check(RS, "AZ98 ★『不许用当前题』必须是**一个可关的闸**，不
 
 _AZ99_OK = False
 try:
-    def _az99_block(allow: bool) -> tuple[str, bool]:
+    def _az99_block(allow: bool, mix: "str | None" = "with-others") -> tuple[str, bool]:
+        #: `mix=None` 表示**不传**这个参数 ⇒ 走 `Core` 的签名默认值。
+        #: ⛔ 不能给 helper 一个 "with-others" 默认就当成「默认」——
+        #:   那测的是 helper 的默认，不是产品的默认（本轮首跑就栽在这）。
+        _kw = {} if mix is None else {"critique_mix": mix}
         _led = CritiqueLedger(None, allow_self=allow)
         for _i in range(1, 7):
             _led.add(Critique(scorer_sha="S", suite_sha="U", task_id=f"t{_i}",
                               why=f"理由{_i}", family="f"))
         _c = Core(cfg.Settings(limits=cfg.Limits(max_steps=6)), llm=StubLLM(),
-                  critique_ledger=_led)
+                  critique_ledger=_led, **_kw)
         _c.log = lambda _m: None
         _st = _c._state("目标", [], 1, task_id="t1", scorer_sha="S", suite_sha="U")
         _c.memory.close()
@@ -11443,9 +11447,12 @@ try:
         return _line, ("t1" in _line)
 
     #: ① 打开：t1 必须进块（占一个名额），且另外两条是字典序末二 t5/t6
-    _az99_line_on, _az99_has_self = _az99_block(True)
+    #:   ⚠️ 显式传 `with-others`：这一条钉的是**该档的语义**，不是「默认是它」。
+    #:   V286 把默认改成 `self-only`（V285 判决）后，若这里仍靠默认值，本断言会
+    #:   被一个无关的部署决策搞红 —— 那测的就不是「自评有没有占名额」了。
+    _az99_line_on, _az99_has_self = _az99_block(True, "with-others")
     #: ② 关闭：必须与旧口径一致 —— t1..t6 里去掉 t1 ⇒ t2..t6 ⇒ 末三 t4/t5/t6
-    _az99_line_off, _az99_off_has_self = _az99_block(False)
+    _az99_line_off, _az99_off_has_self = _az99_block(False, "with-others")
     _AZ99_OK = (_az99_has_self
                 and "t5" in _az99_line_on and "t6" in _az99_line_on
                 and not _az99_off_has_self
@@ -11468,6 +11475,43 @@ check(RS, "AZ99 ★★『自评优先』必须同时满足两件事，缺一即�
       f"①自评入块={_az99_has_self} 块={_az99_line_on[:90]!r} | "
       f"②无自评={_az99_off_has_self} 块={_az99_line_off[:90]!r} | "
       f"③静态锚={_AZ99_OK_NOREGRESS}")
+
+#: AZ99b（V286 / §356）：`critique_mix` 的**默认值**必须钉住，双向。
+#:
+#: 为什么单独一条：V222 引入这根旋钮时把「不改默认」写成了注释，
+#:   于是那个默认值**没有任何断言守着** —— 改 4 处默认里任何一处，门禁都不响。
+#:   V285 用 F 臂（生产默认档）量出 −0.0333（1 涨 5 跌）之后，默认才第一次有方向。
+#: 这条把三件事分开钉：
+#:   ① 签名默认 = `self-only`（读 `Core.__init__` 的默认值，硬锚）；
+#:   ② 默认**行为** = 只放本题（本题有记录时别题的 t5/t6 不进块）；
+#:   ③ 旧档 `with-others` 仍**可复现**（t5/t6 照样进块）——
+#:      否则「关掉别题」无从对比，V285 的 −0.0333 也就失去参照。
+#: 撤回语义：签名默认改回 `with-others` ⇒ ① 红、② 红、③ 仍绿。
+_AZ99B_OK = False
+try:
+    import inspect as _inspect
+    _az99b_default = _inspect.signature(Core.__init__).parameters[
+        "critique_mix"].default
+    _az99b_line_def, _az99b_def_has_self = _az99_block(True, None)      # 不传 ⇒ 默认
+    _az99b_line_wo, _az99b_wo_has_self = _az99_block(True, "with-others")
+    _AZ99B_OK = (str(_az99b_default) == "self-only"
+                 and _az99b_def_has_self
+                 and "t5" not in _az99b_line_def and "t6" not in _az99b_line_def
+                 and _az99b_wo_has_self
+                 and "t5" in _az99b_line_wo and "t6" in _az99b_line_wo)
+except Exception as _e:  # noqa: BLE001
+    _az99b_default = f"异常 {type(_e).__name__}: {_e}"
+    _az99b_line_def = _az99b_line_wo = ""
+
+check(RS, "AZ99b ★★★ `critique_mix` 的默认值必须钉住（V286 部署决策，§356）：\n"
+          "          ① 签名默认 = `self-only`；\n"
+          "          ② 默认行为 = 只放本题（别题 t5/t6 不进块）；\n"
+          "          ③ 旧档 `with-others` 仍可复现（t5/t6 进块）—— 否则无从对比。\n"
+          "          ⛔ 只测②不测① ⇒ 把默认改回去也全绿（断言恒真）。",
+      _AZ99B_OK,
+      f"签名默认={_az99b_default!r} | 本题入块={_az99b_def_has_self} "
+      f"块={_az99b_line_def[:80]!r} | with-others 含t5/t6="
+      f"{('t5' in _az99b_line_wo) and ('t6' in _az99b_line_wo)}")
 
 
 # ── AZ110 的取证装置（V47）：外部能力**不适配**时不该占宽度（§113）─────────

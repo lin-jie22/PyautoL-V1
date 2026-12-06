@@ -165,8 +165,12 @@ def _build(goal: str, args, *, allow_shell: bool = False,
     mem_mode = str(getattr(args, "memory_mode", "raw") or "raw")
     #: ★§282：外部能力的附言档位。默认 off ⇒ 载荷与旧版逐字节相同。
     _ho = str(getattr(args, "external_handoff", "off") or "off")
-    #: ★ V222（§294）：评审块里除了本题那条还要不要掺别的题。默认 with-others = 旧行为。
-    _mx = str(getattr(args, "critique_mix", "with-others") or "with-others")
+    #: ★ V222（§294）：评审块里除了本题那条还要不要掺别的题。
+    #: V286（§356）起默认 `self-only`：V285 的 F 臂量出生产默认档（with-others）
+    #:   −0.0333（1 涨 5 跌），而完全相同装置的 self-only 是 +0.0298（4 涨 1 跌）。
+    #: ⚠️ 这个默认只在**投喂打开**（`--critique-scope` ≠ off / `--use-critique`）时
+    #:   有运行时效应；`off` 档内核拿 None ⇒ 两种取值逐字节同。如实登记，不装。
+    _mx = str(getattr(args, "critique_mix", "self-only") or "self-only")
     #: ★ V226（§297）：块后要不要附 `[上版代码]`。默认 False = 旧行为一字不改。
     _cc = bool(getattr(args, "critique_carry_code", False))
     #: ★ V231（§302）：代码后要不要再附 `[自我修订]`（Reflector 的产物）。
@@ -2320,8 +2324,9 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
           f"评审+语义记忆）  外部能力={'关' if getattr(args, 'no_external', False) else '注册'}")
     # ★ V222（§294）：块里掺不掺别的题必须印出来 —— 它是自变量，不是配置细节。
     #   ⛔ 不许只在 self-only 时印：那样"默认"与"这一行忘了加"在读数上同形。
-    print(f"  评审混编  mix={getattr(args, 'critique_mix', 'with-others')}"
-          f"（with-others=本题1条+别题尾2条 / self-only=只放本题）")
+    print(f"  评审混编  mix={getattr(args, 'critique_mix', 'self-only')}"
+          f"（self-only=只放本题（默认，V286）/ with-others=本题1条+别题尾2条）"
+          f"  投喂={'off ⇒ 本项无效' if _crit_scope == 'off' else _crit_scope}")
     # ★ V226（§297）：投不投喂上一版代码必须印出来 —— 它是自变量。
     #   ⛔ 不许只在 on 时印：那样"off"与"这一行忘了加"在读数上同形。
     #   ⚠️ 直接读 `args`，不读 `_cc`：后者是 `_build_core()` 的局部变量，
@@ -4077,14 +4082,18 @@ def main() -> int:
                         "与 off 档同给视为冲突（没有 why 被投喂）。")
     p.add_argument("--use-reward", action="store_true",
                    help="把外部打分器的分数作为**只读**奖励写进记忆（DESIGN §17-5）")
-    p.add_argument("--critique-mix", default="with-others",
+    p.add_argument("--critique-mix", default="self-only",
                    choices=("with-others", "self-only"),
-                   help="**评审块里掺不掺别的题**（DESIGN §294，V221/V222）："
-                        "with-others=本题 1 条 + 别的题尾 2 条（**默认，旧行为一字不改**）；"
-                        "self-only=本题有记录时**只放它自己**（本题没记录时仍按旧规则）。"
-                        "为什么要有这根旋钮：V221 实测满分题 `t04` 只因附言掺了 `t01` 的"
-                        "失败断言就掉 2 格（6/6→4/6），而它自己那条是 `1.00 — 通过 6/6`。"
-                        "⚠️ 不改默认：一个题一次读数不够。")
+                   help="**评审块里掺不掺别的题**（DESIGN §294/§356，V221/V222/V285）："
+                        "self-only=本题有记录时**只放它自己**（本题没记录时仍按旧规则，"
+                        "**默认，V286 起**）；"
+                        "with-others=本题 1 条 + 别的题尾 2 条（V222~V285 的旧默认）。"
+                        "为什么改默认：V285 的 F 臂把**生产默认档**真跑了一遍 —— "
+                        "`with-others` 在同一装置下 −0.0333（1 涨 5 跌）、打掉 4 道满分题"
+                        "（`t04` 1.0→0.333），而 `self-only` 是 +0.0298（4 涨 1 跌）。"
+                        "⚠️ 效应只有 5 题动、符号检验 p≈0.16 ⇒ 「默认更好」的置信度有限，"
+                        "这一步是**部署决策**（用户拍板），不是「已证明更优」。"
+                        "⚠️ 只在**投喂打开**时有运行时效应（`off` 档内核拿 None）。")
     p.add_argument("--critique-carry-code", action="store_true",
                    help="**评审块后附上一版代码**（DESIGN §297，V226）："
                         "把账本里本题那一条的 `answer` 原文追加为 `[上版代码]`。"

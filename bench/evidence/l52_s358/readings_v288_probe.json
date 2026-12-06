@@ -1,0 +1,111 @@
+{
+ "rows": [
+  {
+   "id": "p10_csv_rfc4180",
+   "level": "medium",
+   "A": 0.8333,
+   "E2": 0.5,
+   "delta": -0.33330000000000004,
+   "vec_A": "111110",
+   "vec_E2": "100101"
+  },
+  {
+   "id": "p11_round_half_up",
+   "level": "medium",
+   "A": 0.1667,
+   "E2": 0.3333,
+   "delta": 0.1666,
+   "vec_A": "000001",
+   "vec_E2": "110000"
+  },
+  {
+   "id": "p12_merge_halfopen",
+   "level": "hard",
+   "A": 0.5,
+   "E2": 0.5,
+   "delta": 0.0,
+   "vec_A": "010011",
+   "vec_E2": "010011"
+  },
+  {
+   "id": "p13_rank_rows",
+   "level": "hard",
+   "A": 1.0,
+   "E2": 1.0,
+   "delta": 0.0,
+   "vec_A": "111111",
+   "vec_E2": "111111"
+  }
+ ],
+ "P1": {
+  "hit": 1,
+  "pass": true
+ },
+ "P2": {
+  "low": 3,
+  "n": 4,
+  "pass": true
+ },
+ "P3": {
+  "neg": [
+   "p10_csv_rfc4180"
+  ]
+ },
+ "P4": {
+  "leaks": [
+   {
+    "id": "p10_csv_rfc4180",
+    "test_idx": 1,
+    "frag": "parse_csv_line('\"p,q\",r'"
+   },
+   {
+    "id": "p10_csv_rfc4180",
+    "test_idx": 2,
+    "frag": "parse_csv_line('\"a\"\"b\"')"
+   },
+   {
+    "id": "p11_round_half_up",
+    "test_idx": 2,
+    "frag": "round_half_up(0.145, 2) "
+   },
+   {
+    "id": "p11_round_half_up",
+    "test_idx": 3,
+    "frag": "round_half_up(15, -1) =="
+   },
+   {
+    "id": "p11_round_half_up",
+    "test_idx": 4,
+    "frag": "round_half_up(-15, -1) ="
+   },
+   {
+    "id": "p12_merge_halfopen",
+    "test_idx": 0,
+    "frag": "merge_intervals([[1, 2],"
+   },
+   {
+    "id": "p12_merge_halfopen",
+    "test_idx": 2,
+    "frag": "merge_intervals([[5, 5],"
+   },
+   {
+    "id": "p12_merge_halfopen",
+    "test_idx": 3,
+    "frag": "merge_intervals([[4, 3]]"
+   }
+  ],
+  "note": "对象写错（why 天生含失败断言原文）=> 全假阳性"
+ },
+ "P4b_posthoc": {
+  "leaks": 0,
+  "n_diff": 4,
+  "n": 4
+ },
+ "strict_superset": [],
+ "assert_level": {
+  "up": 3,
+  "down": 4
+ },
+ "suite_sha_A": "9d29bfbdfe9d3660a9eafb9cef29e5a0",
+ "suite_sha_E2": "9d29bfbdfe9d3660a9eafb9cef29e5a0"
+}

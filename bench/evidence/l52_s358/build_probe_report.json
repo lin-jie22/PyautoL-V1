@@ -1,0 +1,89 @@
+{
+ "tasks": [
+  {
+   "id": "p10_csv_rfc4180",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 3,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "parse_csv_line('a,b,c')",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "parse_csv_line('\"a,b\",c')",
+     "['a,b', 'c']"
+    ],
+    [
+     "parse_csv_line('\"he said \"\"hi\"\"\",z')",
+     "['he said \"hi\"', 'z']"
+    ]
+   ]
+  },
+  {
+   "id": "p11_round_half_up",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 3,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "round_half_up(0.5)",
+     "1.0"
+    ],
+    [
+     "round_half_up(-0.5)",
+     "-1.0"
+    ],
+    [
+     "round_half_up(1.234, 2)",
+     "1.23"
+    ]
+   ]
+  },
+  {
+   "id": "p12_merge_halfopen",
+   "level": "hard",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 5,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "merge_intervals([[1, 5], [2, 3]])",
+     "[[1, 5]]"
+    ],
+    [
+     "merge_intervals([[2, 6], [7, 9]])",
+     "[[2, 6], [7, 9]]"
+    ]
+   ]
+  },
+  {
+   "id": "p13_rank_rows",
+   "level": "hard",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 4,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "rank_rows([{'a': 2, 'b': 1, 'c': 1}, {'a': 1, 'b': 1, 'c': 1}])",
+     "[{'a': 1, 'b': 1, 'c': 1}, {'a': 2, 'b': 1, 'c': 1}]"
+    ],
+    [
+     "rank_rows([{'a': 1}, {'a': 0, 'b': 1, 'c': 1}])",
+     "[{'a': 0, 'b': 1, 'c': 1}, {'a': 1}]"
+    ]
+   ]
+  }
+ ],
+ "bad": 0
+}

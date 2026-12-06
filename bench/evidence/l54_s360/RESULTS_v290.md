@@ -133,6 +133,7 @@ field = field.replace('"', '""'); result.append(f'"{field}"')
 
 - 契约 **863/0**、锚层 **100/0**、撤回态声明 **388**、`check_counts` 11 处 0 漂移、`EXIT=0`。
 - `harness_sha = 83cbd540…` **未变**（本轮零改 `mw/*`）⇒ 撤回态不重跑（也不写「已复验」）。
+- CI：`de7a705` → run **47691700504**，py3.11 / 3.12 / 3.13 三档全 `completed`+`success`。
 - S2 的 `rc=1` 是**预期**：`g7s3_csv_row` solver 无答案 ⇒ `attempted=39 recorded=38`
   ⇒ 产品自己的闸判 `可信=False / VERDICT RED`。V284/V285 各臂同条件（同为 38 条）⇒ 可比。
 

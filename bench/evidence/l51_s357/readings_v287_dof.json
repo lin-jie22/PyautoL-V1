@@ -1,0 +1,656 @@
+{
+ "meta": {
+  "zero_generation": true,
+  "post_hoc": true,
+  "n_ids": 38,
+  "n_low": 6,
+  "arms": [
+   {
+    "name": "A",
+    "scope": "off",
+    "mix": "off",
+    "file": "l48_s354/runs_A.jsonl"
+   },
+   {
+    "name": "A2",
+    "scope": "off",
+    "mix": "off",
+    "file": "l49_s355/runs_A2.jsonl"
+   },
+   {
+    "name": "B",
+    "scope": "prev-self",
+    "mix": "self-only",
+    "file": "l48_s354/runs_B.jsonl"
+   },
+   {
+    "name": "B2",
+    "scope": "prev-self",
+    "mix": "self-only",
+    "file": "l48_s354/runs_B2.jsonl"
+   },
+   {
+    "name": "E2",
+    "scope": "prev-self",
+    "mix": "self-only",
+    "file": "l48_s354/runs_E2.jsonl"
+   },
+   {
+    "name": "F",
+    "scope": "prev-self",
+    "mix": "with-others",
+    "file": "l49_s355/runs_F.jsonl"
+   },
+   {
+    "name": "F2",
+    "scope": "prev-self",
+    "mix": "with-others",
+    "file": "l49_s355/runs_F2.jsonl"
+   },
+   {
+    "name": "DEF",
+    "scope": "prev-self",
+    "mix": "默认(污染)",
+    "file": "l50_s356/runs_DEF.jsonl"
+   },
+   {
+    "name": "DEF2",
+    "scope": "prev-self",
+    "mix": "默认(干净)",
+    "file": "l50_s356/runs_DEF2.jsonl"
+   }
+  ],
+  "note": "同 id 集才算可比；本轮只读既有 jsonl，无新生成。"
+ },
+ "cells": {
+  "g7t1_split_top_level": {
+   "base_A": 0.0,
+   "rows": {
+    "A": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "A2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "B": {
+     "score": 1.0,
+     "vec": "11111",
+     "n": 5
+    },
+    "B2": {
+     "score": 1.0,
+     "vec": "11111",
+     "n": 5
+    },
+    "E2": {
+     "score": 1.0,
+     "vec": "11111",
+     "n": 5
+    },
+    "F": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "F2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "DEF": {
+     "score": 1.0,
+     "vec": "11111",
+     "n": 5
+    },
+    "DEF2": {
+     "score": 1.0,
+     "vec": "11111",
+     "n": 5
+    }
+   },
+   "min": 0.0,
+   "max": 1.0,
+   "n_at_1": 5,
+   "n_above_base": 5,
+   "arms_above_base": [
+    "B",
+    "B2",
+    "E2",
+    "DEF",
+    "DEF2"
+   ],
+   "headroom_to_1": 1.0
+  },
+  "g7t2_parse_pairs": {
+   "base_A": 0.6,
+   "rows": {
+    "A": {
+     "score": 0.6,
+     "vec": "10011",
+     "n": 5
+    },
+    "A2": {
+     "score": 0.6,
+     "vec": "10011",
+     "n": 5
+    },
+    "B": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "B2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "E2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "F": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "F2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "DEF": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "DEF2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    }
+   },
+   "min": 0.0,
+   "max": 0.6,
+   "n_at_1": 0,
+   "n_above_base": 0,
+   "arms_above_base": [],
+   "headroom_to_1": 0.4
+  },
+  "m02_vfs": {
+   "base_A": 0.0,
+   "rows": {
+    "A": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "A2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "B": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "B2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "E2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "F": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "F2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "DEF": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "DEF2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    }
+   },
+   "min": 0.0,
+   "max": 0.0,
+   "n_at_1": 0,
+   "n_above_base": 0,
+   "arms_above_base": [],
+   "headroom_to_1": 1.0
+  },
+  "t01_parse_duration": {
+   "base_A": 0.5,
+   "rows": {
+    "A": {
+     "score": 0.5,
+     "vec": "101010",
+     "n": 6
+    },
+    "A2": {
+     "score": 0.5,
+     "vec": "101010",
+     "n": 6
+    },
+    "B": {
+     "score": 0.5,
+     "vec": "100011",
+     "n": 6
+    },
+    "B2": {
+     "score": 0.5,
+     "vec": "100011",
+     "n": 6
+    },
+    "E2": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "F": {
+     "score": 0.5,
+     "vec": "100011",
+     "n": 6
+    },
+    "F2": {
+     "score": 0.5,
+     "vec": "100011",
+     "n": 6
+    },
+    "DEF": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "DEF2": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    }
+   },
+   "min": 0.5,
+   "max": 0.6667,
+   "n_at_1": 0,
+   "n_above_base": 3,
+   "arms_above_base": [
+    "E2",
+    "DEF",
+    "DEF2"
+   ],
+   "headroom_to_1": 0.5
+  },
+  "y03_base_convert": {
+   "base_A": 0.6667,
+   "rows": {
+    "A": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "A2": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "B": {
+     "score": 0.8333,
+     "vec": "110111",
+     "n": 6
+    },
+    "B2": {
+     "score": 0.8333,
+     "vec": "110111",
+     "n": 6
+    },
+    "E2": {
+     "score": 0.8333,
+     "vec": "110111",
+     "n": 6
+    },
+    "F": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "F2": {
+     "score": 0.6667,
+     "vec": "110011",
+     "n": 6
+    },
+    "DEF": {
+     "score": 0.8333,
+     "vec": "110111",
+     "n": 6
+    },
+    "DEF2": {
+     "score": 0.8333,
+     "vec": "110111",
+     "n": 6
+    }
+   },
+   "min": 0.6667,
+   "max": 0.8333,
+   "n_at_1": 0,
+   "n_above_base": 5,
+   "arms_above_base": [
+    "B",
+    "B2",
+    "E2",
+    "DEF",
+    "DEF2"
+   ],
+   "headroom_to_1": 0.3333
+  },
+  "z02_to_csv": {
+   "base_A": 0.0,
+   "rows": {
+    "A": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "A2": {
+     "score": 0.0,
+     "vec": "00000",
+     "n": 5
+    },
+    "B": {
+     "score": 0.6,
+     "vec": "10011",
+     "n": 5
+    },
+    "B2": {
+     "score": 0.6,
+     "vec": "10011",
+     "n": 5
+    },
+    "E2": {
+     "score": 0.4,
+     "vec": "10001",
+     "n": 5
+    },
+    "F": {
+     "score": 0.6,
+     "vec": "10101",
+     "n": 5
+    },
+    "F2": {
+     "score": 0.6,
+     "vec": "10101",
+     "n": 5
+    },
+    "DEF": {
+     "score": 0.4,
+     "vec": "10001",
+     "n": 5
+    },
+    "DEF2": {
+     "score": 0.4,
+     "vec": "10001",
+     "n": 5
+    }
+   },
+   "min": 0.0,
+   "max": 0.6,
+   "n_at_1": 0,
+   "n_above_base": 7,
+   "arms_above_base": [
+    "B",
+    "B2",
+    "E2",
+    "F",
+    "F2",
+    "DEF",
+    "DEF2"
+   ],
+   "headroom_to_1": 1.0
+  }
+ },
+ "grid": {
+  "risable": [
+   "g7t1_split_top_level",
+   "t01_parse_duration",
+   "y03_base_convert",
+   "z02_to_csv"
+  ],
+  "never_rose": [
+   "g7t2_parse_pairs",
+   "m02_vfs"
+  ],
+  "n_risable": 4,
+  "p_min_if_all_risable_rise": 0.125,
+  "criterion_needs": 6,
+  "criterion_met_by_any_arm": false,
+  "needs_unobserved_cells": [
+   "g7t2_parse_pairs",
+   "m02_vfs"
+  ],
+  "best_observed_pattern": "4:0",
+  "p_best_observed": 0.125,
+  "headroom_nominal_mean": 0.1114,
+  "headroom_best_per_cell_mean": 0.0509,
+  "cmp": {
+   "A->E2": {
+    "up": [
+     "g7t1_split_top_level",
+     "t01_parse_duration",
+     "y03_base_convert",
+     "z02_to_csv"
+    ],
+    "dn": [
+     "g7t2_parse_pairs"
+    ],
+    "flat": [
+     "m02_vfs"
+    ],
+    "full_up": [],
+    "full_dn": [],
+    "p_cells": 0.375
+   },
+   "A2->F": {
+    "up": [
+     "z02_to_csv"
+    ],
+    "dn": [
+     "g7t2_parse_pairs"
+    ],
+    "flat": [
+     "g7t1_split_top_level",
+     "m02_vfs",
+     "t01_parse_duration",
+     "y03_base_convert"
+    ],
+    "full_up": [],
+    "full_dn": [
+     "g7s1_flatten_nested",
+     "m03_tiered",
+     "s03_tx_journal",
+     "t04_merge_ranges"
+    ],
+    "p_cells": 1.0
+   },
+   "A2->E2": {
+    "up": [
+     "g7t1_split_top_level",
+     "t01_parse_duration",
+     "y03_base_convert",
+     "z02_to_csv"
+    ],
+    "dn": [
+     "g7t2_parse_pairs"
+    ],
+    "flat": [
+     "m02_vfs"
+    ],
+    "full_up": [],
+    "full_dn": [],
+    "p_cells": 0.375
+   }
+  },
+  "n_strict_superset": 3
+ },
+ "asserts": {
+  "A->E2": {
+   "total_asserts": 191,
+   "up": 10,
+   "dn": 4,
+   "net": 6,
+   "n_moved_tasks": 5,
+   "p_assert": 0.1796,
+   "rows": [
+    {
+     "task": "g7t1_split_top_level",
+     "n": 5,
+     "up": 5,
+     "dn": 0
+    },
+    {
+     "task": "g7t2_parse_pairs",
+     "n": 5,
+     "up": 0,
+     "dn": 3
+    },
+    {
+     "task": "t01_parse_duration",
+     "n": 6,
+     "up": 2,
+     "dn": 1
+    },
+    {
+     "task": "z02_to_csv",
+     "n": 5,
+     "up": 2,
+     "dn": 0
+    },
+    {
+     "task": "y03_base_convert",
+     "n": 6,
+     "up": 1,
+     "dn": 0
+    }
+   ]
+  },
+  "A2->F": {
+   "total_asserts": 191,
+   "up": 4,
+   "dn": 11,
+   "net": -7,
+   "n_moved_tasks": 7,
+   "p_assert": 0.1185,
+   "rows": [
+    {
+     "task": "t04_merge_ranges",
+     "n": 6,
+     "up": 0,
+     "dn": 4
+    },
+    {
+     "task": "g7t2_parse_pairs",
+     "n": 5,
+     "up": 0,
+     "dn": 3
+    },
+    {
+     "task": "z02_to_csv",
+     "n": 5,
+     "up": 3,
+     "dn": 0
+    },
+    {
+     "task": "t01_parse_duration",
+     "n": 6,
+     "up": 1,
+     "dn": 1
+    },
+    {
+     "task": "g7s1_flatten_nested",
+     "n": 5,
+     "up": 0,
+     "dn": 1
+    },
+    {
+     "task": "m03_tiered",
+     "n": 5,
+     "up": 0,
+     "dn": 1
+    },
+    {
+     "task": "s03_tx_journal",
+     "n": 5,
+     "up": 0,
+     "dn": 1
+    }
+   ]
+  }
+ },
+ "strict_superset_E2": {
+  "g7t1_split_top_level": {
+   "up": 5,
+   "dn": 0,
+   "strict_superset": true,
+   "score_up": true
+  },
+  "g7t2_parse_pairs": {
+   "up": 0,
+   "dn": 3,
+   "strict_superset": false,
+   "score_up": false
+  },
+  "m02_vfs": {
+   "up": 0,
+   "dn": 0,
+   "strict_superset": false,
+   "score_up": false
+  },
+  "t01_parse_duration": {
+   "up": 2,
+   "dn": 1,
+   "strict_superset": false,
+   "score_up": true
+  },
+  "y03_base_convert": {
+   "up": 1,
+   "dn": 0,
+   "strict_superset": true,
+   "score_up": true
+  },
+  "z02_to_csv": {
+   "up": 2,
+   "dn": 0,
+   "strict_superset": true,
+   "score_up": true
+  }
+ },
+ "same_score_diff_vec": {
+  "t01_parse_duration": {
+   "0.5": [
+    "100011",
+    "101010"
+   ]
+  },
+  "z02_to_csv": {
+   "0.6": [
+    "10011",
+    "10101"
+   ]
+  }
+ }
+}

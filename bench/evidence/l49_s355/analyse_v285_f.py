@@ -95,6 +95,18 @@ def main() -> int:
         show(c)
         res["p2_holds"] = (c["n_up"] + c["n_down"]) <= 3
 
+    # 复现：F vs F2（同臂、同序、同一本 A2 账的副本）
+    f2 = load(HERE / "runs_F2.jsonl")
+    if f2:
+        res["rows"]["F2"] = len(f2)
+        res["means"]["F2"] = round(mean([x["score"] for x in f2.values()]), 4)
+        c = compare(runs["F"], f2, "复现性 F vs F2（整条同序重跑）")
+        res["repro"] = c
+        show(c)
+        res["repro_identical"] = (c["n_up"] == 0 and c["n_down"] == 0
+                                  and c["vec_changed"] == [])
+        print(f"  ⇒ {'逐题相同' if res['repro_identical'] else '⛔ 不可复现'}")
+
     print("\n均分：" + "  ".join(f"{k}={v}" for k, v in res["means"].items()))
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n写出 {OUT}")

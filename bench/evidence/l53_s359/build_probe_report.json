@@ -1,0 +1,81 @@
+{
+ "tasks": [
+  {
+   "id": "p20_split_nested",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 3,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "split_top('a;b')",
+     "['a', 'b']"
+    ],
+    [
+     "split_top('[a;b];c')",
+     "['[a;b]', 'c']"
+    ]
+   ]
+  },
+  {
+   "id": "p21_fmt_bytes",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 1,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "fmt_bytes(500)",
+     "'500 B'"
+    ],
+    [
+     "fmt_bytes(1500)",
+     "'1.5 KB'"
+    ]
+   ]
+  },
+  {
+   "id": "p22_apply_ops_reverse",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 5,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "apply_ops('Ab', [('lower', None), ('upper', None)])",
+     "'ab'"
+    ],
+    [
+     "apply_ops('a-b', [('rev', None)])",
+     "'b-a'"
+    ]
+   ]
+  },
+  {
+   "id": "p23_csv_quote_field",
+   "level": "medium",
+   "n_tests": 6,
+   "oracle_pass": 6,
+   "partial_pass": 4,
+   "null_pass": 0,
+   "overlap": [],
+   "examples": [
+    [
+     "csv_join(['a', 'b'])",
+     "'a,b'"
+    ],
+    [
+     "csv_join(['a,b'])",
+     "'\"a,b\"'"
+    ]
+   ]
+  }
+ ],
+ "bad": 0
+}

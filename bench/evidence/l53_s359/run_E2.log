@@ -1,0 +1,136 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  probe_tasks_v289  n=4  suite_sha=dcd149366cafc66582034b0a5d2b7ff5
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=4/4
+  p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000 ✅
+  p22_apply_ops_reverse: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  p23_csv_quote_field: oracle=1.0000 partial=0.6667 null=0.0000 ✅
+  理由: 全部 4 条两极可分，其中 4 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=cf3bb8541090db0b
+  [观察]
+    - p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000
+    - p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000
+    - p22_apply_ops_reverse: oracle=1.0000 partial=0.8333 null=0.0000
+    - p23_csv_quote_field: oracle=1.0000 partial=0.6667 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 4 条任务上两极可分
+    - 中段有序检查 4 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=dcd149366caf；换任一者本校准即失效，必须重做
+  评审账本  crit_E2.jsonl  载入 4 条  投喂=prev-self（off=关 / prev=只给**加载时**已有的且排除同题 / prev-self=同上但**放行同题**（跨轮自省）/ all=轮内也给）  本轮赠送 4 条  why=shape（改写 3 条 / 清空退回 0 条）
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=self-only（self-only=只放本题（默认，V286）/ with-others=本题1条+别题尾2条）  投喂=prev-self
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）  预算档=1x  repeat=1 ---
+01:22:58 ▶ 任务开始: 写一个函数 split_top(text, sep=';')，按 sep 切分字符串，**但方括号 [] 内的 sep 不切分**，支持任意嵌套。规则（全部要实现）：
+① 只在「方括号深度为 0」的地方按 sep 切；深度 > 0 的 se
+01:22:58   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.01s/4200s | llm_kind=http | 外部能力 0 个
+01:23:33   [1] 通道=深 候选=1 种类=1
+01:23:36       ↳ finish ok=True 实现 split_top 函数
+01:23:36       🔁 失配[outcome] finish({'answer': '```python\ndef split_top(text, sep=\';\') 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+01:23:36       📎 回看 b#1 因由=mismatch 窗=whole 614/929 字
+01:23:36   ✅ 收尾: ```python
+def split_top(text, sep=';'):
+    if len(sep) != 1 or not sep:
+        raise ValueError("sep must be a non-emp
+01:23:36 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=1 检验=1 命中=0 命中率=0.0 失配=1(成败1/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.349 memory>reason=n/a reason>act=1.0] 回流=n/a | 语义记忆=1 | 回看=1次/614字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 split_top/语言标签/可编译/结构检查)
+01:23:37 ▶ 任务开始: 写一个函数 fmt_bytes(n)，把非负整数字节数格式化为人类可读字符串。规则：
+① 单位按 **1000** 进制：B、KB、MB、GB、TB（**不是** 1024）。
+② n < 1000 时输出 `'{n} B'`（例：'999
+01:23:37   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+01:23:37   🧹 题边界：清掉上一题残留的工作记忆 1 条
+01:23:58   [1] 通道=深 候选=1 种类=1
+01:24:02       ↳ finish ok=True 实现 fmt_bytes 函数
+01:24:02   ✅ 收尾: ```python
+def fmt_bytes(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n < 1000:
+        re
+01:24:02 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=2 检验=2 命中=1 命中率=0.5 失配=1(成败1/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.888 memory>reason=1.0 reason>act=1.0] 回流=n/a | 语义记忆=1 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 fmt_bytes/语言标签/可编译/结构检查)
+01:24:02 ▶ 任务开始: 写一个函数 apply_ops(s, ops)，ops 是 `[(name, arg), ...]` 列表，**从列表末尾往前**依次作用到字符串 s 上，返回最终字符串（列表最后一项最先作用）。支持的操作：
+① `('upper', No
+01:24:02   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+01:24:02   🧹 题边界：清掉上一题残留的工作记忆 1 条
+01:24:17   [1] 通道=深 候选=1 种类=1
+01:24:29       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+01:24:29       ↳ finish ok=True 实现 apply_ops 函数
+01:24:29   ✅ 收尾: ```python
+def apply_ops(s, ops):
+    if not ops:
+        return s
+    for name, arg in ops[::-1]:
+        if name == 'up
+01:24:29 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=3 检验=2 命中=1 命中率=0.5 失配=1(成败1/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.632 memory>reason=1.0 reason>act=1.0] 回流=n/a | 语义记忆=1 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 apply_ops/语言标签/可编译/结构检查)
+01:24:29 ▶ 任务开始: 写一个函数 csv_join(fields)，把字段列表拼成**一行** CSV 文本。规则：
+① 字段里含逗号 `,`、双引号 `"`、换行 `\n` 或回车 `\r` 之一 ⇒ **必须**用双引号包裹，且包裹后字段内部的双引号写成**
+01:24:29   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+01:24:29   🧹 题边界：清掉上一题残留的工作记忆 1 条
+01:24:45   [1] 通道=深 候选=1 种类=1
+01:24:54       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+01:24:54       ↳ finish ok=True 实现 csv_join 函数
+01:24:54       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：编译失败 line 8: unexpected character after line continuation character ⇒ fields[i] = f'"{field.replace(\"\", \"\"\"
+01:24:54   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+01:24:59   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 320 字符）
+01:24:59   [2] 通道=深 候选=1 种类=1
+01:25:04       ↳ finish ok=True 打回后按交付协议重写
+01:25:04       ✎ 重写的答案与被打回那版**不同**（模型改了）
+01:25:04       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：编译失败 line 7: unexpected character after line continuation character ⇒ return f'"{field.replace(\"\", "\"\"")}"'
+01:25:04       🔁 失配[outcome] finish({'answer': '```python\ndef csv_join(fields):\n    if  预演=成功 实际=失败 ⇒ 已沉淀为启发式
+01:25:04       📎 回看 b#5 因由=mismatch 窗=whole 143/143 字
+01:25:04   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+01:25:09   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 320 字符）
+01:25:09   [3] 通道=深 候选=1 种类=1
+01:25:09       ⏭ 打回之后重提的答案**逐字相同** ⇒ 被重复闸跳过（模型没改）
+01:25:09   🧊 本轮 1 个候选全部是已试过的动作 ⇒ 停滞 1/2
+01:25:09   ↻ 带错误原文重规划（连续失败 2 次）：自检未通过：1/5 项未过：编译失败 line 7: unexpected character after line continuation character ⇒ return f'"{field
+01:25:35   [4] 通道=深 候选=1 种类=1
+01:25:39       ↳ finish ok=True 直接实现 csv_join 函数，不使用递归或辅助函数，简化代码结构。
+01:25:39       ✎ 重写的答案与被打回那版**不同**（模型改了）
+01:25:39       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+01:25:39       🔁 失配[outcome] finish({'answer': '```python\ndef csv_join(fields):\n    if  预演=失败 实际=成功 ⇒ 已沉淀为启发式
+01:25:39       📎 回看 b#6 因由=mismatch 窗=whole 395/395 字
+01:25:39   ⚠️ 收尾（未通过自检）: ```python
+def csv_join(fields):
+    if not fields:
+        return ''
+    
+    def quote_field(field)
+01:25:39 ■ done_unverified 验收=ANSWER(无约定产物) | steps=4 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=6 检验=4 命中=1 命中率=0.25 失配=3(成败3/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.967 memory>reason=0.818 reason>act=0.75] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=2次/538字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 csv_join/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+  内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）@1x n=1 mean=0.5000 std=0.0000 [0.5000,0.5000] 极差=0.0000
+  attempted=4 recorded=4 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=4 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  血缘      llm_of_record=http 外部能力=0 个
+  世界模型  预演=6 检验=4 命中=1 命中率=0.25 失配=3(成败3/文本0) 混淆={'ok_ok': 1, 'ok_fail': 1, 'fail_ok': 2, 'fail_fail': 0}
+  规划器    调用=5 失败=0（json=0 截断响应=0 无工具=0 空计划=0） 率=0.0 重问=1 补救=5/0 修复=0/0（补完=0）
+  候选宽度  收=7 条 截断=0 条 进执行器=7 条（截断率=0.0 轮数=7 不适配=0）
+  候选让位  开关=1 用=0 救回=答案0/步骤0（finish=0 外部=0） 答案率=n/a ｜代价：额外失败=0 无弹药=2
+
+--- 第 3 步  口径闸（尺子不能随退化下移）---
+  本次口径  sig=0e8aa6d7328dd874 scorer=6062bd622cc5 suite=dcd149366caf repeat=1 budget=1x temperature=0.0 fresh=False memory_scope=shared_db memory_seed=(0, 0) limits=ac68776544 llm_cond=b34eac73ad max_tokens=2048 tool_catalog_sha=8decb60895d4 family_field=level
+  读数已落盘 /private/tmp/v289/E2/bench/runs.jsonl
+  答案已落盘 /private/tmp/v289/E2/bench/answers.jsonl  4 条  共 2158 字符  最长 918 字符  截断 0 条答案
+  判据      分母=1 道闸（读数可否用于判定）  可信=True
+::VERDICT:: GREEN  PASS=1  FAIL=0
+  读数复核  VERIFIED  — 重算 0.5 == 写下的值（4 条明细 / 1 轮 / 分母 4）
+──────────────────────────────────────────────────────────────────────────
+  判据读回  GREEN  — 全部 1 条断言通过，退出码 0；账本已钉 GREEN
+  运行日志  /private/tmp/v289/E2/bench/last_run.log  （判据行唯一；同目录 `runs.jsonl` 是账本）

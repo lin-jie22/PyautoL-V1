@@ -1,0 +1,86 @@
+{
+ "rows": [
+  {
+   "id": "p20_split_nested",
+   "level": "medium",
+   "A": 0.1667,
+   "E2": 0.6667,
+   "delta": 0.5,
+   "vec_A": "000001",
+   "vec_E2": "100111"
+  },
+  {
+   "id": "p21_fmt_bytes",
+   "level": "medium",
+   "A": 0.3333,
+   "E2": 0.3333,
+   "delta": 0.0,
+   "vec_A": "100001",
+   "vec_E2": "100001"
+  },
+  {
+   "id": "p22_apply_ops_reverse",
+   "level": "medium",
+   "A": 1.0,
+   "E2": 1.0,
+   "delta": 0.0,
+   "vec_A": "111111",
+   "vec_E2": "111111"
+  },
+  {
+   "id": "p23_csv_quote_field",
+   "level": "medium",
+   "A": 0.0,
+   "E2": 0.0,
+   "delta": 0.0,
+   "vec_A": "000000",
+   "vec_E2": "000000"
+  }
+ ],
+ "P1": {
+  "hit": [
+   "p20_split_nested"
+  ],
+  "pass": true
+ },
+ "P2": {
+  "low": 3,
+  "n": 4,
+  "pass": true
+ },
+ "P3": {
+  "mid": 2,
+  "hit": 1,
+  "pass": true,
+  "detail": [
+   {
+    "id": "p20_split_nested",
+    "A": 0.1667,
+    "E2": 0.6667
+   },
+   {
+    "id": "p21_fmt_bytes",
+    "A": 0.3333,
+    "E2": 0.3333
+   }
+  ]
+ },
+ "P4": {
+  "full_drop": [],
+  "pass": true
+ },
+ "P5": {
+  "n_diff": 4,
+  "n": 4,
+  "leaks": 0
+ },
+ "strict_superset": [
+  "p20_split_nested"
+ ],
+ "assert_level": {
+  "up": 3,
+  "down": 0
+ },
+ "suite_sha_A": "dcd149366cafc66582034b0a5d2b7ff5",
+ "suite_sha_E2": "dcd149366cafc66582034b0a5d2b7ff5"
+}

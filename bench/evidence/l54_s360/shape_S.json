@@ -1,0 +1,40 @@
+{
+ "mode": "score_only",
+ "patched": true,
+ "calls": 8,
+ "empty": 0,
+ "samples": [
+  {
+   "in": "通过 5/6；失败: _bad = 0\nfor _s in ('a\"b', '\"unclosed', '\"q\"x'):\n    try:\n        pars ⇒ AssertionError: 2",
+   "out": "通过 5/6"
+  },
+  {
+   "in": "通过 1/6；失败: assert round_half_up(2.5) == 3.0 ⇒ TypeError: unsupported operand type(s) for -: 'str' and 'float' | assert r",
+   "out": "通过 1/6"
+  },
+  {
+   "in": "通过 3/6；失败: assert merge_intervals([[1, 2], [2, 3]]) == [[1, 2], [2, 3]] ⇒ AssertionError | assert merge_intervals([[5, 5",
+   "out": "通过 3/6"
+  },
+  {
+   "in": "通过 6/6",
+   "out": "通过 6/6"
+  },
+  {
+   "in": "通过 1/6；失败: assert split_top('x;y;z') == ['x', 'y', 'z'] ⇒ AssertionError | assert split_top('[p;q];r') == ['[p;q]', 'r']",
+   "out": "通过 1/6"
+  },
+  {
+   "in": "通过 2/6；失败: assert fmt_bytes(1000) == '1 KB' ⇒ AssertionError | assert fmt_bytes(1234) == '1.23 KB' ⇒ AssertionError | as",
+   "out": "通过 2/6"
+  },
+  {
+   "in": "通过 6/6",
+   "out": "通过 6/6"
+  },
+  {
+   "in": "通过 0/6；失败: assert csv_join(['x', 'y']) == 'x,y' ⇒ SyntaxError: unexpected character after line continuation character | ",
+   "out": "通过 0/6"
+  }
+ ]
+}

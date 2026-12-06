@@ -1,0 +1,145 @@
+{
+ "source": "l43_s349/runs_S{1,2,3,4}.jsonl (T=0.8, scope=off, state 独立)",
+ "pass_means": {
+  "S1": 0.865,
+  "S2": 0.8372,
+  "S3": 0.8675,
+  "S4": 0.8641
+ },
+ "spread": 0.0303,
+ "pairs": [
+  {
+   "pair": "S1-S2",
+   "delta_mean": -0.0278,
+   "up": 6,
+   "dn": 6,
+   "same": 27,
+   "moved": 12,
+   "vec_identical": 27
+  },
+  {
+   "pair": "S1-S3",
+   "delta_mean": 0.0026,
+   "up": 4,
+   "dn": 5,
+   "same": 30,
+   "moved": 9,
+   "vec_identical": 30
+  },
+  {
+   "pair": "S1-S4",
+   "delta_mean": -0.0009,
+   "up": 4,
+   "dn": 5,
+   "same": 30,
+   "moved": 9,
+   "vec_identical": 29
+  },
+  {
+   "pair": "S2-S3",
+   "delta_mean": 0.0303,
+   "up": 6,
+   "dn": 3,
+   "same": 30,
+   "moved": 9,
+   "vec_identical": 30
+  },
+  {
+   "pair": "S2-S4",
+   "delta_mean": 0.0269,
+   "up": 6,
+   "dn": 5,
+   "same": 28,
+   "moved": 11,
+   "vec_identical": 26
+  },
+  {
+   "pair": "S3-S4",
+   "delta_mean": -0.0034,
+   "up": 3,
+   "dn": 4,
+   "same": 32,
+   "moved": 7,
+   "vec_identical": 31
+  }
+ ],
+ "paired_diff_sd": 0.2996,
+ "pooled_up_dn": [
+  29,
+  28
+ ],
+ "pooled_p_up": 0.509,
+ "moved_tasks_per_pair": [
+  12,
+  9,
+  9,
+  9,
+  11,
+  7
+ ],
+ "moved_tasks_mean": 9.5,
+ "n_task_constant_across_4pass": 25,
+ "n_task_varying": 14,
+ "per_task_sd_mean": 0.0982,
+ "per_task_sd_max": 0.4555,
+ "mde_table": [
+  {
+   "k_pass": 1,
+   "n_pairs": 39,
+   "mde80": 0.1343,
+   "hours_two_arms": 1.2
+  },
+  {
+   "k_pass": 2,
+   "n_pairs": 78,
+   "mde80": 0.095,
+   "hours_two_arms": 2.4
+  },
+  {
+   "k_pass": 3,
+   "n_pairs": 117,
+   "mde80": 0.0776,
+   "hours_two_arms": 3.6
+  },
+  {
+   "k_pass": 4,
+   "n_pairs": 156,
+   "mde80": 0.0672,
+   "hours_two_arms": 4.8
+  },
+  {
+   "k_pass": 6,
+   "n_pairs": 234,
+   "mde80": 0.0548,
+   "hours_two_arms": 7.3
+  },
+  {
+   "k_pass": 8,
+   "n_pairs": 312,
+   "mde80": 0.0475,
+   "hours_two_arms": 9.7
+  },
+  {
+   "k_pass": 12,
+   "n_pairs": 468,
+   "mde80": 0.0388,
+   "hours_two_arms": 14.5
+  },
+  {
+   "k_pass": 16,
+   "n_pairs": 624,
+   "mde80": 0.0336,
+   "hours_two_arms": 19.4
+  },
+  {
+   "k_pass": 20,
+   "n_pairs": 780,
+   "mde80": 0.03,
+   "hours_two_arms": 24.2
+  }
+ ],
+ "v284_effect": 0.0298,
+ "v284_moved": 5,
+ "k_pass_needed_for_v284_effect": 21,
+ "hours_needed_for_v284_effect": 25.5
+}

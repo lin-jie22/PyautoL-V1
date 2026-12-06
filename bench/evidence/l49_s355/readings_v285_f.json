@@ -1,0 +1,155 @@
+{
+ "rows": {
+  "A2": 38,
+  "F": 38,
+  "A": 38,
+  "E2": 38
+ },
+ "means": {
+  "A2": 0.8886,
+  "F": 0.8553,
+  "A": 0.8886,
+  "E2": 0.9184
+ },
+ "p0": {
+  "label": "P0 跨天：V284 A vs V285 A2（同配置）",
+  "note": "",
+  "n": 38,
+  "n_up": 0,
+  "n_down": 0,
+  "n_same": 38,
+  "up": [],
+  "down": [],
+  "delta": 0.0,
+  "detail": {},
+  "vec_changed": [],
+  "only_a": [],
+  "only_b": []
+ },
+ "p0_identical": true,
+ "main": {
+  "label": "主对比 A2(off) → F(prev-self+with-others+shape)",
+  "note": "",
+  "n": 38,
+  "n_up": 1,
+  "n_down": 5,
+  "n_same": 32,
+  "up": [
+   "z02_to_csv"
+  ],
+  "down": [
+   "g7s1_flatten_nested",
+   "g7t2_parse_pairs",
+   "m03_tiered",
+   "s03_tx_journal",
+   "t04_merge_ranges"
+  ],
+  "delta": -0.0333,
+  "detail": {
+   "z02_to_csv": [
+    0.0,
+    0.6
+   ],
+   "g7s1_flatten_nested": [
+    1.0,
+    0.8
+   ],
+   "g7t2_parse_pairs": [
+    0.6,
+    0.0
+   ],
+   "m03_tiered": [
+    1.0,
+    0.8
+   ],
+   "s03_tx_journal": [
+    1.0,
+    0.8
+   ],
+   "t04_merge_ranges": [
+    1.0,
+    0.3333
+   ]
+  },
+  "vec_changed": [
+   "g7s1_flatten_nested",
+   "g7t2_parse_pairs",
+   "m03_tiered",
+   "s03_tx_journal",
+   "t01_parse_duration",
+   "t04_merge_ranges",
+   "z02_to_csv"
+  ],
+  "only_a": [],
+  "only_b": []
+ },
+ "p1_holds": false,
+ "p2": {
+  "label": "P2 F(with-others) vs E2(V284, self-only)",
+  "note": "",
+  "n": 38,
+  "n_up": 1,
+  "n_down": 7,
+  "n_same": 30,
+  "up": [
+   "z02_to_csv"
+  ],
+  "down": [
+   "g7s1_flatten_nested",
+   "g7t1_split_top_level",
+   "m03_tiered",
+   "s03_tx_journal",
+   "t01_parse_duration",
+   "t04_merge_ranges",
+   "y03_base_convert"
+  ],
+  "delta": -0.0632,
+  "detail": {
+   "z02_to_csv": [
+    0.4,
+    0.6
+   ],
+   "g7s1_flatten_nested": [
+    1.0,
+    0.8
+   ],
+   "g7t1_split_top_level": [
+    1.0,
+    0.0
+   ],
+   "m03_tiered": [
+    1.0,
+    0.8
+   ],
+   "s03_tx_journal": [
+    1.0,
+    0.8
+   ],
+   "t01_parse_duration": [
+    0.6667,
+    0.5
+   ],
+   "t04_merge_ranges": [
+    1.0,
+    0.3333
+   ],
+   "y03_base_convert": [
+    0.8333,
+    0.6667
+   ]
+  },
+  "vec_changed": [
+   "g7s1_flatten_nested",
+   "g7t1_split_top_level",
+   "m03_tiered",
+   "s03_tx_journal",
+   "t01_parse_duration",
+   "t04_merge_ranges",
+   "y03_base_convert",
+   "z02_to_csv"
+  ],
+  "only_a": [],
+  "only_b": []
+ },
+ "p2_holds": false
+}

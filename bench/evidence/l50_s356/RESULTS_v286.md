@@ -123,6 +123,7 @@ AZ99b 首版写成 `_az99_block(allow, mix: str = "with-others")` ⇒ 「不传�
 | `run_tests.sh` | **EXIT=0** |
 | `harness_sha` | **`83cbd5405c260f69…`（断段：`bd1aca7e…` → 新值）** |
 | 撤回态 | **388 / 388**（全量 3h35m + 2 条 COUPLED 登记后单跑复验） |
+| CI | run **47649879995**（`55e4283`）：py3.11 / 3.12 / 3.13 三档全 `completed` / `success` |
 
 ### 7.1 撤回态全量的两条「多红」，都登记为结构性连带
 

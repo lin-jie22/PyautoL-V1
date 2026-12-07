@@ -1,0 +1,230 @@
+{
+ "n_rows": 234,
+ "arms": {
+  "A": 117,
+  "B": 117
+ },
+ "grid_2x2": {
+  "both_pass": 167,
+  "both_reject": 41,
+  "hold_pass_even_reject": 10,
+  "hold_reject_even_pass": 16
+ },
+ "layer": {
+  "A_full": {
+   "n": 76,
+   "hold_reject": 0,
+   "even_reject": 0,
+   "any_reject": 0,
+   "hold_reject_rate": 0.0,
+   "even_reject_rate": 0.0
+  },
+  "A_bad": {
+   "n": 41,
+   "hold_reject": 33,
+   "even_reject": 34,
+   "any_reject": 41,
+   "hold_reject_rate": 0.8048780487804879,
+   "even_reject_rate": 0.8292682926829268
+  },
+  "B_full": {
+   "n": 91,
+   "hold_reject": 0,
+   "even_reject": 0,
+   "any_reject": 0,
+   "hold_reject_rate": 0.0,
+   "even_reject_rate": 0.0
+  },
+  "B_bad": {
+   "n": 26,
+   "hold_reject": 24,
+   "even_reject": 17,
+   "any_reject": 26,
+   "hold_reject_rate": 0.9230769230769231,
+   "even_reject_rate": 0.6538461538461539
+  }
+ },
+ "hold_miss": {
+  "A": [
+   {
+    "id": "g7s1_flatten_nested",
+    "score": 0.8,
+    "even_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "y03_base_convert",
+    "score": 0.8333,
+    "even_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "s02_limiter",
+    "score": 0.75,
+    "even_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "g7t2_parse_pairs",
+    "score": 0.8,
+    "even_pass": false,
+    "pass_id": "A2"
+   },
+   {
+    "id": "g7t3_encode_attrs",
+    "score": 0.8,
+    "even_pass": false,
+    "pass_id": "A2"
+   },
+   {
+    "id": "t01_parse_duration",
+    "score": 0.8333,
+    "even_pass": false,
+    "pass_id": "A3"
+   },
+   {
+    "id": "y03_base_convert",
+    "score": 0.8333,
+    "even_pass": false,
+    "pass_id": "A3"
+   },
+   {
+    "id": "x03_word_freq",
+    "score": 0.8,
+    "even_pass": false,
+    "pass_id": "A3"
+   }
+  ],
+  "B": [
+   {
+    "id": "t01_parse_duration",
+    "score": 0.8333,
+    "even_pass": false,
+    "pass_id": "B1"
+   },
+   {
+    "id": "x03_word_freq",
+    "score": 0.8,
+    "even_pass": false,
+    "pass_id": "B3"
+   }
+  ]
+ },
+ "even_miss": {
+  "A": [
+   {
+    "id": "g7t2_parse_pairs",
+    "score": 0.6,
+    "hold_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "g7n4_min_meeting_rooms",
+    "score": 0.6,
+    "hold_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "y02_is_valid_brackets",
+    "score": 0.8333,
+    "hold_pass": false,
+    "pass_id": "A1"
+   },
+   {
+    "id": "g7n2_next_permutation",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "A3"
+   },
+   {
+    "id": "y02_is_valid_brackets",
+    "score": 0.8333,
+    "hold_pass": false,
+    "pass_id": "A3"
+   },
+   {
+    "id": "z02_to_csv",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "A3"
+   },
+   {
+    "id": "s02_limiter",
+    "score": 0.5,
+    "hold_pass": false,
+    "pass_id": "A3"
+   }
+  ],
+  "B": [
+   {
+    "id": "z02_to_csv",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "B1"
+   },
+   {
+    "id": "g7t3_encode_attrs",
+    "score": 0.6,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "g7n4_min_meeting_rooms",
+    "score": 0.6,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "g7s2_parse_headers",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "y03_base_convert",
+    "score": 0.8333,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "s02_limiter",
+    "score": 0.5,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "s03_tx_journal",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "B2"
+   },
+   {
+    "id": "g7s2_parse_headers",
+    "score": 0.8,
+    "hold_pass": false,
+    "pass_id": "B3"
+   },
+   {
+    "id": "s02_limiter",
+    "score": 0.75,
+    "hold_pass": false,
+    "pass_id": "B3"
+   }
+  ]
+ },
+ "false_alarm": {
+  "hold": [],
+  "even": []
+ },
+ "bad_answer_cover": {
+  "total_bad": 67,
+  "hold_catch": 57,
+  "even_catch": 51,
+  "both_catch": 41,
+  "only_hold": 16,
+  "only_even": 10,
+  "hold_recall": 0.8507462686567164,
+  "even_recall": 0.7611940298507462,
+  "union_recall": 1.0
+ }
+}

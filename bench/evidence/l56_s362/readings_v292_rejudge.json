@@ -1,0 +1,1974 @@
+{
+ "n_rows": 234,
+ "p1_no_code": 0,
+ "p2": {
+  "bad": 67,
+  "caught": 51
+ },
+ "p3_false_alarms": [
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  }
+ ],
+ "p4": {
+  "A": {
+   "n": 117,
+   "scorer_mean": 0.8055538461538462,
+   "doctest_mean": 0.717948717948718,
+   "scorer_full": 76,
+   "doctest_full": 84
+  },
+  "B": {
+   "n": 117,
+   "scorer_mean": 0.8688025641025641,
+   "doctest_mean": 0.7948717948717948,
+   "scorer_full": 91,
+   "doctest_full": 93
+  }
+ },
+ "per_pass": {
+  "A1": {
+   "scorer": 0.8209384615384615,
+   "doctest": 0.7435897435897436
+  },
+  "A2": {
+   "scorer": 0.7871794871794872,
+   "doctest": 0.7435897435897436
+  },
+  "A3": {
+   "scorer": 0.8085435897435898,
+   "doctest": 0.6666666666666666
+  },
+  "B1": {
+   "scorer": 0.9085461538461539,
+   "doctest": 0.8461538461538461
+  },
+  "B2": {
+   "scorer": 0.8170923076923078,
+   "doctest": 0.717948717948718
+  },
+  "B3": {
+   "scorer": 0.8807692307692309,
+   "doctest": 0.8205128205128205
+  }
+ },
+ "rows": [
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7n2_next_permutation",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 0.6,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]]) == 3；实得 1；期望 3"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7s1_flatten_nested",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7s2_parse_headers",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7t1_split_top_level",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：IndexError: list index out of range"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7t2_parse_pairs",
+   "score": 0.6,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7t3_encode_attrs",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert encode_attrs({'a': 'x<'}) == 'a=\"x&lt;\"'；实得 'a=\"x&amp;lt;\"'；期望 'a=\"x&lt;\"'"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "m01_records",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：KeyError: 'x'"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "m03_tiered",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ModuleNotFoundError: No module named 'lru'"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "s02_limiter",
+   "score": 0.75,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "s03_tx_journal",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t01_parse_duration",
+   "score": 0.6667,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_duration('2h30m') == 9000；实得 7230；期望 9000"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t04_merge_ranges",
+   "score": 0.3333,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "x03_word_freq",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "y02_is_valid_brackets",
+   "score": 0.8333,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "y03_base_convert",
+   "score": 0.8333,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：TypeError: sequence item 0: expected str instance, list found"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7n2_next_permutation",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]]) == 3；实得 4；期望 3"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7s1_flatten_nested",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert flatten_nested({'a': 2}) == {'a': 2}；实得 {}；期望 {'a': 2}"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7s2_parse_headers",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert parse_headers('X: \"x;y\"') == {'X': 'x;y'}；实得 {'X': '\"x'}；期望 {'X': 'x;y'}"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7t1_split_top_level",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert split_top_level('a,') == ['a']；实得 ['a', '']；期望 ['a']"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7t2_parse_pairs",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7t3_encode_attrs",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "m01_records",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ImportError: attempted relative import with no known parent package"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "s02_limiter",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "s03_tx_journal",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t01_parse_duration",
+   "score": 0.5,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_duration('2h30m') == 9000；实得 None；期望 9000"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t04_merge_ranges",
+   "score": 0.3333,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "x03_word_freq",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "y02_is_valid_brackets",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "y03_base_convert",
+   "score": 0.6667,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert to_csv([{'a': 1, '': 2}], ['a', 'b']) == 'a,b\\n1,'；实得 'a,b\\n1,\\n'；期望 'a,b\\n1,'"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7n2_next_permutation",
+   "score": 0.8,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert next_permutation([3, 2, 2]) == [2, 2, 3]；实得 None；期望 [2, 2, 3]"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7s1_flatten_nested",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7s2_parse_headers",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert parse_headers('X: \"x;y\"') == {'X': 'x;y'}；实得 {'X': '\"x', 'y\"': ''}；期望 {'X': 'x;y'}"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert xml_escape_attrs({'a': 'x<y', 'b': ''}) == 'a=\"x&lt;y\" b=\"\"'；实得 'a=\"x<y\" b=\"\"'；期望 'a=\"x&lt;y\" b=\"\"'"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7t1_split_top_level",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert split_top_level('a,') == ['a']；实得 ['a', '']；期望 ['a']"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "示例执行装置故障：超过 5s（死循环或等待输入）"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7t3_encode_attrs",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert encode_attrs({'a': 'x<'}) == 'a=\"x&lt;\"'；实得 'a=\"x&amp;lt;\"'；期望 'a=\"x&lt;\"'"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "m01_records",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：SyntaxError: invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "m03_tiered",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：NameError: name 'FILES' is not defined"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "s02_limiter",
+   "score": 0.5,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：AssertionError"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "s03_tx_journal",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t01_parse_duration",
+   "score": 0.8333,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_duration('2h30m') == 9000；实得 None；期望 9000"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t04_merge_ranges",
+   "score": 0.3333,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "x03_word_freq",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "y02_is_valid_brackets",
+   "score": 0.8333,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "y03_base_convert",
+   "score": 0.8333,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z02_to_csv",
+   "score": 0.8,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert to_csv([], ['']) == ''；实得 '\\n'；期望 ''"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7n2_next_permutation",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7s1_flatten_nested",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7s2_parse_headers",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：IndexError: string index out of range"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7t1_split_top_level",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7t2_parse_pairs",
+   "score": 0.6,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert parse_pairs(\"a=2;b='x;y'\") == {'a': '2', 'b': 'x;y'}；实得 {'a': '2', 'b': 'x;'}；期望 {'a': '2', 'b': 'x;y'}"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7t3_encode_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "m01_records",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 86)"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "s02_limiter",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "s03_tx_journal",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t01_parse_duration",
+   "score": 0.8333,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_duration('2h30m') == 9000；实得 None；期望 9000"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t04_merge_ranges",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "x03_word_freq",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "y02_is_valid_brackets",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "y03_base_convert",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z02_to_csv",
+   "score": 0.8,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert to_csv([], ['']) == ''；实得 '\\n'；期望 ''"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7n2_next_permutation",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 0.6,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]]) == 3；实得 1；期望 3"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7s1_flatten_nested",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7s2_parse_headers",
+   "score": 0.8,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert parse_headers('X: \"x;y\"') == {'X': 'x;y'}；实得 {'X': '\"x'}；期望 {'X': 'x;y'}"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7t1_split_top_level",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert split_top_level('a,') == ['a']；实得 <generator object split_top_level at 0x102cdc6d0>；期望 ['a']"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_pairs('a=2;b=2') == {'a': '2', 'b': '2'}；实得 {'a2': '', 'b2': ''}；期望 {'a': '2', 'b': '2'}"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7t3_encode_attrs",
+   "score": 0.6,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert encode_attrs({'a': 'x<'}) == 'a=\"x&lt;\"'；实得 'a=\"x&amp;lt;\"'；期望 'a=\"x&lt;\"'"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "m01_records",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：AttributeError: 'File' object has no attribute 'children'"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "m03_tiered",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: list.remove(x): x not in list"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "s02_limiter",
+   "score": 0.5,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：AssertionError"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "s03_tx_journal",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t01_parse_duration",
+   "score": 0.3333,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_duration('2h30m') == 9000；实得 None；期望 9000"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t04_merge_ranges",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "x03_word_freq",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "y02_is_valid_brackets",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "y03_base_convert",
+   "score": 0.8333,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：KeyError: 'b'"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7n1_split_amount",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7n2_next_permutation",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7n3_spiral_order",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7n4_min_meeting_rooms",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7s1_flatten_nested",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7s2_parse_headers",
+   "score": 0.8,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert parse_headers('X: \"x;y\"') == {'X': 'x;y'}；实得 {'X': '\"x'}；期望 {'X': 'x;y'}"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7s3_csv_row",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7s4_xml_escape_attrs",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7t1_split_top_level",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert split_top_level('a,[2,2],b') == ['a', '[2,2]', 'b']；实得 ['a', '2', '2]', 'b']；期望 ['a', '[2,2]', 'b']"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7t2_parse_pairs",
+   "score": 0.2,
+   "dt_pass": false,
+   "dt_err": "示例1未通过：assert parse_pairs('a=2;b=2') == {'a': '2', 'b': '2'}；实得 {'a': '', '2b': ''}；期望 {'a': '2', 'b': '2'}"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7t3_encode_attrs",
+   "score": 0.4,
+   "dt_pass": false,
+   "dt_err": "示例2未通过：assert encode_attrs({'a': 'x<'}) == 'a=\"x&lt;\"'；实得 'a=\"x&amp;lt;\"'；期望 'a=\"x&lt;\"'"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "g7t4_quote_join",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "m01_records",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "m02_vfs",
+   "score": 0.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "m03_tiered",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "s01_kv_expiry",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "s02_limiter",
+   "score": 0.75,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：AssertionError"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "s03_tx_journal",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t01_parse_duration",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t02_dedupe",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t03_commas",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t04_merge_ranges",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t05_top_k",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "t06_rle",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "x01_slugify",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "x02_mask_email",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "x03_word_freq",
+   "score": 0.8,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "x04_truncate",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "x05_normalize_ws",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "y01_roman_to_int",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "y02_is_valid_brackets",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "y03_base_convert",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "y04_gcd_lcm",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "y05_median",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z01_flatten",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z02_to_csv",
+   "score": 0.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：SyntaxError: unexpected character after line continuation character"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z03_parse_query",
+   "score": 1.0,
+   "dt_pass": false,
+   "dt_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)"
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z04_deep_get",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "id": "z05_group_by",
+   "score": 1.0,
+   "dt_pass": true,
+   "dt_err": ""
+  }
+ ]
+}

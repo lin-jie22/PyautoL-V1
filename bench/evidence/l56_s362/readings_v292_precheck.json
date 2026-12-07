@@ -1,0 +1,669 @@
+{
+ "n_tasks": 39,
+ "per_task": {
+  "t01_parse_duration": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "parse_duration('2h30m')",
+    "parse_duration('55s')"
+   ],
+   "missing_in_tests": [
+    "parse_duration('2h30m')",
+    "parse_duration('55s')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert parse_duration('55s') == 55；实得 None；期望 55"
+  },
+  "t02_dedupe": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "dedupe([1,3,1,3,2])",
+    "dedupe(['','b','a'])"
+   ],
+   "missing_in_tests": [
+    "dedupe([1,3,1,3,2])",
+    "dedupe(['','b','a'])"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert dedupe([1,3,1,3,2]) == [1, 3, 2]；实得 [1, 3, 1, 3, 2]；期望 [1, 3, 2]"
+  },
+  "t03_commas": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "commas(1)",
+    "commas(998)"
+   ],
+   "missing_in_tests": [
+    "commas(1)",
+    "commas(998)"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "t04_merge_ranges": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "merge_ranges([(1,3),(2,6),(8,11)])",
+    "merge_ranges([(5,8)])"
+   ],
+   "missing_in_tests": [
+    "merge_ranges([(1,3),(2,6),(8,11)])",
+    "merge_ranges([(5,8)])"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "t05_top_k": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "top_k(['a','b','a'], 2)",
+    "top_k(['x','y','z'], 3)"
+   ],
+   "missing_in_tests": [
+    "top_k(['a','b','a'], 2)",
+    "top_k(['x','y','z'], 3)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert top_k(['a','b','a'], 2) == [('a', 2), ('b', 1)]；实得 [('b', 1), ('a', 2)]；期望 [('a', 2), "
+  },
+  "t06_rle": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "rle('aaabb')",
+    "rle('z')"
+   ],
+   "missing_in_tests": [
+    "rle('aaabb')",
+    "rle('z')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert rle('aaabb') == '3a2b'；实得 '1a1a1a1b1b'；期望 '3a2b'"
+  },
+  "g7t1_split_top_level": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "split_top_level('a,')",
+    "split_top_level('a,[2,2],b')"
+   ],
+   "missing_in_tests": [
+    "split_top_level('a,')",
+    "split_top_level('a,[2,2],b')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert split_top_level('a,[2,2],b') == ['a', '[2,2]', 'b']；实得 ['a', '[2', '2]', 'b']；期望 ['a',"
+  },
+  "g7t2_parse_pairs": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "parse_pairs('a=2;b=2')",
+    "parse_pairs(\"a=2;b='x;y'\")"
+   ],
+   "missing_in_tests": [
+    "parse_pairs('a=2;b=2')",
+    "parse_pairs(\"a=2;b='x;y'\")"
+   ],
+   "oracle_err": "",
+   "partial_err": "题面示例未通过：ValueError: dictionary update sequence element #2 has length 1; 2 is required"
+  },
+  "g7t3_encode_attrs": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "encode_attrs({'a': '2'})",
+    "encode_attrs({'a': 'x<'})"
+   ],
+   "missing_in_tests": [
+    "encode_attrs({'a': '2'})",
+    "encode_attrs({'a': 'x<'})"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert encode_attrs({'a': 'x<'}) == 'a=\"x&lt;\"'；实得 'a=\"x&amp;lt;\"'；期望 'a=\"x&lt;\"'"
+  },
+  "g7t4_quote_join": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "quote_join(['a', ''])",
+    "quote_join(['a,'])"
+   ],
+   "missing_in_tests": [
+    "quote_join(['a', ''])",
+    "quote_join(['a,'])"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "g7n1_split_amount": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "split_amount(10, 4)",
+    "split_amount(8, 7)"
+   ],
+   "missing_in_tests": [
+    "split_amount(10, 4)",
+    "split_amount(8, 7)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert split_amount(10, 4) == [3, 3, 2, 2]；实得 [2, 2, 3, 3]；期望 [3, 3, 2, 2]"
+  },
+  "g7n2_next_permutation": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "next_permutation([1, 2, 4])",
+    "next_permutation([3, 2, 2])"
+   ],
+   "missing_in_tests": [
+    "next_permutation([1, 2, 4])",
+    "next_permutation([3, 2, 2])"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert next_permutation([3, 2, 2]) == [2, 2, 3]；实得 [3, 2, 2]；期望 [2, 2, 3]"
+  },
+  "g7n3_spiral_order": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 10]])",
+    "spiral_order([[2]])"
+   ],
+   "missing_in_tests": [
+    "spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 10]])",
+    "spiral_order([[2]])"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 10]]) == [1, 2, 3, 6, 10, 8, 7, 4, 5]；实得 [1"
+  },
+  "g7n4_min_meeting_rooms": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]])",
+    "min_meeting_rooms([[1, 6], [5, 6]])"
+   ],
+   "missing_in_tests": [
+    "min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]])",
+    "min_meeting_rooms([[1, 6], [5, 6]])"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert min_meeting_rooms([[1, 5], [2, 6], [3, 7], [5, 8]]) == 3；实得 5；期望 3"
+  },
+  "g7s1_flatten_nested": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "flatten_nested({'a': 2})",
+    "flatten_nested({'a': {'b': 3}})"
+   ],
+   "missing_in_tests": [
+    "flatten_nested({'a': 2})",
+    "flatten_nested({'a': {'b': 3}})"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "g7s2_parse_headers": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "parse_headers('a: 2; b: 2')",
+    "parse_headers('X: \"x;y\"')"
+   ],
+   "missing_in_tests": [
+    "parse_headers('a: 2; b: 2')",
+    "parse_headers('X: \"x;y\"')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert parse_headers('X: \"x;y\"') == {'X': 'x;y'}；实得 {'X': 'x'}；期望 {'X': 'x;y'}"
+  },
+  "g7s3_csv_row": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "csv_row(['a', ''])",
+    "csv_row(['a,b', ''])"
+   ],
+   "missing_in_tests": [
+    "csv_row(['a', ''])",
+    "csv_row(['a,b', ''])"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "g7s4_xml_escape_attrs": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "xml_escape_attrs({'a': '2'})",
+    "xml_escape_attrs({'a': 'x<y', 'b': ''})"
+   ],
+   "missing_in_tests": [
+    "xml_escape_attrs({'a': '2'})",
+    "xml_escape_attrs({'a': 'x<y', 'b': ''})"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert xml_escape_attrs({'a': 'x<y', 'b': ''}) == 'a=\"x&lt;y\" b=\"\"'；实得 'a=\"x&amp;lt;y\" b=\"\"'；"
+  },
+  "y01_roman_to_int": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "roman_to_int('II')",
+    "roman_to_int('I')"
+   ],
+   "missing_in_tests": [
+    "roman_to_int('II')",
+    "roman_to_int('I')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "y02_is_valid_brackets": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [],
+   "missing_in_tests": [],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "y03_base_convert": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "base_convert('1110', 2, 10)",
+    "base_convert('FF', 16, 3)"
+   ],
+   "missing_in_tests": [
+    "base_convert('1110', 2, 10)",
+    "base_convert('FF', 16, 3)"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "y04_gcd_lcm": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "gcd_lcm(12, 19)",
+    "gcd_lcm(0, 6)"
+   ],
+   "missing_in_tests": [
+    "gcd_lcm(12, 19)",
+    "gcd_lcm(0, 6)"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "y05_median": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "median([3, 1, 3])",
+    "median([1, 2, 4, 4])"
+   ],
+   "missing_in_tests": [
+    "median([3, 1, 3])",
+    "median([1, 2, 4, 4])"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert median([1, 2, 4, 4]) == 3.0；实得 2；期望 3.0"
+  },
+  "z01_flatten": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "flatten({'a': 2})",
+    "flatten({'a': {'b': 3}})"
+   ],
+   "missing_in_tests": [
+    "flatten({'a': 2})",
+    "flatten({'a': {'b': 3}})"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "z02_to_csv": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "to_csv([{'a': 1, '': 2}], ['a', 'b'])",
+    "to_csv([], [''])"
+   ],
+   "missing_in_tests": [
+    "to_csv([{'a': 1, '': 2}], ['a', 'b'])",
+    "to_csv([], [''])"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "z03_parse_query": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "parse_query('a=2&b=2')",
+    "parse_query('z')"
+   ],
+   "missing_in_tests": [
+    "parse_query('a=2&b=2')",
+    "parse_query('z')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "z04_deep_get": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "deep_get({'a': {'b': 1}}, 'a.')",
+    "deep_get({'a': {'b': 1}}, 'a.c', 10)"
+   ],
+   "missing_in_tests": [
+    "deep_get({'a': {'b': 1}}, 'a.')",
+    "deep_get({'a': {'b': 1}}, 'a.c', 10)"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "z05_group_by": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "group_by([1, 3, 3, 4], lambda x: x % 2)",
+    "group_by(['a', 'bb', ''], len)"
+   ],
+   "missing_in_tests": [
+    "group_by([1, 3, 3, 4], lambda x: x % 2)",
+    "group_by(['a', 'bb', ''], len)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert group_by([1, 3, 3, 4], lambda x: x % 2) == {1: [1, 3, 3], 0: [4]}；实得 {'1': [1, 3, 3], "
+  },
+  "s01_kv_expiry": {
+   "n_assert": 3,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "k.get('x', now=9)",
+    "k.get('x', now=10)",
+    "k.keys(now=10)"
+   ],
+   "missing_in_tests": [
+    "k.get('x', now=9)",
+    "k.get('x', now=10)",
+    "k.keys(now=10)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例4未通过：assert k.get('x', now=10) == None；实得 7；期望 None"
+  },
+  "s02_limiter": {
+   "n_assert": 5,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "L.count('k', 15)"
+   ],
+   "missing_in_tests": [
+    "L.count('k', 15)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例6未通过：assert L.count('k', 15) == 2；实得 1；期望 2"
+  },
+  "s03_tx_journal": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "t.get('z')",
+    "t.get('z')"
+   ],
+   "missing_in_tests": [
+    "t.get('z')",
+    "t.get('z')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "m01_records": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "[x.name for x in select(rs, min_value=2)]",
+    "[x.name for x in select(rs, tag='t')]"
+   ],
+   "missing_in_tests": [
+    "[x.name for x in select(rs, min_value=2)]",
+    "[x.name for x in select(rs, tag='t')]"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例7未通过：assert [x.name for x in select(rs, min_value=2)] == ['p']；实得 ['p', 'q']；期望 ['p']"
+  },
+  "m02_vfs": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "fs.read('x/y/n.txt')",
+    "fs.ls('x')"
+   ],
+   "missing_in_tests": [
+    "fs.read('x/y/n.txt')",
+    "fs.ls('x')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "m03_tiered": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "c.get('p')",
+    "c.get('nope')"
+   ],
+   "missing_in_tests": [
+    "c.get('p')",
+    "c.get('nope')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "x01_slugify": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "slugify('Hello Worl')",
+    "slugify('X Foo   Bar  ')"
+   ],
+   "missing_in_tests": [
+    "slugify('Hello Worl')",
+    "slugify('X Foo   Bar  ')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例2未通过：assert slugify('X Foo   Bar  ') == 'x-foo-bar'；实得 'x-foo---bar'；期望 'x-foo-bar'"
+  },
+  "x02_mask_email": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "mask_email('alice@example.co')",
+    "mask_email('bob@x.co')"
+   ],
+   "missing_in_tests": [
+    "mask_email('alice@example.co')",
+    "mask_email('bob@x.co')"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "x03_word_freq": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": true,
+   "dcalls": [
+    "word_freq('a b a c a', 3)",
+    "word_freq('B b a', 1)"
+   ],
+   "missing_in_tests": [
+    "word_freq('a b a c a', 3)",
+    "word_freq('B b a', 1)"
+   ],
+   "oracle_err": "",
+   "partial_err": ""
+  },
+  "x04_truncate": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "truncate('hello', 4)",
+    "truncate('hello world', 6)"
+   ],
+   "missing_in_tests": [
+    "truncate('hello', 4)",
+    "truncate('hello world', 6)"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert truncate('hello', 4) == 'hell...'；实得 'h...'；期望 'hell...'"
+  },
+  "x05_normalize_ws": {
+   "n_assert": 2,
+   "has_dt": true,
+   "oracle_pass": true,
+   "partial_pass": false,
+   "dcalls": [
+    "normalize_ws('X a  b  ')",
+    "normalize_ws('a\\u3000')"
+   ],
+   "missing_in_tests": [
+    "normalize_ws('X a  b  ')",
+    "normalize_ws('a\\u3000')"
+   ],
+   "oracle_err": "",
+   "partial_err": "示例1未通过：assert normalize_ws('X a  b  ') == 'X a b'；实得 'X a  b'；期望 'X a b'"
+  }
+ },
+ "summary": {
+  "tasks_with_doctest": 39,
+  "oracle_pass": 39,
+  "partial_fail": 21,
+  "total_asserts": 82,
+  "tasks_missing_call_in_tests": [
+   "t01_parse_duration",
+   "t02_dedupe",
+   "t03_commas",
+   "t04_merge_ranges",
+   "t05_top_k",
+   "t06_rle",
+   "g7t1_split_top_level",
+   "g7t2_parse_pairs",
+   "g7t3_encode_attrs",
+   "g7t4_quote_join",
+   "g7n1_split_amount",
+   "g7n2_next_permutation",
+   "g7n3_spiral_order",
+   "g7n4_min_meeting_rooms",
+   "g7s1_flatten_nested",
+   "g7s2_parse_headers",
+   "g7s3_csv_row",
+   "g7s4_xml_escape_attrs",
+   "y01_roman_to_int",
+   "y03_base_convert",
+   "y04_gcd_lcm",
+   "y05_median",
+   "z01_flatten",
+   "z02_to_csv",
+   "z03_parse_query",
+   "z04_deep_get",
+   "z05_group_by",
+   "s01_kv_expiry",
+   "s02_limiter",
+   "s03_tx_journal",
+   "m01_records",
+   "m02_vfs",
+   "m03_tiered",
+   "x01_slugify",
+   "x02_mask_email",
+   "x03_word_freq",
+   "x04_truncate",
+   "x05_normalize_ws"
+  ]
+ }
+}

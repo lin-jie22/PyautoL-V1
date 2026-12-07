@@ -1,0 +1,51 @@
+=== A1  67 bad answers: doctest vs even ===
+  both catch 39 | doctest-only 12 | even-only 12 | neither 4
+  union recall 94.0%  (doctest 76.1% / even 76.1%)
+
+=== A3  doctest passes but scorer < 1 : 16 ===
+  by arm: {'A': 11, 'B': 5}
+   g7s1_flatten_nested        score=0.8000 x1
+   g7t2_parse_pairs           score=0.8000 x1
+   g7t3_encode_attrs          score=0.8000 x1
+   m02_vfs                    score=0.0000 x1
+   m03_tiered                 score=0.2000 x2
+   s02_limiter                score=0.7500 x1
+   s03_tx_journal             score=0.8000 x1
+   x03_word_freq              score=0.8000 x2
+   y02_is_valid_brackets      score=0.8333 x2
+   y03_base_convert           score=0.6667 x1
+   y03_base_convert           score=0.8333 x3
+
+=== A2  per-task pairing, 39 tasks x (A avg vs B avg) ===
+  scorer  up 12 / down 3 / flat 24   mean delta +0.0632
+     g7n2_next_permutation      +0.0667
+     g7n4_min_meeting_rooms     +0.2000
+     g7s1_flatten_nested        +0.3333
+     g7s2_parse_headers         -0.0667
+     g7s4_xml_escape_attrs      +0.2000
+     g7t1_split_top_level       +0.1333
+     g7t2_parse_pairs           -0.2000
+     g7t3_encode_attrs          +0.1333
+     m01_records                +0.3333
+     m03_tiered                 +0.4000
+     s03_tx_journal             -0.0667
+     t01_parse_duration         +0.0555
+     t04_merge_ranges           +0.6667
+     y02_is_valid_brackets      +0.1111
+     y03_base_convert           +0.1667
+  doctest up 10 / down 3 / flat 26   mean delta +0.0769
+     g7n2_next_permutation      +0.3333
+     g7n4_min_meeting_rooms     +0.3333
+     g7s1_flatten_nested        +0.3333
+     g7s2_parse_headers         -0.3333
+     g7s4_xml_escape_attrs      +0.3333
+     g7t1_split_top_level       +0.3333
+     g7t2_parse_pairs           -0.3333
+     m01_records                +0.3333
+     m02_vfs                    +0.3333
+     m03_tiered                 +0.3333
+     s02_limiter                -0.3333
+     t01_parse_duration         +0.3333
+     t04_merge_ranges           +1.0000
+
+written readings_v292_analysis.json

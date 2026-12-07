@@ -1,0 +1,125 @@
+
+================================================================================================
+0. H0 口径对账：用 234 行逐题均分差复算总效应
+================================================================================================
+  scorer    复算 +0.0632   V292 报 +0.0632   PASS
+  doctest   复算 +0.0769   V292 报 +0.0769   PASS
+
+================================================================================================
+1. 三层「确定性」普查（L1=scorer 分数 / L2=位串 / L3=错误签名）
+================================================================================================
+task                      L1        A分数                   L1b         L2         L3      A签名                                  Δsc
+g7n1_split_amount         det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+g7n2_next_permutation     nondet    [1.0, 1.0, 0.8]       nondet      nondet     nondet  PASS/PASS/OTHER                  +0.0667
+g7n3_spiral_order         det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+g7n4_min_meeting_rooms    nondet    [0.6, 0.4, 1.0]       nondet      nondet     nondet  OTHER/OTHER/PASS                 +0.2000
+g7s1_flatten_nested       nondet    [0.8, 0.2, 1.0]       nondet      nondet     nondet  PASS/OTHER/PASS                  +0.3333
+g7s2_parse_headers        nondet    [1.0, 0.4, 0.4]       nondet      nondet     nondet  PASS/OTHER/OTHER                 -0.0667
+g7s3_csv_row              det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+g7s4_xml_escape_attrs     nondet    [1.0, 1.0, 0.4]       nondet      nondet     nondet  PASS/PASS/OTHER                  +0.2000
+g7t1_split_top_level      nondet    [0.2, 0.4, 0.4]       nondet      nondet     nondet  IndexError/OTHER/OTHER           +0.1333
+g7t2_parse_pairs          nondet    [0.6, 0.8, 0.2]       nondet      nondet     nondet  ValueError/PASS/OTHER            -0.2000
+g7t3_encode_attrs         nondet    [0.4, 0.8, 0.4]       nondet      nondet     nondet  OTHER/PASS/OTHER                 +0.1333
+g7t4_quote_join           det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+m01_records               nondet    [1.0, 0.0, 1.0]       nondet      nondet     nondet  PASS/ImportError/PASS            +0.3333
+m02_vfs                   det_fail  [0.0, 0.0, 0.0]       det_fail    det        nondet  KeyError/AttributeError/SyntaxError +0.0000
+m03_tiered                nondet    [0.0, 0.2, 0.0]       nondet      nondet     nondet  ModuleNotFoundError/PASS/NameError +0.4000
+s01_kv_expiry             det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+s02_limiter               nondet    [0.75, 1.0, 0.5]      nondet      nondet     nondet  PASS/PASS/AssertionError         +0.0000
+s03_tx_journal            det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   -0.0667
+t01_parse_duration        nondet    [0.6667, 0.5, 0.8333] nondet      nondet     det     OTHER/OTHER/OTHER                +0.0555
+t02_dedupe                det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+t03_commas                det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+t04_merge_ranges          det_fail  [0.3333, 0.3333, 0.3333]det_fail    det        det     TypeError/TypeError/TypeError    +0.6667
+t05_top_k                 det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+t06_rle                   det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+x01_slugify               det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+x02_mask_email            det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+x03_word_freq             nondet    [1.0, 1.0, 0.8]       nondet      nondet     det     PASS/PASS/PASS                   +0.0000
+x04_truncate              det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+x05_normalize_ws          det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+y01_roman_to_int          det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+y02_is_valid_brackets     nondet    [0.8333, 1.0, 0.8333] unjudgeable unjudgeabledet     PASS/PASS/PASS                   +0.1111
+y03_base_convert          nondet    [0.8333, 0.6667, 0.8333]nondet      nondet     det     PASS/PASS/PASS                   +0.1667
+y04_gcd_lcm               det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+y05_median                det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+z01_flatten               det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+z02_to_csv                nondet    [0.0, 0.0, 0.8]       nondet      nondet     nondet  TypeError/OTHER/OTHER            +0.0000
+z03_parse_query           det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     ValueError/ValueError/ValueError +0.0000
+z04_deep_get              det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+z05_group_by              det_pass  [1.0, 1.0, 1.0]       det_pass    —          det     PASS/PASS/PASS                   +0.0000
+
+  L1: 确定失败 2  确定满分 21  非确定 16
+      确定失败 = ['m02_vfs', 't04_merge_ranges']
+      L2 位串层确定失败 = ['m02_vfs', 't04_merge_ranges']
+      L3 签名层仍确定失败 = ['t04_merge_ranges']（m02 签名 ('KeyError', 'AttributeError', 'SyntaxError') 三次不同）
+
+================================================================================================
+1b. 口径检查：位串通过数 ≡ scorer 分数？
+================================================================================================
+task                     n_otherL1        L1b         一致?    
+m01_records                   32nondet    nondet      Y      
+m02_vfs                       58det_fail  det_fail    Y      
+m03_tiered                    48nondet    nondet      Y      
+s02_limiter                   20nondet    nondet      Y      
+t01_parse_duration             2nondet    nondet      Y      
+y02_is_valid_brackets          6nondet    unjudgeable N      
+
+  ⇒ 1 题两层分类不同：['y02_is_valid_brackets']
+     机制：位串只统计 assert 形式的 check；n_other>0 的题里另有非 assert check，
+     不进位串。y02 是极端（0 条 assert、6 条其他）⇒ 位串 len=0 但分数可判。
+     ⚠️ 因此「位串层不可判」只占位串装置，不等于「该题无读数」（纪律 463 同类）。
+
+================================================================================================
+2. H1 容量：确定失败的题数 / 39
+================================================================================================
+  判据（预注册）：=2 ⇒ PASS
+  实测 L1 = 2 ⇒ PASS
+  作用面 2/39 = 5.1%；三层同时成立 = 1/39 = 2.6%
+
+================================================================================================
+3. H2 分辨力：min(Δ|确定失败) > max(Δ|非确定) ？
+================================================================================================
+  分数     确定失败 min = +0.0000（m02_vfs）   非确定 max = +0.4000（m03_tiered）   ⇒ FALSE
+  断言条数   确定失败 min = +1.0000（m02_vfs）   非确定 max = +5.0000（m03_tiered）   ⇒ FALSE
+
+================================================================================================
+4. H3 份额：三组各贡献多少（每题权重 1/39）
+================================================================================================
+组             n   ΣΔscorer      占总量   ΣΔdoctest      占总量
+det_fail      2    +0.0171    27.0%     +0.0342    44.4%
+nondet       16    +0.0479    75.7%     +0.0427    55.6%
+det_pass     21    -0.0017    -2.7%     +0.0000     0.0%
+
+  ⇒ tests 尺：确定失败贡献 27.0%（未过半）
+  ⇒ doctest 尺：贡献 44.4%（未过半）
+  两把尺都不过半 ⇒ 结论跨尺成立；具体百分比不跨尺（纪律 473）。
+
+================================================================================================
+5. H3b 确定失败逐题（两把尺）
+================================================================================================
+  m02_vfs                scorer A [0.0, 0.0, 0.0] B [0.0, 0.0, 0.0]  Δ +0.0000 | doctest Δ +0.3333
+  t04_merge_ranges       scorer A [0.3333, 0.3333, 0.3333] B [1.0, 1.0, 1.0]  Δ +0.6667 | doctest Δ +1.0000
+
+================================================================================================
+6. H4 m02 定性：截断 or 行为？
+================================================================================================
+pass     raw  code  ast
+A1      2240  2226  OK
+A2      3289  3275  OK
+A3      3021  3007  OK
+B1      2259  2243  SyntaxError L12
+B2      2537  2523  OK
+B3      2165  2151  OK
+
+  A 臂三次全可解析 ⇒ 不是截断
+  B 臂不可解析：['B1']（截断出现在 B，不在 A）
+  m02 scorer Δ +0.0000 / doctest Δ +0.3333 ⇒ 单题两尺反向
+
+================================================================================================
+7. 不作判决项：确定满分格里谁掉分
+================================================================================================
+  s03_tx_journal         A [1.0, 1.0, 1.0] B [1.0, 0.8, 1.0]  Δ -0.0667
+  ⚠️ 1/21 题出现单 rep 掉分，只登记「确定满分非安全区」，不推降级率。
+
+落盘 /Users/linshaojie/V1/bench/evidence/l60_s366/readings_v296.json

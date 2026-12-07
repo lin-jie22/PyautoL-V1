@@ -1,0 +1,76 @@
+==============================================================================
+V294 前提：18 个可动格里，多少格能判「严格超集」
+==============================================================================
+  strong        10
+  weak           0
+  same          18
+  reverse        3
+  unjudgeable   23
+
+  可严格包含的**格**：7/18  ['g7n2_next_permutation', 'g7n4_min_meeting_rooms', 'g7s1_flatten_nested', 'g7s4_xml_escape_attrs', 'g7t3_encode_attrs', 't01_parse_duration', 'y03_base_convert']
+  至少一对可判的格：13/18
+
+--- 不可判的原因分布（A 臂侧）---
+  exception    17
+  assert       3
+  all_pass     2
+  fault        1
+
+--- 逐格 ---
+task                     rep A(块,编号,类)     B(块,编号,类)      判定
+g7n2_next_permutation    1   6,None,all_   6,None,all_    same
+g7n2_next_permutation    2   6,None,all_   6,None,all_    same
+g7n2_next_permutation    3   2,1,asse      6,None,all_    strong
+g7n4_min_meeting_rooms   1   2,1,asse      6,None,all_    strong
+g7n4_min_meeting_rooms   2   1,1,asse      2,1,asse       strong
+g7n4_min_meeting_rooms   3   6,None,all_   6,None,all_    same
+g7s1_flatten_nested      1   5,1,asse      6,None,all_    strong
+g7s1_flatten_nested      2   1,1,asse      6,None,all_    strong
+g7s1_flatten_nested      3   6,None,all_   6,None,all_    same
+g7s2_parse_headers       1   6,None,all_   1,None,exce    unjudgeable
+g7s2_parse_headers       2   2,1,asse      2,1,asse       same
+g7s2_parse_headers       3   2,1,asse      2,1,asse       same
+g7s4_xml_escape_attrs    1   6,None,all_   6,None,all_    same
+g7s4_xml_escape_attrs    2   6,None,all_   6,None,all_    same
+g7s4_xml_escape_attrs    3   2,1,asse      6,None,all_    strong
+g7t1_split_top_level     1   1,None,exce   6,None,all_    unjudgeable
+g7t1_split_top_level     2   2,1,asse      1,1,asse       reverse
+g7t1_split_top_level     3   2,1,asse      2,1,asse       same
+g7t2_parse_pairs         1   2,None,exce   2,1,asse       unjudgeable
+g7t2_parse_pairs         2   3,1,asse      1,1,asse       reverse
+g7t2_parse_pairs         3   1,None,faul   1,1,asse       unjudgeable
+g7t3_encode_attrs        1   2,1,asse      6,None,all_    strong
+g7t3_encode_attrs        2   5,1,asse      2,1,asse       reverse
+g7t3_encode_attrs        3   2,1,asse      2,1,asse       same
+m01_records              1   5,None,all_   5,None,all_    same
+m01_records              2   1,None,exce   5,None,all_    unjudgeable
+m01_records              3   5,None,all_   5,None,all_    same
+m02_vfs                  1   1,None,exce   1,None,exce    unjudgeable
+m02_vfs                  2   1,None,exce   1,None,exce    unjudgeable
+m02_vfs                  3   1,None,exce   1,None,exce    unjudgeable
+m03_tiered               1   1,None,exce   1,None,exce    unjudgeable
+m03_tiered               2   1,None,exce   1,11,asse      unjudgeable
+m03_tiered               3   1,None,exce   6,None,all_    unjudgeable
+s02_limiter              1   1,None,exce   5,None,all_    unjudgeable
+s02_limiter              2   5,None,all_   2,None,exce    unjudgeable
+s02_limiter              3   2,None,exce   2,None,exce    unjudgeable
+t01_parse_duration       1   1,1,asse      1,1,asse       same
+t01_parse_duration       2   1,1,asse      1,1,asse       same
+t01_parse_duration       3   1,1,asse      7,None,all_    strong
+t04_merge_ranges         1   1,None,exce   7,None,all_    unjudgeable
+t04_merge_ranges         2   1,None,exce   7,None,all_    unjudgeable
+t04_merge_ranges         3   1,None,exce   7,None,all_    unjudgeable
+x03_word_freq            1   6,None,all_   6,None,all_    same
+x03_word_freq            2   6,None,all_   6,None,all_    same
+x03_word_freq            3   5,1,asse      5,1,asse       same
+y02_is_valid_brackets    1   6,None,exce   7,None,all_    unjudgeable
+y02_is_valid_brackets    2   7,None,all_   7,None,all_    same
+y02_is_valid_brackets    3   6,None,exce   7,None,all_    unjudgeable
+y03_base_convert         1   3,1,asse      7,None,all_    strong
+y03_base_convert         2   3,1,asse      4,None,faul    unjudgeable
+y03_base_convert         3   3,1,asse      7,None,all_    strong
+z02_to_csv               1   1,None,exce   2,1,asse       unjudgeable
+z02_to_csv               2   1,1,asse      1,None,exce    unjudgeable
+z02_to_csv               3   2,1,asse      1,None,exce    unjudgeable
+
+落盘 /Users/linshaojie/V1/bench/evidence/l58_s364/precheck_v294.json

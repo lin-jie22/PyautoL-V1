@@ -1,0 +1,929 @@
+{
+ "counts": {
+  "strong": 10,
+  "weak": 0,
+  "same": 18,
+  "reverse": 3,
+  "unjudgeable": 23
+ },
+ "detail": [
+  {
+   "task": "g7n2_next_permutation",
+   "rep": "1",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7n2_next_permutation",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7n2_next_permutation",
+   "rep": "3",
+   "verdict": "strong",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert next_permutation([3, 2, 1]) == [1, 2, 3]；实得 None；期望 [1, 2, 3]",
+   "B_err": ""
+  },
+  {
+   "task": "g7n4_min_meeting_rooms",
+   "rep": "1",
+   "verdict": "strong",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert min_meeting_rooms([[7, 10], [2, 4]]) == 1；实得 2；期望 1",
+   "B_err": ""
+  },
+  {
+   "task": "g7n4_min_meeting_rooms",
+   "rep": "2",
+   "verdict": "strong",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert min_meeting_rooms([[0, 30], [5, 10], [15, 20]]) == 2；实得 3；期望 2",
+   "B_err": "示例1未通过：assert min_meeting_rooms([[7, 10], [2, 4]]) == 1；实得 2；期望 1"
+  },
+  {
+   "task": "g7n4_min_meeting_rooms",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7s1_flatten_nested",
+   "rep": "1",
+   "verdict": "strong",
+   "A": {
+    "block": 5,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert flatten_nested({'a': [None, 5]}) == {'a[1]': 5}；实得 {'a[0]': None, 'a[1]': 5}；期望 {'a[1]': 5}",
+   "B_err": ""
+  },
+  {
+   "task": "g7s1_flatten_nested",
+   "rep": "2",
+   "verdict": "strong",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert flatten_nested({'a': 1}) == {'a': 1}；实得 {}；期望 {'a': 1}",
+   "B_err": ""
+  },
+  {
+   "task": "g7s1_flatten_nested",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7s2_parse_headers",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "",
+   "B_err": "题面示例未通过：IndexError: string index out of range"
+  },
+  {
+   "task": "g7s2_parse_headers",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}；实得 {'a': '\"x'}；期望 {'a': 'x;y'}",
+   "B_err": "示例1未通过：assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}；实得 {'a': '\"x'}；期望 {'a': 'x;y'}"
+  },
+  {
+   "task": "g7s2_parse_headers",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}；实得 {'a': '\"x', 'y\"': ''}；期望 {'a': 'x;y'}",
+   "B_err": "示例1未通过：assert parse_headers('a: \"x;y\"') == {'a': 'x;y'}；实得 {'a': '\"x'}；期望 {'a': 'x;y'}"
+  },
+  {
+   "task": "g7s4_xml_escape_attrs",
+   "rep": "1",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7s4_xml_escape_attrs",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "g7s4_xml_escape_attrs",
+   "rep": "3",
+   "verdict": "strong",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert xml_escape_attrs({'a': 'x<y', 'b': 'z'}) == 'a=\"x&lt;y\" b=\"z\"'；实得 'a=\"x<y\" b=\"z\"'；期望 'a=\"x&lt;y\" b=\"z\"'",
+   "B_err": ""
+  },
+  {
+   "task": "g7t1_split_top_level",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：IndexError: list index out of range",
+   "B_err": ""
+  },
+  {
+   "task": "g7t1_split_top_level",
+   "rep": "2",
+   "verdict": "reverse",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', '[1,2]', '', 'b']；期望 ['a', '[1,2]', 'b']",
+   "B_err": "示例1未通过：assert split_top_level('a,b') == ['a', 'b']；实得 <generator object split_top_level at 0x102e106d0>；期望 ['a', 'b']"
+  },
+  {
+   "task": "g7t1_split_top_level",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', '1,2', 'b']；期望 ['a', '[1,2]', 'b']",
+   "B_err": "示例1未通过：assert split_top_level('a,[1,2],b') == ['a', '[1,2]', 'b']；实得 ['a', '1', '2]', 'b']；期望 ['a', '[1,2]', 'b']"
+  },
+  {
+   "task": "g7t2_parse_pairs",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 2,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "题面示例未通过：ValueError: not enough values to unpack (expected 2, got 1)",
+   "B_err": "示例1未通过：assert parse_pairs(\"a=1;b='x;y'\") == {'a': '1', 'b': 'x;y'}；实得 {'a': '1', 'b': 'x;'}；期望 {'a': '1', 'b': 'x;y'}"
+  },
+  {
+   "task": "g7t2_parse_pairs",
+   "rep": "2",
+   "verdict": "reverse",
+   "A": {
+    "block": 3,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert parse_pairs(\"a=' q = z '\") == {'a': ' q = z '}；实得 {'a': 'q = z'}；期望 {'a': ' q = z '}",
+   "B_err": "示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {'a1': '', 'b2': ''}；期望 {'a': '1', 'b': '2'}"
+  },
+  {
+   "task": "g7t2_parse_pairs",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "fault"
+   },
+   "B": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例执行装置故障：超过 5s（死循环或等待输入）",
+   "B_err": "示例1未通过：assert parse_pairs('a=1;b=2') == {'a': '1', 'b': '2'}；实得 {'a': '', '1b': ''}；期望 {'a': '1', 'b': '2'}"
+  },
+  {
+   "task": "g7t3_encode_attrs",
+   "rep": "1",
+   "verdict": "strong",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'；实得 'a=\"x&amp;lt;y\"'；期望 'a=\"x&lt;y\"'",
+   "B_err": ""
+  },
+  {
+   "task": "g7t3_encode_attrs",
+   "rep": "2",
+   "verdict": "reverse",
+   "A": {
+    "block": 5,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert encode_attrs({'a': None, 'b': ''}) == 'b=\"\"'；实得 ''；期望 'b=\"\"'",
+   "B_err": "示例1未通过：assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'；实得 'a=\"x&amp;lt;y\"'；期望 'a=\"x&lt;y\"'"
+  },
+  {
+   "task": "g7t3_encode_attrs",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'；实得 'a=\"x&amp;lt;y\"'；期望 'a=\"x&lt;y\"'",
+   "B_err": "示例1未通过：assert encode_attrs({'a': 'x<y'}) == 'a=\"x&lt;y\"'；实得 'a=\"x&amp;lt;y\"'；期望 'a=\"x&lt;y\"'"
+  },
+  {
+   "task": "m01_records",
+   "rep": "1",
+   "verdict": "same",
+   "A": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "m01_records",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：ImportError: attempted relative import with no known parent package",
+   "B_err": ""
+  },
+  {
+   "task": "m01_records",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "m02_vfs",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "题面示例未通过：KeyError: 'a'",
+   "B_err": "题面示例未通过：SyntaxError: unterminated triple-quoted string literal (detected at line 89)"
+  },
+  {
+   "task": "m02_vfs",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "题面示例未通过：AttributeError: 'VFS' object has no attribute 'root'",
+   "B_err": "题面示例未通过：AttributeError: 'File' object has no attribute 'children'"
+  },
+  {
+   "task": "m02_vfs",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "题面示例未通过：SyntaxError: invalid syntax. Perhaps you forgot a comma?",
+   "B_err": "题面示例未通过：KeyError: 'Path  not found.'"
+  },
+  {
+   "task": "m03_tiered",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "题面示例未通过：ModuleNotFoundError: No module named 'lru'",
+   "B_err": "题面示例未通过：TypeError: 'list' object is not callable"
+  },
+  {
+   "task": "m03_tiered",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 1,
+    "n": 11,
+    "kind": "assert"
+   },
+   "A_err": "题面示例未通过：TypeError: 'list' object is not callable",
+   "B_err": "示例11未通过：assert c.l1.keys() == ['a', 'b']；实得 ['b', 'a']；期望 ['a', 'b']"
+  },
+  {
+   "task": "m03_tiered",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：NameError: name 'FILES' is not defined",
+   "B_err": ""
+  },
+  {
+   "task": "s02_limiter",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：KeyError: 'b'",
+   "B_err": ""
+  },
+  {
+   "task": "s02_limiter",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 5,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 2,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "",
+   "B_err": "题面示例未通过：AssertionError"
+  },
+  {
+   "task": "s02_limiter",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 2,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 2,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "题面示例未通过：AssertionError",
+   "B_err": "题面示例未通过：AssertionError"
+  },
+  {
+   "task": "t01_parse_duration",
+   "rep": "1",
+   "verdict": "same",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert parse_duration('1h30m') == 5400；实得 3630；期望 5400",
+   "B_err": "示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400"
+  },
+  {
+   "task": "t01_parse_duration",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400",
+   "B_err": "示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400"
+  },
+  {
+   "task": "t01_parse_duration",
+   "rep": "3",
+   "verdict": "strong",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert parse_duration('1h30m') == 5400；实得 None；期望 5400",
+   "B_err": ""
+  },
+  {
+   "task": "t04_merge_ranges",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+   "B_err": ""
+  },
+  {
+   "task": "t04_merge_ranges",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+   "B_err": ""
+  },
+  {
+   "task": "t04_merge_ranges",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：TypeError: 'tuple' object does not support item assignment",
+   "B_err": ""
+  },
+  {
+   "task": "x03_word_freq",
+   "rep": "1",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "x03_word_freq",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 6,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "x03_word_freq",
+   "rep": "3",
+   "verdict": "same",
+   "A": {
+    "block": 5,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 5,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "示例1未通过：assert word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]；实得 [('c', 1), ('a', 1), ('b', 1)]；期望 [('a', 1), ('b', 1), ('c', 1)]",
+   "B_err": "示例1未通过：assert word_freq('c a b', 3) == [('a', 1), ('b', 1), ('c', 1)]；实得 [('c', 1), ('a', 1), ('b', 1)]；期望 [('a', 1), ('b', 1), ('c', 1)]"
+  },
+  {
+   "task": "y02_is_valid_brackets",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：AssertionError",
+   "B_err": ""
+  },
+  {
+   "task": "y02_is_valid_brackets",
+   "rep": "2",
+   "verdict": "same",
+   "A": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "",
+   "B_err": ""
+  },
+  {
+   "task": "y02_is_valid_brackets",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 6,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "题面示例未通过：AssertionError",
+   "B_err": ""
+  },
+  {
+   "task": "y03_base_convert",
+   "rep": "1",
+   "verdict": "strong",
+   "A": {
+    "block": 3,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+   "B_err": ""
+  },
+  {
+   "task": "y03_base_convert",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 3,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 4,
+    "n": null,
+    "kind": "fault"
+   },
+   "A_err": "示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+   "B_err": "示例执行装置故障：超过 5s（死循环或等待输入）"
+  },
+  {
+   "task": "y03_base_convert",
+   "rep": "3",
+   "verdict": "strong",
+   "A": {
+    "block": 3,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 7,
+    "n": null,
+    "kind": "all_pass"
+   },
+   "A_err": "示例1未通过：assert base_convert('0', 10, 16) == '0'；实得 ''；期望 '0'",
+   "B_err": ""
+  },
+  {
+   "task": "z02_to_csv",
+   "rep": "1",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "B": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "A_err": "题面示例未通过：TypeError: sequence item 0: expected str instance, list found",
+   "B_err": "示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'"
+  },
+  {
+   "task": "z02_to_csv",
+   "rep": "2",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 1,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "示例1未通过：assert to_csv([{'a': 1, 'b': 2}], ['a', 'b']) == 'a,b\\n1,2'；实得 'a,b\\n1,2\\n'；期望 'a,b\\n1,2'",
+   "B_err": "题面示例未通过：NameError: name 'cells' is not defined. Did you mean: 'cols'?"
+  },
+  {
+   "task": "z02_to_csv",
+   "rep": "3",
+   "verdict": "unjudgeable",
+   "A": {
+    "block": 2,
+    "n": 1,
+    "kind": "assert"
+   },
+   "B": {
+    "block": 1,
+    "n": null,
+    "kind": "exception"
+   },
+   "A_err": "示例1未通过：assert to_csv([], ['a']) == 'a'；实得 'a\\n'；期望 'a'",
+   "B_err": "题面示例未通过：SyntaxError: unexpected character after line continuation character"
+  }
+ ]
+}

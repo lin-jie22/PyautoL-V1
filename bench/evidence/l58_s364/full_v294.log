@@ -1,0 +1,97 @@
+  g7n2_next_permutation    lens=[5, 5, 5] A=[5, 5, 4] B=[5, 5, 5]
+  g7n4_min_meeting_rooms   lens=[5, 5, 5] A=[3, 2, 5] B=[5, 3, 5]
+  g7s1_flatten_nested      lens=[5, 5, 5] A=[4, 1, 5] B=[5, 5, 5]
+  g7s2_parse_headers       lens=[5, 5, 5] A=[5, 2, 2] B=[0, 4, 4]
+  g7s4_xml_escape_attrs    lens=[5, 5, 5] A=[5, 5, 2] B=[5, 5, 5]
+  g7t1_split_top_level     lens=[5, 5, 5] A=[1, 2, 2] B=[5, 0, 2]
+  g7t2_parse_pairs         lens=[5, 5, 5] A=[3, 4, 1] B=[3, 1, 1]
+  g7t3_encode_attrs        lens=[5, 5, 5] A=[2, 4, 2] B=[5, 3, 2]
+  m01_records              lens=[8, 8, 8] A=[8, 0, 8] B=[8, 8, 8]
+  m02_vfs                  lens=[11, 11, 11] A=[0, 0, 0] B=[0, 0, 3]
+  m03_tiered               lens=[13, 13, 13] A=[0, 2, 0] B=[2, 2, 13]
+  s02_limiter              lens=[4, 4, 4] A=[3, 4, 2] B=[4, 2, 3]
+  t01_parse_duration       lens=[4, 4, 4] A=[2, 1, 3] B=[3, 0, 4]
+  t04_merge_ranges         lens=[6, 6, 6] A=[2, 2, 2] B=[6, 6, 6]
+  x03_word_freq            lens=[5, 5, 5] A=[5, 5, 4] B=[5, 5, 4]
+  y02_is_valid_brackets    lens=[0, 0, 0] A=[0, 0, 0] B=[0, 0, 0]
+  y03_base_convert         lens=[6, 6, 6] A=[5, 4, 5] B=[6, 5, 6]
+  z02_to_csv               lens=[5, 5, 5] A=[0, 0, 4] B=[4, 0, 0]
+
+==============================================================================
+P0∧P1∧P2 通过（≥2 rep）的格：6/18
+  g7s1_flatten_nested      reps [(4, 5, 5), (1, 5, 5), (5, 5, 5)]
+  g7s2_parse_headers       reps [(5, 0, 5), (2, 4, 5), (2, 4, 5)]
+  s02_limiter              reps [(3, 4, 4), (4, 2, 4), (2, 3, 4)]
+  t01_parse_duration       reps [(2, 3, 4), (1, 0, 4), (3, 4, 4)]
+  t04_merge_ranges         reps [(2, 6, 6), (2, 6, 6), (2, 6, 6)]
+  y03_base_convert         reps [(5, 6, 6), (4, 5, 6), (5, 6, 6)]
+
+--- 逐格 ---
+task                     rep(A→B/len) 判    P0P1P2
+g7n2_next_permutation    5→5/5     1    YY-
+g7n2_next_permutation    5→5/5     2    YY-
+g7n2_next_permutation    4→5/5     3    YYY
+g7n4_min_meeting_rooms   3→5/5     1    YYY
+g7n4_min_meeting_rooms   2→3/5     2    Y--
+g7n4_min_meeting_rooms   5→5/5     3    YY-
+g7s1_flatten_nested      4→5/5     1    YYY
+g7s1_flatten_nested      1→5/5     2    YYY
+g7s1_flatten_nested      5→5/5     3    YY-
+g7s2_parse_headers       5→0/5     1    Y--
+g7s2_parse_headers       2→4/5     2    YYY
+g7s2_parse_headers       2→4/5     3    YYY
+g7s4_xml_escape_attrs    5→5/5     1    YY-
+g7s4_xml_escape_attrs    5→5/5     2    YY-
+g7s4_xml_escape_attrs    2→5/5     3    YYY
+g7t1_split_top_level     1→5/5     1    YYY
+g7t1_split_top_level     2→0/5     2    Y--
+g7t1_split_top_level     2→2/5     3    YY-
+g7t2_parse_pairs         3→3/5     1    Y--
+g7t2_parse_pairs         4→1/5     2    Y--
+g7t2_parse_pairs         1→1/5     3    YY-
+g7t3_encode_attrs        2→5/5     1    YYY
+g7t3_encode_attrs        4→3/5     2    Y--
+g7t3_encode_attrs        2→2/5     3    YY-
+m01_records              8→8/8     1    YY-
+m01_records              0→8/8     2    -YY
+m01_records              8→8/8     3    YY-
+m02_vfs                  0→0/11    1    -Y-
+m02_vfs                  0→0/11    2    -Y-
+m02_vfs                  0→3/11    3    -YY
+m03_tiered               0→2/13    1    -YY
+m03_tiered               2→2/13    2    YY-
+m03_tiered               0→13/13   3    -YY
+s02_limiter              3→4/4     1    YYY
+s02_limiter              4→2/4     2    Y--
+s02_limiter              2→3/4     3    YYY
+t01_parse_duration       2→3/4     1    YYY
+t01_parse_duration       1→0/4     2    Y--
+t01_parse_duration       3→4/4     3    YYY
+t04_merge_ranges         2→6/6     1    YYY
+t04_merge_ranges         2→6/6     2    YYY
+t04_merge_ranges         2→6/6     3    YYY
+x03_word_freq            5→5/5     1    YY-
+x03_word_freq            5→5/5     2    YY-
+x03_word_freq            4→4/5     3    YY-
+y02_is_valid_brackets    0→0/0     1    -Y-
+y02_is_valid_brackets    0→0/0     2    -Y-
+y02_is_valid_brackets    0→0/0     3    -Y-
+y03_base_convert         5→6/6     1    YYY
+y03_base_convert         4→5/6     2    YYY
+y03_base_convert         5→6/6     3    YYY
+z02_to_csv               0→4/5     1    -YY
+z02_to_csv               0→0/5     2    -Y-
+z02_to_csv               4→0/5     3    Y--
+
+--- rep 级分类（54 对）---
+  nontrivial_strict    19
+  nontrivial_equal     6
+  nontrivial_reverse   8
+  trivial              8
+  all_pass             13
+
+C5 位串↔单跑一致性：52/54 一致
+  不一致：y02_is_valid_brackets rep1 A={'block': 6, 'n': None} B={'block': 7, 'n': None}
+  不一致：y02_is_valid_brackets rep3 A={'block': 6, 'n': None} B={'block': 7, 'n': None}
+
+落盘 readings_v294.json

@@ -1,0 +1,249 @@
+{
+ "A_dir": {
+  "n_bad": 67,
+  "cls_all": {
+   "FUNC": 66,
+   "UNSEEN": 1
+  },
+  "n_miss_dt": 16,
+  "cls_miss": {
+   "FUNC": 16
+  },
+  "need_unique_examples": 29,
+  "ex_total": 113,
+  "ex_after": 142,
+  "ex_growth_pct": 25.663716814159294,
+  "func_or_exact_share_pct": 98.50746268656717
+ },
+ "B_dir": {
+  "corr_A_delta": -0.4706,
+  "groups_posthoc": {
+   "all": {
+    "n": 39,
+    "mean_delta": 0.0632,
+    "mean_A": 0.8056,
+    "up": 12,
+    "down": 3,
+    "flat": 24
+   },
+   "multi_step_asserts>=11": {
+    "n": 6,
+    "mean_delta": 0.1111,
+    "mean_A": 0.5806,
+    "up": 2,
+    "down": 1,
+    "flat": 3
+   },
+   "single_step_asserts<=6": {
+    "n": 33,
+    "mean_delta": 0.0545,
+    "mean_A": 0.8465,
+    "up": 10,
+    "down": 2,
+    "flat": 21
+   },
+   "multi_file": {
+    "n": 3,
+    "mean_delta": 0.2444,
+    "mean_A": 0.2444,
+    "up": 2,
+    "down": 0,
+    "flat": 1
+   },
+   "A<0.8_multi_step": {
+    "n": 4,
+    "mean_delta": 0.1833
+   },
+   "A<0.8_single_step": {
+    "n": 10,
+    "mean_delta": 0.1422
+   }
+  },
+  "movable_window": {
+   "n": 14,
+   "mean_delta": 0.154,
+   "median_delta": 0.1333
+  }
+ },
+ "C_cell_sign": {
+  "n_cells": 39,
+  "up": 12,
+  "down": 3,
+  "flat": 24,
+  "p_two_sided": 0.0352,
+  "up_ids": [
+   "g7n2_next_permutation",
+   "g7n4_min_meeting_rooms",
+   "g7s1_flatten_nested",
+   "g7s4_xml_escape_attrs",
+   "g7t1_split_top_level",
+   "g7t3_encode_attrs",
+   "m01_records",
+   "m03_tiered",
+   "t01_parse_duration",
+   "t04_merge_ranges",
+   "y02_is_valid_brackets",
+   "y03_base_convert"
+  ],
+  "down_ids": [
+   [
+    "g7s2_parse_headers",
+    -0.0667
+   ],
+   [
+    "g7t2_parse_pairs",
+    -0.2
+   ],
+   [
+    "s03_tx_journal",
+    -0.0667
+   ]
+  ],
+  "nonfull": {
+   "n": 18,
+   "up": 12,
+   "down": 2,
+   "flat": 4,
+   "mean_A": 0.5787,
+   "mean_B": 0.7194,
+   "p_two_sided": 0.0129,
+   "detail": [
+    {
+     "id": "m02_vfs",
+     "A": 0.0,
+     "B": 0.0,
+     "d": 0.0,
+     "asserts": 11
+    },
+    {
+     "id": "m03_tiered",
+     "A": 0.0667,
+     "B": 0.4667,
+     "d": 0.4,
+     "asserts": 17
+    },
+    {
+     "id": "z02_to_csv",
+     "A": 0.2667,
+     "B": 0.2667,
+     "d": 0.0,
+     "asserts": 5
+    },
+    {
+     "id": "t04_merge_ranges",
+     "A": 0.3333,
+     "B": 1.0,
+     "d": 0.6667,
+     "asserts": 6
+    },
+    {
+     "id": "g7t1_split_top_level",
+     "A": 0.3333,
+     "B": 0.4667,
+     "d": 0.1333,
+     "asserts": 5
+    },
+    {
+     "id": "g7t2_parse_pairs",
+     "A": 0.5333,
+     "B": 0.3333,
+     "d": -0.2,
+     "asserts": 5
+    },
+    {
+     "id": "g7t3_encode_attrs",
+     "A": 0.5333,
+     "B": 0.6667,
+     "d": 0.1333,
+     "asserts": 5
+    },
+    {
+     "id": "g7s2_parse_headers",
+     "A": 0.6,
+     "B": 0.5333,
+     "d": -0.0667,
+     "asserts": 5
+    },
+    {
+     "id": "g7n4_min_meeting_rooms",
+     "A": 0.6667,
+     "B": 0.8667,
+     "d": 0.2,
+     "asserts": 5
+    },
+    {
+     "id": "m01_records",
+     "A": 0.6667,
+     "B": 1.0,
+     "d": 0.3333,
+     "asserts": 12
+    },
+    {
+     "id": "t01_parse_duration",
+     "A": 0.6667,
+     "B": 0.7222,
+     "d": 0.0555,
+     "asserts": 6
+    },
+    {
+     "id": "g7s1_flatten_nested",
+     "A": 0.6667,
+     "B": 1.0,
+     "d": 0.3333,
+     "asserts": 5
+    },
+    {
+     "id": "s02_limiter",
+     "A": 0.75,
+     "B": 0.75,
+     "d": 0.0,
+     "asserts": 20
+    },
+    {
+     "id": "y03_base_convert",
+     "A": 0.7778,
+     "B": 0.9444,
+     "d": 0.1667,
+     "asserts": 6
+    },
+    {
+     "id": "g7s4_xml_escape_attrs",
+     "A": 0.8,
+     "B": 1.0,
+     "d": 0.2,
+     "asserts": 5
+    },
+    {
+     "id": "y02_is_valid_brackets",
+     "A": 0.8889,
+     "B": 1.0,
+     "d": 0.1111,
+     "asserts": 6
+    },
+    {
+     "id": "g7n2_next_permutation",
+     "A": 0.9333,
+     "B": 1.0,
+     "d": 0.0667,
+     "asserts": 5
+    },
+    {
+     "id": "x03_word_freq",
+     "A": 0.9333,
+     "B": 0.9333,
+     "d": 0.0,
+     "asserts": 5
+    }
+   ]
+  },
+  "full": {
+   "n": 21,
+   "up": 0,
+   "down": 1
+  }
+ },
+ "notes": [
+  "post-hoc reanalysis of on-disk data",
+  "no model, no mw change, no suite change"
+ ]
+}

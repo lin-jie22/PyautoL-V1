@@ -1,0 +1,168 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  suite_sub20  n=20  suite_sha=6548cc3cb980d0d4bfcb710e728c26da
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=20/20
+  t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  t04_merge_ranges: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7t2_parse_pairs: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7t3_encode_attrs: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7t4_quote_join: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  g7n2_next_permutation: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  g7s3_csv_row: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7s4_xml_escape_attrs: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  y03_base_convert: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  z01_flatten: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z04_deep_get: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  s01_kv_expiry: oracle=1.0000 partial=0.2500 null=0.0000 ✅
+  s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000 ✅
+  s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  理由: 全部 20 条两极可分，其中 20 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=a3b93a54292a2a32
+  [观察]
+    - t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000
+    - t04_merge_ranges: oracle=1.0000 partial=0.8333 null=0.0000
+    - g7t1_split_top_level: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7t2_parse_pairs: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7t3_encode_attrs: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7t4_quote_join: oracle=1.0000 partial=0.8000 null=0.0000
+    - g7n2_next_permutation: oracle=1.0000 partial=0.4000 null=0.0000
+    - g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000
+    - g7s3_csv_row: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7s4_xml_escape_attrs: oracle=1.0000 partial=0.4000 null=0.0000
+    - y03_base_convert: oracle=1.0000 partial=0.8333 null=0.0000
+    - z01_flatten: oracle=1.0000 partial=0.8000 null=0.0000
+    - z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000
+    - z04_deep_get: oracle=1.0000 partial=0.8000 null=0.0000
+    - s01_kv_expiry: oracle=1.0000 partial=0.2500 null=0.0000
+    - s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000
+    - s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000
+    - m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000
+    - m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 20 条任务上两极可分
+    - 中段有序检查 20 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=6548cc3cb980；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=self-only（self-only=只放本题（默认，V286）/ with-others=本题1条+别题尾2条）  投喂=off ⇒ 本项无效
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）  预算档=1x  repeat=1 ---
+21:30:29 ▶ 任务开始: 写一个函数 parse_duration(s)，把 '1h30m'、'45s'、'2h'、'10m' 这类字符串解析为总秒数（int）。空串或无法解析时返回 None。只输出代码，函数名必须是 parse_duration。
+
+【示例】下面
+21:30:29   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+21:30:47   [1] 通道=深 候选=1 种类=1
+21:30:52       ↳ finish ok=True 直接实现parse_duration函数
+21:30:52   ✅ 收尾: ```python
+def parse_duration(s):
+    if not s:
+        return None
+    s = s.replace(' ', '').lower()
+    units = {'h': 
+21:30:52 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=1 检验=1 命中=1 命中率=1.0 失配=0(成败0/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.794 memory>reason=n/a reason>act=1.0] 回流=n/a | 语义记忆=0 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=6项(非空/函数名 parse_duration/语言标签/可编译/结构检查/示例可跑×2)
+21:30:52 ▶ 任务开始: 写一个函数 merge_ranges(pairs)，输入是由 (start, end) 组成的列表，返回合并所有重叠区间后的、按起点升序排列的列表。例如 merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6
+21:30:52   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+21:30:52   🧹 题边界：清掉上一题残留的工作记忆 1 条
+21:31:09   [1] 通道=深 候选=1 种类=1
+21:31:11       ↳ finish ok=True 直接实现功能
+21:31:11       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/6 项未过：题面示例未通过：TypeError: 'tuple' object does not support item assignment
+21:31:11       🔁 失配[outcome] finish({'answer': '```python\ndef merge_ranges(pairs):\n     预演=成功 实际=失败 ⇒ 已沉淀为启发式
+21:31:11       📎 回看 b#2 因由=mismatch 窗=whole 98/98 字
+21:31:11   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+21:31:25   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 515 字符）
+21:31:25   [2] 通道=深 候选=1 种类=1
+21:31:29       ↳ finish ok=True 打回后按交付协议重写
+21:31:29       ✎ 重写的答案与被打回那版**不同**（模型改了）
+21:31:29       ✅ 打回之后的重写**过了闸**
+21:31:29       🔁 失配[outcome] finish({'answer': '```python\ndef merge_ranges(pairs):\n     预演=失败 实际=成功 ⇒ 已沉淀为启发式
+21:31:29       📎 回看 b#3 因由=mismatch 窗=whole 526/526 字
+21:31:29   ✅ 收尾: ```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起点排序
+    pairs.sort(key=lambda x: x
+21:31:29 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=2/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=3 检验=3 命中=1 命中率=0.333 失配=2(成败2/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.713 memory>reason=0.5 reason>act=1.0] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=1条 | 回看=2次/624字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=2跑/1过/1打回/0放弃 判据=6项(非空/函数名 merge_ranges/语言标签/可编译/结构检查/示例可跑×2)
+21:31:29 ▶ 任务开始: 写一个函数 split_top_level(s)：按**顶层**逗号切分字符串，圆括号 () 与方括号 [] 内部的逗号**不算**分隔符（括号可嵌套）；每段去掉首尾空白；空段丢弃。例：'a,[1,2],b' → ['a','[1,2]',
+21:31:29   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+21:31:29   🧹 题边界：清掉上一题残留的工作记忆 2 条
+21:31:45   [1] 通道=深 候选=1 种类=1
+21:31:50       ↳ finish ok=True 直接实现所需功能
+21:31:50       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/6 项未过：示例2未通过：assert split_top_level('a,[2,2],b') == ['a', '[2,2]', 'b']；实得 ['a', '2,2', 'b']；期望 ['a', '[2,2]', 'b']
+21:31:50   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+21:32:04   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 742 字符）
+21:32:04   [2] 通道=深 候选=1 种类=1
+21:32:09       ↳ finish ok=True 打回后按交付协议重写
+21:32:09       ✎ 重写的答案与被打回那版**不同**（模型改了）
+21:32:09       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/6 项未过：示例1未通过：assert split_top_level('a,') == ['a']；实得 []；期望 ['a']
+21:32:09   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+21:32:17   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 383 字符）
+21:32:17   [3] 通道=深 候选=1 种类=1
+21:32:23       ↳ finish ok=True 打回后按交付协议重写
+21:32:23       ✎ 重写的答案与被打回那版**不同**（模型改了）
+21:32:23       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+21:32:23       🔁 失配[outcome] finish({'answer': "```python\ndef split_top_level(s):\n    s 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+21:32:23       📎 回看 b#6 因由=mismatch 窗=whole 394/394 字
+21:32:23   ⚠️ 收尾（未通过自检）: ```python
+def split_top_level(s):
+    stack = []
+    part = ''
+    for char in s:
+        if char in
+21:32:23 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=6 检验=6 命中=3 命中率=0.5 失配=3(成败3/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.963 memory>reason=0.333 reason>act=1.0] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=2条 | 回看=1次/394字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=6项(非空/函数名 split_top_level/语言标签/可编译/结构检查/示例可跑×2) ⚠️本次交付未过自检
+21:32:23 ▶ 任务开始: 写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形式的串。规则：条目用 ';' 分隔；键值用第一个 '=' 分隔；键与未加引号的值去掉首尾空白；值若被**单引号**包住，则单引号内的 ';' 与 '=' 不算分
+21:32:23   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+21:32:23   🧹 题边界：清掉上一题残留的工作记忆 3 条
+21:32:58   [1] 通道=深 候选=1 种类=1
+21:33:03       ↳ finish ok=True 实现 parse_pairs 函数
+21:33:03       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：2/6 项未过：编译失败 line 13: invalid syntax ⇒ value += next_char := s[s.index(char) + 1]；题面示例未通过：SyntaxError: invalid syntax
+21:33:03   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+21:33:20   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 870 字符）
+21:33:20   [2] 通道=深 候选=1 种类=1
+21:33:25       ↳ finish ok=True 打回后按交付协议重写
+21:33:25       ✎ 重写的答案与被打回那版**不同**（模型改了）
+21:33:25       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/6 项未过：示例1未通过：assert parse_pairs('a=2;b=2') == {'a': '2', 'b': '2'}；实得 {'a': '', '2;b': ''}；期望 {'a': '2', 'b': '2'}
+21:33:25   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+21:33:42   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 623 字符）
+21:33:42   [3] 通道=深 候选=1 种类=1
+21:33:48       ↳ finish ok=True 打回后按交付协议重写
+21:33:48       ✎ 重写的答案与被打回那版**不同**（模型改了）
+21:33:48       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+21:33:48       🔁 失配[outcome] finish({'answer': '```python\ndef parse_pairs(s):\n    pairs 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+21:33:48       📎 回看 b#9 因由=mismatch 窗=whole 613/634 字
+21:33:48   ⚠️ 收尾（未通过自检）: ```python
+def parse_pairs(s):
+    pairs = {}
+    i = 0
+    n = len(s)
+    while i < n:
+        i, k 
+21:33:48 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=9 检验=9 命中=5 命中率=0.556 失配=4(成败4/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.714 memory>reason=0.333 reason>act=1.0] 回流=1.0 | 语义记忆=2 | 题边界清空工作记忆=3条 | 回看=1次/613字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=6项(非空/函数名 parse_pairs/语言标签/可编译/结构检查/示例可跑×2) ⚠️本次交付未过自检
+21:33:48 ▶ 任务开始: 写一个函数 encode_attrs(d)，把 dict 编码成属主串：按 dict 出现顺序输出 k="v"，单个空格连接；值里的 '<' '>' '&' 要转成 '&lt;' '&gt;' '&amp;' ——必须是**逐字符单次**映
+21:33:48   budget[1x] steps=0/12 llm=0/260 cand=0(宽3) wall=0.0s/4200s | llm_kind=http | 外部能力 0 个
+21:33:48   🧹 题边界：清掉上一题残留的工作记忆 3 条

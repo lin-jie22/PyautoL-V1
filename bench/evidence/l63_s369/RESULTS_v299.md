@@ -116,3 +116,9 @@ beta-binomial（矩估计）外推 + 实测换算因子 **Δscore/Δpass = 0.493
    ⇒ 换成 doctest 才算数（463 现场）。
 4. `rep_bits()` 返回 list、`sum()` 直接炸（`TypeError`），首跑未出数；另预注册的 2×MDE 门槛是任意选的，
    改用实测换算因子作主判据（两者判决一致，已并列报）。
+
+## §9 门禁与 CI
+
+契约 **863/0**（`::VERDICT:: GREEN PASS=863 FAIL=0`）、锚层 **100/0**、撤回态声明 **388**、
+`check_counts` **11 处声明 0 漂移**、`EXIT=0`、`harness_sha = 83cbd5405c260f69`（未变）。
+提交 `3dd9f3c` → run **48284480573**，py3.11 / 3.12 / 3.13 **completed + success**。

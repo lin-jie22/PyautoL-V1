@@ -1,0 +1,2493 @@
+{
+ "meta": {
+  "suite": "/Users/linshaojie/V1/bench/evidence/l24_s330/suite39.jsonl",
+  "n_blocks": 196,
+  "n_even": 113,
+  "n_records": 234,
+  "passes": [
+   "A1",
+   "A2",
+   "A3",
+   "B1",
+   "B2",
+   "B3"
+  ]
+ },
+ "tiers": {
+  "T0": {
+   "A": {
+    "n": 117,
+    "n_acc": 117,
+    "a": 1.0,
+    "x": 0.717948717948718,
+    "y": null,
+    "dt_total": 0.717948717948718,
+    "delivered_correct": 84,
+    "delivered_n": 117
+   },
+   "B": {
+    "n": 117,
+    "n_acc": 117,
+    "a": 1.0,
+    "x": 0.7948717948717948,
+    "y": null,
+    "dt_total": 0.7948717948717948,
+    "delivered_correct": 93,
+    "delivered_n": 117
+   },
+   "observed": 0.07692307692307687,
+   "composition": null,
+   "conditional": null,
+   "residual": 0.0,
+   "identity": "degenerate(a=1)",
+   "conditional_accepted_only": 0.07692307692307687
+  },
+  "T1": {
+   "A": {
+    "n": 117,
+    "n_acc": 83,
+    "a": 0.7094017094017094,
+    "x": 0.9036144578313253,
+    "y": 0.2647058823529412,
+    "dt_total": 0.717948717948718,
+    "delivered_correct": 75,
+    "delivered_n": 83
+   },
+   "B": {
+    "n": 117,
+    "n_acc": 100,
+    "a": 0.8547008547008547,
+    "x": 0.9,
+    "y": 0.17647058823529413,
+    "dt_total": 0.7948717948717948,
+    "delivered_correct": 90,
+    "delivered_n": 100
+   },
+   "observed": 0.07692307692307687,
+   "composition": 0.09898053753475436,
+   "conditional": -0.022057460611677477,
+   "residual": -1.3877787807814457e-17,
+   "identity": "exact",
+   "conditional_accepted_only": -0.0036144578313253017
+  },
+  "T2": {
+   "A": {
+    "n": 117,
+    "n_acc": 76,
+    "a": 0.6495726495726496,
+    "x": 0.9605263157894737,
+    "y": 0.2682926829268293,
+    "dt_total": 0.717948717948718,
+    "delivered_correct": 73,
+    "delivered_n": 76
+   },
+   "B": {
+    "n": 117,
+    "n_acc": 91,
+    "a": 0.7777777777777778,
+    "x": 0.967032967032967,
+    "y": 0.19230769230769232,
+    "dt_total": 0.7948717948717948,
+    "delivered_correct": 88,
+    "delivered_n": 91
+   },
+   "observed": 0.07692307692307687,
+   "composition": 0.09403582740948198,
+   "conditional": -0.01711275048640506,
+   "residual": -4.163336342344337e-17,
+   "identity": "exact",
+   "conditional_accepted_only": 0.0065066512434933665
+  }
+ },
+ "H1": {
+  "pass": true,
+  "threshold_abs_conditional": 0.03,
+  "T1_conditional": -0.022057460611677477,
+  "T2_conditional": -0.01711275048640506
+ },
+ "H2": {
+  "n_bad_B": 26,
+  "n_unobservable": 5,
+  "u": 0.19230769230769232,
+  "pass": false,
+  "cross": {
+   "only_odd": {
+    "n": 9,
+    "dt_true": 2
+   },
+   "other": {
+    "n": 17,
+    "dt_true": 3
+   }
+  },
+  "status": "VOID(前提不成立：dt 是另一套隐藏断言，不是题面示例)",
+  "n_prompt_with_doctest": 0,
+  "exploratory": {
+   "bad_pass_gate": 9,
+   "bad_shipped_after_catch": 17,
+   "done_unverified": 15,
+   "stalled": 2
+  }
+ },
+ "H3": {
+  "cost": {
+   "A": {
+    "vrun": 129,
+    "vrej": 12,
+    "vgive": 0,
+    "vrun_per_task_run": 1.1025641025641026
+   },
+   "B": {
+    "vrun": 180,
+    "vrej": 84,
+    "vgive": 19,
+    "vrun_per_task_run": 1.5384615384615385
+   }
+  },
+  "delta_vrun": 51,
+  "multiplier": 1.3953488372093024,
+  "vrun_per_0.01": 6.630000000000004
+ },
+ "per_task": [
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t01_parse_duration",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t04_merge_ranges",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7t1_split_top_level",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7t3_encode_attrs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7n2_next_permutation",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7s1_flatten_nested",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7s2_parse_headers",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "y02_is_valid_brackets",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "y03_base_convert",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "s02_limiter",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "s03_tx_journal",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "m01_records",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "m03_tiered",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "x03_word_freq",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A1",
+   "arm": "A",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t01_parse_duration",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t04_merge_ranges",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7t1_split_top_level",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7t3_encode_attrs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7n2_next_permutation",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7s1_flatten_nested",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7s2_parse_headers",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "y02_is_valid_brackets",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "y03_base_convert",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "s02_limiter",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "s03_tx_journal",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "m01_records",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "m03_tiered",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "x03_word_freq",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A2",
+   "arm": "A",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t01_parse_duration",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t04_merge_ranges",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7t1_split_top_level",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7t3_encode_attrs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7n2_next_permutation",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7s1_flatten_nested",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7s2_parse_headers",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "y02_is_valid_brackets",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "y03_base_convert",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "s02_limiter",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "s03_tx_journal",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "m01_records",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "m03_tiered",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "x03_word_freq",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "A3",
+   "arm": "A",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t01_parse_duration",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t04_merge_ranges",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7t1_split_top_level",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 2,
+   "vrej": 2
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7t3_encode_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7n2_next_permutation",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7s1_flatten_nested",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7s2_parse_headers",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "y02_is_valid_brackets",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "y03_base_convert",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "s02_limiter",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "s03_tx_journal",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "m01_records",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "m03_tiered",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "x03_word_freq",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B1",
+   "arm": "B",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t01_parse_duration",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t04_merge_ranges",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7t1_split_top_level",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7t3_encode_attrs",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7n2_next_permutation",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7s1_flatten_nested",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7s2_parse_headers",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "y02_is_valid_brackets",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "y03_base_convert",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "s02_limiter",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "s03_tx_journal",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "m01_records",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "m03_tiered",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "x03_word_freq",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B2",
+   "arm": "B",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t01_parse_duration",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t02_dedupe",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t03_commas",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t04_merge_ranges",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t05_top_k",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "t06_rle",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7t1_split_top_level",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7t2_parse_pairs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7t3_encode_attrs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 2,
+   "vrej": 2
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7t4_quote_join",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7n1_split_amount",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7n2_next_permutation",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7n3_spiral_order",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7n4_min_meeting_rooms",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 2,
+   "vrej": 1
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7s1_flatten_nested",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7s2_parse_headers",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 2
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7s3_csv_row",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "g7s4_xml_escape_attrs",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "y01_roman_to_int",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "y02_is_valid_brackets",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "y03_base_convert",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "y04_gcd_lcm",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "y05_median",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "z01_flatten",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "z02_to_csv",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": false,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "z03_parse_query",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "z04_deep_get",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "z05_group_by",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "s01_kv_expiry",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "s02_limiter",
+   "all_pass": false,
+   "even_pass": true,
+   "dt": false,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "s03_tx_journal",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "m01_records",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "m02_vfs",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "m03_tiered",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "x01_slugify",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "x02_mask_email",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "x03_word_freq",
+   "all_pass": false,
+   "even_pass": false,
+   "dt": true,
+   "vrun": 3,
+   "vrej": 3
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "x04_truncate",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  },
+  {
+   "pass": "B3",
+   "arm": "B",
+   "task": "x05_normalize_ws",
+   "all_pass": true,
+   "even_pass": true,
+   "dt": true,
+   "vrun": 1,
+   "vrej": 0
+  }
+ ]
+}

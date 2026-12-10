@@ -1,0 +1,29 @@
+① 全量 Δ = +0.0435   （V302 落盘 +0.0435）
+② 剔除 t04：Δ = +0.0264   （t04 单独贡献 +0.0171，占全量 39.3%）
+③ 按题 bootstrap（重采样 20 题，天花板记 0）95% CI = [+0.0068, +0.0878]
+   剔除 t04 后同法 CI = [+0.0005, +0.0562]
+
+④ 逐题 t 检验（Welch，题内 12 rep）
+task                             Δ       t   显著(0.05)
+t04_merge_ranges            +0.667     inf          是
+m03_tiered                  +0.383    2.46          是
+s03_tx_journal              +0.183    1.31          否
+z02_to_csv                  -0.167   -1.15          否
+s02_limiter                 +0.167    0.94          否
+g7s2_parse_headers          -0.150   -0.98          否
+m02_vfs                     +0.133    1.66          否
+s01_kv_expiry               +0.104    1.20          否
+g7t1_split_top_level        +0.100    0.69          否
+g7t2_parse_pairs            -0.100   -0.79          否
+g7s1_flatten_nested         +0.083    0.87          否
+t01_parse_duration          -0.069   -0.63          否
+g7n2_next_permutation       +0.067    1.00          否
+g7t3_encode_attrs           +0.067    1.03          否
+g7s3_csv_row                +0.050    0.31          否
+g7t4_quote_join             +0.050    0.37          否
+g7s4_xml_escape_attrs       +0.033    0.92          否
+z01_flatten                 +0.033    0.66          否
+z04_deep_get                +0.033    0.62          否
+y03_base_convert            +0.028    0.32          否
+
+题内显著的题：2/20

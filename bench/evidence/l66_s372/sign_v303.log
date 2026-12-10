@@ -1,0 +1,31 @@
+全 20 有变异题: 正 16 / 负 4 / 零 0 ⇒ 符号检验单侧 p = 0.0059
+剔 t04 后 19 题: 正 15 / 负 4 / 零 0 ⇒ 符号检验单侧 p = 0.0096
+
+=== 天花板题的偏差方向（19 题用的是 V275 的 k=2，本轮未重跑）===
+19 题在 V275 的 n/d 值全为 1.0: True
+⇒ 已满分 ⇒ 若本轮重跑，D̄−N̄ 只能 ≤ 0 ⇒ 当前 +0.0435 是乐观上界，真实值只会更低（偏差方向单向）
+   量级：若这 19 题重跑后 D 臂因更严的闸掉 1 个块（1/6 分）⇒ Δ 变动 ≈ -0.0812（下界方向的极端假设）
+
+=== 逐题 Δ（k=12）与 V302 落盘对照 ===
+  t01_parse_duration         -0.069  k=12
+  t04_merge_ranges           +0.667  k=12
+  g7t1_split_top_level       +0.100  k=12
+  g7t2_parse_pairs           -0.100  k=12
+  g7t3_encode_attrs          +0.067  k=12
+  g7t4_quote_join            +0.050  k=12
+  g7n2_next_permutation      +0.067  k=12
+  g7s1_flatten_nested        +0.083  k=12
+  g7s2_parse_headers         -0.150  k=12
+  g7s3_csv_row               +0.050  k=12
+  g7s4_xml_escape_attrs      +0.033  k=12
+  y03_base_convert           +0.028  k=12
+  z01_flatten                +0.033  k=12
+  z02_to_csv                 -0.167  k=12
+  z04_deep_get               +0.033  k=12
+  s01_kv_expiry              +0.104  k=12
+  s02_limiter                +0.167  k=12
+  s03_tx_journal             +0.183  k=12
+  m02_vfs                    +0.133  k=12
+  m03_tiered                 +0.383  k=12
+
+Σ/39 = +0.0435

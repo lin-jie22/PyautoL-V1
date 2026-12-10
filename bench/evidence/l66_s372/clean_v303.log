@@ -1,0 +1,35 @@
+=== A. 块级配对（101 块 × 两臂）===
+  assert 为主    n= 57   平均 gain = +0.0825   合计 +4.700   正增益块 28
+  N 全过         n= 25   平均 gain = -0.0280   合计 -0.700   正增益块 0
+  exec 为主      n= 19   平均 gain = +0.2368   合计 +4.500   正增益块 13
+  全部块总增益 +8.500；其中 exec 为主块贡献 +4.500 = 52.9%
+
+=== B. 跨轮预测（V275 的 4 旧 pass ⇒ V302 的 Δ，k=12 口径）===
+task                       V275 exec%   Δ(k=12)      N      D
+z04_deep_get                     100%    +0.033  0.900  0.933
+m02_vfs                          100%    +0.133  0.017  0.150
+t04_merge_ranges                  50%    +0.667  0.333  1.000
+t01_parse_duration                33%    -0.069  0.681  0.611
+g7t1_split_top_level               0%    +0.100  0.517  0.617
+g7t2_parse_pairs                   0%    -0.100  0.350  0.250
+g7t3_encode_attrs                 n/a    +0.067  0.817  0.883
+g7t4_quote_join                    0%    +0.050  0.733  0.783
+g7n2_next_permutation              0%    +0.067  0.933  1.000
+g7s1_flatten_nested                0%    +0.083  0.683  0.767
+g7s2_parse_headers                 0%    -0.150  0.667  0.517
+g7s3_csv_row                       0%    +0.050  0.783  0.833
+g7s4_xml_escape_attrs              0%    +0.033  0.933  0.967
+y03_base_convert                   0%    +0.028  0.722  0.750
+z01_flatten                       n/a    +0.033  0.933  0.967
+z02_to_csv                         0%    -0.167  0.450  0.283
+s01_kv_expiry                      0%    +0.104  0.875  0.979
+s02_limiter                        0%    +0.167  0.375  0.542
+s03_tx_journal                     0%    +0.183  0.633  0.817
+m03_tiered                         0%    +0.383  0.317  0.700
+
+Δ（k=12，与 V302 落盘对账）= +0.0435   （V302 报 +0.0435）
+
+V275 exec份额 ≥30%: n=4（z04_deep_get, m02_vfs, t04_merge_ranges, t01_parse_duration）  平均 Δ = +0.1910
+V275 exec份额 <30%: n=16  平均 Δ = +0.0582
+
+Spearman(V275 旧 pass 的 exec 份额, V302 的 Δ) = +0.131  (n=18)

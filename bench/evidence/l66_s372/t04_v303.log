@@ -1,0 +1,260 @@
+=== t04_merge_ranges 题面 ===
+写一个函数 merge_ranges(pairs)，输入是由 (start, end) 组成的列表，返回合并所有重叠区间后的、按起点升序排列的列表。例如 merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6),(8,10)]。注意：只有真正重叠的区间才合并。只输出代码，函数名必须是 merge_ranges。
+
+【示例】下面这些调用与输出都必须成立（`>>>` 后是调用，下一行是应得的结果；示例只覆盖一部分行为，其余按上面的说明实现）：
+>>> merge_ranges([(1,3),(2,6),(8,11)])
+[(1, 6), (8, 11)]
+>>> merge_ranges([(5,8)])
+[(5, 8)]
+
+
+=== 6 个块 ===
+0 assert merge_ranges([(1,3),(2,6),(8,10)]) == [(1,6),(8,10)]
+1 assert merge_ranges([]) == []
+2 assert merge_ranges([(5,7)]) == [(5,7)]
+3 assert merge_ranges([(1,2),(3,4)]) == [(1,2),(3,4)]
+4 assert merge_ranges([(3,4),(1,2)]) == [(1,2),(3,4)]
+5 assert merge_ranges([(1,10),(2,3)]) == [(1,10)]
+
+======================================================================
+=== 臂 N 的 t04 答案（按 sha 去重）===
+12 rep 里 1 个不同答案（sha 去重）
+
+--- sha=60dc1bbdb95e 出现 10 次: ['N3', 'N4', 'N5', 'N6', 'N7', 'N8', 'N9', 'N10', 'N11', 'N12']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    pairs.sort(key=lambda x: x[0])
+    merged = [pairs[0]]
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        if current_start <= last_end:
+            merged[-1][1] = max(last_end, current_end)
+        else:
+            merged.append([current_start, current_end])
+    return merged
+```
+
+======================================================================
+=== 臂 D 的 t04 答案（按 sha 去重）===
+12 rep 里 9 个不同答案（sha 去重）
+
+--- sha=286d5ff99d50 出现 1 次: ['D3']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起点排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        # 检查是否重叠
+        if current_start <= last_end:
+            # 重叠，合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 不重叠，新增区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=deda590bbbbe 出现 2 次: ['D4', 'D10']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起点排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 区间重叠，合并
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 区间不重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=9a09ea5ab249 出现 1 次: ['D5']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按起始位置排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current in pairs[1:]:
+        last_end = merged[-1][1]
+        current_start, current_end = current
+        
+        if current_start <= last_end:
+            # 区间重叠，合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 区间不重叠，添加新区间
+            merged.append(current)
+    
+    return merged
+```
+
+--- sha=6878610440f0 出现 1 次: ['D6']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起始位置排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 重叠，更新结束位置
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 不重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=ce346ffcc4f7 出现 1 次: ['D7']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按起始位置排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 有重叠，合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 无重叠，新区间入栈
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=dfc488c9cf42 出现 1 次: ['D8']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起点升序排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        # 检查当前区间是否与最后一个合并区间重叠
+        if current_start <= last_end:
+            # 重叠，合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 不重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=6aae2f2b4d2f 出现 1 次: ['D9']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按 start 升序排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 有重叠，合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 没有重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=3da1fada84a3 出现 1 次: ['D11']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起点排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 合并区间
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 不重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```
+
+--- sha=91a4e6c076f5 出现 1 次: ['D12']
+```python
+def merge_ranges(pairs):
+    if not pairs:
+        return []
+    
+    # 按区间起始位置排序
+    pairs.sort(key=lambda x: x[0])
+    
+    merged = [pairs[0]]
+    
+    for current_start, current_end in pairs[1:]:
+        last_end = merged[-1][1]
+        
+        if current_start <= last_end:
+            # 区间重叠，合并
+            merged[-1] = (merged[-1][0], max(last_end, current_end))
+        else:
+            # 没有重叠，添加新区间
+            merged.append((current_start, current_end))
+    
+    return merged
+```

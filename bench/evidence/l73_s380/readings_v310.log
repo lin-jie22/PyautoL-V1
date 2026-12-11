@@ -1,0 +1,11 @@
+[A1] PASS  mw/bench.py 里 `family=suite.name` 恰 1 处   ⇒ 1
+[A2] PASS  mw/core.py:2459 的 pick 行仍用 crit[-3:]   ⇒ True
+[A3] PASS  recall()（L464 起）函数体内无 task_id 过滤   ⇒ True
+[A4] PASS  memory.json 顶层 key 全是任务 id（4 个）   ⇒ True
+[A5] PASS  V298 台账复算「全块修好」= 4/78   ⇒ (4, 78)
+[A6] PASS  ASSESSMENT.md 里 L3「559/588」读数在档   ⇒ True
+
+[B1] PASS  一次修成功率：产品 29/588 = 0.0493｜离线完美信号 4/78 = 0.0513｜比值 1.040（∈[0.8,1.25]）⇒ 瓶颈在**模型**，不在信息/回路
+[B2] PASS  C1（memory.json 按 tid 分桶）≠ C3（crit[-3:] 跨题） ⇒ V309 判决只到 C3
+
+=== 总判：ALL PASS ===

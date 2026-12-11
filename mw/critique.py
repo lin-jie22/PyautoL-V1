@@ -31,6 +31,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,6 +39,30 @@ from pathlib import Path
 #: 被拒原因的受控词表。新增一种拒绝方式必须先在**这里**登记，
 #: 否则 `rejected` 字典里会冒出一个没有归属的键（同一事实多处声明的入口）。
 REJECT_KINDS: tuple[str, ...] = ("self", "cross_scorer", "cross_suite")
+
+# ── 相关性排序（V308 / §378）───────────────────────────────────────────────
+#: ⚠️ **故意不复用 `mw/verify.py` 的 `_TOKEN`**：那个是读端窗口口径（改它=改锚），
+#: 这个只是「上下文里该放哪三条」的排序键。两者语义不同，不共享一个常量。
+#: ⛔ 不做词干化/同义词表：那会给排序再加一个可调旋钮（纪律 490 同源）。
+_REL_TOKEN = re.compile(r"[A-Za-z_][A-Za-z_0-9]*|\d+|[^\sA-Za-z_0-9]")
+
+
+def _rel_tokens(text: str) -> set[str]:
+    """字面 token 集合。只用于相关性排序，⛔ 不参与任何判分。"""
+    return set(_REL_TOKEN.findall(text or ""))
+
+
+def _relevance(goal: str, c: "Critique") -> float:
+    """余弦重合度（无长度偏置）。0.0 = 无交集。
+
+    为什么不用「交集个数」：交集个数随条目长度单调涨（离线实测 `z02_to_csv`
+    对**每一道题**都进 top-3，纯属它 why 长）。余弦把长度除掉，才是「有多近」。
+    """
+    g = _rel_tokens(goal)
+    b = _rel_tokens(c.why) | _rel_tokens(c.answer)
+    if not g or not b:
+        return 0.0
+    return len(g & b) / math.sqrt(len(g) * len(b))
 
 _MAX_WHY = 400
 #: ⭐ V226（§297）：**200 → 2000**。
@@ -293,11 +318,19 @@ class CritiqueLedger:
         return True
 
     def admissible(self, *, scorer_sha: str, suite_sha: str,
-                   exclude_task_id: str | None) -> list[Critique]:
+                   exclude_task_id: str | None,
+                   goal: str | None = None) -> list[Critique]:
         """挑出**可以进当前上下文**的评审。三道闸，每道都计被拒原因。
 
         ⚠️ 被拒必须**分项计数**：一个总的"拒绝数"无法归因 ——
         你分不清是防自评在起作用，还是口径对不上。
+
+        ★ V308（§378）：`goal` 是**排序键**，不是第四道闸。
+        · `goal` 为空 ⇒ 按 `task_id` 升序（**旧行为逐元素不变**，含顺序）；
+        · 给了 `goal` ⇒ 按 `(_relevance(goal, c), task_id)` **升序**。
+        ⚠️ 之所以用**升序**而不是降序：调用方 `core.py` 取的是 `crit[-3:]`，
+        升序后尾三即「最相关三条」，`others[-(3-1):]` 即「排除本题后最相关两条」
+        ⇒ **`pick` 那一行一字不动**（它是 AZ99 撤回态的锚点，改它=破锚）。
         """
         self.calls += 1
         out: list[Critique] = []
@@ -312,7 +345,10 @@ class CritiqueLedger:
                 self.rejected["cross_suite"] += 1
                 continue
             out.append(c)
-        out.sort(key=lambda c: c.task_id)
+        if goal:
+            out.sort(key=lambda c: (_relevance(goal, c), c.task_id))
+        else:
+            out.sort(key=lambda c: c.task_id)
         self.served += len(out)
         return out
 

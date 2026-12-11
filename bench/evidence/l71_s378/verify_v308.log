@@ -1,0 +1,28 @@
+[S1] goal=None vs 旧排序：不一致 0/20  ⇒ PASS
+
+ k 被评题                       可用 旧pick                              新pick                                旧rel   新rel
+ 2 t04_merge_ranges           1 t01_parse_                         t01_parse_                          0.121  0.121
+ 3 g7t1_split_top_level       2 t01_parse_,t04_merge_              t04_merge_,t01_parse_               0.135  0.135
+ 4 g7t2_parse_pairs           3 g7t1_split,t01_parse_,t04_merge_   t04_merge_,t01_parse_,g7t1_split    0.168  0.168
+ 5 g7t3_encode_attrs          4 g7t2_parse,t01_parse_,t04_merge_   g7t1_split,t01_parse_,g7t2_parse    0.157  0.160 ⟵集合变了
+ 6 g7t4_quote_join            5 g7t3_encod,t01_parse_,t04_merge_   g7t1_split,g7t2_parse,g7t3_encod    0.108  0.132 ⟵集合变了
+ 7 g7n2_next_permutation      6 g7t4_quote,t01_parse_,t04_merge_   g7t4_quote,g7t1_split,t04_merge_    0.136  0.148 ⟵集合变了
+ 8 g7s1_flatten_nested        7 g7t4_quote,t01_parse_,t04_merge_   g7t1_split,g7n2_next_,g7t4_quote    0.214  0.228 ⟵集合变了
+ 9 g7s2_parse_headers         8 g7t4_quote,t01_parse_,t04_merge_   g7t1_split,g7t3_encod,g7t2_parse    0.153  0.194 ⟵集合变了
+10 g7s3_csv_row               9 g7t4_quote,t01_parse_,t04_merge_   g7t1_split,g7t2_parse,g7t4_quote    0.114  0.147 ⟵集合变了
+11 g7s4_xml_escape_attrs     10 g7t4_quote,t01_parse_,t04_merge_   g7s2_parse,g7s1_flatt,g7t3_encod    0.173  0.248 ⟵集合变了
+12 y03_base_convert          11 g7t4_quote,t01_parse_,t04_merge_   g7n2_next_,g7t1_split,t04_merge_    0.120  0.132 ⟵集合变了
+13 z01_flatten               12 t01_parse_,t04_merge_,y03_base_c   g7s1_flatt,g7s2_parse,g7t4_quote    0.150  0.214 ⟵集合变了
+14 z02_to_csv                13 t04_merge_,y03_base_c,z01_flatte   g7s2_parse,g7s1_flatt,g7t4_quote    0.171  0.229 ⟵集合变了
+15 z04_deep_get              14 y03_base_c,z01_flatte,z02_to_csv   g7s1_flatt,g7t3_encod,g7s4_xml_e    0.184  0.216 ⟵集合变了
+16 s01_kv_expiry             15 z01_flatte,z02_to_csv,z04_deep_g   z04_deep_g,g7n2_next_,y03_base_c    0.170  0.180 ⟵集合变了
+17 s02_limiter               16 z01_flatte,z02_to_csv,z04_deep_g   z04_deep_g,t04_merge_,g7n2_next_    0.128  0.143 ⟵集合变了
+18 s03_tx_journal            17 z01_flatte,z02_to_csv,z04_deep_g   g7t3_encod,g7s4_xml_e,s01_kv_exp    0.140  0.162 ⟵集合变了
+19 m02_vfs                   18 z01_flatte,z02_to_csv,z04_deep_g   g7t1_split,z04_deep_g,g7t2_parse    0.186  0.191 ⟵集合变了
+20 m03_tiered                19 z01_flatte,z02_to_csv,z04_deep_g   s01_kv_exp,g7s4_xml_e,m02_vfs       0.170  0.206 ⟵集合变了
+
+[S2] 第 2~4 题集合变化 0 处 ⇒ PASS
+[P1] pick 集合种数（第 5~20 题）：旧 10 → 新 17  （阈 ≥12）⇒ PASS
+[P2] 平均余弦：旧 0.1525 → 新 0.1765（+0.0241）  （阈 ≥.13 且 ≥+.04）⇒ FAIL
+
+=== 总判：FAIL ===

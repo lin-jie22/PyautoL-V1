@@ -2162,12 +2162,15 @@ class Core:
 
     # ------------------------------------------------------------------
     def _admissible_critiques(self, *, task_id: str | None, scorer_sha: str,
-                              suite_sha: str) -> list[Critique]:
+                              suite_sha: str, goal: str = "") -> list[Critique]:
         """外部评审进上下文前的三道闸。**缺任一签名 ⇒ 一律不放行。**
 
         不放行的理由是结构性的，不是保守：
         · 放行当前题的评审 = 内核照着自己的答案改答案（自评分）；
         · 放行别的尺子的评审 = 两把尺子的理由混用，教训变成噪声。
+
+        ★ V308（§378）：`goal` 只用于**排序**（哪三条离本题最近），
+        不是第四道闸；空串 ⇒ 账本按 `task_id` 升序（旧行为一字不改）。
         """
         led = self.critique_ledger
         if led is None:
@@ -2178,7 +2181,7 @@ class Core:
             led.calls += 1
             return []
         return led.admissible(scorer_sha=scorer_sha, suite_sha=suite_sha,
-                              exclude_task_id=task_id)
+                              exclude_task_id=task_id, goal=goal)
 
     # ------------------------------------------------------------------
     def _note_example(self, v) -> None:
@@ -2430,7 +2433,7 @@ class Core:
             mem_items += len(recalled)
             mem_chars += len(block)
         crit = self._admissible_critiques(task_id=task_id, scorer_sha=scorer_sha,
-                                         suite_sha=suite_sha)
+                                         suite_sha=suite_sha, goal=goal)
         if crit:
             # 只放**已完成**的题的理由，且每条都带分数与族 ——
             # 没有来源的"教训"就是知识层失控的起点（重复堆积、无法归因）。

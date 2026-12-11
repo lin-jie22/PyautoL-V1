@@ -1,0 +1,83 @@
+{
+  "base": "http://127.0.0.1:11434/v1",
+  "model": "qwen2.5:7b",
+  "prompt_chars": 205,
+  "cases": [
+    {
+      "label": "compat",
+      "provider": "",
+      "max_tokens": 24,
+      "complete": {
+        "raised": false,
+        "error": "",
+        "chars": 87,
+        "head": "{\"steps\":[{\"tool\":\"run_shell\",\"args\":{\"cmd\":\"ls /usr/local/b"
+      },
+      "raw": {
+        "channel": "compat",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "finish_field": "finish_reason",
+        "finish_value": "length",
+        "content_chars": 87,
+        "eval_count": 24
+      }
+    },
+    {
+      "label": "compat",
+      "provider": "",
+      "max_tokens": 512,
+      "complete": {
+        "raised": false,
+        "error": "",
+        "chars": 228,
+        "head": "{\"steps\":[{\"tool\":\"run_shell\",\"args\":{\"cmd\":\"ls /usr/local/b"
+      },
+      "raw": {
+        "channel": "compat",
+        "url": "http://127.0.0.1:11434/v1/chat/completions",
+        "finish_field": "finish_reason",
+        "finish_value": "stop",
+        "content_chars": 228,
+        "eval_count": 61
+      }
+    },
+    {
+      "label": "native",
+      "provider": "ollama",
+      "max_tokens": 24,
+      "complete": {
+        "raised": true,
+        "error": "响应被截断（done_reason=length）：thinking=0字符 content=87字符 eval=24 —— 这是预算/思考税，不是模型不会（V236 §307 / 纪律 169）",
+        "chars": 0,
+        "head": ""
+      },
+      "raw": {
+        "channel": "native",
+        "url": "http://127.0.0.1:11434/api/chat",
+        "finish_field": "done_reason",
+        "finish_value": "length",
+        "content_chars": 87,
+        "eval_count": 24
+      }
+    },
+    {
+      "label": "native",
+      "provider": "ollama",
+      "max_tokens": 512,
+      "complete": {
+        "raised": false,
+        "error": "",
+        "chars": 228,
+        "head": "{\"steps\":[{\"tool\":\"run_shell\",\"args\":{\"cmd\":\"ls /usr/local/b"
+      },
+      "raw": {
+        "channel": "native",
+        "url": "http://127.0.0.1:11434/api/chat",
+        "finish_field": "done_reason",
+        "finish_value": "stop",
+        "content_chars": 228,
+        "eval_count": 61
+      }
+    }
+  ]
+}

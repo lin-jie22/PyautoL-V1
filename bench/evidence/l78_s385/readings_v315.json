@@ -1,0 +1,243 @@
+{
+  "channel": {
+    "P1_compat_silent": true,
+    "P2_native_raises": true,
+    "compat_trunc_chars": 87,
+    "native_trunc_chars_delivered": 87,
+    "control_both_ok": true,
+    "control_chars": {
+      "compat": 228,
+      "native": 228
+    },
+    "protocol_fields": {
+      "compat": {
+        "field": "finish_reason",
+        "value": "length"
+      },
+      "native": {
+        "field": "done_reason",
+        "value": "length"
+      }
+    }
+  },
+  "planner_trunc": {
+    "passes": 20,
+    "calls_total": 585,
+    "trunc_total": 71,
+    "rate_pooled": 0.1214,
+    "rate_mean_of_passes": 0.1159,
+    "rate_min": 0.0,
+    "rate_max": 0.2647,
+    "passes_with_zero": 1,
+    "by_arm": {
+      "N": {
+        "calls": 304,
+        "trunc": 40,
+        "rate": 0.1316
+      },
+      "D": {
+        "calls": 281,
+        "trunc": 31,
+        "rate": 0.1103
+      }
+    },
+    "delivery_calls": 372,
+    "P3_ge_5pct": true,
+    "rows": [
+      {
+        "tag": "D10",
+        "calls": 27,
+        "trunc": 4,
+        "json_fail": 1,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D11",
+        "calls": 28,
+        "trunc": 1,
+        "json_fail": 6,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D12",
+        "calls": 32,
+        "trunc": 5,
+        "json_fail": 4,
+        "answer_ok": 22,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D3",
+        "calls": 26,
+        "trunc": 3,
+        "json_fail": 3,
+        "answer_ok": 18,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D4",
+        "calls": 35,
+        "trunc": 9,
+        "json_fail": 6,
+        "answer_ok": 16,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D5",
+        "calls": 28,
+        "trunc": 2,
+        "json_fail": 4,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D6",
+        "calls": 27,
+        "trunc": 3,
+        "json_fail": 3,
+        "answer_ok": 18,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D7",
+        "calls": 27,
+        "trunc": 2,
+        "json_fail": 3,
+        "answer_ok": 20,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D8",
+        "calls": 23,
+        "trunc": 0,
+        "json_fail": 1,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "D9",
+        "calls": 28,
+        "trunc": 2,
+        "json_fail": 2,
+        "answer_ok": 18,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N10",
+        "calls": 31,
+        "trunc": 4,
+        "json_fail": 3,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N11",
+        "calls": 28,
+        "trunc": 1,
+        "json_fail": 3,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N12",
+        "calls": 35,
+        "trunc": 5,
+        "json_fail": 5,
+        "answer_ok": 17,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N3",
+        "calls": 36,
+        "trunc": 5,
+        "json_fail": 9,
+        "answer_ok": 18,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N4",
+        "calls": 29,
+        "trunc": 2,
+        "json_fail": 4,
+        "answer_ok": 20,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N5",
+        "calls": 25,
+        "trunc": 2,
+        "json_fail": 3,
+        "answer_ok": 17,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N6",
+        "calls": 34,
+        "trunc": 9,
+        "json_fail": 5,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N7",
+        "calls": 31,
+        "trunc": 3,
+        "json_fail": 8,
+        "answer_ok": 17,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N8",
+        "calls": 25,
+        "trunc": 3,
+        "json_fail": 1,
+        "answer_ok": 19,
+        "answer_fail": 0
+      },
+      {
+        "tag": "N9",
+        "calls": 30,
+        "trunc": 6,
+        "json_fail": 3,
+        "answer_ok": 19,
+        "answer_fail": 0
+      }
+    ]
+  },
+  "answer_path": {
+    "looks_truncated_call_sites": [
+      647
+    ],
+    "n_call_sites": 1,
+    "answer_body_lines": [
+      789,
+      818
+    ],
+    "answer_body_mentions_trunc": false,
+    "answer_body_mentions_finish": false,
+    "compat_returns_content_only": true,
+    "compat_finish_mentions": 0,
+    "P4_answer_path_no_count": true
+  },
+  "answer_log": {
+    "answers": 400,
+    "truncated_true": 0,
+    "chars_median": 458,
+    "chars_max": 3853,
+    "note": "这个字段是**落盘按 max_chars 裁**（条），不是模型输出被 max_tokens 截"
+  },
+  "unbalanced_heuristic": {
+    "N": {
+      "answers": 200,
+      "unbalanced": 1,
+      "rate": 0.005
+    },
+    "D": {
+      "answers": 200,
+      "unbalanced": 4,
+      "rate": 0.02
+    }
+  }
+}

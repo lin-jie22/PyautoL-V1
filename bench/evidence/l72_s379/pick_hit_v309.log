@@ -1,0 +1,38 @@
+ k 被评题                        pick（截短）                                            F0a  F0b   F1  F1p   F2
+ 2 t04_merge_ranges           t01_parse_du                                          0  0  0  0  0
+ 3 g7t1_split_top_level       t04_merge_ra,t01_parse_du                             0  0  0  0  0
+ 4 g7t2_parse_pairs           t04_merge_ra,t01_parse_du,g7t1_split_t                1  1  1  0  0
+ 5 g7t3_encode_attrs          g7t1_split_t,t01_parse_du,g7t2_parse_p                2  2  2  0  0
+ 6 g7t4_quote_join            g7t1_split_t,g7t2_parse_p,g7t3_encode_                3  3  3  0  0
+ 7 g7n2_next_permutation      g7t4_quote_j,g7t1_split_t,t04_merge_ra                0  0  0  0  0
+ 8 g7s1_flatten_nested        g7t1_split_t,g7n2_next_pe,g7t4_quote_j                0  0  2  0  0
+ 9 g7s2_parse_headers         g7t1_split_t,g7t3_encode_,g7t2_parse_p                0  0  3  1  1
+10 g7s3_csv_row               g7t1_split_t,g7t2_parse_p,g7t4_quote_j                0  0  3  0  0
+11 g7s4_xml_escape_attrs      g7s2_parse_h,g7s1_flatten,g7t3_encode_                2  2  3  1  1
+12 y03_base_convert           g7n2_next_pe,g7t1_split_t,t04_merge_ra                0  0  1  1  0
+13 z01_flatten                g7s1_flatten,g7s2_parse_h,g7t4_quote_j                0  0  3  1  1
+14 z02_to_csv                 g7s2_parse_h,g7s1_flatten,g7t4_quote_j                0  0  3  0  0
+15 z04_deep_get               g7s1_flatten,g7t3_encode_,g7s4_xml_esc                0  0  3  0  0
+16 s01_kv_expiry              z04_deep_get,g7n2_next_pe,y03_base_con                0  0  0  0  0
+17 s02_limiter                z04_deep_get,t04_merge_ra,g7n2_next_pe                0  0  0  0  0
+18 s03_tx_journal             g7t3_encode_,g7s4_xml_esc,s01_kv_expir                0  1  1  1  0
+19 m02_vfs                    g7t1_split_t,z04_deep_get,g7t2_parse_p                0  0  0  0  0
+20 m03_tiered                 s01_kv_expir,g7s4_xml_esc,m02_vfs                     0  1  2  2  1
+
+[F0a_v308_impl_prefix3] 实际命中 8/57 = 0.1404
+[F0b_v308_doc_letterfam] 实际命中 10/57 = 0.1754
+[F1_tags_intersect_1] 实际命中 30/57 = 0.5263
+[F1p_tags_no_generic] 实际命中 7/57 = 0.1228
+[F2_tags_intersect_2] 实际命中 4/57 = 0.0702
+
+[效率 F0a_v308_impl_prefix3] 8/12 = 0.667
+[效率 F0b_v308_doc_letterfam] 10/16 = 0.625
+[效率 F1_tags_intersect_1] 30/37 = 0.811
+[效率 F1p_tags_no_generic] 7/14 = 0.500
+[效率 F2_tags_intersect_2] 4/5 = 0.800
+
+可达且 tags 完全相同的经验，被 pick 漏掉的实例：
+  g7s2_parse_headers         ← g7t2_parse_pairs           tags=['parse', 'quoting', 'struct'] ✅已注入
+  g7s4_xml_escape_attrs      ← g7t3_encode_attrs          tags=['escape', 'single-pass', 'struct'] ✅已注入
+
+=== 落盘 pick_hit_v309.json ===

@@ -1,0 +1,274 @@
+{
+  "note": "零生成；读 V302 既有 400 格",
+  "arms": {
+    "N": {
+      "passes": 10,
+      "cells": 200,
+      "finals": {
+        "N10": 5,
+        "N11": 3,
+        "N12": 4,
+        "N3": 3,
+        "N4": 5,
+        "N5": 2,
+        "N6": 2,
+        "N7": 2,
+        "N8": 1,
+        "N9": 3
+      },
+      "final_median": 3.0,
+      "saturation_task_median": 14.0,
+      "saturation_task_min": 6,
+      "saturation_task_max": 18,
+      "curve_mean": [
+        0,
+        0,
+        0.3,
+        0.3,
+        0.6,
+        1.1,
+        1.1,
+        1.2,
+        1.2,
+        1.5,
+        1.6,
+        1.6,
+        1.6,
+        2.6,
+        2.6,
+        2.8,
+        2.9,
+        3,
+        3,
+        3
+      ],
+      "curve_passes_nonzero": [
+        0,
+        0,
+        2,
+        2,
+        4,
+        5,
+        5,
+        5,
+        5,
+        6,
+        7,
+        7,
+        7,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "warmup_task_all_passes": 14,
+      "cold_tasks_all_passes": [
+        1,
+        2
+      ],
+      "exposure_cells": 125,
+      "exposure": 0.625
+    },
+    "D": {
+      "passes": 10,
+      "cells": 198,
+      "finals": {
+        "D10": 2,
+        "D11": 3,
+        "D12": 3,
+        "D3": 4,
+        "D4": 4,
+        "D5": 5,
+        "D6": 3,
+        "D7": 3,
+        "D8": 3,
+        "D9": 2
+      },
+      "final_median": 3.0,
+      "saturation_task_median": 6.5,
+      "saturation_task_min": 1,
+      "saturation_task_max": 18,
+      "curve_mean": [
+        1.6,
+        2.1,
+        2.1,
+        2.3,
+        2.6,
+        2.6,
+        2.6,
+        2.7,
+        2.8,
+        2.8,
+        2.8,
+        2.9,
+        3,
+        3.1,
+        3.1,
+        3.1,
+        3.1,
+        3.2,
+        3.2,
+        3.125
+      ],
+      "curve_passes_nonzero": [
+        8,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        8
+      ],
+      "warmup_task_all_passes": 2,
+      "cold_tasks_all_passes": [],
+      "exposure_cells": 196,
+      "exposure": 0.9899
+    }
+  },
+  "R1_no_try_path": {
+    "by_arm": {
+      "N": {
+        "lines": 44,
+        "calls": 22.0
+      },
+      "D": {
+        "lines": 299,
+        "calls": 149.5
+      }
+    },
+    "calls_total": 171.5,
+    "cells": 400,
+    "expected_crash_at_lower_bound": 2.1
+  },
+  "R2b_inventory_vs_score_descriptive": {
+    "N": {
+      "n_hi": 125,
+      "mean_hi": 0.6227,
+      "n_lo": 75,
+      "mean_lo": 0.6693,
+      "diff": -0.0467,
+      "⛔": "描述性，不归因（库存>0 与『前面失败多』同源）"
+    },
+    "_dropped_pass": [
+      "D12: done行=19 vs per_task=20",
+      "D4: done行=19 vs per_task=20"
+    ],
+    "D": {
+      "n_hi": 158,
+      "mean_hi": 0.7262,
+      "n_lo": 2,
+      "mean_lo": 1.0,
+      "diff": -0.2738,
+      "⛔": "描述性，不归因（库存>0 与『前面失败多』同源）"
+    }
+  },
+  "R3_read_side": {
+    "by_pass": {
+      "D10": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D11": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D12": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D3": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D4": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D5": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D6": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D7": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D8": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "D9": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N10": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N11": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N12": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N3": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N4": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N5": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N6": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N7": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N8": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      },
+      "N9": {
+        "layer_recalled": 0,
+        "layer_abstract": 0
+      }
+    },
+    "passes": 20,
+    "passes_nonzero": 0,
+    "sum_recalled": 0,
+    "gate": "core.py:2423 `layer_recalled += len(recalled)` **只在 memory_mode == ABSTRACT_MODE 里执行**；run.py:4161 `--memory-mode` 默认 `raw`，且无 env 开关 ⇒ 出厂跑这个计数**结构性地恒为 0**",
+    "⚠️": "所以 20 个 pass 的 0 **不是读数**：它是装置属性（常零），读成「语义记忆一次都没召回」是**假结论**",
+    "语义记忆=N": "`COUNT(*) FROM facts`（memory.py:563），**库存**不是注入",
+    "回看=N次": "`stats['expand']`（core.py:3492），**本题内**按需展开工具输出，非跨题",
+    "hits": "`memory.py:441` 重复写入 +1，**不是读次数**；⚠️ 首版还写「`x{hits}` 注入 prompt」——**错**：core.py:2430 用的是 `f.text[:120]`，不走 `Fact.__str__`",
+    "⇒": "跨题记忆的**读**在 raw 模式（= 出厂）下没有任何有效计数 ⇒ 累积收益只能离线重放估（V310）"
+  }
+}

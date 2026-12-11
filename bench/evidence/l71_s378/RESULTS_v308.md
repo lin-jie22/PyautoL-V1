@@ -113,4 +113,4 @@ def admissible(self, *, scorer_sha, suite_sha, exclude_task_id, goal: str | None
 
 契约 **863/0**、锚层 **100/0**、撤回态 **388**、`check_counts` **11 处 0 漂移**、
 `EXIT=0`、`harness_sha` 真跑值 **`7b063deb`**（本轮改 `mw/*` ⇒ 必变，已声明）。
-提交见 README 判决表。
+提交 `16680f5` → run **48794221422**，py3.11 / 3.12 / 3.13 三个 job 全部 **completed + success**。

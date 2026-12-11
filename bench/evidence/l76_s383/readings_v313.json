@@ -1,0 +1,260 @@
+{
+  "J1": {
+    "default_runtime": 0,
+    "default_source": 0,
+    "call_sites": [
+      {
+        "line": 1337,
+        "guard": "if _early_v6:",
+        "guard_def": "_early_v6 = (int(self.s.limits.reject_carry) == 6 and bool(_carry) and _carry == last_error) if _early_v6:"
+      },
+      {
+        "line": 1444,
+        "guard": "if _rc in (5, 6):",
+        "guard_def": ""
+      }
+    ],
+    "all_guarded_by_5_6": true,
+    "default_is_zero": true,
+    "unreachable_by_default": true
+  },
+  "J2": {
+    "n_tag_files": 20,
+    "reject_carry_values": [
+      6
+    ],
+    "totals": {
+      "carried": 17,
+      "diff": 178,
+      "dup_skipped": 5,
+      "passed_after": 55,
+      "redelivered": 183,
+      "rework_gap": 0,
+      "same": 5,
+      "task_runs_rejected": 112,
+      "tasks": 400,
+      "via_answer": 172
+    },
+    "tasks": 400,
+    "via_answer": 172,
+    "exposure": 0.43,
+    "rejected_runs": 112,
+    "redelivered": 183,
+    "passed_after": 55,
+    "passed_after_over_redelivered": 0.3005
+  },
+  "J3": {
+    "counts": {
+      "fix_consec": 66,
+      "carry": 17,
+      "resample": 172,
+      "early": 155,
+      "passed": 55,
+      "via_empty": 0,
+      "fail_alt": 56
+    },
+    "per_dir": {
+      "v301_D10": {
+        "fix_consec": 2,
+        "carry": 1,
+        "resample": 13,
+        "early": 12,
+        "passed": 5,
+        "via_empty": 0,
+        "fail_alt": 4
+      },
+      "v301_D11": {
+        "fix_consec": 2,
+        "carry": 1,
+        "resample": 13,
+        "early": 12,
+        "passed": 5,
+        "via_empty": 0,
+        "fail_alt": 4
+      },
+      "v301_D12": {
+        "fix_consec": 5,
+        "carry": 1,
+        "resample": 14,
+        "early": 13,
+        "passed": 3,
+        "via_empty": 0,
+        "fail_alt": 5
+      },
+      "v301_D3": {
+        "fix_consec": 1,
+        "carry": 2,
+        "resample": 15,
+        "early": 13,
+        "passed": 6,
+        "via_empty": 0,
+        "fail_alt": 4
+      },
+      "v301_D4": {
+        "fix_consec": 8,
+        "carry": 1,
+        "resample": 18,
+        "early": 17,
+        "passed": 6,
+        "via_empty": 0,
+        "fail_alt": 6
+      },
+      "v301_D5": {
+        "fix_consec": 3,
+        "carry": 2,
+        "resample": 10,
+        "early": 8,
+        "passed": 4,
+        "via_empty": 0,
+        "fail_alt": 3
+      },
+      "v301_D6": {
+        "fix_consec": 1,
+        "carry": 1,
+        "resample": 16,
+        "early": 15,
+        "passed": 3,
+        "via_empty": 0,
+        "fail_alt": 6
+      },
+      "v301_D7": {
+        "fix_consec": 2,
+        "carry": 3,
+        "resample": 17,
+        "early": 14,
+        "passed": 4,
+        "via_empty": 0,
+        "fail_alt": 7
+      },
+      "v301_D8": {
+        "fix_consec": 0,
+        "carry": 1,
+        "resample": 15,
+        "early": 14,
+        "passed": 2,
+        "via_empty": 0,
+        "fail_alt": 6
+      },
+      "v301_D9": {
+        "fix_consec": 4,
+        "carry": 0,
+        "resample": 19,
+        "early": 19,
+        "passed": 3,
+        "via_empty": 0,
+        "fail_alt": 9
+      },
+      "v301_N10": {
+        "fix_consec": 5,
+        "carry": 1,
+        "resample": 6,
+        "early": 5,
+        "passed": 3,
+        "via_empty": 0,
+        "fail_alt": 1
+      },
+      "v301_N11": {
+        "fix_consec": 2,
+        "carry": 0,
+        "resample": 1,
+        "early": 1,
+        "passed": 1,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N12": {
+        "fix_consec": 6,
+        "carry": 1,
+        "resample": 2,
+        "early": 1,
+        "passed": 2,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N3": {
+        "fix_consec": 6,
+        "carry": 0,
+        "resample": 2,
+        "early": 2,
+        "passed": 2,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N4": {
+        "fix_consec": 3,
+        "carry": 1,
+        "resample": 2,
+        "early": 1,
+        "passed": 1,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N5": {
+        "fix_consec": 1,
+        "carry": 0,
+        "resample": 2,
+        "early": 2,
+        "passed": 1,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N6": {
+        "fix_consec": 4,
+        "carry": 0,
+        "resample": 3,
+        "early": 3,
+        "passed": 2,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N7": {
+        "fix_consec": 4,
+        "carry": 1,
+        "resample": 1,
+        "early": 0,
+        "passed": 1,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N8": {
+        "fix_consec": 2,
+        "carry": 0,
+        "resample": 0,
+        "early": 0,
+        "passed": 0,
+        "via_empty": 0,
+        "fail_alt": 0
+      },
+      "v301_N9": {
+        "fix_consec": 5,
+        "carry": 0,
+        "resample": 3,
+        "early": 3,
+        "passed": 1,
+        "via_empty": 0,
+        "fail_alt": 1
+      }
+    },
+    "n_logs": 20
+  },
+  "J3a_pass": true,
+  "J3b_pass": true,
+  "J4_exploratory": {
+    "resample": {
+      "pass": 54,
+      "fail": 117,
+      "censor": 1,
+      "n_decided": 171,
+      "pass_rate": 0.3158
+    },
+    "fix": {
+      "pass": 1,
+      "fail": 36,
+      "censor": 29,
+      "n_decided": 37,
+      "pass_rate": 0.027
+    }
+  },
+  "J4_note": "J4 是**后验探索**（写预注册时没想到要按分支归因），\n只做描述、不设阈值、不进判决。单位是「分支触发次数」，不是题。",
+  "J2_exposure_pass": true
+}

@@ -1,0 +1,33 @@
+==============================================================================
+J1 可达性
+  默认 reject_carry（真跑 Limits()）= 0（源码默认 0）
+  调用点 2 处，全部带 5/6 条件 = True
+    · L1337: guard='if _early_v6:' | def='_early_v6 = (int(self.s.limits.reject_carry) == 6 and bool'
+    · L1444: guard='if _rc in (5, 6):'
+  ⇒ 默认配置下不可达 = True
+
+==============================================================================
+J2 暴露量（400 格台账）
+  tag 文件 20 个；reject_carry 取值 [6]
+  tasks=400  rejected_runs=112  redelivered=183  via_answer=172  passed_after=55
+  ⇒ 暴露率 via_answer/tasks = 0.4300（判据 >0.20 ⇒ PASS）
+  ⇒ passed_after/redelivered = 0.3005
+  rework_gap=0（恒等式 redelivered=same+diff ⇒ 5+178=183）
+
+==============================================================================
+J3 分支构成（20 个 tag 日志）
+  fix_consec = 66
+  carry      = 17
+  resample   = 172
+  early      = 155
+  passed     = 55
+  via_empty  = 0
+  J3-a 对账 resample(172) vs 台账 via_answer(172) ⇒ PASS
+  J3-b 抢占 fix_consec(66) > carry(17) ⇒ PASS
+
+==============================================================================
+J4 按分支归因（后验探索 / 无阈值 / 不进判决）
+  resample  触发后下一次闸：过 54 / 不过 117 / 删失 1 ⇒ 兑现率 0.3158（n=171）
+  fix       触发后下一次闸：过 1 / 不过 36 / 删失 29 ⇒ 兑现率 0.027（n=37）
+
+落盘 readings_v313.json / per_tag_v313.json

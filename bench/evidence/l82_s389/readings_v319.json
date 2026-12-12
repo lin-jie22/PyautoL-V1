@@ -1,0 +1,180 @@
+{
+  "corpus_n": 36,
+  "tasks": 20,
+  "levels": {
+    "0": {
+      "nonempty_n": 3,
+      "nonempty": [
+        {
+          "id": "s03_tx_journal",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        },
+        {
+          "id": "m02_vfs",
+          "n": 6,
+          "text_head": [
+            "动作 [read_file] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [write_file] 的预演方向不可判定，仅登记该类别出现过失配"
+          ]
+        },
+        {
+          "id": "m03_tiered",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        }
+      ],
+      "hit_tokens_by_task": {
+        "s03_tx_journal": [
+          "get"
+        ],
+        "m02_vfs": [
+          "File"
+        ],
+        "m03_tiered": [
+          "get"
+        ]
+      }
+    },
+    "1": {
+      "nonempty_n": 7,
+      "nonempty": [
+        {
+          "id": "g7t3_encode_attrs",
+          "n": 6,
+          "text_head": [
+            "动作 [note] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [exec] 的预演方向不可判定，仅登记该类别出现过失配"
+          ]
+        },
+        {
+          "id": "g7s4_xml_escape_attrs",
+          "n": 6,
+          "text_head": [
+            "动作 [note] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [exec] 的预演方向不可判定，仅登记该类别出现过失配"
+          ]
+        },
+        {
+          "id": "z04_deep_get",
+          "n": 6,
+          "text_head": [
+            "动作 [note] 存在悲观偏差：我预演「会失败」，实际成功 ⇒ 该动作的预演结",
+            "动作 [exec] 存在悲观偏差：我预演「会失败」，实际成功 ⇒ 该动作的预演结"
+          ]
+        },
+        {
+          "id": "s01_kv_expiry",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在悲观偏差：我预演「会失败」，实际成功 ⇒ 该动作"
+          ]
+        },
+        {
+          "id": "s03_tx_journal",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        },
+        {
+          "id": "m02_vfs",
+          "n": 6,
+          "text_head": [
+            "动作 [read_file] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [write_file] 的预演方向不可判定，仅登记该类别出现过失配"
+          ]
+        },
+        {
+          "id": "m03_tiered",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        }
+      ],
+      "hit_tokens_by_task": {}
+    },
+    "2": {
+      "nonempty_n": 3,
+      "nonempty": [
+        {
+          "id": "s03_tx_journal",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        },
+        {
+          "id": "m02_vfs",
+          "n": 6,
+          "text_head": [
+            "动作 [read_file] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [write_file] 的预演方向不可判定，仅登记该类别出现过失配"
+          ]
+        },
+        {
+          "id": "m03_tiered",
+          "n": 3,
+          "text_head": [
+            "动作 [http_get] 的预演方向不可判定，仅登记该类别出现过失配",
+            "动作 [http_get] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作"
+          ]
+        }
+      ],
+      "hit_tokens_by_task": {}
+    }
+  },
+  "summary": {
+    "nonempty_at_0": 3,
+    "nonempty_at_1": 7,
+    "nonempty_at_2": 3,
+    "delta_2_vs_0": 0,
+    "delta_1_vs_0": 4,
+    "selfhit": "36/36",
+    "hit_tokens_all_ascii": true
+  },
+  "checks": {
+    "P1_L0_nonempty_le5": {
+      "ok": true,
+      "value": "3/20"
+    },
+    "P2_L2_delta_zero": {
+      "ok": true,
+      "value": "Δ=0"
+    },
+    "P3_L1_delta_positive": {
+      "ok": true,
+      "value": "Δ=4"
+    },
+    "P4_hit_tokens_ascii_only": {
+      "ok": true,
+      "value": {
+        "s03_tx_journal": [
+          "get"
+        ],
+        "m02_vfs": [
+          "File"
+        ],
+        "m03_tiered": [
+          "get"
+        ]
+      }
+    },
+    "P5_selfhit_all": {
+      "ok": true,
+      "value": "36/36"
+    }
+  },
+  "verdict": "A_B_BUYS_NOTHING：=2 档召回非空题数与 =0 完全相同 ⇒ V1_RECALL_CHAR 的 A/B 在召回层零差异"
+}

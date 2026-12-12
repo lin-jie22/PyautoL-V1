@@ -331,6 +331,10 @@ def _kwm_zero() -> dict:
     return {"predictions": 0, "scored": 0, "hits": 0, "unscored": 0,
             "mismatches": 0, "mismatches_outcome": 0, "mismatches_text": 0,
             "text_compared": 0, "suppressed": 0,
+            #: ★ V322（§392）：有失配、但判不出题面结构身份 ⇒ **没写语义层**的次数。
+            #: ⛔ 必须搬运：否则「这一题没学到东西」在读数上与「学到了」同形
+            #:    （旧行为会写一条对任何题都成立的通用事实，看起来像学到了）。
+            "facts_skipped_no_tag": 0,
             # —— §103：预演接进决策链的两个读数 ——
             #: `vetoed` = 真的决定不做的次数（"机制通电了吗"的唯一读数）；
             #: `veto_refused_answer` = 条件命中但被"交付路径豁免"放行的次数。
@@ -2952,7 +2956,12 @@ def _bench_main(args, gate: "_BenchGate | None" = None) -> int:
               f" 命中率={'n/a' if _kw['hit_rate'] is None else _kw['hit_rate']}"
               f" 失配={_kw['mismatches']}(成败{_kw['mismatches_outcome']}"
               f"/文本{_kw['mismatches_text']})"
-              f" 混淆={_kw['confusion']}"
+              # ★ V322（§392）：判不出题面结构身份 ⇒ 没写语义层的次数。
+              # ⛔ 只在非零时念：它恒 0 时是噪声；非零时必须能看见
+              #    （"这题没学到东西"与"学到了"不能同形）。
+              + (f" 无身份跳过={_kw['facts_skipped_no_tag']}"
+                 if _kw.get("facts_skipped_no_tag") else "")
+              + f" 混淆={_kw['confusion']}"
               + (f" 奖励[写={_kw.get('rewards_recorded', 0)}"
                  f" 读={_kw.get('rewards_seen', 0)}"
                  f" 挡自己={_kw.get('rewards_skipped_self', 0)}"

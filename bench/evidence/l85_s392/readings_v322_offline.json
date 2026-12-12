@@ -1,0 +1,44 @@
+{
+ "n_tasks": 19,
+ "n_written": 17,
+ "n_facts_in_lib": 5,
+ "P0_hit_tasks": 7,
+ "P0_pass": true,
+ "P1_multi_task_facts": 2,
+ "P1_pass": true,
+ "per_task_hit": {
+  "g7t1_split_top_level": [
+   "「解析」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：分隔符、引号、转义三者的边界"
+  ],
+  "g7t2_parse_pairs": [
+   "「解析」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：分隔符、引号、转义三者的边界"
+  ],
+  "g7s1_flatten_nested": [
+   "「嵌套/深层」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：多层结构的展开与收缩：每一层都要能独立成立"
+  ],
+  "g7s2_parse_headers": [
+   "「解析」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：分隔符、引号、转义三者的边界"
+  ],
+  "z04_deep_get": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：空串、空列表、None、缺失键各走哪条分支"
+  ],
+  "s01_kv_expiry": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：空串、空列表、None、缺失键各走哪条分支"
+  ],
+  "s03_tx_journal": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向不可采信 ⇒ 交付前先检查：空串、空列表、None、缺失键各走哪条分支"
+  ]
+ },
+ "fact_coverage": {
+  "「解析」类题上，动作 [finish] 的预演方向不可采": [
+   "g7s2_parse_headers",
+   "g7t1_split_top_level",
+   "g7t2_parse_pairs"
+  ],
+  "「条件/退化输入」类题上，动作 [finish] 的预演": [
+   "s01_kv_expiry",
+   "s03_tx_journal",
+   "z04_deep_get"
+  ]
+ }
+}

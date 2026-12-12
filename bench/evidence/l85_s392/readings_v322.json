@@ -1,0 +1,219 @@
+{
+ "note": "P2/P3 判据见 PREREG_v322.md §2；对照臂 /tmp/v321_s1_ON（harness_sha 不同）",
+ "n_aligned": 20,
+ "P2_n_same": 17,
+ "P2_n_diff": 3,
+ "P2_pass": true,
+ "P3_mean_new": 0.7237,
+ "P3_mean_old": 0.7842,
+ "P3_n_scored_new": 19,
+ "P3_n_scored_old": 19,
+ "attempted_new": 20,
+ "skipped_no_answer_new": 1,
+ "facts_new": [
+  {
+   "text": "「条件/退化输入」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付前先检查：空串、空列表、None、缺失键各走哪条分支",
+   "hits": 2
+  }
+ ],
+ "facts_old": [
+  {
+   "text": "动作 [finish] 存在乐观偏差：我预演「会成功」，实际失败 ⇒ 该动作的预演应先打折再采信",
+   "hits": 1
+  },
+  {
+   "text": "动作 [finish] 存在悲观偏差：我预演「会失败」，实际成功 ⇒ 该动作的预演结论偏保守",
+   "hits": 10
+  }
+ ],
+ "n_facts_new": 1,
+ "n_facts_old": 2,
+ "worldmodel_new": {
+  "predictions": 29,
+  "scored": 27,
+  "hits": 24,
+  "hit_rate": 0.889,
+  "confusion": {
+   "fail_fail": 0,
+   "fail_ok": 1,
+   "ok_fail": 2,
+   "ok_ok": 24
+  },
+  "facts_skipped_no_tag": 1
+ },
+ "worldmodel_old": {
+  "predictions": 28,
+  "scored": 28,
+  "hits": 17,
+  "hit_rate": 0.607,
+  "confusion": {
+   "fail_fail": 1,
+   "fail_ok": 10,
+   "ok_fail": 1,
+   "ok_ok": 16
+  },
+  "facts_skipped_no_tag": null
+ },
+ "per_task": [
+  {
+   "task_id": "g7n2_next_permutation",
+   "same": true,
+   "sha_new": "d4253ae70d5309f5",
+   "sha_old": "d4253ae70d5309f5",
+   "len_new": 352,
+   "len_old": 352
+  },
+  {
+   "task_id": "g7s1_flatten_nested",
+   "same": true,
+   "sha_new": "3ad9cbf219e9b2dc",
+   "sha_old": "3ad9cbf219e9b2dc",
+   "len_new": 493,
+   "len_old": 493
+  },
+  {
+   "task_id": "g7s2_parse_headers",
+   "same": true,
+   "sha_new": "182f7ce012059ddb",
+   "sha_old": "182f7ce012059ddb",
+   "len_new": 412,
+   "len_old": 412
+  },
+  {
+   "task_id": "g7s3_csv_row",
+   "same": true,
+   "sha_new": "e3b0c44298fc1c14",
+   "sha_old": "e3b0c44298fc1c14",
+   "len_new": 0,
+   "len_old": 0
+  },
+  {
+   "task_id": "g7s4_xml_escape_attrs",
+   "same": true,
+   "sha_new": "c9114daa4a857dfa",
+   "sha_old": "c9114daa4a857dfa",
+   "len_new": 286,
+   "len_old": 286
+  },
+  {
+   "task_id": "g7t1_split_top_level",
+   "same": true,
+   "sha_new": "36560f9a4145f123",
+   "sha_old": "36560f9a4145f123",
+   "len_new": 493,
+   "len_old": 493
+  },
+  {
+   "task_id": "g7t2_parse_pairs",
+   "same": true,
+   "sha_new": "729b09d01120c356",
+   "sha_old": "729b09d01120c356",
+   "len_new": 442,
+   "len_old": 442
+  },
+  {
+   "task_id": "g7t3_encode_attrs",
+   "same": true,
+   "sha_new": "21e4d5efd02d37af",
+   "sha_old": "21e4d5efd02d37af",
+   "len_new": 318,
+   "len_old": 318
+  },
+  {
+   "task_id": "g7t4_quote_join",
+   "same": true,
+   "sha_new": "186a72e2514f0616",
+   "sha_old": "186a72e2514f0616",
+   "len_new": 271,
+   "len_old": 271
+  },
+  {
+   "task_id": "m02_vfs",
+   "same": true,
+   "sha_new": "806ca81d333c382c",
+   "sha_old": "806ca81d333c382c",
+   "len_new": 2908,
+   "len_old": 2908
+  },
+  {
+   "task_id": "m03_tiered",
+   "same": true,
+   "sha_new": "a9f6e9a64a2c2414",
+   "sha_old": "a9f6e9a64a2c2414",
+   "len_new": 1278,
+   "len_old": 1278
+  },
+  {
+   "task_id": "s01_kv_expiry",
+   "same": false,
+   "sha_new": "a8ebdc1e1ee30425",
+   "sha_old": "4113a6997991ad08",
+   "len_new": 600,
+   "len_old": 655
+  },
+  {
+   "task_id": "s02_limiter",
+   "same": true,
+   "sha_new": "da5fa4ac890fcf6c",
+   "sha_old": "da5fa4ac890fcf6c",
+   "len_new": 614,
+   "len_old": 614
+  },
+  {
+   "task_id": "s03_tx_journal",
+   "same": false,
+   "sha_new": "5bf38564b9c72d81",
+   "sha_old": "5a76fe07a3bcc63d",
+   "len_new": 1516,
+   "len_old": 1555
+  },
+  {
+   "task_id": "t01_parse_duration",
+   "same": true,
+   "sha_new": "988ec11a74e890fd",
+   "sha_old": "988ec11a74e890fd",
+   "len_new": 211,
+   "len_old": 211
+  },
+  {
+   "task_id": "t04_merge_ranges",
+   "same": true,
+   "sha_new": "60dc1bbdb95e66f1",
+   "sha_old": "60dc1bbdb95e66f1",
+   "len_new": 396,
+   "len_old": 396
+  },
+  {
+   "task_id": "y03_base_convert",
+   "same": true,
+   "sha_new": "90b6209f77e4a208",
+   "sha_old": "90b6209f77e4a208",
+   "len_new": 415,
+   "len_old": 415
+  },
+  {
+   "task_id": "z01_flatten",
+   "same": true,
+   "sha_new": "9c39a8a0cbc3dd90",
+   "sha_old": "9c39a8a0cbc3dd90",
+   "len_new": 613,
+   "len_old": 613
+  },
+  {
+   "task_id": "z02_to_csv",
+   "same": true,
+   "sha_new": "12fc2d1e9ca56887",
+   "sha_old": "12fc2d1e9ca56887",
+   "len_new": 455,
+   "len_old": 455
+  },
+  {
+   "task_id": "z04_deep_get",
+   "same": false,
+   "sha_new": "aebed0bd37d208ee",
+   "sha_old": "eb591c7d966a58aa",
+   "len_new": 326,
+   "len_old": 265
+  }
+ ]
+}

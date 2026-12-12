@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from .llm import LLM, Message, parse_json
@@ -91,6 +91,57 @@ def _error_class(failure: str) -> str:
         return "其他"
     name = m.group(1)
     return name if name in _ERROR_CLASS_CHECK else "其他"
+
+
+#: ★ V322（§392）：失配事实的**身份**——题面结构，不是工具名。
+#:
+#: 病因（本轮实测，`l85_s392/PREREG_v322.md` §0）：
+#:   `Mismatch.category` 取的是「最外层调用名」。而调用名是**装置属性**：
+#:   同一道题用 `recall` 还是 `note` 与题型无关，`finish` 则是内核唯一被
+#:   检验成败的动作 ⇒ 今天全部失配的 category 都是 `finish` ⇒ 语义层
+#:   **结构上最多 3 行**（乐观/悲观/不可判），与题数无关。
+#:   实测：plan 侧拿题面搜 `recall(goal)` = **0/19** —— 题面里没有 "finish" 这个词。
+#:
+#: ⇒ 身份改为「题面结构特征」的中文标签。`op_*` 关键词本身就是从题面里
+#:   找出来的子串（见 `mw/features.py:_OP_RULES`）⇒ 标签词与题面**必有字面交集**
+#:   ⇒ 词法检索才可能命中。这是**检索可行性**，不是"用题面解释失配"
+#:   （后者已被 V320 判死：题内方差 32~39pp > 题间 21.5pp）。
+#:
+#: ⛔ 三条硬约束（同 `_ERROR_CLASS_CHECK` 的理由）：
+#:   ① 只写**类别级**检查项，不写实例（不写"这次漏了 '1h30m'"）；
+#:   ② 表是人写的、机器只做归一 —— 成立时只能说"抽象到标签级能跨题"，
+#:      ⛔ 不能说"系统自己发明了这条规则"；
+#:   ③ 命中不了就返回空串 ⇒ **不写 fact**（宁缺勿造，见 `learn`）。
+#:
+#: 优先级由元组顺序决定（先命中先得）：越具体的操作越靠前。
+_SEMANTIC_TAG: tuple[tuple[str, str, str], ...] = (
+    ("op_nest", "嵌套/深层",
+     "多层结构的展开与收缩：每一层都要能独立成立"),
+    ("op_parse", "解析",
+     "分隔符、引号、转义三者的边界"),
+    ("op_convert", "转换/编码",
+     "进制或字符集变换后的可逆性与边界值"),
+    ("op_sort", "排序/合并",
+     "稳定顺序与相邻区间的合并条件"),
+    ("op_cond", "条件/退化输入",
+     "空串、空列表、None、缺失键各走哪条分支"),
+)
+
+
+def _semantic_tag(features: frozenset[str] | set[str] | None) -> tuple[str, str]:
+    """从题面特征里取**第一个命中的标签**，返回 `(标签, 检查项)`。
+
+    全不命中 ⇒ `("", "")`。⛔ 不许回退到"其他"：那会让每一道题都写同一条
+    通用事实（"先检查边界"），正是 V320 判过的「通用标签」噪声
+    （纪律 538：报同族率先剔通用标签）。
+    """
+    if not features:
+        return ("", "")
+    cur = set(str(f) for f in features)
+    for key, tag, check in _SEMANTIC_TAG:
+        if key in cur:
+            return (tag, check)
+    return ("", "")
 
 
 #: ★★ 第一百一十四轮（§87）：`V1_REWARD_ECHO=2` 的**安慰剂语料**。
@@ -233,6 +284,23 @@ class Mismatch:
     kind: str = "outcome"
     predicted_ok: bool | None = None
     actual_ok: bool | None = None
+    #: ★ V322（§392）：这条失配所属的**题面结构特征**（`mw.features.feature_set`）。
+    #: 事实的**身份**由它派生（`tag`），不再由「最外层调用名」派生。
+    #: ⛔ 它是字段而不是 `as_heuristic(tag)` 的形参，理由是可审计：
+    #:    落进 `episodes.meta` 之后，"哪条事实来自哪类题"能事后对账；
+    #:    写成形参则写完即丢，只能靠文本反推。
+    #: ⛔ 用 `field(default=None)` 而不是 `frozenset()`：后者是可变默认值。
+    features: frozenset[str] | set[str] | None = field(default=None, repr=False)
+
+    @property
+    def tag(self) -> str:
+        """事实的身份 = 题面结构标签；判不出 ⇒ 空串（`learn` 据此不写，宁缺勿造）。
+
+        ⚠️ 由 `features` **派生**而不是在 `learn` 里赋值：`as_heuristic()` 是公开
+        方法，契约会单独调它（AZ96）。若身份靠 `learn` 在运行期填，单独调用时
+        它恒为空 ⇒ 同一次失配在两个入口给出两种文本。派生保证**一个事实源**。
+        """
+        return _semantic_tag(self.features)[0]
 
     @property
     def teachable(self) -> bool:
@@ -277,6 +345,8 @@ class Mismatch:
     def as_heuristic(self) -> str:
         """把一次失配提炼成一条**跨任务可迁移**的规则 —— 这是"不带权重的学习"。
 
+        ★ V322（§392）：**身份从工具名换成题面结构标签**。见 `_SEMANTIC_TAG`。
+
         ★ 文本必须**与本次实例无关**，理由是可复现的，不是风格偏好：
 
         · 旧形态把 `实测：{actual[:90]}` 抄进语义层，那 90 字是**本次的报错清单**
@@ -285,22 +355,35 @@ class Mismatch:
         · 文本若含"第几次""多少次"，`fingerprint` 就每次不同 ⇒ 每写一次新增一行。
           次数由 `commit_fact` 的 `hits` 承载，⛔ 不写进文本。
 
-        ⇒ 这里只写**方向性偏差**（乐观/悲观），同一类别同一方向**恒为同一行**，
-        `hits` 即该类别该类偏差的样本量。语义层于是从"流水账"变成"校准表"。
+        ⭐ V322 的**第三处收窄**：⛔ **不写「乐观/悲观」方向**。
+        病因（本轮实测）：`finish` 的 `actual_ok` 是**工具执行成功**，不是"答案对"。
+        19 题的 11 条失配里 **10 条是 `fail_ok`**（预演"会失败"、工具"成功"）
+        ⇒ 旧文本写出的「该动作的预演应先打折再采信」**方向与实际相反**，
+        它教给 predict 的是"我太悲观了" ⇒ V321 ON 臂命中率 0.607 vs OFF 0.885。
+        ⇒ 方向在这个观测点上不可判，就不写。只写「该动作在该类题上预演不可信」
+        + 一个**可执行的检查项**（这才是能改变下一次交付的那部分）。
+
+        ⚠️ 已知边界：观测点本身（step 级 `ok`）没修。本轮只把噪声从 content 里摘掉，
+        没有把 `finish` 的成功语义从"工具成功"改成"验收通过"（那会动 `result.ok`
+        的内核不变量与锚层，不是一轮能付的钱）。
         """
+        if self.kind != "outcome":
+            cat = self.category
+            return (
+                f"执行 [{cat}] 时不可假设其结果等同于「{self.expected[:60]}」"
+                f"（实测为「{self.actual[:60]}」，一致度 {self.agreement:.2f}）"
+            )
+        if not self.tag:
+            return ""
+        # 标签 → 检查项：从同一张表里取，⛔ 不另写一份（同一事实只声明一处）。
+        check = ""
+        for _k, tag, chk in _SEMANTIC_TAG:
+            if tag == self.tag:
+                check = chk
+                break
         cat = self.category
-        if self.kind == "outcome":
-            if self.predicted_ok and not self.actual_ok:
-                return (f"动作 [{cat}] 存在乐观偏差：我预演「会成功」，实际失败"
-                        f" ⇒ 该动作的预演应先打折再采信")
-            if (not self.predicted_ok) and self.actual_ok:
-                return (f"动作 [{cat}] 存在悲观偏差：我预演「会失败」，实际成功"
-                        f" ⇒ 该动作的预演结论偏保守")
-            return f"动作 [{cat}] 的预演方向不可判定，仅登记该类别出现过失配"
-        return (
-            f"执行 [{cat}] 时不可假设其结果等同于「{self.expected[:60]}」"
-            f"（实测为「{self.actual[:60]}」，一致度 {self.agreement:.2f}）"
-        )
+        return (f"「{self.tag}」类题上，动作 [{cat}] 的预演方向与实际不符"
+                f" ⇒ 交付前先检查：{check}")
 
     def as_line(self) -> str:
         if self.kind == "outcome":
@@ -354,6 +437,10 @@ class WorldModel:
                                    "fail_ok": 0, "fail_fail": 0}
         self.text_compared: int = 0
         self.text_mismatches: int = 0
+        #: ★ V322（§392）：判不出题面结构身份、因而**没写语义层**的次数。
+        #: ⛔ 必须有这个数：否则「这一题没学到东西」与「学到了」在读数上同形
+        #:    （旧行为会写一条对任何题都成立的通用事实，看起来像学到了）。
+        self.facts_skipped_no_tag: int = 0
         # —— 外部奖励通道（§17-5：给学习与泛化一条真实的学习面）——
         self.rewards_recorded: int = 0
         self.rewards_rejected_source: int = 0   # 自评 / 来源不明 ⇒ 拒（防自评分）
@@ -444,7 +531,8 @@ class WorldModel:
 
     # ------------------------------------------------------------------
     def observe(self, prediction: Prediction, actual: str,
-                *, ok: bool | None = None) -> Mismatch | None:
+                *, ok: bool | None = None,
+                features: frozenset[str] | set[str] | None = None) -> Mismatch | None:
         """比对预演与实测。返回 None 表示一致（无需沉淀）。
 
         ## 核心纪律：**按种类比，绝不跨种类比**
@@ -469,17 +557,24 @@ class WorldModel:
         ⚠️ `ok` 缺省为 None，但**不会静默降级成文本比对** ——
         预演说得出成败、调用方却没给成败，那是**接线断了**，要计入 `unscored`
         让它在读数里显形，而不是换一把不合适的尺子把错误藏起来。
+
+        ★ V322（§392）：`features` 是**题面结构特征**（`mw.features.feature_set`），
+        只用来给失配**定身份**（`_semantic_tag`）。⚠️ 它不参与"成败"的判定，
+        也不进 `as_episode` 的原文 —— 判定仍是 `ok`，事实仍是类别级。
         """
         if prediction.expect_ok is not None:
             if ok is None:
                 # 预演可检验、但没有观测 —— 记"没量到"，不记"量到 0"。
                 self.unscored += 1
                 return None
-            return self._observe_outcome(prediction, actual, bool(ok))
+            return self._observe_outcome(prediction, actual, bool(ok),
+                                         features=features)
         return self._observe_text(prediction, actual)
 
     def _observe_outcome(self, prediction: Prediction, actual: str,
-                         ok: bool) -> Mismatch | None:
+                         ok: bool,
+                         *, features: frozenset[str] | set[str] | None = None
+                         ) -> Mismatch | None:
         """按**成败**比对 —— 这是唯一能让"做对"和"做错"被分开的比法。"""
         self.scored += 1
         hit = prediction.expect_ok == ok
@@ -488,8 +583,9 @@ class WorldModel:
             self.hits += 1
             return None
         mm = Mismatch(prediction.action, prediction.expected, actual, 0.0,
-                      kind="outcome", predicted_ok=prediction.expect_ok, actual_ok=ok)
-        self.learn(mm)
+                      kind="outcome", predicted_ok=prediction.expect_ok, actual_ok=ok,
+                      features=features)
+        self.learn(mm, features=features)
         return mm
 
     def _observe_text(self, prediction: Prediction, actual: str) -> Mismatch | None:
@@ -503,25 +599,40 @@ class WorldModel:
         self.learn(mm)
         return mm
 
-    def learn(self, mm: Mismatch) -> None:
+    def learn(self, mm: Mismatch, *,
+              features: frozenset[str] | set[str] | None = None) -> None:
         """沉淀失配：episodic 存案例，semantic 存启发式。**修记忆，不改权重。**
 
         ⚠️ 只有 `teachable` 的失配才进语义层。文本类失配**只记情景**：
         它记的是措辞差异，不是"哪里容易看错"，写成规则就是在造噪声
         （V1 之前 9/10 条 facts 就是这么来的）。
+
+        ★ V322（§392）：语义层的事实**必须有身份**（`_semantic_tag(features)`）。
+        ⛔ 判不出身份就**不写** —— 旧行为在这种情况下会写「动作 [finish] 的预演
+        方向不可判定，仅登记该类别出现过失配」，那是一句对任何题都成立、
+        因而对任何题都没用的话。宁缺勿造：`facts_new=0` 会出现在读数里，
+        "这一题没学到东西"因此可见（而写一条通用事实会让它**看起来**学到了）。
         """
         # ⚠️ meta 键不能叫 `kind`：`record(kind, content, **meta)` 的首个形参就叫 kind，
         #    同名会在**运行期**炸 `got multiple values for argument 'kind'`
         #    —— 这是本次改动的第一次自检就抓到的真 bug（不是测试环境问题）。
+        if mm.teachable and not mm.features:
+            # 身份只在 outcome 类上有意义；text 类不进语义层，不必打标签。
+            mm.features = features
         self.memory.record("mismatch", mm.as_episode(),
                            action=mm.action[:200], agreement=round(mm.agreement, 3),
-                           mm_kind=mm.kind)
+                           mm_kind=mm.kind, mm_tag=mm.tag)
         if not mm.teachable:
             return
         if not self.allow_learn:
             return
+        text = mm.as_heuristic()
+        if not text:
+            # 判不出身份 ⇒ 不写（见 docstring）。⛔ 不静默：计数可见。
+            self.facts_skipped_no_tag += 1
+            return
         # 成败是**观测到的事实**，不是文本相似度的函数 ⇒ 置信度不跟 agreement 走。
-        self.memory.commit_fact(mm.as_heuristic(), source="worldmodel", confidence=0.7)
+        self.memory.commit_fact(text, source="worldmodel", confidence=0.7)
 
     # ------------------------------------------------------------------
     # ⛔ 这里曾经有一个 `foresight_filter(preds)` —— 2026-10-17 接线审计发现
@@ -728,6 +839,9 @@ class WorldModel:
             "mismatches_outcome": self.cm["ok_fail"] + self.cm["fail_ok"],
             "mismatches_text": self.text_mismatches,
             "text_compared": self.text_compared,
+            #: ★ V322（§392）：有失配、但判不出题面结构身份 ⇒ **没写语义层**的次数。
+            #: 「学到了 0 条」必须能与「一条都没触发」分开（同 `unscored` 的理由）。
+            "facts_skipped_no_tag": self.facts_skipped_no_tag,
             # —— selective foresight ——
             "suppressed": self.suppressed,
             "suppress_rate": round(

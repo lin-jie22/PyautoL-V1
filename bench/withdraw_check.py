@@ -2703,6 +2703,17 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     ("AZ173b", "mw/verify.py",
      'if _CODE_ONLY.search(goal or "") or ">>>" in (goal or ""):',
      'if _CODE_ONLY.search(goal or ""):'),
+    # ── AZ174（V322 §392）：语义层的事实必须有身份，判不出就不写 ──────────
+    #: 撤回语义：`_semantic_tag` 恒返回首个标签 ⇒ 无身份也写 ⇒ ③ 红
+    #: （`rows` 1→2、`facts_skipped_no_tag` 1→0）。
+    ("AZ174", "mw/worldmodel.py",
+     """    cur = set(str(f) for f in features)
+    for key, tag, check in _SEMANTIC_TAG:
+        if key in cur:
+            return (tag, check)
+    return ("", "")""",
+     """    cur = set(str(f) for f in features)
+    return _SEMANTIC_TAG[0][1:]"""),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。

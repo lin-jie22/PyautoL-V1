@@ -1858,7 +1858,11 @@ class Core:
                     #    `result.ok` 是内核自己持有的地面真相，没有理由不给它。
                     mm = None
                     if pred is not None and pred.trustworthy:
-                        mm = self.wm.observe(pred, result.as_observation(), ok=result.ok)
+                        # ★ V322（§392）：把题面结构特征交给写侧 —— 失配事实的
+                        # **身份**由「哪类题」决定，不再由「哪个工具」决定。
+                        # ⚠️ 它不改判定（判定仍是 `result.ok`），只改身份的来源。
+                        mm = self.wm.observe(pred, result.as_observation(),
+                                             ok=result.ok, features=features)
                         if mm:
                             self.log(f"      🔁 失配[{mm.kind}] {mm.as_line()}"
                                      f" ⇒ 已沉淀为启发式")

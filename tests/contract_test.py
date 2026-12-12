@@ -266,7 +266,8 @@ check(RS, "F5 ★纪律：文本类失配**不**写语义记忆 —— 措辞差
 
 # ── 成败类失配（内核直接持有的地面真相）── 才允许提炼成可迁移规则 ──────
 _om = wm.observe(Prediction("写文件", "会成功返回内容", 0.8, expect_ok=True),
-                 "[工具失败] OSError 权限不足", ok=False)
+                 "[工具失败] OSError 权限不足", ok=False,
+                 features={"op_nest", "in_str", "level1"})
 _wm_facts = [f.text for f in mem2.recall("写文件", k=10) if f.source == "worldmodel"]
 check(RS, "F5b 成败类失配 ⇒ 提炼成规则并进语义记忆（这一条才可迁移）",
       _om is not None and _om.kind == "outcome" and len(_wm_facts) >= 1,
@@ -1051,7 +1052,11 @@ from run import DemoLLM  # noqa: E402  （范例模型：故意撞一次守卫�
 def _run_once() -> dict:
     core = Core(cfg.settings(), llm=DemoLLM())
     goal = DemoLLM.GOAL
-    out = core.run(goal, budget_factor=1.0)
+    # ★ V322（§392）：真实路径（`run.py` → `answer_task`）**总是**传 `features`
+    #   （`_feat_of` 由题面算出）。这里不传会让本组退到一个生产中不存在的口径
+    #   —— 于是"语义层空"是构造缺陷，不是内核行为。
+    out = core.run(goal, budget_factor=1.0,
+                   features={"op_parse", "in_str", "level1"})
     return {"status": out.status, "answer": out.answer, "stats": out.stats,
             "dup": core.memory.duplicate_rows(), "log": core.log.lines}
 
@@ -2158,10 +2163,14 @@ _v_wm = WorldModel(_v_mem, StubLLM())
 #    （core.py 传的是 `result.ok`），也是唯一可迁移的失配。
 #    首版这里用的是文本类 —— 修完缺陷 #12 后它不再写语义层，
 #    于是 V1/V3/V4/V6 连锁转红。那不是回归，是**这条链被测在了对的种类上**。
+# ★ V322（§392）：`features` 是新的**必需前置** —— 语义层的事实必须带身份
+#    （题面结构标签），判不出身份就不写（`facts_skipped_no_tag`）。
+#    ⛔ 断言的内容没变（outcome 失配必须沉淀成可迁移规则），变的是"需要告诉它这是哪类题"。
 _v_mm = _v_wm.observe(
     Prediction(action="parse_duration", expected="会返回一个整数秒数", confidence=0.9,
                expect_ok=True),
-    "[工具失败] AttributeError: 'str' object has no attribute 'split'", ok=False)
+    "[工具失败] AttributeError: 'str' object has no attribute 'split'", ok=False,
+    features={"op_parse", "in_str", "level1"})
 check(RS, "V1 预演说「会成功」、实际失败 ⇒ 记为失配，并沉淀成语义记忆"
           "（不是只记一笔日志就完事）",
       _v_mm is not None and _v_mm.kind == "outcome"
@@ -7036,9 +7045,11 @@ from mw.worldmodel import Prediction as _AXPred                  # noqa: E402
 _AX_MEM_ON = MemoryStore(_TMP / "ax_on.db")
 _ax_wm_on = WorldModel(_AX_MEM_ON, StubLLM())
 #: 必须走**成败类**失配（teachable）——文本类根本不进语义层（缺陷 #12 修复后）。
+#: ★ V322（§392）：`features` 是新的**必需前置**（身份 = 题面结构标签）。
 _ax_wm_on.observe(_AXPred(action="parse_duration", expected="会返回一个整数秒数",
                           confidence=0.9, expect_ok=True),
-                  "OSError 权限不足", ok=False)
+                  "OSError 权限不足", ok=False,
+                  features={"op_parse", "in_str", "level1"})
 _ax_on_facts = _AX_MEM_ON.stats()["facts"]
 
 _AX_MEM_OFF = MemoryStore(_TMP / "ax_off.db")
@@ -11231,8 +11242,11 @@ _AZ96_WM = WorldModel(_AZ96_MEM, StubLLM())
 
 
 def _az96_mm(action: str, actual: str) -> Mismatch:
+    # ★ V322（§392）：身份 = 题面结构标签（`features` 派生），不再只看调用名。
+    #   本组两次失配都属同一结构族 ⇒ ①「载荷无关」与 ③「单行 hits=2」的语义不变。
     return Mismatch(action, "会成功", actual, 0.0, kind="outcome",
-                    predicted_ok=True, actual_ok=False)
+                    predicted_ok=True, actual_ok=False,
+                    features={"op_nest", "in_dict", "level2"})
 
 
 _AZ96_A = ("finish({'answer': 'def solve0(int x) { return x; }'})",
@@ -17865,6 +17879,52 @@ check(RS, "AZ173b ★题面带 `>>>` 就是「要交代码」的声明：没有�
       "compiles" in _az173_kinds and "example" in _az173_kinds
       and _az173_t.ok is False,
       f"kinds={_az173_kinds} 返回1的ok={_az173_t.ok}")
+
+
+# ── AZ174（V322 §392）：语义层的事实必须有**身份**，判不出身份就不写 ──────────
+#
+# 病根读数（`/tmp/v321_s1_ON`，19 题）：`Mismatch.category` 是「最外层调用名」——
+#   而那是**装置属性**（同一题用 recall 还是 note 与题型无关；`finish` 是内核唯一
+#   被检验成败的动作）⇒ 全部失配的 category 都是 `finish` ⇒ 语义层结构上最多 3 行
+#   （乐观/悲观/不可判），与题数无关；plan 侧拿题面搜 `recall(goal)` = **0/19**。
+#
+# 判据（三条，每条都能被单独撤坏）：
+#   ① 有身份 ⇒ 写 1 条，文本含标签与**人写检查项**；
+#   ② ⛔ 文本里**不许出现乐观/悲观方向** —— `finish` 的 `actual_ok` 是**工具**
+#      执行成功，不是答案对，方向在本题集上是假的（11 条失配里 10 条 `fail_ok`）。
+#      写方向 ⇒ 教 predict「我太悲观」⇒ V321 ON 臂命中率 0.607 vs OFF 0.885。
+#   ③ 判不出身份 ⇒ **不写**，且 `facts_skipped_no_tag` +1
+#      （"这题没学到东西"必须与"学到了"在读数上分开）。
+_AZ174_MEM = MemoryStore(_TMP / "az174_mem.db")
+_AZ174_WM = WorldModel(_AZ174_MEM, StubLLM())
+_AZ174_WM.observe(
+    Prediction(action="finish({'answer': 'x'})", expected="会成功", confidence=0.9,
+               expect_ok=True), "（略）", ok=False,
+    features={"op_nest", "level1"})
+_AZ174_T = [f.text for f in _AZ174_MEM.recall("finish", k=10)
+            if f.source == "worldmodel"]
+_AZ174_OK_TAG = (len(_AZ174_T) == 1 and "嵌套/深层" in _AZ174_T[0]
+                 and "检查" in _AZ174_T[0])
+_AZ174_OK_NODIR = bool(_AZ174_T) and not any(
+    w in _AZ174_T[0] for w in ("乐观", "悲观", "先打折", "偏保守"))
+# ② 无身份（不传 features）⇒ 不写，计数 +1
+_AZ174_WM.observe(
+    Prediction(action="finish({'answer': 'y'})", expected="会成功", confidence=0.9,
+               expect_ok=True), "（略）", ok=False)
+_AZ174_ROWS = _AZ174_MEM.conn.execute(
+    "SELECT COUNT(*) c FROM facts WHERE source='worldmodel'").fetchone()["c"]
+_AZ174_OK_SKIP = (_AZ174_ROWS == 1
+                  and _AZ174_WM.stats()["facts_skipped_no_tag"] == 1)
+check(RS, "AZ174 ★★语义层的事实必须有**身份**（题面结构标签），不是工具名：\n"
+          "          ① 有身份 ⇒ 写 1 条，文本含标签 + 人写检查项；\n"
+          "          ② ⛔ 不许写乐观/悲观方向（`finish` 的 ok 是工具成功，方向是假的）；\n"
+          "          ③ 判不出身份 ⇒ 不写，`facts_skipped_no_tag` 可见。\n"
+          "          撤回语义：`_semantic_tag` 恒返回首个标签 ⇒ ③ 红；"
+          "把方向写回文本 ⇒ ② 红。",
+      _AZ174_OK_TAG and _AZ174_OK_NODIR and _AZ174_OK_SKIP,
+      f"①={_AZ174_OK_TAG} ②={_AZ174_OK_NODIR} ③={_AZ174_OK_SKIP}"
+      f"(rows={_AZ174_ROWS},skip={_AZ174_WM.stats()['facts_skipped_no_tag']})"
+      f" ｜ t={_AZ174_T[0][:70] if _AZ174_T else ''!r}")
 
 
 print()

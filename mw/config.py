@@ -738,6 +738,12 @@ ENV_KEYS = (
     #   ⚠️ 与 `V1_ANSWER_CLEAN` 同一条坑：**不是 `Limits` 字段** ⇒ 不进 `sig`，
     #   ⛔ 所以「两臂 `sig` 相同」不能当「同口径」。
     "V1_RECALL_CHAR",
+    # ★ V321（§391）：`guidance()` 的「已知易错点」facts 段开关。`0` = 关（**对照臂**），
+    #   默认 `1` = 出厂行为逐位不变。
+    #   ⚠️ 与 `V1_ANSWER_CLEAN`/`V1_RECALL_CHAR` 同一条坑：**不是 `Limits` 字段**
+    #   ⇒ 不动 `ZERO_OK_KEYS`、不动 P5 的 `len==27`；代价是它**不进口径签名**：
+    #   两臂同 `sig`、不同行为 ⇒ ⛔ 不能拿「`sig` 相同」当「同口径」。
+    "V1_GUIDANCE_FACTS",
 )
 
 #: **允许取 0** 的 env 键（唯一事实源）。

@@ -38,6 +38,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -691,8 +692,15 @@ class WorldModel:
         它只认"目标文本"。题面结构与题号属于外部锚层，由调用方持有。
         """
         parts: list[str] = []
-        facts = self.memory.recall(action, k=k)
-        wm = [f for f in facts if f.source == "worldmodel"]
+        # ★ V321（§391）：`V1_GUIDANCE_FACTS=0` ⇒ 关掉「已知易错点」facts 段，**对照臂**。
+        #   默认 "1" ⇒ 出厂行为**逐位不变**（⛔ 不是改默认，是加一个可关的通道）。
+        #   ⚠️ 与 `V1_ANSWER_CLEAN`/`V1_RECALL_CHAR` 同一条坑：**不是 `Limits` 字段**
+        #   ⇒ 不进 `sig`，两臂 `sig` 相同而行为不同 —— 口径只能由 PREREG 人工声明承担。
+        if os.environ.get("V1_GUIDANCE_FACTS", "1") != "0":
+            facts = self.memory.recall(action, k=k)
+            wm = [f for f in facts if f.source == "worldmodel"]
+        else:
+            wm = []
         if wm:
             parts.append("已知易错点：\n" + "\n".join(f"- {f.text}" for f in wm))
         rg = self.reward_guidance(features=features, task_id=task_id, k=k)

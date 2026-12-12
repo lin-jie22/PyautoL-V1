@@ -1,0 +1,224 @@
+{
+  "rows": 398,
+  "dropped": {},
+  "D": {
+    "N": {
+      "n_cells": 59,
+      "n_pool_facts_gt0": 8,
+      "n_cov_zero": 8,
+      "pct_cov_zero": 100.0,
+      "facts_dist": {
+        "1": 8
+      },
+      "facts_median": 1.0,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {}
+    },
+    "D": {
+      "n_cells": 2,
+      "n_pool_facts_gt0": 0,
+      "n_cov_zero": 0,
+      "pct_cov_zero": null,
+      "facts_dist": {},
+      "facts_median": null,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {}
+    }
+  },
+  "E": {
+    "N": {
+      "n_cells": 64,
+      "n_pool_facts_gt0": 63,
+      "n_cov_zero": 58,
+      "pct_cov_zero": 92.1,
+      "facts_dist": {
+        "1": 5,
+        "2": 20,
+        "3": 25,
+        "4": 6,
+        "5": 7
+      },
+      "facts_median": 3,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {
+        "0.25": 3,
+        "0.333": 2
+      }
+    },
+    "D": {
+      "n_cells": 75,
+      "n_pool_facts_gt0": 75,
+      "n_cov_zero": 73,
+      "pct_cov_zero": 97.3,
+      "facts_dist": {
+        "2": 25,
+        "3": 37,
+        "4": 11,
+        "5": 2
+      },
+      "facts_median": 3,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {
+        "0.25": 2
+      }
+    }
+  },
+  "V317_orig": {
+    "N": {
+      "n_cells": 123,
+      "n_pool_facts_gt0": 71,
+      "n_cov_zero": 66,
+      "pct_cov_zero": 93.0,
+      "facts_dist": {
+        "1": 13,
+        "2": 20,
+        "3": 25,
+        "4": 6,
+        "5": 7
+      },
+      "facts_median": 3,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {
+        "0.25": 3,
+        "0.333": 2
+      }
+    },
+    "D": {
+      "n_cells": 77,
+      "n_pool_facts_gt0": 75,
+      "n_cov_zero": 73,
+      "pct_cov_zero": 97.3,
+      "facts_dist": {
+        "2": 25,
+        "3": 37,
+        "4": 11,
+        "5": 2
+      },
+      "facts_median": 3,
+      "FALSIFIER_cov0_facts0": 0,
+      "cov_nonzero_examples": {
+        "0.25": 2
+      }
+    }
+  },
+  "P6_stable_inventory": {
+    "N": {
+      "n_cells": 57,
+      "n_cov_zero": 52,
+      "pct_cov_zero": 91.2,
+      "FALSIFIER_cov_na": 0,
+      "prev_facts_dist": {
+        "2": 19,
+        "3": 25,
+        "4": 6,
+        "5": 7
+      },
+      "by_prev_facts": {
+        "2": {
+          "n": 19,
+          "pct_zero": 100.0
+        },
+        "3": {
+          "n": 25,
+          "pct_zero": 92.0
+        },
+        "4": {
+          "n": 6,
+          "pct_zero": 50.0
+        },
+        "5": {
+          "n": 7,
+          "pct_zero": 100.0
+        }
+      },
+      "cov_hist": {
+        "0.0": 52,
+        "0.25": 3,
+        "0.333": 2
+      }
+    },
+    "D": {
+      "n_cells": 75,
+      "n_cov_zero": 73,
+      "pct_cov_zero": 97.3,
+      "FALSIFIER_cov_na": 0,
+      "prev_facts_dist": {
+        "2": 25,
+        "3": 37,
+        "4": 11,
+        "5": 2
+      },
+      "by_prev_facts": {
+        "2": {
+          "n": 25,
+          "pct_zero": 100.0
+        },
+        "3": {
+          "n": 37,
+          "pct_zero": 100.0
+        },
+        "4": {
+          "n": 11,
+          "pct_zero": 81.8
+        },
+        "5": {
+          "n": 2,
+          "pct_zero": 100.0
+        }
+      },
+      "cov_hist": {
+        "0.0": 73,
+        "0.25": 2
+      }
+    }
+  },
+  "checks": {
+    "P1_sample_ge20": {
+      "ok": false,
+      "value": 8
+    },
+    "P2_main_N_ge50pct": {
+      "ok": true,
+      "value": 100.0
+    },
+    "P3_falsifier_zero": {
+      "ok": true,
+      "value": {
+        "N": 0,
+        "D": 0
+      }
+    },
+    "P4_gap_vs_v317_le10pp": {
+      "ok": true,
+      "value": {
+        "D": 100.0,
+        "v317": 93.0,
+        "gap_pp": 7.0
+      }
+    },
+    "P5_d_vs_e_descriptive": {
+      "ok": null,
+      "value": {
+        "D_N": 100.0,
+        "E_N": 92.1
+      }
+    },
+    "P6a_sample_ge20": {
+      "ok": true,
+      "value": 57
+    },
+    "P6b_main_ge50pct": {
+      "ok": true,
+      "value": 91.2
+    },
+    "P6c_falsifier_no_na": {
+      "ok": true,
+      "value": 0
+    },
+    "P6d_prev_facts_median": {
+      "ok": null,
+      "value": 3
+    }
+  },
+  "verdict": "V317_CONFIRMED：库存≥2 且本题零写入，仍 ≥50% 零召回 ⇒ 断链与「自写」无关"
+}

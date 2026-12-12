@@ -416,9 +416,13 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     # ── AX1：沉淀本身被撤（commit_fact 不再被调用）⇒ 默认行为被偷换 ──────────
     #: ⚠️ 变异必须打在 **commit** 上：AX1 断言的是默认（True）路径的行为，
     #:    打在 allow_learn 检查上时默认路径照常沉淀 ⇒ AX1 自己不红（首跑实测）。
+    #: ★ V322（§392，全量重跑时抓到的**锚点腐烂**）：`learn()` 改成先取 `text`、
+    #:    判空再 commit（「判不出身份就不写」），旧锚点 `commit_fact(mm.as_heuristic(), …)`
+    #:    在源码里**出现 0 次** ⇒ 驱动器只能报「锚点出现 [0] 次」，而不是「目标未转红」。
+    #:    ⚠️ 这类失败**只有跑全量才看得见**：V322 当时只单跑了新增的 `AZ174`。
     ("AX1", "mw/worldmodel.py",
-     '        self.memory.commit_fact(mm.as_heuristic(), source="worldmodel", confidence=0.7)',
-     '        _ = mm.as_heuristic()  # 撤回态：失配不再沉淀为语义事实'),
+     '        self.memory.commit_fact(text, source="worldmodel", confidence=0.7)',
+     '        _ = text  # 撤回态：失配不再沉淀为语义事实'),
     # ── AX2：开关被无视（allow_learn=False 也沉淀）──────────────────────────
     ("AX2", "mw/worldmodel.py",
      '        if not mm.teachable:\n'
@@ -460,9 +464,14 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     #: ⚠️ 它与 AX5 是**对立方向**的两个病（太碎 / 太糊），必须各有一条：
     #:    只防"太碎"就会滑向"太糊"，只防"太糊"就会滑向"太碎"。
     #:    实测：AX6 只打红 AZ96 的 ②（①③ 仍绿）。
+    #: ★ V322（§392）：`as_heuristic()` 现在**有两条分支各写一次** `cat = self.category`
+    #:    （`kind != "outcome"` 的文本类分支 / outcome 的标签分支）⇒ 单行锚点出现 2 次。
+    #:    这里带上下一行把它钉到 **outcome 分支那一处**（AZ96 的 ①② 走的正是它）。
     ("AX6", "mw/worldmodel.py",
-     '        cat = self.category',
-     '        cat = "该动作"  # 撤回态：文本退化成常量（身份不动，只让"哪儿容易栽"变成废话）'),
+     '        cat = self.category\n'
+     '        return (f"「{self.tag}」类题上',
+     '        cat = "该动作"  # 撤回态：文本退化成常量（身份不动，只让"哪儿容易栽"变成废话）\n'
+     '        return (f"「{self.tag}」类题上'),
     # ── AX7（第 111 轮 / §82）：成功记录**重新进**提示 ⇒ 噪声回来 ──────────────
     #: V19 实测：`e2ni`/`e3ni` 收到三行「历史通过，得分 1.00 ⇒ 无记录的失败模式」，
     #: 分数一动不动；`e1ni` 收到「两行通过 + 一行未通过」，把唯一需要的那行 import 删了。
@@ -2706,13 +2715,23 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     # ── AZ174（V322 §392）：语义层的事实必须有身份，判不出就不写 ──────────
     #: 撤回语义：`_semantic_tag` 恒返回首个标签 ⇒ 无身份也写 ⇒ ③ 红
     #: （`rows` 1→2、`facts_skipped_no_tag` 1→0）。
+    #: ★ V322（§392，**全量重跑才抓到**）：首版撤回态只换掉了循环、留下上面那道
+    #:    `if not features: return ("", "")`，而 ③ 的输入恰好是**没有 features** 的
+    #:    那次 observe ⇒ 变异点根本走不到 ⇒ 目标永远不红（实测 红=无 / 汇总行 864/0 绿）。
+    #:    ⇒ 撤回必须**打穿早退守卫**：把「判不出 ⇒ 不写」换成「判不出也照样写第一条」。
+    #:    这才是 ③ 的对立面，也才是「宁缺勿造」那句话的反证。
     ("AZ174", "mw/worldmodel.py",
-     """    cur = set(str(f) for f in features)
+     """    if not features:
+        return ("", "")
+    cur = set(str(f) for f in features)
     for key, tag, check in _SEMANTIC_TAG:
         if key in cur:
             return (tag, check)
     return ("", "")""",
-     """    cur = set(str(f) for f in features)
+     """    cur = set(str(f) for f in (features or ()))
+    for key, tag, check in _SEMANTIC_TAG:
+        if key in cur:
+            return (tag, check)
     return _SEMANTIC_TAG[0][1:]"""),
 )
 
@@ -2820,7 +2839,12 @@ COUPLED: dict[str, frozenset[str]] = {
     #:   而 V3/V4/V6 断言的正是「某条特定的失配能被检索回来 / 真的进了提示词」。
     #:   ⇒ 同一缺陷的其它面，不是锚定跑偏（这也是"能单红的不许登记"的例外：
     #:     它**不能**单红 —— 想单红就得让文本与身份脱钩，那本身就是另一个设计）。
-    "AX6": frozenset({"AZ96", "V3", "V4", "V6"}),
+    #: ★ V322（§392）：`AZ174` 也在这条连带里，而且理由是**可复现**的 ——
+    #:   它 ① 的取数方式是 `recall("finish")`，而事实文本里带工具名正是
+    #:   `[{cat}]` 那一处。`cat` 退化成常量 ⇒ 文本里没有 "finish" ⇒
+    #:   `recall("finish")` 取回 0 条 ⇒ ① `len==1` 不成立 ⇒ AZ174 红。
+    #:   ⚠️ 这是**同一行实现**（`as_heuristic` 里的 `cat`）的两个面，不是锚定跑偏。
+    "AX6": frozenset({"AZ96", "V3", "V4", "V6", "AZ174"}),
     #: ★第四十五轮（§17-7q）：AZ39 撤回态把 forwarding 打成恒 False ⇒
     #:   ① AZ38 的 on/off 相等判据同时崩（同一段 forwarding 的两个面）；
     #:   ② **AT1 连带**：AT1 锚的就是"catalog_sha() 默认形状与 Core 逐字一致"
@@ -2914,7 +2938,10 @@ COUPLED: dict[str, frozenset[str]] = {
     #: AX1（沉淀被撤）⇒ worldmodel 的学习行为断言全红：I7（覆盖读数）、
     #: V1/V3/V4（失配沉淀与检索）、V6（下一次预演带"已知易错点"）——
     #: 这些就是"学习"本身，撤沉淀它们必红。合理连带。
-    "AX1": frozenset({"I7", "V1", "V3", "V4", "V6"}),
+    #: ★ V322（§392）：`AZ174` 也在这条连带里 —— 它断的正是「有身份 ⇒ 写 1 条
+    #:   且 `facts_skipped_no_tag` 只在无身份时 +1」。撤掉 `commit_fact` ⇒
+    #:   ① 的行数断言（`rows==1`）与 ③ 的取数同时失去前提。同一处实现的两个面。
+    "AX1": frozenset({"I7", "V1", "V3", "V4", "V6", "AZ174"}),
     #: AX3（env 读不到）⇒ Limits 恒 True ⇒ Core 的世界模型照常可学 ⇒ AX4 红（串联链）。
     "AX3": frozenset({"AX4"}),
     #: AS18（`triggered += 0`）⇒ AU8 要求 `triggered ≥ 1` ⇒ 计数恒 0 必红。
@@ -3392,10 +3419,58 @@ def _run_suite() -> tuple[bool, set[str], str]:
     return (p.returncode == 0 and failed == 0), red, out
 
 
+def _static_check() -> int:
+    """只校验**锚点**：每条撤回动作的 `old` 是否在当前源码里恰好出现一次。
+
+    ★ 为什么需要它（V322，§392 全量重跑实测）：那轮改了 `mw/worldmodel.py` 的
+      `learn()` / `as_heuristic()`，结果 **3 条锚点坏了** —— `AX1` 的 `old` 在源码里
+      **出现 0 次**（那行被重写成先取 `text` 再 commit）、`AX6` 的 `old` **出现 2 次**
+      （新分支里多了一个同形的 `cat = self.category`）。这两类都要跑到那一条才知道，
+      而全量单进程是 ~4 小时、6 分区并行也要 ~1.5 小时。
+      ⇒ 静态校验 389 条是**秒级**的，它该在动跑之前先说话。
+      ⚠️ 它**不替代**动态跑：锚点唯一 ≠ 目标会转红（`AX2` 就是锚点好、判据被遮蔽）。
+      所以这是「跑之前的体检」，不是「跑」。
+
+    ⛔ 只读文件、**不写盘**（`finally` 还原那套事故不用在这里重演）。
+    """
+    bad = []
+    files: dict[str, str] = {}
+    appends = 0
+    for tag, rel, old, new in CASES:
+        if rel not in files:
+            p = V1 / rel
+            if not p.exists():
+                bad.append((tag, f"文件不存在 {rel}"))
+                continue
+            files[rel] = p.read_text(encoding="utf-8")
+        if old == "":
+            # ★ 追加式变异（主循环的 `src + new` 分支）：**没有锚点**可校验，
+            #   不是腐烂。⛔ 别拿 `_apply_mutation` 去数空串的出现次数
+            #   （那会得到 len(src)+1，本轮实测 `AS1` 报 30866 次）。
+            appends += 1
+            continue
+        _mut, _ns, err = _apply_mutation(files[rel], old, new)
+        if err:
+            bad.append((tag, err))
+    print(f"静态锚点校验：{len(CASES)} 条（{len(files)} 个文件，其中 {appends} 条为追加式、无锚点）")
+    if bad:
+        print(f"  ❌ {len(bad)} 条锚点不成立 —— ⛔ 此时动跑没有意义，先修锚点：")
+        for tag, err in bad:
+            print(f"     {tag:8s} {err}")
+        return 1
+    print(f"  ✅ {len(CASES)}/{len(CASES)} 锚点在当前源码里**恰好出现一次**")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="R13 撤回态驱动器")
     ap.add_argument("tags", nargs="*", help="只跑这些断言号（缺省=全部）")
+    ap.add_argument("--static", action="store_true",
+                    help="只校验锚点在当前源码里恰好出现一次（秒级，不写盘）")
     args = ap.parse_args(argv)
+
+    if args.static:
+        return _static_check()
 
     restored, stale = _restore_all()
     if restored:

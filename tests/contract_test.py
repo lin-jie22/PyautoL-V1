@@ -7054,9 +7054,15 @@ _ax_on_facts = _AX_MEM_ON.stats()["facts"]
 
 _AX_MEM_OFF = MemoryStore(_TMP / "ax_off.db")
 _ax_wm_off = WorldModel(_AX_MEM_OFF, StubLLM(), allow_learn=False)
+#: ★ V322（§392）：OFF 臂**也**必须带 `features` —— 否则 `mm.tag` 为空，
+#:    `learn()` 会在「判不出身份就不写」那道**更早**的 return 上退出，
+#:    于是 `allow_learn` 那道闸根本走不到 ⇒ `AX2` 的撤回态（`allow_learn or True`）
+#:    **打在空气上**（全量重跑实测：目标未转红、汇总行仍绿）。
+#:    ⇒ 这不是放宽断言，是让断言**测到它声称测的那道闸**。
 _ax_mm_off = _ax_wm_off.observe(_AXPred(action="parse_duration", expected="会返回一个整数秒数",
                                         confidence=0.9, expect_ok=True),
-                                "OSError 权限不足", ok=False)
+                                "OSError 权限不足", ok=False,
+                                features={"op_parse", "in_str", "level1"})
 _ax_wm_off.learn(_ax_mm_off)
 _ax_off_facts = _AX_MEM_OFF.stats()["facts"]
 _ax_off_mm = _AX_MEM_OFF.stats()["episodes"]

@@ -1,7 +1,7 @@
 #!/bin/bash
 # V327（§396）真跑：方案 C′ —— 闸照跑、verdict 照拿，但**不打回**。
 #
-# 两臂**都在新代码上**（`harness_sha=0cfa2f382fb81a08`，V322~V326 的 `9ea9e9a1` 属旧代，
+# 两臂**都在新代码上**（`harness_sha=c01a114591edfcc1`，V322~V326 的 `9ea9e9a1` 属旧代，
 # ⛔ 不可并列 —— 纪律 534）。所以 A 臂必须重跑，否则 A 与 C′ 不"同代"。
 #
 #   A2 臂 = `V1_VERIFY_EXEC=0`  ⇒ 闸只跑静态；`observe` 拿 `result.ok`（旧语义）

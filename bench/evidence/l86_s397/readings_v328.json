@@ -1,0 +1,94 @@
+{
+  "round": "V328",
+  "section": "§397",
+  "question": "predict 侧「动作→检索」这条路的带宽上限是多少？",
+  "harness_sha": "c01a114591edfcc1",
+  "cost": {
+    "llm_calls": 0,
+    "wall_s": 3,
+    "network": false
+  },
+  "readpoints": [
+    {
+      "id": "A",
+      "loc": "mw/core.py:1298-1299",
+      "query": "goal(题面)",
+      "when": "每轮规划前(主链路)",
+      "inject_into": "交付 state"
+    },
+    {
+      "id": "B'",
+      "loc": "mw/worldmodel.py:484",
+      "query": "action(cand.as_line())",
+      "when": "complex_task and use_llm (core.py:1735)",
+      "inject_into": "预演 prompt"
+    }
+  ],
+  "exposure": {
+    "path_A": "19/19 题",
+    "path_B_prime": "预演=25 次 / 19 题（汇总行）"
+  },
+  "exit": {
+    "foresight_veto_default": 0,
+    "vetoed_in_run": 0,
+    "confusion": {
+      "ok_ok": 15,
+      "ok_fail": 7,
+      "fail_ok": 0,
+      "fail_fail": 0
+    },
+    "note": "fail_ok+fail_fail=0 ⇒ 即使打开 veto 也永不触发"
+  },
+  "hit_path_A": {
+    "hit": 10,
+    "denom": 19,
+    "drivers": {
+      "None": 6,
+      "解析": 2,
+      "嵌套": 1,
+      "分隔符": 1
+    },
+    "reconcile_with": "V326 真跑 B 臂 10 题次 × 1 条 ⇒ 精确吻合"
+  },
+  "hit_path_B_prime": {
+    "hit": 20,
+    "denom": 20,
+    "caveat": "100% 由 finish 单 token 驱动；'recall' 命中 0"
+  },
+  "fact_token_table": {
+    "1": {
+      "by_goal": [
+        "分隔符",
+        "解析"
+      ],
+      "by_action": [
+        "finish"
+      ]
+    },
+    "2": {
+      "by_goal": [],
+      "by_action": [
+        "finish"
+      ]
+    },
+    "3": {
+      "by_goal": [
+        "嵌套"
+      ],
+      "by_action": [
+        "finish"
+      ]
+    },
+    "6": {
+      "by_goal": [
+        "None"
+      ],
+      "by_action": [
+        "finish"
+      ]
+    }
+  },
+  "verdict": "封死",
+  "reason": "不是搜不到（20/20），而是动作这个键是常量 finish ⇒ 区分度为 0；且出口信号 fail_ok+fail_fail=0",
+  "next": "中间步骤没有判据（verify_exec 只判最终答案）⇒ 问「能不能给中间步骤一个不依赖人写的判据」"
+}

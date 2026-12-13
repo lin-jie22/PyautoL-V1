@@ -1,0 +1,59 @@
+库内 facts = 4 条
+  [1] source=worldmodel  「解析」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付前先检查：分隔符、引号、转义三者的边界
+  [2] source=worldmodel  「排序/合并」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付前先检查：稳定顺序与相邻区间的合并条件
+  [3] source=worldmodel  「嵌套/深层」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付前先检查：多层结构的展开与收缩：每一层都要能独立成立
+  [6] source=worldmodel  「条件/退化输入」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付前先检查：空串、空列表、None、缺失键各走哪条分支
+  其中 source=='worldmodel' = 4 条（`guidance()` 只认这一种）
+
+=== 路径 A：goal（题面）—— 真数据，19 题 ===
+  t01_parse_duration       命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  g7t1_split_top_level     命中 fact=[(1, 'worldmodel')]  交集词=[['分隔符']]
+  g7t2_parse_pairs         命中 fact=[(1, 'worldmodel')]  交集词=[['解析']]
+  g7t3_encode_attrs        命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  g7s1_flatten_nested      命中 fact=[(3, 'worldmodel')]  交集词=[['嵌套']]
+  g7s2_parse_headers       命中 fact=[(1, 'worldmodel')]  交集词=[['解析']]
+  z02_to_csv               命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  z04_deep_get             命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  s01_kv_expiry            命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  s03_tx_journal           命中 fact=[(6, 'worldmodel')]  交集词=[['None']]
+  ⇒ 命中 10/19 题（分母=真题面数）
+
+=== 路径 B：action（`Step.as_line()` 模板重建）—— 下界 ===
+答案条数 = 20；重建形态 = finish({'answer': <答案>})
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(6, 'worldmodel'), (2, 'worldmodel'), (1, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(6, 'worldmodel'), (2, 'worldmodel'), (1, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(6, 'worldmodel'), (2, 'worldmodel'), (1, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(6, 'worldmodel'), (2, 'worldmodel'), (1, 'worldmodel')]
+  ?                        命中 fact=[(6, 'worldmodel'), (2, 'worldmodel'), (1, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ?                        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]
+  ⇒ 命中 20/20 题（分母=答案条数）
+  ⛔ 这是**下界**：真实动作带 `— {intent}` 尾，词法只会更多命中。
+
+=== 对照：纯工具名（最宽的下界）===
+  'finish'                         命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]  交集词=[['finish'], ['finish'], ['finish']]
+  'recall'                         命中 fact=[]  交集词=[]
+  "finish({'answer': 'x'})"        命中 fact=[(2, 'worldmodel'), (1, 'worldmodel'), (3, 'worldmodel')]  交集词=[['finish'], ['finish'], ['finish']]
+
+=== 诊断：4 条 fact 里到底哪些 token 是真的（可被题面/动作命中）===
+  [1] 可被题面命中的词=['分隔符', '解析']
+       可被动作名命中的词=['finish']
+  [2] 可被题面命中的词=[]
+       可被动作名命中的词=['finish']
+  [3] 可被题面命中的词=['嵌套']
+       可被动作名命中的词=['finish']
+  [6] 可被题面命中的词=['None']
+       可被动作名命中的词=['finish']

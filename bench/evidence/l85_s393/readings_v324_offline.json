@@ -1,0 +1,32 @@
+{
+ "lib_facts": 1,
+ "lib_worldmodel_facts": 1,
+ "write_task": "z02_to_csv",
+ "write_index": 12,
+ "A_hit_tasks": [
+  "s01_kv_expiry",
+  "s03_tx_journal",
+  "z04_deep_get"
+ ],
+ "A_wrong_tasks": [
+  "s01_kv_expiry",
+  "s03_tx_journal",
+  "z04_deep_get"
+ ],
+ "B_hit_tasks": [],
+ "B_wrong_tasks": [],
+ "A_hits": {
+  "z04_deep_get": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付"
+  ],
+  "s01_kv_expiry": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付"
+  ],
+  "s03_tx_journal": [
+   "「条件/退化输入」类题上，动作 [finish] 的预演方向与实际不符 ⇒ 交付"
+  ]
+ },
+ "B_hits": {},
+ "P0_pass": true,
+ "P1_pass": false
+}

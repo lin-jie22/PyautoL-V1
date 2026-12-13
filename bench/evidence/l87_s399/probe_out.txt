@@ -1,0 +1,57 @@
+{
+  "independent_arms": [
+    "v321_s1_OFF",
+    "v325_A",
+    "v325_B",
+    "v327_A2",
+    "v327_C"
+  ],
+  "aggregate": {
+    "total_plan_fail": 72,
+    "total_calls": 202,
+    "rate_all_arms": 0.3564,
+    "indep_fail": 59,
+    "indep_calls": 168,
+    "rate_indep": 0.3512,
+    "tasks_with_fail": 8,
+    "tasks_total": 19,
+    "tasks_zero_fail": 11,
+    "tasks_fail_in_all_indep": 5,
+    "tasks_fail_in_ge3_indep": 8
+  },
+  "confound_check": {
+    "claim": "失败能否用「题面更长」解释？",
+    "fail_group_chars_median": 341,
+    "clean_group_chars_median": 330,
+    "fail_group_chars_mean": 351.6,
+    "clean_group_chars_mean": 439.7,
+    "verdict": "不能：失败组题面中位更短、均值也更短 ⇒ 长度不是解释变量"
+  },
+  "failure_forms_v327A2": {
+    "数组第二元素缺candidates包裹": 6,
+    "其它/200字内不可判": 2,
+    "重复candidates键": 2
+  },
+  "trunc_tail_verdict": "3/4 条「截断」响应的末尾是闭合的（`}]}`）。真截断应停在句中。⇒ 这些判定更可能来自 _looks_truncated 的 in_str 状态被字符串内多重转义干扰，而不是预算不足；且 raw 只落 120 字尾 ⇒ **无法事后复核**（纪律 620 延伸）。"
+}
+
+task                        tot  indep
+g7s4_xml_escape_attrs        12   5/5
+g7t3_encode_attrs            12   5/5
+g7t4_quote_join              12   5/5
+z04_deep_get                 10   5/5
+g7s1_flatten_nested           8   3/5
+g7t2_parse_pairs              8   3/5
+y03_base_convert              6   5/5
+s01_kv_expiry                 4   4/5
+g7n2_next_permutation         0   0/5
+g7s2_parse_headers            0   0/5
+g7t1_split_top_level          0   0/5
+m02_vfs                       0   0/5
+m03_tiered                    0   0/5
+s02_limiter                   0   0/5
+s03_tx_journal                0   0/5
+t01_parse_duration            0   0/5
+t04_merge_ranges              0   0/5
+z01_flatten                   0   0/5
+z02_to_csv                    0   0/5

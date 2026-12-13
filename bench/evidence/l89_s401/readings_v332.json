@@ -1,0 +1,220 @@
+{
+  "round": "V332",
+  "section": "§401",
+  "question": "「不可判」是设备太差，还是判据太严？每判一次到底要多少钱？",
+  "cost": {
+    "llm_calls": 0,
+    "network": false,
+    "kernel_changed": false
+  },
+  "prereg": "bench/evidence/l89_s401/PREREG_v332.md",
+  "P0_model_check": {
+    "sd": 0.2996,
+    "constant_c": 2.7994,
+    "per_pass": [
+      {
+        "k": 1,
+        "v285": 0.1343,
+        "computed": 0.1343,
+        "rel_err": 0.0,
+        "ok": true
+      },
+      {
+        "k": 2,
+        "v285": 0.095,
+        "computed": 0.095,
+        "rel_err": 0.0004,
+        "ok": true
+      },
+      {
+        "k": 3,
+        "v285": 0.0776,
+        "computed": 0.0775,
+        "rel_err": 0.0008,
+        "ok": true
+      },
+      {
+        "k": 4,
+        "v285": 0.0672,
+        "computed": 0.0672,
+        "rel_err": 0.0007,
+        "ok": true
+      },
+      {
+        "k": 12,
+        "v285": 0.0388,
+        "computed": 0.0388,
+        "rel_err": 0.0008,
+        "ok": true
+      },
+      {
+        "k": 20,
+        "v285": 0.03,
+        "computed": 0.03,
+        "rel_err": 0.001,
+        "ok": true
+      },
+      {
+        "k": 21,
+        "v285": 0.0298,
+        "computed": 0.0293,
+        "rel_err": 0.0166,
+        "ok": true
+      }
+    ],
+    "passed": true
+  },
+  "P1_paths": {
+    "targets": [
+      {
+        "target": 0.0776,
+        "need_N_times_k": 116.8,
+        "passes_at_39": 3.0,
+        "hours_at_39": 3.59,
+        "passes_at_inventory": 1.0,
+        "hours_at_inventory": 3.59,
+        "inventory_suffices": true
+      },
+      {
+        "target": 0.0632,
+        "need_N_times_k": 176.1,
+        "passes_at_39": 4.52,
+        "hours_at_39": 5.42,
+        "passes_at_inventory": 1.51,
+        "hours_at_inventory": 5.42,
+        "inventory_suffices": false
+      },
+      {
+        "target": 0.0435,
+        "need_N_times_k": 371.7,
+        "passes_at_39": 9.53,
+        "hours_at_39": 11.44,
+        "passes_at_inventory": 3.18,
+        "hours_at_inventory": 11.44,
+        "inventory_suffices": false
+      },
+      {
+        "target": 0.0298,
+        "need_N_times_k": 792.1,
+        "passes_at_39": 20.31,
+        "hours_at_39": 24.37,
+        "passes_at_inventory": 6.77,
+        "hours_at_inventory": 24.37,
+        "inventory_suffices": false
+      }
+    ],
+    "inventory": {
+      "unique_ids": 117,
+      "rows_with_prompt": 463
+    },
+    "mde_at_inventory_1pass": 0.0775,
+    "note": "库存唯一题数是加题路径的硬上限；它由仓库决定，不是由预算决定"
+  },
+  "P2_rounds": [
+    {
+      "round": "V275",
+      "n": 39,
+      "k": 2,
+      "effect": 0.0485,
+      "mde": 0.095,
+      "detectable": false,
+      "note": "doctest 期望值，判 UNKNOWN"
+    },
+    {
+      "round": "V276",
+      "n": 39,
+      "k": 3,
+      "effect": 0.029,
+      "mde": 0.0775,
+      "detectable": false,
+      "note": "根因提示 H−A（预注册 0.15，MDE 实为 0.28）"
+    },
+    {
+      "round": "V284",
+      "n": 39,
+      "k": 1,
+      "effect": 0.0298,
+      "mde": 0.1343,
+      "detectable": false,
+      "note": "critique shape，3 涨 2 跌 p≈.16"
+    },
+    {
+      "round": "V285",
+      "n": 39,
+      "k": 1,
+      "effect": 0.0333,
+      "mde": 0.1343,
+      "detectable": false,
+      "note": "critique-mix=with-others（部署默认）"
+    },
+    {
+      "round": "V302",
+      "n": 39,
+      "k": 1,
+      "effect": 0.0435,
+      "mde": 0.1343,
+      "detectable": false,
+      "note": "累积 400 跑/5.5h，方向正、量级不可靠"
+    },
+    {
+      "round": "V302b",
+      "n": 39,
+      "k": 1,
+      "effect": 0.0264,
+      "mde": 0.1343,
+      "detectable": false,
+      "note": "V302 剔 t04 后（下界 0.0005）"
+    },
+    {
+      "round": "V325",
+      "n": 19,
+      "k": 1,
+      "effect": 0.0298,
+      "mde": 0.1924,
+      "detectable": false,
+      "note": "观测点零代码修好；3 升 3 降 p=1.0"
+    },
+    {
+      "round": "V327",
+      "n": 19,
+      "k": 1,
+      "effect": 0.1474,
+      "mde": 0.1924,
+      "detectable": false,
+      "note": "C′ 闸照跑不打回；Δ 大但**负**"
+    },
+    {
+      "round": "V299",
+      "n": 39,
+      "k": 3,
+      "effect": 0.0265,
+      "mde": 0.0775,
+      "detectable": false,
+      "note": "rep m=3→12 增量，判死"
+    }
+  ],
+  "P2_summary": {
+    "total": 9,
+    "undetectable": 9,
+    "share": 1.0,
+    "names": [
+      "V275",
+      "V276",
+      "V284",
+      "V285",
+      "V302",
+      "V302b",
+      "V325",
+      "V327",
+      "V299"
+    ]
+  },
+  "P3_quote": {
+    "headline": "**不是「不可判」，是「每判一次要多少钱」。** 分辨率 0.0632 ⇒ 39 题 × 4.5 pass/臂 ≈ **5.4h**；分辨率 0.0298 ⇒ × 20.3 pass ≈ **24.4h**。",
+    "why_nineteen_rounds": "抽出的 9 轮里 **9/9** 的 MDE 大于它自己的效应量 ⇒ 那些轮次**报不了量级**。⛔ 但这**不**否定它们的符号结论（符号检验不需要 MDE，见纪律 621）——被否定的是「涨了 0.03~0.05」这类量级陈述，不是「N 升 M 降」这类方向陈述。",
+    "inventory_bound": "加题路：库存唯一题 117 题，单 pass 的 MDE = 0.0775 ⇒ **仅靠加题、不加 pass，永远判不到 0.06 以下**；要判 0.0632 仍需 1.5 pass/臂（≈ 5.4h，与 39 题 × 4.5 pass 的**总题次相同**）。",
+    "reproducible_recipe": "**可复现配方**：39 题 × 5 pass × 2 臂 ≈ 6.0h ⇒ MDE 0.0601；目标效应必须在 0.06 以上，否则先算清「这轮测不出来」再决定要不要花钱。",
+    "caveat_open_book": "⚠️ 唯一有 0.06 量级的干预是 V267 的**闸门槛**，而它是**开卷上界**（生产没有题集给闸看）；生产可部署的干预（critique 注入、记忆注入）效应都在 0.03 附近 ⇒ 要判它们得买 24h。"
+  },
+  "verdict": "可判定性是可购买的量：**5.4h 买 0.0632 分辨率，24.4h 买 0.0298**。过去十九轮的问题不是「系统不变强」，是**每轮只买 1.2h ⇒ 分辨率 0.134 ⇒ 量级报不出来**。符号结论仍然有效（它们不需要 MDE），但**任何「涨了零点零几」的说法都必须撤回或补钱**。"
+}

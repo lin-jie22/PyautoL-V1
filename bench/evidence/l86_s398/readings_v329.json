@@ -1,0 +1,185 @@
+{
+  "round": "V329",
+  "section": "§398",
+  "harness_sha": "c01a114591edfcc1",
+  "cost": {
+    "llm_calls": 0,
+    "network": false,
+    "wall_min": 3
+  },
+  "question": "主线位置对不对（按 §零 每轮自问；用户指令引作「纪律 507」，实为引错）",
+  "arms": {
+    "A2": {
+      "per_task_n": 19,
+      "perfect": 10,
+      "non_perfect": 9,
+      "non_perfect_list": [
+        [
+          "t01_parse_duration",
+          0.5
+        ],
+        [
+          "t04_merge_ranges",
+          0.3333
+        ],
+        [
+          "g7t1_split_top_level",
+          0.0
+        ],
+        [
+          "g7t2_parse_pairs",
+          0.6
+        ],
+        [
+          "y03_base_convert",
+          0.6667
+        ],
+        [
+          "z02_to_csv",
+          0.8
+        ],
+        [
+          "s01_kv_expiry",
+          0.25
+        ],
+        [
+          "s03_tx_journal",
+          0.8
+        ],
+        [
+          "m02_vfs",
+          0.0
+        ]
+      ],
+      "mean": 0.7342,
+      "planner": {
+        "answer_retry_fail": 0,
+        "answer_retry_ok": 17,
+        "calls": 34,
+        "degraded": 14,
+        "empty_plan": 0,
+        "fail_rate": 0.4118,
+        "fail_total": 14,
+        "json_fail": 10,
+        "no_tool_fit": 0,
+        "reseek": 0,
+        "salvage_completed": 0,
+        "salvage_fail": 0,
+        "salvage_ok": 0,
+        "truncated_responses": 4
+      }
+    },
+    "C_prime": {
+      "per_task_n": 19,
+      "perfect": 8,
+      "non_perfect": 11,
+      "non_perfect_list": [
+        [
+          "t01_parse_duration",
+          0.5
+        ],
+        [
+          "t04_merge_ranges",
+          0.3333
+        ],
+        [
+          "g7t1_split_top_level",
+          0.0
+        ],
+        [
+          "g7t2_parse_pairs",
+          0.2
+        ],
+        [
+          "g7t4_quote_join",
+          0.0
+        ],
+        [
+          "g7s2_parse_headers",
+          0.4
+        ],
+        [
+          "y03_base_convert",
+          0.6667
+        ],
+        [
+          "z02_to_csv",
+          0.0
+        ],
+        [
+          "s01_kv_expiry",
+          0.25
+        ],
+        [
+          "s03_tx_journal",
+          0.8
+        ],
+        [
+          "m02_vfs",
+          0.0
+        ]
+      ],
+      "mean": 0.5868,
+      "planner": {
+        "answer_retry_fail": 0,
+        "answer_retry_ok": 19,
+        "calls": 29,
+        "degraded": 9,
+        "empty_plan": 0,
+        "fail_rate": 0.3103,
+        "fail_total": 9,
+        "json_fail": 6,
+        "no_tool_fit": 0,
+        "reseek": 0,
+        "salvage_completed": 0,
+        "salvage_fail": 0,
+        "salvage_ok": 0,
+        "truncated_responses": 3
+      }
+    }
+  },
+  "decidable_form": {
+    "rule": "§355.8: T=0 下唯一可判形态 = 非满分题全涨 且 满分题一格不掉",
+    "A2": {
+      "up_required": 9,
+      "pinned": 10,
+      "sign_test_p": 0.00195
+    },
+    "C_prime": {
+      "up_required": 11,
+      "pinned": 8,
+      "sign_test_p": 0.00049
+    }
+  },
+  "observed_forms": [
+    {
+      "round": "V284/V285",
+      "form": "4 up / 1 down (n=5)",
+      "p": 0.188,
+      "same_direction": false
+    },
+    {
+      "round": "V302",
+      "form": "4 up / 1 down (n=5)",
+      "same_direction": false
+    },
+    {
+      "round": "V325",
+      "form": "3 up / 3 down",
+      "same_direction": false
+    },
+    {
+      "round": "V327",
+      "form": "0 up / 4 down + 10 exact 0",
+      "same_direction": false
+    }
+  ],
+  "verdict": {
+    "position_ok": "目标（三循环闭合）是可操作定义，不撤",
+    "position_wrong": "把可判定性押在符号检验（每题分数/19 个独立标签/要求全体同向）；19 轮形态全是分散符号",
+    "exits": {
+      "A_shrink": "承认本装置不可判，主线转工程交付（零成本，放弃声称）",
+      "B_change_criterion_form": "换判据形态：失败率（41.2%，二值、无需人写、天然同向、34 次调用可累积）；⛔ 买的是「不重复把自己弄崩」不是「更强」"
+    }
+  }
+}

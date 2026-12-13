@@ -1,0 +1,34 @@
+{
+  "P0": {
+    "assign_hits": 2,
+    "write_hits": 1,
+    "passed": true,
+    "note": "植入 `X_SYS` 两次赋值 + 一次 setattr ⇒ 检查器必须两边都非 0"
+  },
+  "A": "system 常量 6 处，每处恰好 1 次赋值；`setattr`/`globals()`/属性赋值 写通道 0 处；env 里 prompt 类键 0 个 ⇒ **运行时可写通道 = 0**（前提 A 破产）",
+  "B": "自产文本入口 4 类，全部指到已测轮次；第 5 类未测入口：**无**（见 external 一节的反驳口径）",
+  "verdict": "方向 3 ≡ 累积链另一面：system 侧改不动，user 侧唯一能改的通道（guidance/recall/state/blocked）就是 V311~V327 在测的东西，且 V321 已给出负效应读数（预测 −27.8pp、交付零传导）。"
+}
+
+--- system 调用点 ---
+  abstractor.py:191  shape=name     arg=_DISTILL_SYSTEM
+  planner.py:628  shape=name     arg=_SYS
+  planner.py:814  shape=ifexp    arg=_ANSWER_SYS_CLEAN if clean else _ANSWER_SYS
+  worldmodel.py:498  shape=literal  arg='你是严谨的预测器，宁可说不确定也不要编。'
+
+--- prompt 插值变量 ---
+  planner.py:583  ['avoid', 'banned', 'blocked', 'goal', 'guidance', 'max', 'n', 'reseek', 'self', 'state']
+  planner.py:789  ['_ANSWER_FIDELITY', 'goal', 'self', 'state']
+  worldmodel.py:462  ['action', 'known', 'state']
+  abstractor.py:192  ['ep', 'getattr', 'raw']
+
+--- 常量赋值次数 / 消费者 ---
+  _ANSWER_FIDELITY       赋值1 消费者=2  ['planner.py:414']
+  _ANSWER_SYS            赋值1 消费者=4  ['planner.py:158']
+  _ANSWER_SYS_CLEAN      赋值1 消费者=2  ['planner.py:209']
+  _DISTILL_SYSTEM        赋值1 消费者=1  ['abstractor.py:159']
+  _DISTILL_SYSTEM_V1     赋值1 消费者=0  ['abstractor.py:136']
+  _SYS                   赋值1 消费者=2  ['planner.py:94']
+
+写通道: 无
+prompt 类 env 键: 无

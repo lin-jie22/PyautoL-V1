@@ -1840,8 +1840,15 @@ class Core:
                             _rs = _es["err_reasons"]
                             if _why not in _rs and len(_rs) < _ERR_REASON_CAP:
                                 _rs.append(_why)
+                    #: ★V327（§396）：**这一步真跑过闸吗** —— 只有跑过才有 verdict。
+                    #: ⚠️ 必须是**本步的局部量**：`_gate_ok` 是实例字段，若在这里不清，
+                    #:    「step1 闸判 False、step2 是个 recall 没跑闸」会把 step1 的
+                    #:    verdict 安到 step2 头上，而那正好是"拿上一步的结论判这一步"。
+                    _gate_ok = None
                     if _produces and result.ok and self._checks:
+                        self._gate_ok = None
                         result = self._gate_finish(result)
+                        _gate_ok = self._gate_ok
 
                     # 通量：N 个想法里，这一个真的被执行了（`reason>act` 的消费端）
                     self.flow.take("reason>act", 1, len(cand.as_line()))
@@ -1856,13 +1863,23 @@ class Core:
                     #    不传，世界模型就无从知道这一步到底做对了没有 ——
                     #    它只能退回去比"措辞"，而那种比对**结构上必错**。
                     #    `result.ok` 是内核自己持有的地面真相，没有理由不给它。
+                    #
+                    # ★ V327（§396）：`verify_obs_only=1` 时「地面真相」换成**闸的 verdict**。
+                    #    为什么：那一档里闸判不过也**不打回**（`result.ok` 保持 True），
+                    #    若仍传 `result.ok`，世界模型会把「示例断言炸了」这一步记成成功
+                    #    —— 那就退化成 A 臂（V325 那个方向反了的 C 臂）。
+                    #    ⛔ 只在「本步真跑过闸」时替换：没跑闸的步（如 `recall`）没有
+                    #    verdict，`result.ok` 仍是它唯一的地面真相。
+                    _obs_ok = result.ok
+                    if _gate_ok is not None and int(self.s.limits.verify_obs_only):
+                        _obs_ok = _gate_ok
                     mm = None
                     if pred is not None and pred.trustworthy:
                         # ★ V322（§392）：把题面结构特征交给写侧 —— 失配事实的
                         # **身份**由「哪类题」决定，不再由「哪个工具」决定。
-                        # ⚠️ 它不改判定（判定仍是 `result.ok`），只改身份的来源。
+                        # ⚠️ 它不改判定（判定是 `_obs_ok`），只改身份的来源。
                         mm = self.wm.observe(pred, result.as_observation(),
-                                             ok=result.ok, features=features)
+                                             ok=_obs_ok, features=features)
                         if mm:
                             self.log(f"      🔁 失配[{mm.kind}] {mm.as_line()}"
                                      f" ⇒ 已沉淀为启发式")
@@ -2256,6 +2273,31 @@ class Core:
         v: vfy.Verdict = vfy.run(result.output, self._checks)
         self.verify_stats["runs"] += 1
         self._note_example(v)
+        #: ★V327（§396）：把**这次闸的判定**留下来给 `observe` 用。
+        #: ⚠️ 一处赋值覆盖全部返回路径 —— 后面有 4 条 `return`，逐条赋值迟早漏一条。
+        self._gate_ok = bool(v.ok)
+        if int(self.s.limits.verify_obs_only):
+            # ══ C′ 臂：闸照跑、读数照记，但**不打回** ══
+            # ⛔ 三条不许省，每条都是"分离实验"的前提：
+            #   ① 返回**原 `result`**（`ok` 保持 True）⇒ 主循环不 replan、不累加
+            #      `consecutive_failures`、不触发熔断 —— 这才是"没打回"。
+            #   ② **不动** `_rejected_once` / `_salvage` / `_vfy_rejects`：它们是
+            #      "重写这条边"的读数分母，一旦被污染，`rework_stats` 会宣称
+            #      "打回了 10 次而一次都没重写"，那是把装置状态记成模型行为。
+            #   ③ `_unverified` **要写**：交付物确实没过自检，状态必须是
+            #      `done_unverified` —— 把它报成 `done` 就是"未测写全绿"。
+            #   ④ `failure` episode **不写**：没进重写通道，情景记忆里多一条
+            #      "自检不过"会让 `episodes` 计数与 A 臂不可比（而 A 是本臂的对照）。
+            if v.ok:
+                self.verify_stats["passed"] += 1
+            else:
+                # ⛔ 记 `obs_failed`，**不记** `failed`：后者是「打回了」的计数，
+                #    会被 `_vf_line` 印成「N打回」、也是 `exhausted` 判据的分子。
+                #    观测臂一次都没打回 ⇒ 记进 `failed` 就是让日志说谎。
+                self.verify_stats["obs_failed"] += 1
+                self._unverified = v.report
+                self.log(f"      👁 闸判未过（观测臂：不退回重写）：{v.report[:120]}")
+            return result
         # ★ V62（§128）：**分母与分类都在闸的入口记**，与过没过无关。
         #   为什么不在"又被打回"分支里记：第一版就是那么写的，冒烟当场抓到 ——
         #   一份**改对了**的重写会让 `redelivered=0`，于是恒等式
@@ -2424,6 +2466,16 @@ class Core:
             mem_items += len(recent)
             mem_chars += len(block)
         recalled = self.memory.recall(goal, k=self.s.limits.recall_k)
+        #: ★V327（§396）：**本题最多一次注入了几条语义记忆**（= `len(recalled)`）。
+        #: ⛔ 为什么必须只记这一项、不能用 `mem_items`：后者是
+        #:    **工作记忆 + 语义记忆 + 外部评审**三层的合计（下面三处 `mem_items +=`），
+        #:    拿它当「注入」会把「工作记忆里还剩几条工具输出」读成「语义记忆投了几条」。
+        #:    实测（A2 臂第一版就是错的）：`注入=2` 里那 2 条一条是工作记忆、一条是评审，
+        #:    真正的语义注入是 0 —— 而本轮要量的**正是**这个 0。
+        #:    ⇒ 与 V326 #C1 同型：`注入` 这个词只能指语义层，别的层各有自己的读数。
+        #: ⚠️ 取过滤**前**的 `len(recalled)`：`abstract` 臂下面会把非抽象条目滤掉，
+        #:    但「召回到了几条」是检索本身的事实，与臂只读哪一层无关。
+        self._inj_max = max(self._inj_max, len(recalled))
         if self.memory_mode == ABSTRACT_MODE:
             # 只留抽象层。⛔ 过滤**只看 source**，不看文本长相 ——
             #   "长得像经验"是个由运气决定的判据，source 才是写侧承诺的事实。
@@ -2531,6 +2583,8 @@ class Core:
         self.flow.emit(it, "memory>reason", self.memory.pool_size(), 0)
         if mem_items:
             self.flow.take("memory>reason", mem_items, mem_chars)
+        #: ⛔ 这里**不**记 `_inj_max`：`mem_items` 是三层合计（工作 + 语义 + 评审），
+        #:    而 `注入=` 只指语义层。它的赋值在 `recall()` 之后（见上）。
         # 通量回边：上一回合的**行动结果**，在本回合上下文里还剩多少 token。
         # 这是「流畅」唯一的量化判据 —— 若它恒为 0，闭环实际上是开链。
         self.flow.sample_reuse(state)
@@ -2557,6 +2611,14 @@ class Core:
             c for c in self._checks if c.kind == "example")
         self.verify_stats: dict = {
             "runs": 0, "passed": 0, "failed": 0, "exhausted": 0,
+            #: ★V327（§396）：`verify_obs_only=1` 时「闸判未过」的次数。
+            #: ⛔ 必须与 `failed` 分列，理由与 `closeout_*` 同构（第九十一轮那条）：
+            #:    `failed` 的语义是**「打回了」**，它是 `exhausted` 判据的分子、
+            #:    也是 `_vf_line` 里「N打回」的来源。观测臂**一次都没打回**，
+            #:    若把这次数记进 `failed`，日志就会写「校验=3跑/1过/2打回」而
+            #:    `🧪 自检未过` 一行都没有 —— 那是 V326 #C1 的同型事故
+            #:    （一个字段名被读成另一件事），只不过这次是我们自己造的。
+            "obs_failed": 0,
             #: ★第九十一轮（§57）：**收尾那一次**闸的读数。
             #: ⛔ 必须与上面三个数分列：混在一起就回答不了"没过的那次是哪条路交的"。
             #:    第九十轮的实况就是"11 次收尾交付、0 次过闸"在只念 `校验=` 时
@@ -2649,6 +2711,20 @@ class Core:
         #: ★第九十一轮起语义收紧：它描述的是**交出去的那一份**，不是"本轮发生过什么"
         #:   —— 收尾若把答案换成一个过闸的版本，这里必须清空（`_close_out`）。
         self._unverified: str = ""
+        #: ★V327（§396）：**本次闸的 verdict**（`None` = 这一步没跑闸）。
+        #: ⚠️ 为什么要这个字段：`verify_obs_only=1` 时闸判不过也**不打回**
+        #:    （返回原 `result`，`ok` 仍是 True）⇒ 世界模型要想拿到「示例没过」，
+        #:    就只能从闸自己的 `Verdict` 里取。⛔ 不许从 `_unverified` 反查：
+        #:    那是个**文本**（报告），拿它判真假等于拿说明当键。
+        #: ⚠️ 每步清 `None`（在主循环调用点），否则「这一步没跑闸」会沿用上一步的 verdict。
+        self._gate_ok: bool | None = None
+        #: ★V327（§396）：**本题**所有 `_state()` 调用里「记忆进入上下文的条数」的最大值。
+        #: ⚠️ 修的是 V326 #C1：`stats['memory']['facts']` 是**库内条数**，而被读成
+        #:    「本题注入了几条」⇒ 虚高 6~10×（库 4 条被读成 3~4 条/题）。
+        #:    `mem_items` 是那个真的分子（`_state()` 里 `memory.recall()` 的长度），
+        #:    但它只喂 `flow.take("memory>reason")`，**没有落盘**。
+        #: ⚠️ 取 max 而不取 sum：`_state()` 每步调一次，sum 会把"多步"读成"多条"。
+        self._inj_max: int = 0
 
     # ------------------------------------------------------------------
     def _reset_closeout(self) -> None:
@@ -3504,7 +3580,13 @@ class Core:
         # 只念"通过率"是一个可以靠关掉判据刷上去的数 —— 那不是读数，那是作文。
         _vf = stats["verify"]
         _vf_line = (f" | 校验={_vf['runs']}跑/{_vf['passed']}过/{_vf['failed']}打回"
-                    f"/{_vf['exhausted']}放弃 判据={len(_vf['checks'])}项")
+                    f"/{_vf['exhausted']}放弃")
+        # ★V327（§396）：观测臂的「判未过」单列 —— ⛔ 不加进 `failed`（那是打回）。
+        # 只在非零时才印：观测臂之外它恒 0，每行都印「判未过=0」只会变成噪声
+        # （与 `收尾=` 同一条规矩）。
+        if _vf.get("obs_failed"):
+            _vf_line += f"/{_vf['obs_failed']}判未过(观测臂)"
+        _vf_line += f" 判据={len(_vf['checks'])}项"
         if _vf["checks"]:
             _vf_line += f"({'/'.join(_vf['checks'])})"
         if _vf["unverified_delivery"]:
@@ -3584,7 +3666,11 @@ class Core:
                  #   尾 > 未轮到 ⇒ 尾里那些**真的被执行到过**（`finish` 被打回后继续）。
                  f" 尾={sum(len(x) for x in stats['plan']['tail_tools_by_round'])}"
                  f" | guard_blocked={stats['guard']['total']}"
-                 f"{wm_line}{v_line}{f_line} | 语义记忆={stats['memory']['facts']}"
+                 f"{wm_line}{v_line}{f_line} | 库存={stats['memory']['facts']}"
+                 # ★V327（§396）：`库存` = 库内条数（原名 `语义记忆=`，见 V326 #C1）；
+                 #   `注入` = 本题所有 `_state()` 里 `mem_items` 的最大值。
+                 # ⚠️ 两个数必须一起报：只报库存会把「库长到 4 条」读成「每题注入 4 条」。
+                 f" 注入={self._inj_max}"
                  f"{tx_line}{_sl_line}{_sm_line}{_ex_line}{_vf_line}{_co_line}{_ex2_line}")
         return Outcome(status, answer, reason, len(history), stats,
                        str(_dv.get("verdict") or ""))

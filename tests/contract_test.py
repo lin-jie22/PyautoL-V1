@@ -2019,6 +2019,11 @@ def _env_zero_takes_effect(key: str) -> bool:
         #   与上一条同因、且更具体：本轮跑批脚本靠 `=0` 把 A 臂钉死，
         #   漏登记 ⇒ 两臂是同一个臂，读数会说"带上报错原文没有效果"。
         "V1_REJECT_CARRY": ("limits", "reject_carry"),
+        # ★V327（§396）：`V1_VERIFY_OBS_ONLY=0` 就是 A/B 两臂的取值（闸照打回），
+        #   而 C′ 臂靠 `=1` 与它们分开。⛔ 漏登记不是"少一行"：`_env_zero_takes_effect`
+        #   会**当场 KeyError 打断整个测试**（R13 硬坑：崩了不是判红），
+        #   而且 0 会被 `_env_int` 当成"没设"⇒ 将来默认 promote 成 1 时 A/B 静默变 C′。
+        "V1_VERIFY_OBS_ONLY": ("limits", "verify_obs_only"),
     }
     grp, attr = _keys[key]
     _old = os.environ.get(key)
@@ -17933,10 +17938,86 @@ check(RS, "AZ174 ★★语义层的事实必须有**身份**（题面结构标�
       f" ｜ t={_AZ174_T[0][:70] if _AZ174_T else ''!r}")
 
 
+# ── AZ175（V327 §396）：闸**只观测、不打回** —— 分离「学」与「重写」的那一刀 ──────
+#
+# 病根读数（V326，2×2 表）：B 臂 10 个「有新增注入」的题里 5 个被打回重写
+#   ⇒ 注入的效应与重写的效应**混在同一个格子**里，只有另外 5 题能单独测（传导 1/5）。
+#   C′ 臂要做的就是「闸照跑、verdict 照拿，但不退回重写」。
+#
+# ⛔ 为什么不能靠 `verify_retries=0`：`_reset_verify()` 里 `_checks` 是
+#   `derive(...) if verify_retries > 0 else ()` ⇒ 它是**把闸整个关掉**，
+#   连 verdict 都没有 ⇒ 世界模型退回「以为成功」。
+#
+# 判据（三条，每条都能被单独撤坏）：
+#   ① `verify_obs_only=1` ⇒ 返回的 `result.ok` **仍为 True**（不 replan）、
+#      `_gate_ok` **为 False**（hex 真拿到 verdict）、`failed` +1、`_unverified` 非空，
+#      而 `_rejected_once` / `_salvage` **一个都不许动**（那是"重写这条边"的分母）；
+#   ② `verify_obs_only=0`（对照臂 A/B）⇒ 返回 `ok=False`、`_rejected_once=1`、`_salvage` 非空；
+#   ③ 统计行必须**同时**打 `库存=` 与 `注入=`（V326 #C1：`语义记忆=` 打的是库大小，
+#      被读成"本题注入条数" ⇒ 虚高 6~10×）。
+from mw import verify as cfg_vfy  # noqa: E402  （AZ175 用：构造必不过的示例判据）
+
+_AZ175_ENV_OLD = os.environ.get("V1_VERIFY_OBS_ONLY")
+
+
+def _az175_core(obs_only: int):
+    os.environ["V1_VERIFY_OBS_ONLY"] = str(obs_only)
+    try:
+        _s = cfg.Settings()
+    finally:
+        if _AZ175_ENV_OLD is None:
+            os.environ.pop("V1_VERIFY_OBS_ONLY", None)
+        else:
+            os.environ["V1_VERIFY_OBS_ONLY"] = _AZ175_ENV_OLD
+    _m = MemoryStore(_TMP / f"az175_mem_{obs_only}.db")
+    _c = Core(settings=_s, llm=StubLLM(), memory=_m)
+    # 手动装一条**必不过**的示例判据：不依赖题面，且不会因 `derive` 规则变化而漂移。
+    _cks = (cfg_vfy.Check("非空", "nonempty"),
+            cfg_vfy.Check("示例可跑×1", "example", "assert False"))
+    _c._checks = _cks
+    _c._ex_checks = tuple(c for c in _cks if c.kind == "example")
+    return _c, _m
+
+
+_AZ175_ON, _AZ175_ON_MEM = _az175_core(1)
+_AZ175_ON_R = _AZ175_ON._gate_finish(
+    ToolResult(True, output="def f():\n    return 1\n"))
+_AZ175_ON_OK1 = (_AZ175_ON_R.ok is True
+                 and _AZ175_ON._gate_ok is False
+                 and _AZ175_ON.verify_stats["obs_failed"] == 1
+                 # ⛔ `failed` 必须**仍是 0**：它是「打回了」的计数，观测臂一次都没打回。
+                 # 记进它会让 `_vf_line` 印「N打回」而日志里 `🧪` 一行都没有
+                 # —— 那正是 V326 #C1 的同型事故（字段名被读成另一件事）。
+                 and _AZ175_ON.verify_stats["failed"] == 0
+                 and bool(_AZ175_ON._unverified)
+                 and _AZ175_ON._rejected_once == 0
+                 and _AZ175_ON._salvage == ""
+                 and _AZ175_ON._vfy_rejects == 0)
+_AZ175_OFF, _AZ175_OFF_MEM = _az175_core(0)
+_AZ175_OFF_R = _AZ175_OFF._gate_finish(
+    ToolResult(True, output="def f():\n    return 1\n"))
+_AZ175_OFF_OK2 = (_AZ175_OFF_R.ok is False
+                  and _AZ175_OFF._rejected_once == 1
+                  and bool(_AZ175_OFF._salvage))
+_AZ175_FMT = ("| 库存={stats['memory']['facts']}" in _code_only(_CORE_SRC)
+              and '注入={self._inj_max}' in _code_only(_CORE_SRC))
+check(RS, "AZ175 ★★★闸可以「只观测、不打回」—— C′ 臂把注入与重写分开的那个开关：\n"
+          "          ① `verify_obs_only=1` ⇒ `result.ok` 仍 True（不 replan）、`_gate_ok=False`\n"
+          "             （真拿到 verdict）、`obs_failed`+1（⛔ `failed` 仍 0）、`_unverified` 非空；\n"
+          "             而 `_rejected_once`/`_salvage`/`_vfy_rejects` **一个都不许动**；\n"
+          "          ② `=0`（对照）⇒ `ok=False`、`_rejected_once=1`、`_salvage` 非空；\n"
+          "          ③ 统计行同时打 `库存=` 与 `注入=`（否则「库大小」会被读成「注入条数」）。\n"
+          "          撤回语义：删掉 obs_only 分支 ⇒ ① 红；把打印退回 `语义记忆=` ⇒ ③ 红。",
+      _AZ175_ON_OK1 and _AZ175_OFF_OK2 and _AZ175_FMT,
+      f"①={_AZ175_ON_OK1}(ok={_AZ175_ON_R.ok},gate_ok={_AZ175_ON._gate_ok},"
+      f"obs_failed={_AZ175_ON.verify_stats['obs_failed']},"
+      f"failed={_AZ175_ON.verify_stats['failed']},rej={_AZ175_ON._rejected_once})"
+      f" ②={_AZ175_OFF_OK2}(ok={_AZ175_OFF_R.ok},rej={_AZ175_OFF._rejected_once})"
+      f" ③={_AZ175_FMT}")
+
 print()
 print("=" * 74)
 print(f"V1 契约测试汇总  {RS.summary_line()}")# ⛔ `finish()` 必须在**打印判据行之前**调：它声明的就是「我已经跑到这里了」。
-# 少这一句 ⇒ verdict() 永远是 CRASH ⇒ 门禁的 verdict 检查会判失败。
 # 那个失败是**对的**：漏调 finish 的运行，确实不该被当成通过。
 RS.finish()
 print(RS.verdict_line())

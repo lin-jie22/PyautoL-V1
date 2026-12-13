@@ -451,6 +451,27 @@ class Limits:
     #:   不在 `Limits`，于是两臂签名相同而行为不同。
     verify_exec: int = field(
         default_factory=lambda: _env_int("V1_VERIFY_EXEC", 0, allow_zero=True))
+    #: ★★ V327（§396）：**闸只观测、不打回** —— 分离「学」与「重写」的那一刀。
+    #:
+    #:   0 = 关（默认）—— 行为与此前**逐位相同**：闸判不过就 `ToolResult(ok=False)` ⇒ 打回
+    #:   1 = 开 —— 闸**照跑**（`vfy.run` 拿 `Verdict`）、`verify_stats` **照记**，
+    #:       但返回的是**原 `result`**（`ok` 保持 True）⇒ 主循环不 replan、不计 `_vfy_rejects`、
+    #:       不写 `failure`；与此同时 `self._gate_ok = bool(v.ok)` 供 `observe` 取用
+    #:
+    #: ⭐ 为什么必须新增一个档位，而不是复用 `verify_retries=0`：
+    #:   `_reset_verify()` 里 `_checks` 是 `derive(...) if verify_retries > 0 else ()`
+    #:   ⇒ 把 `verify_retries` 设 0 是**把闸整个关掉**（`_checks=()` ⇒ 主循环那道
+    #:   `if ... and self._checks` 直接不进）⇒ `observe` 拿不到任何 verdict。
+    #:   「超限分支」（`failed > cap`）也不行：它 `return result`，而那时 `result.ok`
+    #:   **仍是 True** ⇒ 世界模型还是看不到 `ok=False`（V325 那个方向反了的 C 臂就是它）。
+    #:
+    #: ⚠️ `0` 是**有意义的对照值**（A 臂 / B 臂），不是"没填"⇒ 必须进
+    #:    `ENV_KEYS` **与** `ZERO_OK_KEYS`，否则 `V1_VERIFY_OBS_ONLY=0` 会被静默改回默认。
+    #: ⚠️ 它进口径签名（`as_dict` 自动）⇒ A / B / C′ 是**三个口径**，⛔ 不许并列比较读数。
+    #: ⚠️ 它在 `mutate.FROZEN` 里：⛔ 不许自演化去动它 —— 动它等于允许系统关掉
+    #:    「打回」这条反馈，正是本项目要防的那种自欺（与 `verify_exec` 同理）。
+    verify_obs_only: int = field(
+        default_factory=lambda: _env_int("V1_VERIFY_OBS_ONLY", 0, allow_zero=True))
     #: ★★ 第一百四十八轮（V62，§128）：**打回的报错原文要活到下一次提问**。
     #:
     #:   0 = 关 —— 内核行为与 V61 **逐位相同**（默认，基线臂）
@@ -709,6 +730,10 @@ ENV_KEYS = (
     "V1_VERIFY_STATIC",
     # ★ 第一百四十七轮（§127）：题面示例判据。`0` = 关（= V60 及之前），是**对照臂**。
     "V1_VERIFY_EXEC",
+    # ★ V327（§396）：闸只观测、不打回。`0` = 关（= A/B 臂），是**对照值**。
+    #   不登记它 ⇒ `V1_VERIFY_OBS_ONLY=0` 会被当成"没设" ⇒ 将来若把默认 promote 成 1，
+    #   A/B 两臂会**静默变成 C′**（`V1_FORESIGHT_VETO` 的同一条坑）。
+    "V1_VERIFY_OBS_ONLY",
     # ★ 第一百四十八轮（§128）：打回报文活到下一次提问。`0` = 关（= V61 及之前）。
     "V1_REJECT_CARRY",
     "V1_REWARD_ECHO",
@@ -779,6 +804,8 @@ ZERO_OK_KEYS: tuple[str, ...] = (
     #   显式 `V1_VERIFY_EXEC=0` 会被当成"没设"⇒ 一旦将来把默认 promote 成 1，
     #   A0 会**静默变成 A1**（`V1_FORESIGHT_VETO` 的同一条坑）。
     "V1_VERIFY_EXEC",
+    # ★ V327（§396）：`0` = 打回（= 旧行为）—— 它是 A/B 臂的取值，不是"没填"。
+    "V1_VERIFY_OBS_ONLY",
     # ★ 第一百四十八轮（§128）：`0` = 不让报错原文过关 —— 它就是**对照臂 A0**
     #   （= V61 的行为）。与 `V1_CAND_FAILOVER` 同因：跑批脚本靠 `=0` 把 A 臂钉死，
     #   漏登记 ⇒ 两臂是同一个臂，而读数会说"带上报错原文没有效果"。

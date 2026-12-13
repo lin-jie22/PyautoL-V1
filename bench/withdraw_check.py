@@ -152,7 +152,13 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     ("AS15", "mw/core.py",
      '        _vf = stats["verify"]\n'
      '        _vf_line = (f" | 校验={_vf[\'runs\']}跑/{_vf[\'passed\']}过/{_vf[\'failed\']}打回"\n'
-     '                    f"/{_vf[\'exhausted\']}放弃 判据={len(_vf[\'checks\'])}项")\n'
+     '                    f"/{_vf[\'exhausted\']}放弃")\n'
+     '        # ★V327（§396）：观测臂的「判未过」单列 —— ⛔ 不加进 `failed`（那是打回）。\n'
+     '        # 只在非零时才印：观测臂之外它恒 0，每行都印「判未过=0」只会变成噪声\n'
+     '        # （与 `收尾=` 同一条规矩）。\n'
+     '        if _vf.get("obs_failed"):\n'
+     '            _vf_line += f"/{_vf[\'obs_failed\']}判未过(观测臂)"\n'
+     '        _vf_line += f" 判据={len(_vf[\'checks\'])}项"\n'
      '        if _vf["checks"]:\n'
      '            _vf_line += f"({\'/\'.join(_vf[\'checks\'])})"\n'
      '        if _vf["unverified_delivery"]:\n'
@@ -2733,6 +2739,16 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
         if key in cur:
             return (tag, check)
     return _SEMANTIC_TAG[0][1:]"""),
+    # ── AZ175（V327 §396）：闸「只观测、不打回」────────  ─────────────────────
+    #: 撤回语义：`verify_obs_only=1` 时**照样打回** ⇒ AZ175 的 ① 必红
+    #:   （`result.ok` 变 False、`_rejected_once` 变 1、`_salvage` 被填）。
+    #: ⚠️ 变异必须打在**分支判定**上，不能只改分支体：把 `return result` 改成
+    #:   `return ToolResult(False, …)` 也行，但那读起来像"改了另一件事"；
+    #:   `False and ...` 直接表达「这个档位不存在」，与 ②（=0 的对照）等价，
+    #:   正是撤回要做到的「让新档位不存在」。
+    ("AZ175", "mw/core.py",
+     "        if int(self.s.limits.verify_obs_only):",
+     "        if False and int(self.s.limits.verify_obs_only):"),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。
@@ -3207,7 +3223,15 @@ _V242_EXTRA: dict[str, set[str]] = {
     #:     ⇒ 属**旧账补登记**，不是本轮改默认引入的新伤。
     #:   ⚠️ 实测（V286 全量 388 条）：全量日志里只有这 3 条是多红，登记后为空。
     "AZ99": frozenset({"AZ99b"}),
-    "AZ123": frozenset({"AZ124", "AZ146", "AZ171", "AZ173a", "AZ173b"}),
+    #: ★V327（§396）：`AZ175` 对这三条是**结构性连带**（实测全量 430 条只多它一条）：
+    #:   · `AS7` 把 `if v.ok:` 改成 `if True:`、`AZ123` 把 `run_example` 改成恒返回 ""
+    #:     ⇒ 闸**永远判不过成立不了** ⇒ `AZ175` 的 ①（要求 `_gate_ok=False`）必红；
+    #:   · `AS10` 把 `self._salvage = result.output` 改成 `""` ⇒ 打回时不填 salvage
+    #:     ⇒ `AZ175` 的 ②（要求对照臂 `salvage` 非空）必红。
+    #:   ⛔ 断言内容一字未改，这是登记**预期红集**，不是放宽判据。
+    "AS7": frozenset({"AZ175"}),
+    "AS10": frozenset({"AZ175"}),
+    "AZ123": frozenset({"AZ124", "AZ146", "AZ171", "AZ173a", "AZ173b", "AZ175"}),
     "AZ124": {"AZ146"},
     "AZ128f": {"AZ129c", "AZ129g"},
     "AZ132d": {"AZ134e", "AZ161b"},

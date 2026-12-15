@@ -47816,6 +47816,7 @@ V334-E4 预注册 **P4 ❌**（残余 7 条）+ 两个维护缺口登记在案�
   `AZ179` 红=[AZ179]、`AZ180` 红=[AZ180]｜全量撤回态：**435/435**（395 CASES / 唯一 tag 379 / 8 分区 / 多红 0 / 崩溃 0 / 缺汇总行 0 / FAIL 合计 685；墙钟 40m34s；`withdraw_summary_v335.md`）。
 - **P3 回归**：`run_tests.sh` 七步全绿｜`check_counts` **16 处** 0 漂移｜生产库指纹 `660e92843042077b` / `602d55406efa98ac` 未变。
 - **P4 换代与同步**：sha `84a69931a7dd6483`→`b1a08766bafcf29d…`；README/demo/quickstart/site 同步（契约 868→870、撤回态 393→395）。
+- **CI**：`1cf2333` → run **49581274576**：py3.11 / py3.12 / py3.13 三档全绿。
 - **P5 E4b**（单臂 1 pass，同 E4 配置；`~/v335_e4b_A2`，run_id `21488@1797347011`，10m46s，GREEN，19 题，errors=0，
   跑前 7b 20.1 tok/s，`caliber_sig` 与基线/E4 逐字相同）：
   ① `kernel_planner` 含 4 键且 **exact 8 / lenient 0 / repaired 11 / failed 0 = 19 == calls** ✅；

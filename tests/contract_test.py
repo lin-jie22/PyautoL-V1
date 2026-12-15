@@ -18060,11 +18060,13 @@ check(RS, "AZ176 ★★parse_json 修复级（§399.3a 两形态，V334/§403 E1
 _AZ177_ESC = '{"candidates": [{"answer": "x = {a\\\\""}]}'   # 尾部闭合，但转义致 in_str 失衡
 _AZ177_TRUNC = ('{"candidates": [{"intent": "写代码", "tool": "finish", '
                 '"args": {"answer": "def f():')
+_AZ177_BADVAL = '{"a": }'            # 3.11 f-string 表达式里不许反斜杠（V334 自踩 S4）⇒ 先落变量
+_AZ177_ARR = '{"a": 1, "b": [1,2'
 _AZ177_OK = (
     _looks_truncated(_AZ177_TRUNC) is True                 # 真截断（G13 同形）
     and _looks_truncated(_AZ177_ESC) is False              # 旧扫描器判 True 的形态 ⇒ 现在 False
-    and _looks_truncated('{"a": }') is False               # 不是截断，是坏 JSON
-    and _looks_truncated('{"a": 1, "b": [1,2') is True     # 截在容器里
+    and _looks_truncated(_AZ177_BADVAL) is False           # 不是截断，是坏 JSON
+    and _looks_truncated(_AZ177_ARR) is True               # 截在容器里
     and _looks_truncated('{"candidates": [{"a": 1}]}') is False)  # 合法 JSON
 check(RS, "AZ177 ★★_looks_truncated 改判「真解析器在输入尽头报错」（V334/§403 E2）：\n"
           "          · 真截断（Unterminated string / 走到末尾）⇒ True；\n"
@@ -18073,7 +18075,7 @@ check(RS, "AZ177 ★★_looks_truncated 改判「真解析器在输入尽头报�
           "          撤回语义：把 `_looks_truncated` 还原成手写括号扫描 ⇒ 第二条红。",
       _AZ177_OK,
       f"trunc={_looks_truncated(_AZ177_TRUNC)} esc={_looks_truncated(_AZ177_ESC)} "
-      f"badval={_looks_truncated('{\"a\": }')} arr={_looks_truncated('{\"a\": 1, \"b\": [1,2')}")
+      f"badval={_looks_truncated(_AZ177_BADVAL)} arr={_looks_truncated(_AZ177_ARR)}")
 
 # ── AZ178（V334 §403，§399.4 E3）：失败 note 必须落**原文全文** + 长度 ────────────
 # 原实现只落 raw[:200] / raw[-120:] ⇒ §399.3b 之后无法事后复核（纪律 620）。

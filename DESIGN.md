@@ -47749,6 +47749,7 @@ E4（重报失败率）要跑模型 ⇒ 只预注册、**不跑**。
 - **S1** 探针第一版把「旧扫描器判 True」写在 `FIX_BADESC` 上；复核旧实现实测 False ⇒ 换 `FIX_CLOSED_ESC`（old=True 实测）后才敢写进名字与结论。
 - **S2** PREREG 的 E2 判据原写 `e.pos >= len(t)-1`；3.11/3.13 实测 `{"a": }`（pos=len-1）会被误判截断 ⇒ 数据前改成 `>= len(t)` + 字面量前缀特例（§2.1 已落盘）。
 - **S3** 首跑新增撤回态时基线红 **AZ44**：README 头部声明「390 条撤回态」≠ `len(CASES)=393` ⇒ 先按 check_counts 同步文档声明再跑（说明那条断言有效）。
+- **S4** 契约测试只在**本机 3.13** 跑过就提交 ⇒ CI **py3.11 红**（py3.12/3.13 绿）：`tests/contract_test.py` AZ177 的 detail f-string **表达式内带反斜杠**（`'{\"a\": }'`），3.11 直接 `SyntaxError: f-string expression part cannot include a backslash`（PEP 701 是 3.12+）；`run_tests.sh` 只看到空错误、无汇总行。修：先落 `_AZ177_BADVAL` / `_AZ177_ARR` 两变量（**只改测试文件**，`mw/*` 未动 ⇒ sha 仍 `84a69931`）；本地 3.11.15 + 3.13 契约均 **868/0**，且 `python3.11 -m py_compile` 覆盖 `tests/` 与 `mw/`。⇒ 纪律 614 同型：**本机绿证明不了 CI 的语法档**，提交前至少 `py_compile` 最低支持版本。
 
 ### 403.6 纪律
 

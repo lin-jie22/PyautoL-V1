@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "name": "E1a 缺 candidates 包裹 ⇒ 两条候选都在（不丢第一条）",
+      "ok": true,
+      "detail": "{'candidates': [{'intent': '直接实现', 'tool': 'finish', 'args': {}, 'rationale': '根据要求直接编写代码实现功能'}, {'intent': '验证代码正确性', '"
+    },
+    {
+      "name": "E1a 修复计入 repaired（不留静默）",
+      "ok": true,
+      "detail": "{'exact': 0, 'lenient': 0, 'repaired': 1, 'failed': 0}"
+    },
+    {
+      "name": "E1b 重复 candidates 键 ⇒ 合并数组（两组都在）",
+      "ok": true,
+      "detail": "{'candidates': [{'intent': 'a', 'tool': 'finish', 'args': {'answer': 'x'}}, {'intent': 'b', 'tool': 'recall', 'args': {'"
+    },
+    {
+      "name": "E1b 重复键合并计入 repaired",
+      "ok": true,
+      "detail": "{'exact': 0, 'lenient': 0, 'repaired': 2, 'failed': 0}"
+    },
+    {
+      "name": "E1c 干净 JSON 仍走 exact、结果 = json.loads",
+      "ok": true,
+      "detail": "{'exact': 1, 'lenient': 0, 'repaired': 2, 'failed': 0}"
+    },
+    {
+      "name": "E1d 真坏输入仍判 failed（宽松 ≠ 什么都收）",
+      "ok": true,
+      "detail": "{'exact': 1, 'lenient': 0, 'repaired': 2, 'failed': 1}"
+    },
+    {
+      "name": "E1e 非法转义不修（⛔ 不洗坏候选）",
+      "ok": true,
+      "detail": "{'exact': 1, 'lenient': 0, 'repaired': 2, 'failed': 2}"
+    },
+    {
+      "name": "E2a 真截断夹具（G13）⇒ True",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2b 尾部闭合+多重转义：旧扫描器判 True、新判 False（§399.3b 3/4 的形态）",
+      "ok": true,
+      "detail": "old=True new=False"
+    },
+    {
+      "name": "E2b' 闭合+非法转义主体 ⇒ False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2c 合法 JSON ⇒ False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2d `{'a': 1}` 类坏形态 ⇒ False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2e 不是 JSON 的文本 ⇒ False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2f `{\"a\": }` 不是截断 ⇒ False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2g 截在字面量中间 ⇒ True",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E2h 截在数字/容器中间 ⇒ True",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "E3a json_fail note 含 200 字之外的特征片段（全文）",
+      "ok": true,
+      "detail": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBTAIL_MARK_JSON'"
+    },
+    {
+      "name": "E3b truncated note 也含全文尾部（原实现只留最后 120 字 ⇒ 前面的标记看不到）",
+      "ok": true,
+      "detail": "模型输出被**截断**（⇒ 调大 max_tokens，当前 2048）；原文全文(len=367): '{\"candidates\": [{\"intent\": "
+    },
+    {
+      "name": "E3c truncated note 头部标记也在（全文而非仅尾部 120 字）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "fails": []
+}

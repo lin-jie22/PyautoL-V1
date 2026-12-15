@@ -120,39 +120,39 @@ _SYS = (
 
 
 def _looks_truncated(text: str) -> bool:
-    """粗判"响应被截断"：JSON 开了头，但括号/引号不闭合。
+    """粗判"响应被截断"：JSON 开了头，解析器**在输入尽头**才报错。
 
     为什么要单独判这一种：它和"模型不会写 JSON"**修法完全不同** ——
     一个调 `max_tokens`，一个改提示词/解析器。而实测里两者都会被
     `parse_json` 归成同一个"返回 fallback"，于是日志只说"不可解析"，
     看起来像模型的锅，实际是预算给少了。
 
-    扫描时**必须跳过字符串内部**：JSON 的字符串里可以合法地出现 `{` `}`
-    （代码示例、模板），不跳就会被内容误导。
+    ⚠️ V334（§403 E2，§399.3b 实测）：原实现是手写括号/引号扫描；4 条被判「截断」的
+    响应里 **3 条尾部是闭合的 `}]}`** —— `in_str` 被字符串内多重转义带偏（`\\"` / `\\n` /
+    `&#39;`），不是预算不足。手写扫描器永远会在转义上重建一个残缺的 JSON 状态机，
+    所以这里改用**真解析器**的报错位置/类别：
+        · `Unterminated string` ⇒ 字符串开到文末 ⇒ 截断；
+        · 报错位置 == 输入末尾（或只剩字面量前缀 t/tr/tru…）⇒ 截断；
+        · 报错在正文中间（非法转义 / 缺逗号 / 多段数据）⇒ 不是截断，是坏 JSON。
     """
     t = (text or "").strip()
-    if "{" not in t:
+    start = t.find("{")
+    if start < 0:
         return False
-    depth = 0
-    in_str = False
-    esc = False
-    for ch in t:
-        if esc:
-            esc = False
-            continue
-        if ch == "\\":
-            esc = True
-            continue
-        if ch == '"':
-            in_str = not in_str
-            continue
-        if in_str:
-            continue
-        if ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-    return depth != 0 or in_str
+    t = t[start:]
+    try:
+        json.loads(t, strict=False)
+        return False
+    except json.JSONDecodeError as e:
+        if "Unterminated string" in e.msg:
+            return True
+        if e.pos >= len(t):
+            return True
+        tail = t[e.pos:].strip()
+        return e.msg == "Expecting value" and tail in (
+            "t", "tr", "tru", "f", "fa", "fal", "fals", "n", "nu", "nul")
+    except (ValueError, TypeError):
+        return False
 
 
 _ANSWER_SYS = (
@@ -648,15 +648,17 @@ class Planner:
                 self.truncated_responses += 1
                 return self._degrade(
                     f"模型输出被**截断**（⇒ 调大 max_tokens，当前 {self.max_tokens}）；"
-                    "原文片段: " + repr(raw[-120:]),
+                    f"原文全文(len={len(raw)}): " + repr(raw),
                     steps_used=len(history), goal=goal)
             self.json_fail += 1
-            # 把原文片段带进 note：只说"不可解析"等于什么都没说 ——
-            # 上一版就是因此把"模型填了 tool=None"误读成"模型不会写 JSON"。
+            # 把原文全文带进 note（V334/§403 E3）：只说"不可解析"等于什么都没说 ——
+            # 上一版就是因此把"模型填了 tool=None"误读成"模型不会写 JSON"；
+            # 而只落 `[:200]` / `[-120:]` 窗口则事后无法复核（§399.3b、纪律 620）。
+            # ⚠️ finish_reason 拿不到（`LLM.complete()` 只回 str）⇒ 只落全文 + 长度。
             # 失败必须自解释，否则每次都要重跑一遍去抓原文。
             return self._degrade(
-                "模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文片段: "
-                + repr(raw[:200]),
+                "模型输出不是合法 JSON（⇒ 改提示词/解析器）；"
+                f"原文全文(len={len(raw)}): " + repr(raw),
                 steps_used=len(history), goal=goal)
         steps, why, bad = self._extract(data)
         self.last_bad_tools = bad

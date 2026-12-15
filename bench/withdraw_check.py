@@ -2749,6 +2749,53 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     ("AZ175", "mw/core.py",
      "        if int(self.s.limits.verify_obs_only):",
      "        if False and int(self.s.limits.verify_obs_only):"),
+    # ── AZ176（V334 §403，§399.4 E1）：parse_json **修复级** ────────────────
+    #: 撤回语义：把修复调用换成 `fixed = None` ⇒ 缺 candidates 包裹那一形态
+    #:   回到 failed、repaired 不涨 ⇒ AZ176 的 ①③ 红。⛔ 只动修复级，不动 exact/lenient。
+    ("AZ176", "mw/llm.py",
+     "        fixed = _repair_missing_candidates_key(cand.strip())",
+     "        fixed = None"),
+    # ── AZ177（V334 §403，§399.4 E2）：_looks_truncated 换真解析器 ──────────
+    #: 撤回语义：把 except 分支换回**旧的**手写括号/引号扫描（同一份旧状态机）⇒
+    #:    尾部闭合+多重转义的夹具（`_AZ177_ESC`）又判 True ⇒ AZ177 红，而 G13 真截断仍 True。
+    ("AZ177", "mw/planner.py",
+     '''        if "Unterminated string" in e.msg:
+            return True
+        if e.pos >= len(t):
+            return True
+        tail = t[e.pos:].strip()
+        return e.msg == "Expecting value" and tail in (
+            "t", "tr", "tru", "f", "fa", "fal", "fals", "n", "nu", "nul")''',
+     '''        depth = 0
+        in_str = False
+        esc = False
+        for ch in t:
+            if esc:
+                esc = False
+                continue
+            if ch == "\\\\":
+                esc = True
+                continue
+            if ch == '"':
+                in_str = not in_str
+                continue
+            if in_str:
+                continue
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+        return depth != 0 or in_str'''),
+    # ── AZ178（V334 §403，§399.4 E3）：失败 note 落全文 ─────────────────────
+    #: 撤回语义：两条降级路径都退回窗口（`raw[-120:]` / `raw[:200]`）⇒
+    #:    200 字之外 / 120 字窗口之外的标记不在 note 里 ⇒ AZ178 红。
+    ("AZ178", "mw/planner.py",
+     ('                    f"原文全文(len={len(raw)}): " + repr(raw),',
+      '                "模型输出不是合法 JSON（⇒ 改提示词/解析器）；"\n'
+      '                f"原文全文(len={len(raw)}): " + repr(raw),'),
+     ('                    "原文片段: " + repr(raw[-120:]),',
+      '                "模型输出不是合法 JSON（⇒ 改提示词/解析器）；"\n'
+      '                "原文片段: " + repr(raw[:200]),')),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。

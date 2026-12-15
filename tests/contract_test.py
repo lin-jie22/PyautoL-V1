@@ -51,7 +51,7 @@ from mw.measure import (Report, SENTINEL, check, ci95, noise_floor,   # noqa: E4
 from mw.memory import MemoryStore, fingerprint, fts_query         # noqa: E402
 from mw.planner import _ANSWER_SYS as _planner_ANSWER_SYS   # noqa: E402
 from mw.planner import (Planner, Step, action_signature,              # noqa: E402
-                        looks_complex)
+                        _looks_truncated, looks_complex)
 from mw.tools import (ToolRegistry, ToolSpec, ToolResult, catalog_sha,  # noqa: E402
                       external_agent_names,
                       register_core_tools, register_external_agents,
@@ -18014,6 +18014,92 @@ check(RS, "AZ175 ★★★闸可以「只观测、不打回」—— C′ 臂把
       f"failed={_AZ175_ON.verify_stats['failed']},rej={_AZ175_ON._rejected_once})"
       f" ②={_AZ175_OFF_OK2}(ok={_AZ175_OFF_R.ok},rej={_AZ175_OFF._rejected_once})"
       f" ③={_AZ175_FMT}")
+
+# ── AZ176（V334 §403，§399.4 E1）：parse_json 的**修复级** —— §399.3a 两形态 ──────
+#
+# 依据：v327_A2 的 10 条 json_fail 里 6 条「数组元素缺 candidates 包裹」（`], {`）、
+#   2 条「重复 candidates 键」。前两级（exact → lenient）都救不回这两种；它们不是
+#   「模型不会写 JSON」，是结构坏在包裹层。修复必须是**无损结构变换** + **留痕**：
+#   ⛔ 不许洗非法转义（那会静默改坏候选 —— 契约 N 组红线）。
+_FIX_MISSING = ('{"candidates": [{"intent": "直接实现", "tool": "finish", "args": {}, '
+                '"rationale": "根据要求直接编写代码实现功能"}], '
+                '{"intent": "验证代码正确性", "tool": "run_shell", '
+                '"args": {"cmd": "python -c \\"x=1\\""}, "rationale": "跑一下"}}')
+_FIX_DUP = ('{"candidates": [{"intent": "a", "tool": "finish", "args": {"answer": "x"}}], '
+            '"candidates": [{"intent": "b", "tool": "recall", "args": {"query": "q"}}]}')
+_PM0 = dict(PARSE_MODES)
+_AZ176_M = parse_json(_FIX_MISSING, None)
+_AZ176_D = parse_json(_FIX_DUP, None)
+_PM1 = dict(PARSE_MODES)
+_AZ176_BAD = parse_json(r'{"candidates": [{"answer": "x = \'a\'"}]}', None)
+_PM2 = dict(PARSE_MODES)
+_AZ176_OK = (
+    isinstance(_AZ176_M, dict) and len(_AZ176_M.get("candidates", [])) == 2
+    and [c.get("tool") for c in _AZ176_M["candidates"]] == ["finish", "run_shell"]
+    and isinstance(_AZ176_D, dict) and len(_AZ176_D.get("candidates", [])) == 2
+    and [c.get("tool") for c in _AZ176_D["candidates"]] == ["finish", "recall"]
+    and _PM1["repaired"] == _PM0["repaired"] + 2
+    # 真坏输入（非法转义）不许被「修」：仍 failed、repaired 不涨
+    and _AZ176_BAD is None
+    and _PM2["repaired"] == _PM1["repaired"]
+    and _PM2["failed"] == _PM1["failed"] + 1)
+check(RS, "AZ176 ★★parse_json 修复级（§399.3a 两形态，V334/§403 E1）：\n"
+          "          ① 缺 candidates 包裹（`], {`）⇒ 并回数组，两条候选都在（不丢第一条）；\n"
+          "          ② 重复 candidates 键 ⇒ 合并数组（不是后者覆盖前者）；\n"
+          "          ③ 两者都计 `PARSE_MODES['repaired']`（⛔ 不许静默，也不并进 exact/lenient）；\n"
+          "          ④ 非法转义照样 failed（⛔ 不洗坏候选）。\n"
+          "          撤回语义：把 `_repair_missing_candidates_key` 调用那行换成 `fixed = None` ⇒ ①③ 红。",
+      _AZ176_OK,
+      f"missing={len(_AZ176_M.get('candidates', [])) if isinstance(_AZ176_M, dict) else None} "
+      f"dup={len(_AZ176_D.get('candidates', [])) if isinstance(_AZ176_D, dict) else None} "
+      f"modes {_PM0}→{_PM1}→{_PM2}")
+
+# ── AZ177（V334 §403，§399.4 E2）：_looks_truncated 换真解析器（不手写转义状态机）────
+# §399.3b：4 条被判「截断」的响应里 3 条尾部是闭合 `}]}` —— 手写扫描器的 in_str 被
+#   字符串内多重转义带偏。新判据只看 json.loads 的报错（Unterminated string / 走到输入尽头）。
+_AZ177_ESC = '{"candidates": [{"answer": "x = {a\\\\""}]}'   # 尾部闭合，但转义致 in_str 失衡
+_AZ177_TRUNC = ('{"candidates": [{"intent": "写代码", "tool": "finish", '
+                '"args": {"answer": "def f():')
+_AZ177_OK = (
+    _looks_truncated(_AZ177_TRUNC) is True                 # 真截断（G13 同形）
+    and _looks_truncated(_AZ177_ESC) is False              # 旧扫描器判 True 的形态 ⇒ 现在 False
+    and _looks_truncated('{"a": }') is False               # 不是截断，是坏 JSON
+    and _looks_truncated('{"a": 1, "b": [1,2') is True     # 截在容器里
+    and _looks_truncated('{"candidates": [{"a": 1}]}') is False)  # 合法 JSON
+check(RS, "AZ177 ★★_looks_truncated 改判「真解析器在输入尽头报错」（V334/§403 E2）：\n"
+          "          · 真截断（Unterminated string / 走到末尾）⇒ True；\n"
+          "          · 尾部闭合 + 多重转义（§399.3b 的 3/4 形态）⇒ False（旧扫描器会判 True）；\n"
+          "          · `{\"a\": }` / 非法转义在正文中 ⇒ False（那是坏 JSON 不是截断）。\n"
+          "          撤回语义：把 `_looks_truncated` 还原成手写括号扫描 ⇒ 第二条红。",
+      _AZ177_OK,
+      f"trunc={_looks_truncated(_AZ177_TRUNC)} esc={_looks_truncated(_AZ177_ESC)} "
+      f"badval={_looks_truncated('{\"a\": }')} arr={_looks_truncated('{\"a\": 1, \"b\": [1,2')}")
+
+# ── AZ178（V334 §403，§399.4 E3）：失败 note 必须落**原文全文** + 长度 ────────────
+# 原实现只落 raw[:200] / raw[-120:] ⇒ §399.3b 之后无法事后复核（纪律 620）。
+_AZ178_RAW = "not json " + "B" * 300 + "AZ178_TAIL_MARK"
+_AZ178_PL = Planner(StubLLM(default=_AZ178_RAW), tr3, salvage=0)
+_AZ178_PLAN = _AZ178_PL.propose(goal="x", state="s", history=[], n=1)
+_AZ178_NOTE = str(_AZ178_PLAN.note)
+_AZ178_TR = ('{"candidates": [{"intent": "AZ178_HEAD_MARK", "args": {"answer": "'
+             + "C" * 300 + "end")
+_AZ178_PL2 = Planner(StubLLM(default=_AZ178_TR), tr3, salvage=0)
+_AZ178_PLAN2 = _AZ178_PL2.propose(goal="x", state="s", history=[], n=1)
+_AZ178_NOTE2 = str(_AZ178_PLAN2.note)
+_AZ178_OK = (
+    _AZ178_PL.json_fail >= 1 and "AZ178_TAIL_MARK" in _AZ178_NOTE
+    and f"len={len(_AZ178_RAW)}" in _AZ178_NOTE
+    and _AZ178_PL2.truncated_responses >= 1
+    and "AZ178_HEAD_MARK" in _AZ178_NOTE2   # 原实现 raw[-120:] 看不到头部
+    and f"len={len(_AZ178_TR)}" in _AZ178_NOTE2)
+check(RS, "AZ178 ★失败 note 落**原文全文** + len（V334/§403 E3）：\n"
+          "          json_fail 与 truncated 两条降级路径都要带 200 字之外 / 120 字窗口之外的内容；\n"
+          "          ⛔ 原实现 `raw[:200]` / `raw[-120:]` ⇒ 事后无法复核（纪律 620/625）。\n"
+          "          撤回语义：note 退回 `repr(raw[:200])` ⇒ 第一条红；退回 `repr(raw[-120:])` ⇒ 第二条红。",
+      _AZ178_OK,
+      f"json_fail={_AZ178_PL.json_fail} tail_in={'AZ178_TAIL_MARK' in _AZ178_NOTE} "
+      f"len_in={f'len={len(_AZ178_RAW)}' in _AZ178_NOTE} "
+      f"trunc={_AZ178_PL2.truncated_responses} head_in={'AZ178_HEAD_MARK' in _AZ178_NOTE2}")
 
 print()
 print("=" * 74)

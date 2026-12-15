@@ -3146,7 +3146,7 @@ class Core:
             #: 打开后 `answer(clean=True)` 两件事一起做：不拼状态块 + 换成正向 system
             #: （V65 的 2×2：单动任一个仍是 2/6，两个同动才 6/6）。
             #: ⚠️ 它**不进 `Limits`**（否则要动 ENV_KEYS / ZERO_OK_KEYS / 契约 `_keys`
-            #:   / P5 的 `len==27` / 撤回态 AZ44 一整串），因此
+            #:   / P5 的 `len==28` / 撤回态 AZ44 一整串），因此
             #:   `Caliber.signature()` **不含它** ⇒ 两臂同 sig、不同行为。
             #:   ⛔ 不许拿「sig 相同」当「同口径」（V65 踩过）：口径只由这行日志
             #:   与 PREREG 的人工声明承担。

@@ -325,14 +325,101 @@ def split_answer(text: str) -> tuple[str, str]:
 #: 解析模式计数 —— **宽松放行必须留痕**（不许静默兜底）。
 #: `lenient` 增长说明模型/提示词的输出格式在退化：即便最终解析成功，
 #: 那也是一个"正在变坏"的先行信号，不该被当成没事。
-PARSE_MODES: dict[str, int] = {"exact": 0, "lenient": 0, "failed": 0}
+#: `repaired`（V334/§403）同理：结构修好了才算成功（缺键名包裹 / 重复 `candidates` 键合并），
+#: 它单独一个桶 —— 不许并进 exact/lenient（否则「修过」会看起来像「本来就能解析」）。
+PARSE_MODES: dict[str, int] = {"exact": 0, "lenient": 0, "repaired": 0, "failed": 0}
 
 
-def _loads(text: str, *, strict: bool) -> tuple[bool, Any]:
+def _loads(text: str, *, strict: bool) -> tuple[bool, Any, int]:
+    """`json.loads` 的薄封装；**重复的 `candidates` 键合并数组**（不是后者覆盖前者）。
+
+    第三个返回值 = 合并次数：`> 0` 表示这次结果来自「重复键合并」（V334/§403 E1），
+    调用方必须记 `PARSE_MODES["repaired"]`。除合并 `candidates` 外，语义与
+    `json.loads` 完全一致（其他键重复仍按 JSON 默认后者生效）。
+    """
+    merged = 0
+
+    def _hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        nonlocal merged
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if (k == "candidates" and isinstance(out.get(k), list)
+                    and isinstance(v, list)):
+                out[k] = out[k] + v
+                merged += 1
+            else:
+                out[k] = v
+        return out
+
     try:
-        return True, json.loads(text, strict=strict)
+        return True, json.loads(text, strict=strict, object_pairs_hook=_hook), merged
     except (json.JSONDecodeError, ValueError):
-        return False, None
+        return False, None, 0
+
+
+def _find_json_close(s: str, i: int, open_ch: str, close_ch: str) -> int:
+    """`s[i] == open_ch`；返回同层匹配的 `close_ch` 下标（字符串/转义感知）。"""
+    depth = 0
+    in_str = esc = False
+    for j in range(i, len(s)):
+        ch = s[j]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
+
+
+def _repair_missing_candidates_key(text: str) -> str | None:
+    """§399.3a 实测形态①：`{"candidates": [A], {B}}` —— 数组后续元素缺 `"candidates": [` 包裹。
+
+    ⛔ 只做**无损结构变换**：把数组之后、外层 `}` 之前那（几）个裸对象**原样**并回数组，
+    不改动对象内部任何字节（⛔ 不洗非法转义、不改候选内容 —— 契约 N 组那条红线）。
+    不是合法形态 ⇒ `None`（不硬修；修不好仍走 `failed`）。
+    """
+    m = re.search(r'"candidates"\s*:\s*\[', text)
+    if not m:
+        return None
+    ao = m.end() - 1
+    ac = _find_json_close(text, ao, "[", "]")
+    if ac < 0:
+        return None
+    k = ac + 1
+    while k < len(text) and text[k] in " \t\r\n":
+        k += 1
+    if k >= len(text) or text[k] != ",":
+        return None
+    k += 1
+    while k < len(text) and text[k] in " \t\r\n":
+        k += 1
+    if k >= len(text) or text[k] != "{":
+        return None
+    j = len(text) - 1
+    while j > k and text[j] in " \t\r\n":
+        j -= 1
+    if text[j] != "}":
+        return None
+    inner = text[ao + 1:ac].strip()
+    rest = text[k:j].strip()
+    try:
+        bare = json.loads("[" + rest + "]", strict=False)
+    except (json.JSONDecodeError, ValueError):
+        return None
+    if not (isinstance(bare, list) and bare and all(isinstance(x, dict) for x in bare)):
+        return None
+    return text[:ao + 1] + (inner + ", " if inner else "") + rest + "]}"
 
 
 def parse_json(text: str, fallback: Any = None) -> Any:
@@ -360,6 +447,12 @@ def parse_json(text: str, fallback: Any = None) -> Any:
         `strict=False` 允许字符串内出现控制字符（含裸换行），正好对上。
         注意尝试顺序：**先 strict 后宽松** —— 干净 JSON 必须优先，
         否则我们会悄悄接受所有脏输出，那就变成另一种静默兜底了。
+
+    ⚠️ V334（§403 E1，§399.3a 的实测坏形态）：前两级都失败后才进**修复级**——
+        (a) `{"candidates": [A], {B}}`（后续元素缺 `"candidates": [` 包裹）⇒ 原样并回数组；
+        (b) 重复 `"candidates"` 键 ⇒ 合并数组（不是后者覆盖前者，在 `_loads` 里做）。
+        修好的一律计 `PARSE_MODES["repaired"]`（⛔ 不许静默；也不许并进 exact/lenient）。
+        ⛔ 修复只动括号/键的包裹，**不改对象内部字节**（不洗非法转义 —— 那会静默改坏候选）。
     """
     if not text:
         return fallback
@@ -369,9 +462,24 @@ def parse_json(text: str, fallback: Any = None) -> Any:
         candidates.append(text[start:end + 1])
     for cand in candidates:
         for strict in (True, False):
-            ok, val = _loads(cand.strip(), strict=strict)
+            ok, val, _merged = _loads(cand.strip(), strict=strict)
             if ok:
-                PARSE_MODES["exact" if strict else "lenient"] += 1
+                if _merged:
+                    PARSE_MODES["repaired"] += 1
+                else:
+                    PARSE_MODES["exact" if strict else "lenient"] += 1
+                return val
+    # ── 修复级（V334/§403 E1，§399.3a 实测形态）：两级都失败后才试 ──────────
+    # 只覆盖「数组元素缺 candidates 包裹」（重复 candidates 键已在 `_loads` 合并）。
+    # 修好必须计 repaired（留痕）；修不好仍归 failed。⛔ 不在这里洗非法转义。
+    for cand in candidates:
+        fixed = _repair_missing_candidates_key(cand.strip())
+        if fixed is None:
+            continue
+        for strict in (True, False):
+            ok, val, _merged = _loads(fixed, strict=strict)
+            if ok:
+                PARSE_MODES["repaired"] += 1
                 return val
     PARSE_MODES["failed"] += 1
     return fallback

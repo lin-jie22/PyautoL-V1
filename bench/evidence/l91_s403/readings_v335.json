@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "name": "原始残余 7 条读入",
+      "ok": true,
+      "detail": "n=7"
+    },
+    {
+      "name": "真实原文 #0 归宿=repaired tools=['finish', 'run_shell']",
+      "ok": true,
+      "detail": "got mode=repaired tools=['finish', 'run_shell']"
+    },
+    {
+      "name": "真实原文 #1 归宿=failed tools=None",
+      "ok": true,
+      "detail": "got mode=failed tools=None"
+    },
+    {
+      "name": "真实原文 #2 归宿=repaired tools=['finish', 'note', 'recall']",
+      "ok": true,
+      "detail": "got mode=repaired tools=['finish', 'note', 'recall']"
+    },
+    {
+      "name": "真实原文 #3 归宿=failed tools=None",
+      "ok": true,
+      "detail": "got mode=failed tools=None"
+    },
+    {
+      "name": "真实原文 #4 归宿=repaired tools=['finish', 'finish', 'finish']",
+      "ok": true,
+      "detail": "got mode=repaired tools=['finish', 'finish', 'finish']"
+    },
+    {
+      "name": "真实原文 #5 归宿=failed tools=None",
+      "ok": true,
+      "detail": "got mode=failed tools=None"
+    },
+    {
+      "name": "真实原文 #6 归宿=repaired tools=['finish', 'note', 'run_shell']",
+      "ok": true,
+      "detail": "got mode=repaired tools=['finish', 'note', 'run_shell']"
+    },
+    {
+      "name": "PARSE_MODES 增量：repaired +4 / failed +3（exact·lenient 不变）",
+      "ok": true,
+      "detail": "{'exact': 0, 'lenient': 0, 'repaired': 0, 'failed': 0} → {'exact': 0, 'lenient': 0, 'repaired': 4, 'failed': 3}"
+    },
+    {
+      "name": "干净 JSON ⇒ exact（顺序未变）",
+      "ok": true,
+      "detail": "last=exact"
+    },
+    {
+      "name": "V334 夹具（单 `}` 收尾）仍 repaired",
+      "ok": true,
+      "detail": "n=2 last=repaired"
+    },
+    {
+      "name": "红线：非法转义仍 failed（不洗）",
+      "ok": true,
+      "detail": "data=None last=failed"
+    },
+    {
+      "name": "红线：未转义引号仍 failed",
+      "ok": true,
+      "detail": "last=failed"
+    },
+    {
+      "name": "Planner 计数 exact: (1, 0, 0, 0) 且 sum==calls",
+      "ok": true,
+      "detail": "got=(1, 0, 0, 0) calls=1 degraded=0 steps=1"
+    },
+    {
+      "name": "Planner 计数 repaired: (0, 0, 1, 0) 且 sum==calls",
+      "ok": true,
+      "detail": "got=(0, 0, 1, 0) calls=1 degraded=0 steps=2"
+    },
+    {
+      "name": "Planner 计数 failed: (0, 0, 0, 1) 且 sum==calls",
+      "ok": true,
+      "detail": "got=(0, 0, 0, 1) calls=1 degraded=1 steps=1"
+    },
+    {
+      "name": "run.py 落盘键含 4 个 parse 键且零点是 0",
+      "ok": true,
+      "detail": "miss=[]"
+    },
+    {
+      "name": "_kpl_absorb/_kpl_line 透传 parse 计数（1/0/1/1）",
+      "ok": true,
+      "detail": "{'parse_exact': 1, 'parse_lenient': 0, 'parse_repaired': 1, 'parse_failed': 1}"
+    }
+  ],
+  "real_raws": [
+    {
+      "i": 0,
+      "len": 647,
+      "mode": "repaired",
+      "n_cand": 2,
+      "tools": [
+        "finish",
+        "run_shell"
+      ]
+    },
+    {
+      "i": 1,
+      "len": 447,
+      "mode": "failed",
+      "n_cand": 0,
+      "tools": null
+    },
+    {
+      "i": 2,
+      "len": 399,
+      "mode": "repaired",
+      "n_cand": 3,
+      "tools": [
+        "finish",
+        "note",
+        "recall"
+      ]
+    },
+    {
+      "i": 3,
+      "len": 635,
+      "mode": "failed",
+      "n_cand": 0,
+      "tools": null
+    },
+    {
+      "i": 4,
+      "len": 869,
+      "mode": "repaired",
+      "n_cand": 3,
+      "tools": [
+        "finish",
+        "finish",
+        "finish"
+      ]
+    },
+    {
+      "i": 5,
+      "len": 573,
+      "mode": "failed",
+      "n_cand": 0,
+      "tools": null
+    },
+    {
+      "i": 6,
+      "len": 558,
+      "mode": "repaired",
+      "n_cand": 3,
+      "tools": [
+        "finish",
+        "note",
+        "run_shell"
+      ]
+    }
+  ],
+  "fails": [],
+  "pass": true
+}

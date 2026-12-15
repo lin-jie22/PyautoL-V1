@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any, Sequence
 
 from . import config as cfg
-from .llm import ANSWER_MARK, LLM, Message, parse_json, split_answer
+from .llm import ANSWER_MARK, LLM, Message, last_parse_mode, parse_json, split_answer
 
 
 @dataclass
@@ -532,6 +532,16 @@ class Planner:
         #    ⇒ `🧊 停滞 1/2`、`2/2`。这个错误判断正是"不留计数器"的借口。
         # ⇒ 现在有了 `reseek`（换形态再问的次数）：它**不是**降级，是可归因读数。
         self.json_fail = 0
+        #: ★ V335（§404 S7）：每次 propose 的**初始解析归宿**（head→raw；不含 salvage）。
+        #: 为什么必须单独计：只报 `degraded` 总数时，"失败率下降是修复级真的接住了，
+        #: 还是 salvage/其它分支接住了"分不开（E4 的 S7）。不变量：
+        #: `parse_exact + parse_lenient + parse_repaired + parse_failed == calls`。
+        #: 其中 `parse_failed` = 初始两级都拿不到数据（**含随后被 salvage 救回的**；
+        #: salvage 自己的读数看 `salvage_ok/fail`）。⛔ 不进 cause_balances（那是降级分项）。
+        self.parse_exact = 0
+        self.parse_lenient = 0
+        self.parse_repaired = 0
+        self.parse_failed = 0
         #: ★ V66（§133）：`truncated` → **`truncated_responses`**（单位：**次**）。
         #: 全仓三个同名读数单位不同，必须分开（详见 `mw/core.py` 的 `truncated_cands`）：
         #:   · 本键：**次**（一次响应的 JSON 括号不闭合 ⇒ 该调 `max_tokens`）
@@ -631,9 +641,26 @@ class Planner:
         # 这一步是整个"内容不进 JSON"修复的落点：解析只作用在结构上，
         # 于是裸换行、非法转义、长代码都不再能弄坏解析。
         head, payload = split_answer(raw)
+        _pmode = ""
         data = parse_json(head, fallback=None)
+        if data is not None:
+            _pmode = last_parse_mode()
         if data is None and payload:
             data = parse_json(raw, fallback=None)   # 兼容：模型把 answer 也塞进了 JSON
+            if data is not None:
+                _pmode = last_parse_mode()
+        # S7 计数：propose 初始解析链的归宿（在 salvage 前记，口径见 __init__）
+        if data is None:
+            self.parse_failed += 1
+        elif _pmode == "repaired":
+            self.parse_repaired += 1
+        elif _pmode == "lenient":
+            self.parse_lenient += 1
+        elif _pmode == "exact":
+            self.parse_exact += 1
+        else:
+            # 不应发生（parse_json 成功必写 PARSE_LAST）—— 计 failed 留痕，不许静默
+            self.parse_failed += 1
         if data is None and self.salvage:
             # ── 格式修复（§106）：**只修外壳，不造结构** ────────────────────
             # 顺序刻意写死，因为它决定了"两个坏形态能否各自单变量"：
@@ -907,6 +934,10 @@ class Planner:
             "degrade_rate": round(self.degraded / self.calls, 3) if self.calls else 0.0,
             # 分项：修法不同的分支必须分开报
             "json_fail": self.json_fail, "truncated_responses": self.truncated_responses,
+            # ★ V335（§404 S7）：解析归宿分项（每次 propose 一次；sum==calls）。
+            # 落盘键在 run.py `_KPL_NUM_KEYS`（没有那个元组就只是这里看得见、账本看不见）。
+            "parse_exact": self.parse_exact, "parse_lenient": self.parse_lenient,
+            "parse_repaired": self.parse_repaired, "parse_failed": self.parse_failed,
             "no_tool_fit": self.no_tool_fit, "empty_plan": self.empty_plan,
             # 「本轮全灭 ⇒ 换形态再问」的次数。**不是降级**：它不改这次回答能不能用，
             # 只改下一次提问长什么样。放进 stats 才算有消费者（否则又一个装饰字段）。

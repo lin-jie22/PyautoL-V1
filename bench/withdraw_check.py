@@ -2753,7 +2753,7 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     #: 撤回语义：把修复调用换成 `fixed = None` ⇒ 缺 candidates 包裹那一形态
     #:   回到 failed、repaired 不涨 ⇒ AZ176 的 ①③ 红。⛔ 只动修复级，不动 exact/lenient。
     ("AZ176", "mw/llm.py",
-     "        fixed = _repair_missing_candidates_key(cand.strip())",
+     "        fixed = _repair_candidates_envelope(cand.strip())",
      "        fixed = None"),
     # ── AZ177（V334 §403，§399.4 E2）：_looks_truncated 换真解析器 ──────────
     #: 撤回语义：把 except 分支换回**旧的**手写括号/引号扫描（同一份旧状态机）⇒
@@ -2796,11 +2796,37 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
      ('                    "原文片段: " + repr(raw[-120:]),',
       '                "模型输出不是合法 JSON（⇒ 改提示词/解析器）；"\n'
       '                "原文片段: " + repr(raw[:200]),')),
+    # ── AZ179（V335 §404，S6）：包裹修复泛化（错位 `]` 容忍）────────────────
+    #: 撤回语义：错位 `]` 分支改成 `return None` ⇒ E4 #0/#4 形态（`], {B}]}`）修不回 ⇒ AZ179 的 ① 红。
+    #:   ⛔ 只动错位 `]`，不动末尾 `)`/裸数组/红线（AZ176 与 ②③⑤ 仍绿）。
+    #:   ⚠️ 曾试过以「末尾 `)` 归位」那一行为锚：撤了它 AZ179 仍全绿 —— 因 `rfind('}')`
+    #:      候选切片会把 `)` 切掉、信封照样能修 ⇒ 那一行不是唯一承载（自踩 Z2）。
+    ("AZ179", "mw/llm.py",
+     ('            if s[k] == "]":\n'
+      '                # 错位的数组右括号（`], {B}]}` 的尾部 `]`）—— 只吞掉、不改其它字节\n'
+      '                k += 1\n'
+      '                continue'),
+     '            if s[k] == "]":\n                return None'),
+    # ── AZ180（V335 §404，S7）：解析归宿计数落盘键 ──────────────────────────
+    #: 撤回语义：从 `run.py:_KPL_NUM_KEYS` 删掉 4 个 parse 键（恢复 V334 的末项）⇒
+    #:    `parse_repaired` 只活在 `Planner.stats()`、`runs.jsonl` 看不见 ⇒ AZ180 的 ③ 红。
+    ("AZ180", "run.py",
+     ('                                  "salvage_completed",\n'
+      '                                  # ★ V335（§404 S7）：每次 propose 的解析归宿（sum==calls）。\n'
+      '                                  # 不进元组 ⇒ `parse_repaired` 只活在 stats()、账本看不见，\n'
+      '                                  # 失败率变化就归因不到「修复级接住了多少」（E4 的 S7）。\n'
+      '                                  "parse_exact", "parse_lenient",\n'
+      '                                  "parse_repaired", "parse_failed")'),
+     '                                  "salvage_completed")'),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。
 #: ⛔ 写成白名单而不是"允许任意多条"：允许多条就等于不再检查锚定跑偏。
 COUPLED: dict[str, frozenset[str]] = {
+    #: ★V335（§404）：AZ176 撤的是「修复级整条路」（`fixed = None`）——
+    #:   AZ179（修复级泛化）与 AZ180（`parse_repaired` 计数）都以这条路为前置，
+    #:   同一条调用行被三条断言锚定。实测：撤 AZ176 ⇒ 红=['AZ176','AZ179','AZ180']（汇总 867/3）。
+    "AZ176": frozenset({"AZ179", "AZ180"}),
     #: ★V145（§212）：AZ131 这一组的连带是**结构性的，解不开** ——
     #:   六个断言锚的是同一处 `_scan_rows`：
     #:   · c（行为：夹坏行仍可审）与 d（结论侧：夹坏行仍读得出）用的是**同一份**

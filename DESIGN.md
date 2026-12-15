@@ -47774,3 +47774,73 @@ E4（重报失败率）要跑模型 ⇒ 只预注册、**不跑**。
    落**全文 + len**；拿不到 `finish_reason` 就写拿不到。代价：日志变大（只在降级路径）。
 **642.** ⭐⭐⭐ **修装置前先写清「它测什么」**：E4 预注册「不涨分」—— 失败率与分数反相关（627），
    读下降只许说装置变好，⛔ 不许说能力变强。
+
+
+---
+
+## §404（V335）—— S6 包裹修复泛化 + S7 解析归宿计数落盘（维护轮 + E4b；换代 `84a69931`→`b1a08766`）
+
+> 预注册 `bench/evidence/l91_s403/PREREG_v335.md`（改代码前落盘）；离线单元 `probe_v335.py` → `readings_v335.json`（18/18）。
+> E4b：`run_v335_e4b.sh` → `e4b_artifacts/`；分析 `probe_v335_e4b.py` → `readings_v335_e4b.json`；结论 `RESULTS_v335.md`。
+> **改了 `mw/*` ⇒ `harness_sha` 换代**：`84a69931a7dd6483` → **`b1a08766bafcf29d…`**（≤ V334 的读数属旧代，不并列，534）。
+> ⚠️ 本页是**维护轮**（纪律 630）：S6/S7 都是**人修装置**，⛔ 不读成「系统学到 / 会自己变强」。
+
+### 404.1 为什么是这一件
+
+V334-E4 预注册 **P4 ❌**（残余 7 条）+ 两个维护缺口登记在案：
+**S6** `_repair_missing_candidates_key` 只认单 `}` 收尾，实测 4/7 条是它的直接变体（错位 `]` / 末尾 `)` / 裸数组 / 重复键混排）；
+**S7** `PARSE_MODES["repaired"]` 无消费者不落盘 ⇒ 失败率 .4118→.2692 不能归因。
+用户 22:17「继续」⇒ 按证据把这两条补掉：E1b + S7（零新靶、不动题集/默认/打分器）。
+
+### 404.2 改了什么（`mw/llm.py` + `mw/planner.py` + `run.py`）
+
+| 项 | 旧（V334） | 新（V335） |
+|---|---|---|
+| S6 `parse_json` 修复级 | `_repair_missing_candidates_key`：只认 `{"candidates":[A], {B}}` | **`_repair_candidates_envelope`**：段只收 `"candidates": [...]` / `{...}` / `[...]`（每段先 `json.loads(strict=False)` 验 list[dict]），错位 `]`/末尾 `)`/裸数组/重复键按原顺序并回同一数组；输出仅由原文字节切片拼回；⛔ 不洗非法转义/未转义引号 |
+| S7 归宿标签 | 无 | `mw/llm.py`：`PARSE_LAST` + **`last_parse_mode()`**（⚠️ 按值 import 是快照，Z1） |
+| S7 规划器计数 | 只有 `salvage_ok/fail` | `Planner` 4 键 `parse_exact/lenient/repaired/failed`（propose 初始解析链 head→raw，salvage 前）；不变量 `sum==calls`；进 `stats()` |
+| S7 落盘 | 台账无解析通道 | `run.py:_KPL_NUM_KEYS` 追加 4 键（差分累加沿用 `_kpl_absorb`）⇒ `runs.jsonl.kernel_planner` |
+
+未动 exact→lenient 顺序与语义、出厂默认、Limits/ENV_KEYS、题集/温度/打分器。
+
+### 404.3 判据（P0~P5）
+
+- **P0 基线（改前）**：契约 **868/0**｜`--static` 393/393｜sha `84a69931a7dd6483`｜`check_counts` 14 处 0 漂移。
+- **P1 离线单元 18/18**（`probe_v335.py`，零 LLM）：E4 真实残余 7 条原文（`split_answer` 后）归宿 =
+  `[repaired, failed, repaired, failed, repaired, failed, repaired]`（#0 错位 `]`、#2 重复键+裸对象+末尾 `)`、#4 错位 `]`+载荷、#6 重复键+裸数组）；
+  候选 tools 与原文一致（未丢/未改）；`PARSE_MODES` repaired **+4** / failed **+3**、exact·lenient 不变；
+  干净 JSON 仍 exact；V334 单 `}` 夹具仍 repaired；坏转义（`\'`）/未转义引号仍 failed（红线）；
+  Planner 三例计数 `(1,0,0,0)/(0,0,1,0)/(0,0,0,1)` 且 `sum==calls`；`run.py` 4 键在 `_KPL_NUM_KEYS`、透传 1/0/1/1。
+- **P2 契约 870/0**（3.13 与 3.11.15 均绿；+`AZ179` 包裹重组泛化/红线、+`AZ180` 解析计数与落盘键）｜锚层 100/0｜
+  `--static` **395/395**｜单跑：`AZ176` 红=[AZ176,AZ179,AZ180]（登记 `COUPLED["AZ176"]`：修复级整条路被三条断言锚定）、
+  `AZ179` 红=[AZ179]、`AZ180` 红=[AZ180]｜全量撤回态：**435/435**（395 CASES / 唯一 tag 379 / 8 分区 / 多红 0 / 崩溃 0 / 缺汇总行 0 / FAIL 合计 685；墙钟 40m34s；`withdraw_summary_v335.md`）。
+- **P3 回归**：`run_tests.sh` 七步全绿｜`check_counts` **16 处** 0 漂移｜生产库指纹 `660e92843042077b` / `602d55406efa98ac` 未变。
+- **P4 换代与同步**：sha `84a69931a7dd6483`→`b1a08766bafcf29d…`；README/demo/quickstart/site 同步（契约 868→870、撤回态 393→395）。
+- **P5 E4b**（单臂 1 pass，同 E4 配置；`~/v335_e4b_A2`，run_id `21488@1797347011`，10m46s，GREEN，19 题，errors=0，
+  跑前 7b 20.1 tok/s，`caliber_sig` 与基线/E4 逐字相同）：
+  ① `kernel_planner` 含 4 键且 **exact 8 / lenient 0 / repaired 11 / failed 0 = 19 == calls** ✅；
+  ② **degraded 0、json_fail 0、truncated 0、fail_rate 0.0**（残余 0，红线形态之外无残余；空残余 ⇒ 判据平凡成立）✅；
+  ③ **预注册「不涨分」✅**：均分 **.6272** vs E4 .7009 / 基线 .7342（Δ(E4b−E4)=**−0.0737**，Δ(基线)=−0.1070；降 3 升 0 平 16）。
+  ⛔ 单 pass + T=0 非逐字节确定（610）⇒ 不报「掉分」、不归因能力。描述性：degraded 0/19 vs 7/26 Fisher p=.0145（分母=calls）。
+  **归因（S7 兑现）**：19 次 propose 中 **11/19（57.9%）只靠修复级才拿到结构**（8 exact + 11 repaired + 0 failed）；
+  没有修复级这 11 次会进 `parse_failed`。⚠️ `parse_repaired` 把 E1（重复键合并）与 E1b（包裹重组）合桶 ⇒ **不能拆两者各自命中**。
+
+### 404.4 自踩
+
+- **Z1** `PARSE_LAST` 用 `from .llm import PARSE_LAST` 是**按值快照** ⇒ 第一版探针 8/18 失败（data 已成功但 mode=`""`、Planner 计数全落 `parse_failed`）；改 `last_parse_mode()` 访问器。
+- **Z2** AZ179 首锚选「末尾 `)` 归位」行 `s = s[:end] + "}"` ⇒ 单跑 `目标=✘ 红=无`（`rfind('}')` 切片会切掉末尾 `)`，该行不是唯一承载）；改锚到错位 `]` 分支；AZ180 夹具原写 `]}` 尾被 AZ179 连带 ⇒ 改回 V334 单 `}` 形态解耦；AZ176 撤整条修复级连带 AZ179/AZ180 ⇒ 登记 `COUPLED`。
+- **Z3** 单跑前台 120s 超时 SIGTERM ⇒ `run.py` 停在撤回态（契约 869/1）且备份过期不还原；手动恢复、改 600s 超时重跑。被杀后先核 `git diff`。
+- **Z4** 全量撤回脚本默认 `$HOME/v334w` 已存在 ⇒ 沙箱 safe-delete 拒 `rm -rf`、脚本沿用旧副本（日志 0 字节）；终止并改新目录 `$HOME/v335w` 重跑。
+
+### 404.5 纪律
+
+**643.** ⭐⭐⭐⭐⭐ **结构修复器的夹具必须从「实测残余原文」反推，不能只覆盖想象的形态**（§404 / S6）：
+   E4 P4 未过的根因是 V334 fixture 只写单 `}` 收尾；实测 4/7 是错位 `]` / 末尾 `)` / 裸数组 / 重复键混排。
+   判法：每次修完拿**上一轮落盘的真实失败原文**逐条回判（本页 7 条 → `[rep, fail, rep, fail, rep, fail, rep]`），
+   并保住红线（非法转义/未转义引号仍 failed）。
+**644.** ⭐⭐⭐⭐ **「归因计数有了」≠「归因可读」：计数必须进台账，且带不变量**（§404 / S7）：
+   `PARSE_MODES["repaired"]` 从 V334 起就在，但无消费者、不落盘 ⇒ 失败率下降归因不到修复级。
+   判法：计数放 `stats()` + 进 `run.py:_KPL_NUM_KEYS` + 不变量 `parse_* 之和 == calls`（单测钉住）。
+**645.** ⭐⭐⭐ **模块级可变状态必须经访问器读；撤回锚点必须单跑验证、单跑要留足超时**（Z1/Z2/Z3）：
+   `from m import X` 取到的是导入时快照；撤回锚点要选在「撤了必让目标红」的**唯一承载行**（本次首锚不对，单跑才暴露）；
+   超时被杀会留未还原变异，先 `git diff` 再继续。

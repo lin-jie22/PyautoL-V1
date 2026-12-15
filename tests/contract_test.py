@@ -18048,7 +18048,7 @@ check(RS, "AZ176 ★★parse_json 修复级（§399.3a 两形态，V334/§403 E1
           "          ② 重复 candidates 键 ⇒ 合并数组（不是后者覆盖前者）；\n"
           "          ③ 两者都计 `PARSE_MODES['repaired']`（⛔ 不许静默，也不并进 exact/lenient）；\n"
           "          ④ 非法转义照样 failed（⛔ 不洗坏候选）。\n"
-          "          撤回语义：把 `_repair_missing_candidates_key` 调用那行换成 `fixed = None` ⇒ ①③ 红。",
+          "          撤回语义：把 `_repair_candidates_envelope` 调用那行换成 `fixed = None` ⇒ ①③ 红。",
       _AZ176_OK,
       f"missing={len(_AZ176_M.get('candidates', [])) if isinstance(_AZ176_M, dict) else None} "
       f"dup={len(_AZ176_D.get('candidates', [])) if isinstance(_AZ176_D, dict) else None} "
@@ -18102,6 +18102,86 @@ check(RS, "AZ178 ★失败 note 落**原文全文** + len（V334/§403 E3）：\
       f"json_fail={_AZ178_PL.json_fail} tail_in={'AZ178_TAIL_MARK' in _AZ178_NOTE} "
       f"len_in={f'len={len(_AZ178_RAW)}' in _AZ178_NOTE} "
       f"trunc={_AZ178_PL2.truncated_responses} head_in={'AZ178_HEAD_MARK' in _AZ178_NOTE2}")
+
+# ── AZ179（V335 §404，E4/S6）：包裹修复泛化（信封重组）────────────────────────
+# E4 残余 7 条真实原文里有 4 条是 V334 单 `}` 夹具的直接变体：错位 `]` / 末尾 `)` /
+#   裸数组元素 / 重复 candidates 键混排。修复级换成 `_repair_candidates_envelope`：
+#   段只收 `"candidates": [...]` / `{...}` / `[...]`，每段先 json.loads 验 list[dict]；
+#   输出由原文字节切片拼回 ⇒ 非法转义/未转义引号仍不收（红线）。
+_AZ179_TRAIL = ('{"candidates": [{"intent": "a", "tool": "finish", "args": {}}], '
+                '{"intent": "b", "tool": "recall", "args": {"query": "q"}}]}')
+_AZ179_PAREN = ('{"candidates": [{"intent": "a", "tool": "finish", "args": {}}], '
+                '"candidates": [{"intent": "b", "tool": "note", "args": {}}], '
+                '{"intent": "c", "tool": "recall", "args": {"query": "q"}})')
+_AZ179_ARR = ('{"candidates": [{"intent": "a", "tool": "finish", "args": {}}], '
+              '"candidates": [{"intent": "b", "tool": "note", "args": {}}], '
+              '[{"intent": "c", "tool": "recall", "args": {"query": "q"}}]}')
+_AZ179_PM0 = dict(PARSE_MODES)
+_AZ179_R1 = parse_json(_AZ179_TRAIL, None)
+_AZ179_R2 = parse_json(_AZ179_PAREN, None)
+_AZ179_R3 = parse_json(_AZ179_ARR, None)
+_AZ179_PM1 = dict(PARSE_MODES)
+_AZ179_ESC = parse_json('{"candidates": [{"answer": "x = ' + chr(92) + "'a" + chr(92) + "'" + '"}]}', None)
+_AZ179_PM2 = dict(PARSE_MODES)
+
+
+def _AZ179_tools(x):
+    return [c.get("tool") for c in x["candidates"]] if isinstance(x, dict) else None
+
+
+_AZ179_OK = (
+    _AZ179_tools(_AZ179_R1) == ["finish", "recall"]
+    and _AZ179_tools(_AZ179_R2) == ["finish", "note", "recall"]
+    and _AZ179_tools(_AZ179_R3) == ["finish", "note", "recall"]
+    and _AZ179_PM1["repaired"] == _AZ179_PM0["repaired"] + 3
+    and _AZ179_ESC is None
+    and _AZ179_PM2["repaired"] == _AZ179_PM1["repaired"]
+    and _AZ179_PM2["failed"] == _AZ179_PM1["failed"] + 1)
+check(RS, "AZ179 ★★parse_json 修复级泛化（V335/§404 S6）：\n"
+          "          ① 错位 `]`：`{\"candidates\": [A], {B}]}` ⇒ 并回数组（2 条）；\n"
+          "          ② 末尾 `)`：重复 candidates 键 + 裸对象 ⇒ 3 条（按原顺序、不丢第一条）；\n"
+          "          ③ 裸数组元素：`], [C]}` ⇒ 3 条；\n"
+          "          ④ 三条都计 `PARSE_MODES['repaired']`（+3）；\n"
+          "          ⑤ 非法转义仍 failed、repaired 不涨（红线：不洗）。\n"
+          "          撤回语义：把错位 `]` 分支换成 `return None` ⇒ ① 红。",
+      _AZ179_OK,
+      f"trail={_AZ179_tools(_AZ179_R1)} paren={_AZ179_tools(_AZ179_R2)} "
+      f"arr={_AZ179_tools(_AZ179_R3)} pm={_AZ179_PM0}→{_AZ179_PM1}→{_AZ179_PM2}")
+
+# ── AZ180（V335 §404 S7）：解析归宿计数（每次 propose 一次；sum==calls；落盘键）──
+_AZ180_EXACT = ('{"candidates": [{"intent": "i", "tool": "finish", '
+                '"args": {"answer": "x"}, "rationale": "r"}]}')
+_AZ180_REPAIRED = ('{"candidates": [{"intent": "i", "tool": "finish", '
+                   '"args": {"answer": "x"}, "rationale": "r"}], '
+                   '{"intent": "j", "tool": "finish", "args": {"answer": "y"}, "rationale": "r"}}')
+
+
+def _AZ180_counts(raw):
+    pl = Planner(StubLLM(default=raw), tr3)
+    pl.propose(goal="写个函数", state="s", history=[], n=1)
+    st = pl.stats()
+    return (st["parse_exact"], st["parse_lenient"], st["parse_repaired"],
+            st["parse_failed"], st["calls"])
+
+
+_AZ180_E = _AZ180_counts(_AZ180_EXACT)
+_AZ180_R = _AZ180_counts(_AZ180_REPAIRED)
+_AZ180_F = _AZ180_counts("not json at all")
+_AZ180_KEYS = ("parse_exact", "parse_lenient", "parse_repaired", "parse_failed")
+_AZ180_OK = (
+    _AZ180_E == (1, 0, 0, 0, 1)
+    and _AZ180_R == (0, 0, 1, 0, 1)
+    and _AZ180_F == (0, 0, 0, 1, 1)
+    and all(k in _run._KPL_NUM_KEYS for k in _AZ180_KEYS)
+    and all(_run._kpl_line(_run._kpl_zero()).get(k) == 0 for k in _AZ180_KEYS))
+check(RS, "AZ180 ★★解析归宿计数进 stats 并落盘（V335/§404 S7）：\n"
+          "          ① 干净 / 修复级 / 坏 JSON 三种 StubLLM ⇒ parse_exact / parse_repaired / parse_failed 各 1；\n"
+          "          ② 不变量：四项之和 == calls（每次 propose 一次归宿）；\n"
+          "          ③ 4 个键在 `run.py:_KPL_NUM_KEYS`（否则只活在 stats()、runs.jsonl 看不见）。\n"
+          "          撤回语义：从 `_KPL_NUM_KEYS` 删掉 4 个 parse 键 ⇒ ③ 红。",
+      _AZ180_OK,
+      f"exact={_AZ180_E} repaired={_AZ180_R} failed={_AZ180_F} "
+      f"keys_in={sum(1 for k in _AZ180_KEYS if k in _run._KPL_NUM_KEYS)}/4")
 
 print()
 print("=" * 74)

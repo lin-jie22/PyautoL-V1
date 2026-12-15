@@ -365,7 +365,12 @@ _KPL_NUM_KEYS: tuple[str, ...] = ("calls", "degraded", "json_fail", "truncated_r
                                   # 否则 `salvage_ok` 只活在 `Planner.stats()` 里、
                                   # 不进 `runs.jsonl` ⇒ 又一次"机制有牙但没读数"。
                                   "salvage_ok", "salvage_fail",
-                                  "salvage_completed")
+                                  "salvage_completed",
+                                  # ★ V335（§404 S7）：每次 propose 的解析归宿（sum==calls）。
+                                  # 不进元组 ⇒ `parse_repaired` 只活在 stats()、账本看不见，
+                                  # 失败率变化就归因不到「修复级接住了多少」（E4 的 S7）。
+                                  "parse_exact", "parse_lenient",
+                                  "parse_repaired", "parse_failed")
 
 
 def _kpl_zero() -> dict:

@@ -1,0 +1,101 @@
+{
+  "round": "V335-E4b",
+  "prereg": "PREREG_v335.md §2 P5",
+  "run": {
+    "run_id": "21488@1797347011",
+    "verdict": "GREEN",
+    "caliber_sig": "55b50df0b831d733",
+    "attempted": 19,
+    "errors": 0,
+    "elapsed_s": 641.97
+  },
+  "planner": {
+    "base_v327_A2": {
+      "calls": 34,
+      "degraded": 14,
+      "json_fail": 10,
+      "truncated_responses": 4,
+      "parse_exact": null,
+      "parse_lenient": null,
+      "parse_repaired": null,
+      "parse_failed": null,
+      "salvage_ok": 0,
+      "salvage_fail": 0,
+      "fail_rate": 0.412
+    },
+    "e4_A2": {
+      "calls": 26,
+      "degraded": 7,
+      "json_fail": 7,
+      "truncated_responses": 0,
+      "parse_exact": null,
+      "parse_lenient": null,
+      "parse_repaired": null,
+      "parse_failed": null,
+      "salvage_ok": 0,
+      "salvage_fail": 0,
+      "fail_rate": 0.269
+    },
+    "e4b_A2": {
+      "calls": 19,
+      "degraded": 0,
+      "json_fail": 0,
+      "truncated_responses": 0,
+      "parse_exact": 8,
+      "parse_lenient": 0,
+      "parse_repaired": 11,
+      "parse_failed": 0,
+      "salvage_ok": 0,
+      "salvage_fail": 0,
+      "fail_rate": 0.0
+    }
+  },
+  "s7": {
+    "parse_key_present_in_runs": true,
+    "parse_sum": 19,
+    "calls": 19,
+    "sum_eq_calls": true,
+    "repaired_share": 0.5789
+  },
+  "criteria": {
+    "P5_1_keys_and_sum": true,
+    "P5_2_residual_redline_only": true,
+    "P5_3_no_score_gain": true
+  },
+  "score": {
+    "mean_base": 0.7342,
+    "mean_e4": 0.7009,
+    "mean_e4b": 0.6272,
+    "d_e4b_minus_e4": -0.0737,
+    "d_e4b_minus_base": -0.107,
+    "moved": [
+      {
+        "id": "g7t2_parse_pairs",
+        "e4": 0.6,
+        "e4b": 0.0,
+        "d": -0.6
+      },
+      {
+        "id": "g7s2_parse_headers",
+        "e4": 1.0,
+        "e4b": 0.4,
+        "d": -0.6
+      },
+      {
+        "id": "g7s4_xml_escape_attrs",
+        "e4": 1.0,
+        "e4b": 0.8,
+        "d": -0.2
+      }
+    ],
+    "n_up": 0,
+    "n_dn": 3,
+    "n_eq": 16
+  },
+  "descriptive_fisher_degraded_0of19_vs_7of26": 0.0145,
+  "limits": [
+    "单臂 1 pass、T=0 非逐字节确定（610）⇒ 分数只算方向，不报量级/能力/掉分结论",
+    "parse_repaired 把「重复键合并(E1)」与「包裹重组(E1b)」合在一个桶 ⇒ 不能拆两者各自命中数",
+    "分母=calls；Fisher 为描述性，非预注册主判据"
+  ]
+}

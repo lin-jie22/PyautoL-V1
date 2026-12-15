@@ -1,0 +1,297 @@
+{
+ "round": "V334-E4",
+ "section": "§403.4",
+ "prereg": "bench/evidence/l91_s403/PREREG_v334_e4.md",
+ "cost": {
+  "llm_calls_planner": 26,
+  "wall_s": 673.89,
+  "network": false
+ },
+ "baseline_correction": {
+  "v330_doc": {
+   "fail": 59,
+   "calls": 168,
+   "rate": 0.3512
+  },
+  "runs_jsonl_arms": {
+   "fail": 62,
+   "calls": 168,
+   "rate": 0.369
+  },
+  "gap": 3,
+  "note": "59 来自日志行口径（⚠️ 模型输出 行），臂表/fail_rate 用 runs.jsonl kernel_planner.degraded",
+  "same_cfg_exec0": {
+   "arms": [
+    "v325_A",
+    "v327_A2"
+   ],
+   "calls": 68,
+   "degraded": 28,
+   "rate": 0.4118
+  },
+  "same_suite_fa63a0d4": {
+   "arms": [
+    "v325_A",
+    "v325_B",
+    "v327_A2",
+    "v327_C"
+   ],
+   "calls": 134,
+   "degraded": 49,
+   "rate": 0.3657
+  },
+  "all5": {
+   "arms": [
+    "v321_s1_OFF",
+    "v325_A",
+    "v325_B",
+    "v327_A2",
+    "v327_C"
+   ],
+   "calls": 168,
+   "degraded": 62,
+   "rate": 0.369
+  }
+ },
+ "arms": {
+  "v327_A2_baseline": {
+   "caliber_sig": "55b50df0b831d733",
+   "calls": 34,
+   "degraded": 14,
+   "json_fail": 10,
+   "truncated": 4,
+   "fail_rate": 0.412,
+   "mean": 0.7342105263157895,
+   "elapsed_s": 794.183,
+   "attempted": 19,
+   "verdict": "GREEN"
+  },
+  "e4_A2_new": {
+   "caliber_sig": "55b50df0b831d733",
+   "calls": 26,
+   "degraded": 7,
+   "json_fail": 7,
+   "truncated": 0,
+   "fail_rate": 0.269,
+   "mean": 0.7008736842105264,
+   "elapsed_s": 673.89,
+   "attempted": 19,
+   "verdict": "GREEN",
+   "run_id": "91121@1797341682"
+  }
+ },
+ "primary": {
+  "baseline_rate": 0.4118,
+  "new_rate": 0.2692,
+  "abs_drop_pp": 14.25,
+  "rel_drop": 34.6,
+  "degraded": {
+   "old": 14,
+   "new": 7
+  },
+  "calls": {
+   "old": 34,
+   "new": 26
+  },
+  "fisher_one_sided_p_vs_A2": 0.1915,
+  "fisher_one_sided_p_vs_pooled_exec0": 0.149,
+  "pooled_exec0": {
+   "degraded": 28,
+   "calls": 68,
+   "rate": 0.4118
+  },
+  "tasks_with_fail": {
+   "old": 8,
+   "new": 4
+  }
+ },
+ "score": {
+  "old_mean": 0.7342105263157895,
+  "new_mean": 0.7008736842105264,
+  "diff": -0.0333,
+  "up": 1,
+  "down": 3,
+  "same": 15,
+  "moved": [
+   {
+    "id": "g7t3_encode_attrs",
+    "old": 1.0,
+    "new": 0.6,
+    "delta": -0.4
+   },
+   {
+    "id": "g7s1_flatten_nested",
+    "old": 1.0,
+    "new": 0.8,
+    "delta": -0.2
+   },
+   {
+    "id": "y03_base_convert",
+    "old": 0.6667,
+    "new": 0.8333,
+    "delta": 0.1666
+   },
+   {
+    "id": "z04_deep_get",
+    "old": 1.0,
+    "new": 0.8,
+    "delta": -0.2
+   }
+  ],
+  "prereg_no_increase_held": true
+ },
+ "remaining_failures": {
+  "n": 7,
+  "form_count": {
+   "缺包裹变体（尾部 `]}` / 尾随 markdown）": 2,
+   "字符串内未转义引号": 1,
+   "重复键 + 缺包裹 + 尾部`)`（混合畸形）": 1,
+   "非法转义（Invalid \\escape，不可洗）": 2,
+   "重复键 + 多余数组（混合畸形）": 1
+  },
+  "items": [
+   {
+    "task": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形",
+    "len": 647,
+    "label": "缺包裹变体（尾部 `]}` / 尾随 markdown）",
+    "features": {
+     "candidates_key_count": 1,
+     "has_missing_wrap_token": true,
+     "has_extra_array": false,
+     "trailing_markdown": false,
+     "ends_paren": false,
+     "ends_closing_bracket": true,
+     "ends_single_brace": false,
+     "json_error": "Expecting property name enclosed in double quotes",
+     "json_error_pos": 111
+    },
+    "head": "{\"candidates\": [{\"intent\": \"直接实现所需功能\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据要求直接编写代码实现功能，无需调用其他工具\"}], {\"intent\"",
+    "tail": "airs(\\\"a=2;b='x;y'\\\"))\\\"\", \"timeout_s\": 10}, \"rationale\": \"通过运行代码片段来验证实现的正确性\"}]}"
+   },
+   {
+    "task": "写一个函数 parse_pairs(s)，解析 'k1=v1; k2=v2' 形",
+    "len": 447,
+    "label": "字符串内未转义引号",
+    "features": {
+     "candidates_key_count": 1,
+     "has_missing_wrap_token": false,
+     "has_extra_array": false,
+     "trailing_markdown": false,
+     "ends_paren": false,
+     "ends_closing_bracket": true,
+     "ends_single_brace": false,
+     "json_error": "Expecting ',' delimiter",
+     "json_error_pos": 242
+    },
+    "head": "{\"candidates\": [{\"intent\": \"直接根据规则编写代码\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据给定的规则，可以直接编写代码实现所需功能。\"}, {\"intent",
+    "tail": "airs(\\\"a=2;b='x;y'\\\"))'\", \"timeout_s\": 10}, \"rationale\": \"通过运行测试代码来验证实现的正确性。\"}]}"
+   },
+   {
+    "task": "写一个函数 xml_escape_attrs(d)，把 dict 编码成 XML",
+    "len": 399,
+    "label": "重复键 + 缺包裹 + 尾部`)`（混合畸形）",
+    "features": {
+     "candidates_key_count": 2,
+     "has_missing_wrap_token": true,
+     "has_extra_array": false,
+     "trailing_markdown": false,
+     "ends_paren": true,
+     "ends_closing_bracket": false,
+     "ends_single_brace": false,
+     "json_error": "Expecting property name enclosed in double quotes",
+     "json_error_pos": 285
+    },
+    "head": "{\"candidates\": [{\"intent\": \"直接实现函数\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据要求直接实现所需函数，无需外部工具辅助\"}], \"candidates\":",
+    "tail": "ll\", \"args\": {\"query\": \"Python 字符串转义规则\"}, \"rationale\": \"查找相关资料以确保实现时遵循正确的转义规则\"})"
+   },
+   {
+    "task": "写一个函数 xml_escape_attrs(d)，把 dict 编码成 XML",
+    "len": 635,
+    "label": "非法转义（Invalid \\escape，不可洗）",
+    "features": {
+     "candidates_key_count": 1,
+     "has_missing_wrap_token": false,
+     "has_extra_array": false,
+     "trailing_markdown": false,
+     "ends_paren": false,
+     "ends_closing_bracket": true,
+     "ends_single_brace": false,
+     "json_error": "Invalid \\escape",
+     "json_error_pos": 320
+    },
+    "head": "{\"candidates\": [{\"intent\": \"直接根据规则编写函数\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据给定规则，可以直接编写函数实现所需功能，无需调用其他工具。\"}, ",
+    "tail": "attrs({&#39;a&#39;: &#39;2&#39;})'\"}, \"rationale\": \"通过运行代码验证函数的正确性，确保实现符合要求。\"}]}"
+   },
+   {
+    "task": "写一个函数 deep_get(d, path, default=None)：pa",
+    "len": 869,
+    "label": "缺包裹变体（尾部 `]}` / 尾随 markdown）",
+    "features": {
+     "candidates_key_count": 1,
+     "has_missing_wrap_token": true,
+     "has_extra_array": false,
+     "trailing_markdown": true,
+     "ends_paren": false,
+     "ends_closing_bracket": false,
+     "ends_single_brace": false,
+     "json_error": "Expecting property name enclosed in double quotes",
+     "json_error_pos": 140
+    },
+    "head": "{\"candidates\": [{\"intent\": \"实现 deep_get 函数，处理 path 为 'a.b.0.c' 的情况\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据目标，直接",
+    "tail": "2, 3]}}, 'a.b.0', 10)\n1\n>>> deep_get({'a': {'b': {'c': 4}}}, 'a.b.d', 10)\n10\n```"
+   },
+   {
+    "task": "写一个函数 deep_get(d, path, default=None)：pa",
+    "len": 573,
+    "label": "非法转义（Invalid \\escape，不可洗）",
+    "features": {
+     "candidates_key_count": 2,
+     "has_missing_wrap_token": false,
+     "has_extra_array": false,
+     "trailing_markdown": false,
+     "ends_paren": false,
+     "ends_closing_bracket": true,
+     "ends_single_brace": false,
+     "json_error": "Invalid \\escape",
+     "json_error_pos": 297
+    },
+    "head": "{\"candidates\": [{\"intent\": \"实现 deep_get 函数，处理各种条件和退化输入\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据目标和示例，可以直接写出满足要求的",
+    "tail": "          return default\\n    return d'\"}, \"rationale\": \"通过运行 shell 命令直接生成代码\"}]}"
+   },
+   {
+    "task": "实现一个带过期时间的键值库类 KV。构造 `KV()` 无参；方法：",
+    "len": 558,
+    "label": "重复键 + 多余数组（混合畸形）",
+    "features": {
+     "candidates_key_count": 2,
+     "has_missing_wrap_token": false,
+     "has_extra_array": true,
+     "trailing_markdown": false,
+     "ends_paren": false,
+     "ends_closing_bracket": true,
+     "ends_single_brace": false,
+     "json_error": "Expecting property name enclosed in double quotes",
+     "json_error_pos": 302
+    },
+    "head": "{\"candidates\": [{\"intent\": \"实现带过期时间的键值库类 KV\", \"tool\": \"finish\", \"args\": {}, \"rationale\": \"根据目标和示例，可以直接写出代码实现，无需进一步查询或执行工",
+    "tail": "rint(k.keys(now=10))'\", \"timeout_s\": 10}, \"rationale\": \"通过运行代码片段来验证实现是否符合要求。\"}]}"
+   }
+  ]
+ },
+ "criteria": {
+  "P1_valid_run": true,
+  "P2_rate_lower": true,
+  "P3_no_score_increase_held": true,
+  "P4_E1_forms_gone": false,
+  "P4_note": "E1 两形态在残余 7 条里仍以变体出现：3 条缺包裹（尾部 `]}` 或尾随 markdown）、2 条重复键（伴其它畸形）⇒ 预注册的『两形态应不再出现』未过；修复级 fixture 只覆盖了单个 `}` 收尾。",
+  "P5_cost": {
+   "elapsed_old_s": 794.183,
+   "elapsed_new_s": 673.89
+  }
+ },
+ "limitations": [
+  "PARSE_MODES['repaired'] 未落盘（无消费者）⇒ 无法报 E1/E2 各自命中次数；只能报总失败率与残余形态。",
+  "单臂单 pass、T=0 非逐字节确定；分数差 −0.0333 不作量级结论，只报方向与『不涨分』预注册成立。",
+  "非出厂配置（reject_carry=6 等），读数只与该配置的 v327_A2 同 caliber_sig 对照。"
+ ]
+}

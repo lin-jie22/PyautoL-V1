@@ -47845,3 +47845,48 @@ V334-E4 预注册 **P4 ❌**（残余 7 条）+ 两个维护缺口登记在案�
 **645.** ⭐⭐⭐ **模块级可变状态必须经访问器读；撤回锚点必须单跑验证、单跑要留足超时**（Z1/Z2/Z3）：
    `from m import X` 取到的是导入时快照；撤回锚点要选在「撤了必让目标红」的**唯一承载行**（本次首锚不对，单跑才暴露）；
    超时被杀会留未还原变异，先 `git diff` 再继续。
+
+## 405. V336（2026-12-16）—— 题池库存盘点 + 未用题 ceiling screen（方向 ① 第一步；维护/判据准备轮）
+
+### 405.1 为什么是这一件
+
+V333 之后出口 A 全交付；三条方向只剩 **① 更大非满分题池** 未被判死（② 重复通过率 V297/V299、③ 提示词写通道 V331）。
+仓库已有 117 个含题面唯一 id，suite39 用了 39 ⇒ 未用 78。本轮零 `mw/*`：盘点 78 题、建 screen 池、
+单臂 1 pass 筛天花板（`PREREG_v336_pool.md` 预注册；`RESULTS_v336_pool.md` 读数）。
+
+### 405.2 改了什么
+
+- 只新增 `bench/evidence/l92_s405/`（PREREG / 探针 / 读数 / `suite_pool74.jsonl` / `suite_pool73.jsonl` / 脚本）。
+- ⛔ 未动 `mw/*`（`harness_sha` 保持 `b1a08766bafcf29d`）、未动 suite39/suite_dt19/打分器/默认值。
+
+### 405.3 判据与读数
+
+- **盘点（零 LLM）**：P0 ✅ 117 unique / 463 rows / 未用 78｜P1 ✅ 字段全齐，代码题 **74**、非代码 4（explain 类）｜
+  P2 ✅ 与 suite39/内部零重复｜P3 历史形态：ceiling 18 / floor 18 / mid 26 / mixed 12 / noobs 4｜
+  P4 ✅ `suite_pool74.jsonl`（sha 前 16 `b5de2bdd93121cf1`）。
+- **S0 ✅** `--solver oracle` 74/74 = 1.0000。
+- **attempt1**（`~/v336_screen`，run `98675@1797357634`，74 题，74.2min）：`verdict=PENDING`、rc=1 ⇒ **不作判决**。
+  - **C1** S1 预设 `caliber_sig==E4 值` 错（sig 含 `suite_sha`）⇒ 改 caliber 逐键比（除 `suite_sha` 外 12/12）。
+  - **C2** 脚本 `> "$DIR/bench/last_run.log"` 与 `run.py:_Tee` 双句柄同路径互写 ⇒ 1 个非法 UTF-8 字节 + 判据块重复；
+    `judge_run_log` 只捕 `OSError`，`UnicodeDecodeError` 崩于 `run.py:2040` ⇒ verdict 永远 PENDING。修：控制台改 `console.log`；
+    `judge_run_log` 未捕 `UnicodeDecodeError` 记**技术债**（本轮不改 `run.py`）。
+- **attempt2**（37s，零 LLM，rc=2）：校准拒 `at06 partial=0.0000 ❌ 无分辨力`。
+  - **C3** `at06` 的 partial 用 `for x in set(items)` ⇒ 依赖 `PYTHONHASHSEED`（两次 0.0625 vs 0.0000）⇒ **剔题 `at06`**，
+    建 `suite_pool73.jsonl`（sha 前 16 `f56be4d86c778053`）；不改 partial/打分器、不设 `PYTHONHASHSEED`。
+- **attempt3**（`~/v336_screen3`，run `17736@1797361723`，73 题，63.0min，rc=0）：
+  - **S1 ✅** GREEN、`verdict_at=2026-12-16T03:08:43`、`caliber_sig=babe47b2ff4a1a6b`、caliber 差 E4 仅 `['suite_sha']`、
+    attempted=recorded=73、skipped=0、failed_scorer=0、errors=0、mean .510973（重算同）、log UTF-8 可读、VERDICT 恰 1 行。
+  - **S2 ✅ PASS**：ceiling **28** / space **26** / floor **19** ⇒ **≥10 题有空间** ⇒ 仓库内题池可行。
+  - **S3 描述**：历史 vs 本次 31/73（floor→ceiling 3、mid→space 18、mixed→space 7）⇒ 历史形态不能当筛选器；
+    attempt1 剔 `at06` 后与 attempt3 **73/73 同类**。
+- ⛔ 单 pass + T=0 非逐字节确定 ⇒ 只报池可行性，不报能力/效应量；下一步（26 题 space 臂间实验 MDE/预算 / 扩题源 / 停）待用户拍板（638）。
+
+### 405.4 纪律
+
+**646.** ⭐⭐⭐⭐ **控制台输出不得重定向到被测程序自己会写的日志文件**（C2）：`_Tee` 打开 `last_run.log` 截断单写，
+   shell 又 `> last_run.log 2>&1` 同路径 ⇒ 两偏移互写出非法 UTF-8 + 内容重复；且读日志的判据函数只捕 `OSError`
+   会把可诊断性缺陷放大成 verdict 永远 `PENDING`（判据函数对解码异常也要 fail 成可读的 FAIL，不是挂起）。
+**647.** ⭐⭐⭐ **题面非确定性先剔题，不用全局环境变量掩盖**（C3）：`set()` 迭代序随 `PYTHONHASHSEED` 变 ⇒ 校准得分
+   0 或 1/16；设 `PYTHONHASHSEED` 会改全局 Run 口径，改 partial 会改打分对象 ⇒ 剔题并登记口径（分母 74→73）。
+**648.** ⭐⭐⭐ **含 `suite_sha` 的 `caliber_sig` 不可跨 suite 比**（C1）：换 suite 时同配置断言必须逐键比 `caliber`
+   （排除 `suite_sha`）而不是比 sig 字符串；sig 只作**本 run**的记录值。

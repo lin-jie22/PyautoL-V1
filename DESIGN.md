@@ -48007,3 +48007,69 @@ V337 用 V284（sd .2041）/V327（.1171）的 T=0 sd 说「45 题 N=45 1.47h �
    与直跑 `run.py` 行为一致；T=0 复现性（649）从 73/73 再复现到 45/45。
 
 - **CI**：`e921447` → run **49798288997**：py3.11 / py3.12 / py3.13 三档全绿。
+
+---
+
+## §408（V339）—— 可部署干预 pilot：评审记忆在 pool45 × T=0 单 pass（探索性 δ̂=+0.1706；sd .3109）
+
+> 判据 `bench/evidence/l95_s408/PREREG_v339.md`（跑前落盘）；读数 `readings_v339.json`（`probe_v339.py`）；
+> scope 审计 `readings_v339_scope.json`（`probe_scope.py`，零 LLM）；结论 `RESULTS_v339.md`。
+> **零 `mw/*` 改动 / 零题集改动**（`harness_sha` 仍 `b1a08766bafcf29d`）。
+> 性质：**pilot / 判据准备轮**。⛔ 不出能力 claim；δ̂ 是探索性读数，不是确认性判决。
+
+### 408.1 为什么是这一轮、目标为什么是评审记忆
+
+- V338 末给用户的三个选项：A 判可部署效应到量级（须先 pilot sd）｜**B 便宜 pilot 测目标干预 sd**｜C 停方向①；用户「继续」⇒ 取 B。
+- W2（654）：sd 是「干预×池×配置」的函数 ⇒ 判任何干预前先测它自己的 sd。
+- **S0 scope 审计（零 LLM）**：`.0435` 的装置 `V1_VERIFY_EXEC=1` 在 pool45 上只对 **1/45** 题
+  （`p11_round_half_up`）多派 `示例可跑×1` 判据（`>>>` 14 题，但 `example_asserts` 非空只有 1 题）
+  ⇒ 新池上有效 N=1，**不给它做 pilot**；
+  评审记忆装置（`--critique-scope=prev-self --critique-mix=self-only --critique-why=shape`）作用面 **45/45**
+  （用 V338-A 的 45 条 why 造同形账本 → `_critique_snapshot`：载入 45 / 赠送 45 / 改写 45 / 清空 0 / dropped 0）。
+  ⇒ 目标干预 = 评审记忆（V284 的 `+.0298`）。
+
+### 408.2 装置（`suite_pool45` × 2 臂 × T=0 单 pass，1.443h）
+
+| 项 | 值 |
+|---|---|
+| 题集 | `suite_pool45.jsonl`，n=45，sha16 `a7c247616b02feaf` |
+| 臂 A | `--critique-file crit_A.jsonl --critique-scope=off`（不投喂；账本照写 45 条） |
+| 臂 B | `--critique-file crit_B.jsonl`（= A 账本副本）`--critique-scope=prev-self --critique-mix=self-only --critique-why=shape` |
+| 其余 | V336 screen / V338 的 T=0 配置逐字（`VERIFY_EXEC=0`、`REJECT_CARRY=6`、`--no-external --no-ledger`、`qwen2.5:7b`、TIMEOUT 400 / WALL 5400 / CALLS 320 / STEPS 12 / STATE_CHARS 2400） |
+| 运行 | A `10244@1797431698` 2448s（40.8min）｜B `42984@1797434497` 2748s（45.8min）｜合计 **1.443h**（逐题两臂 114.5s） |
+
+### 408.3 读数
+
+- **P0 ✅ 全项**：两臂 rc=0 / GREEN / attempted=recorded=45 / errors=[] / skip=0 / failed_scorer=0 / ext=0；
+  `caliber` 两臂逐键同（`caliber_sig=8f8621e28261df04`）、A 与 V338-A 逐键同；
+  A vs V338-A：score **45/45**、answer sha **45/45** 同（T=0 第三次逐字节复现：73→45→45）；
+  `crit_A` 45 行/45 唯一 id/==pool45、`crit_B_seed==crit_A`（sha16 `544c5c3df1f67085`）；
+  B 日志 `载入 45 条 … 投喂=prev-self … 本轮赠送 45 条 why=shape（改写 45 条 / 清空退回 0 条）`、A 日志 `投喂=off` 无「本轮赠送」。
+- **P1（pilot，探索性）**：δ̂=**+0.170571**（N=45；A .20669 / B .37726）；sd **0.3109**；
+  bootstrap 95% CI **[+0.0860, +0.2650]**；t CI [+0.0772, +0.2640]；**MDE80 0.1297 < δ̂**；
+  符号 **16↑ / 2↓ / 27=**，p=.0013。
+- **构成 P2**：18/45 格变（16↑2↓）；floor 19 题 +.1678（4↑0↓）｜space 26 题 +.1726（12↑2↓）；
+  |d|>0.5 的 6 格（`at08`/`ex08` 0→1.0、`ct02` 0→.9375、`ex06` .0625→1.0、`ex02` .125→.75、`k03_unflatten` .2→.8）；
+  top5 占 Σ|d| **54.2%**（剔 top5 mean +.0794、MDE .0764；剔 top8 +.0426、MDE .0535）。
+- **机制 P3**：verify 66/35/31 两臂同（exhausted 4 vs 6）；rework task_runs_rejected 11/11、passed_after 1/1；
+  planner parse_exact 42 vs 33、repaired 16 vs 24、degraded 6 vs 7、trunc 0 vs 1 ⇒ **加 prompt 块有解析代价**（混杂，须并报）。
+- **定价（该干预自己的 sd）**：T=0 单 pass `N*=(2.7994·sd/δ)²`：.0435 ⇒ **400 题**（库存 8.9×，12.7h）｜
+  .0298 ⇒ **853 题**（19.0×，27.1h）⇒ T=0 单 pass 在 45 题库存判不了 .03~.045；
+  ⛔ 不拿 sd_T0 顶 T=0.8 的 `var(k)=τ²+σ²/k`（σ 未测）。
+- **成本**：本轮 1.443h；24.4h 包累计 14.04h，余 ≈10.36h。
+
+### 408.4 纪律
+
+**657.** ⭐⭐⭐⭐⭐ **换池/换靶前先数该装置在目标池上的「作用面」**（W1）：
+   `.0435` 的 `V1_VERIFY_EXEC=1` 在 pool45 上只对 **1/45** 题多派判据（`>>>` 14 题、`example_asserts` 非空 1 题）⇒ 有效 N=1；
+   判法：`vfy.derive(goal,2,0)` vs `(goal,2,1)` 逐题比（零 LLM，秒级）；⛔ 拿旧池的作用面（39/39）当新池的。
+**658.** ⭐⭐⭐⭐ **pilot 的「MDE<δ̂」分支只给探索性注明，不事后升格确认判决**（W4）：
+   预注册写死 pilot 只测 sd，同时预留「MDE<δ̂ 时允许探索性注明」；本轮触发（.1297 < .1706）⇒ 仍只报探索性
+   （18/45 格变、top5 54.2%、单 pool/单 pass/T=0）。
+**659.** ⭐⭐⭐⭐ **报 δ̂ 必须并报剔 top-k 后的 mean 与 MDE**（W3）：本轮 top5 占 Σ|d| 54.2%；剔 top5 +.0794（MDE .0764）、
+   剔 top8 +.0426（MDE .0535 > mean）⇒「+.17」不是普遍提升。
+**660.** ⭐⭐⭐ **在 prompt 里加块会付解析代价——混杂必须并报**：B 臂 `parse_repaired` 16→24、`degraded` 6→7、`trunc` 0→1；
+   verify/rework 计数基本不动。⛔ 归因前先并报解析侧计数器。
+**661.** ⭐⭐⭐⭐ **同装置在不同池/配置上可以差数倍**（W2）：V284 在 suite39（32/39 满分、`VERIFY_EXEC=1`）+.0298；
+   本池（45 全非满分、`VERIFY_EXEC=0`）+.1706（5.7×）⇒ 不是「V284 作废」；是 654 的扩展：
+   效应量由「干预×池×配置」共同决定，只在同格内可比。

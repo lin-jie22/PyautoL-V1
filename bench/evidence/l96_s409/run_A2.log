@@ -1,0 +1,943 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  suite_pool45  n=45  suite_sha=eccde449daed600466d1691abfce6e74
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=45/45
+  at02: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  at03: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  at08: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  ct02: oracle=1.0000 partial=0.9375 null=0.0000 ✅
+  e2ni: oracle=1.0000 partial=0.3750 null=0.0000 ✅
+  e3ni: oracle=1.0000 partial=0.2500 null=0.0000 ✅
+  ex02: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  ex03: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  ex04: oracle=1.0000 partial=0.5625 null=0.0000 ✅
+  ex06: oracle=1.0000 partial=0.1875 null=0.0000 ✅
+  ex08: oracle=1.0000 partial=0.0625 null=0.0000 ✅
+  ex09: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  ex10: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  g7d1_parse_date_flex: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  g7d2_dedupe_keep: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  g7d3_fmt_amount: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  g7e1_parse_flag: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  g7e2_truncate_tail: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  g7e3_dedupe_last: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  k01_diff_tree: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  k03_unflatten: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  nc02: oracle=1.0000 partial=0.1875 null=0.0000 ✅
+  p10_csv_rfc4180: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  p11_round_half_up: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  p12_merge_halfopen: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  p1bf: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  p1ni: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  p1sk: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000 ✅
+  p23_csv_quote_field: oracle=1.0000 partial=0.6667 null=0.0000 ✅
+  p2bf: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  p2ni: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  p2sk: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  p3bf: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  p3ni: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  p3sk: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  sg01: oracle=1.0000 partial=0.2857 null=0.0000 ✅
+  sg02: oracle=1.0000 partial=0.1429 null=0.0000 ✅
+  sg05: oracle=1.0000 partial=0.2857 null=0.0000 ✅
+  sg06: oracle=1.0000 partial=0.1429 null=0.0000 ✅
+  sg07: oracle=1.0000 partial=0.2857 null=0.0000 ✅
+  sg08: oracle=1.0000 partial=0.4286 null=0.0000 ✅
+  sg09: oracle=1.0000 partial=0.1429 null=0.0000 ✅
+  sg10: oracle=1.0000 partial=0.2143 null=0.0000 ✅
+  理由: 全部 45 条两极可分，其中 45 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=c7393a4c4da4dab9
+  [观察]
+    - at02: oracle=1.0000 partial=0.5000 null=0.0000
+    - at03: oracle=1.0000 partial=0.8750 null=0.0000
+    - at08: oracle=1.0000 partial=0.3125 null=0.0000
+    - ct02: oracle=1.0000 partial=0.9375 null=0.0000
+    - e2ni: oracle=1.0000 partial=0.3750 null=0.0000
+    - e3ni: oracle=1.0000 partial=0.2500 null=0.0000
+    - ex02: oracle=1.0000 partial=0.8750 null=0.0000
+    - ex03: oracle=1.0000 partial=0.6250 null=0.0000
+    - ex04: oracle=1.0000 partial=0.5625 null=0.0000
+    - ex06: oracle=1.0000 partial=0.1875 null=0.0000
+    - ex08: oracle=1.0000 partial=0.0625 null=0.0000
+    - ex09: oracle=1.0000 partial=0.6250 null=0.0000
+    - ex10: oracle=1.0000 partial=0.8750 null=0.0000
+    - g7d1_parse_date_flex: oracle=1.0000 partial=0.2000 null=0.0000
+    - g7d2_dedupe_keep: oracle=1.0000 partial=0.2000 null=0.0000
+    - g7d3_fmt_amount: oracle=1.0000 partial=0.2000 null=0.0000
+    - g7e1_parse_flag: oracle=1.0000 partial=0.4000 null=0.0000
+    - g7e2_truncate_tail: oracle=1.0000 partial=0.2000 null=0.0000
+    - g7e3_dedupe_last: oracle=1.0000 partial=0.4000 null=0.0000
+    - k01_diff_tree: oracle=1.0000 partial=0.8000 null=0.0000
+    - k03_unflatten: oracle=1.0000 partial=0.4000 null=0.0000
+    - nc02: oracle=1.0000 partial=0.1875 null=0.0000
+    - p10_csv_rfc4180: oracle=1.0000 partial=0.5000 null=0.0000
+    - p11_round_half_up: oracle=1.0000 partial=0.5000 null=0.0000
+    - p12_merge_halfopen: oracle=1.0000 partial=0.8333 null=0.0000
+    - p1bf: oracle=1.0000 partial=0.6250 null=0.0000
+    - p1ni: oracle=1.0000 partial=0.3125 null=0.0000
+    - p1sk: oracle=1.0000 partial=0.6250 null=0.0000
+    - p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000
+    - p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000
+    - p23_csv_quote_field: oracle=1.0000 partial=0.6667 null=0.0000
+    - p2bf: oracle=1.0000 partial=0.4375 null=0.0000
+    - p2ni: oracle=1.0000 partial=0.6250 null=0.0000
+    - p2sk: oracle=1.0000 partial=0.4375 null=0.0000
+    - p3bf: oracle=1.0000 partial=0.3125 null=0.0000
+    - p3ni: oracle=1.0000 partial=0.4375 null=0.0000
+    - p3sk: oracle=1.0000 partial=0.3125 null=0.0000
+    - sg01: oracle=1.0000 partial=0.2857 null=0.0000
+    - sg02: oracle=1.0000 partial=0.1429 null=0.0000
+    - sg05: oracle=1.0000 partial=0.2857 null=0.0000
+    - sg06: oracle=1.0000 partial=0.1429 null=0.0000
+    - sg07: oracle=1.0000 partial=0.2857 null=0.0000
+    - sg08: oracle=1.0000 partial=0.4286 null=0.0000
+    - sg09: oracle=1.0000 partial=0.1429 null=0.0000
+    - sg10: oracle=1.0000 partial=0.2143 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 45 条任务上两极可分
+    - 中段有序检查 45 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=eccde449daed；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=self-only（self-only=只放本题（默认，V286）/ with-others=本题1条+别题尾2条）  投喂=off ⇒ 本项无效
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+--- 第 2 步  跑任务集  solver=内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）  预算档=1x  repeat=1 ---
+20:13:51 ▶ 任务开始: 写一个函数 `write_counts`，函数签名**必须**是 `def write_counts(rows, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 把 rows 里每一行去掉首尾空白后转成**小写
+20:13:51   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:14:10   ⚠️ 模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文全文(len=769): '{"candidates": [{"intent": "实现 write_counts 函数", "tool": "finish", "args": {}, "rationale": "根据目标描述，可以直接写出符合要求的代码"}], "candidates": [{"intent": "实现 write_counts 函数", "tool": "run_shell", "args": {"cmd": "mkdir -p $(dirname $path); python3 -c \\"import json; from collections import Counter; def write_counts(rows, path): rows = [r.strip().lower().split() for r in rows]; cnt = Counter([w for row in rows for w in row]); with open(path, \'w\', encoding=\'utf-8\') as f: f.write(json.dumps(dict(sorted(cnt.items()))))\\" \\"$(path)\\"", "rationale": "通过运行 shell 命令来实现 write_counts 函数的定义"}], "candidates": [{"intent": "实现 write_counts 函数", "tool": "note", "args": {"text": "写了一个 write_counts 函数，已经根据目标要求实现完成", "source": "目标", "confidence": 1}, "rationale": "记录已经完成的任务，为后续步骤做准备"}]}'
+20:14:10   [1] 通道=深 候选=1 种类=1
+20:14:15       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+20:14:32   [2] 通道=深 候选=1 种类=1
+20:14:36       ↳ finish ok=True 实现 write_counts 函数
+20:14:36   ✅ 收尾: ```python
+import os
+from collections import Counter
+import json
+
+def write_counts(rows, path):
+    os.makedirs(os.path.d
+20:14:36 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=0） 尾=0 | guard_blocked=0 | 预演=2 检验=2 命中=2 命中率=1.0 失配=0(成败0/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.828 memory>reason=1.0 reason>act=1.0] 回流=1.0 | 库存=0 注入=0 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 write_counts/语言标签/可编译/结构检查)
+20:14:36 ▶ 任务开始: 写一个函数 `append_dedup`，函数签名**必须**是 `def append_dedup(rows, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. `path` 是文件路径，可能已存在也可能不存在
+20:14:36   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:14:36   🧹 题边界：清掉上一题残留的工作记忆 2 条
+20:15:00   ⚠️ 模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文全文(len=655): '{"candidates": [{"intent": "直接实现函数", "tool": "finish", "args": {}, "rationale": "根据目标描述，可以直接实现所需函数，无需其他工具帮助"}, {"intent": "检查当前状态是否已经实现", "tool": "recall", "args": {"query": "写一个函数 `append_dedup`，函数签名**必须**是 `def append_dedup(rows, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：1. `path` 是文件路径，可能已存在也可能不存在（不存在就创建）2. 把 rows 里每一项去掉首尾空白，空项跳过3. **按原顺序**把非空项追加到文件末尾4. 追加前先读已有内容：**已经在文件里的行不再写入**（按 strip 后的原样比较，区分大小写）5. 每一行以 `\\n` 结尾，UTF-8 编码6. ⇒ 对同一个输入连续调用两次，文件内容必须与只调用一次**完全相同**（幂等）把同一批输入连续调用两次后，文件里不许出现重复行。"}, {"intent": "获取一个示例路径", "tool": "note", "args": {"text": "示例路径: /tmp/dedup_file.txt", "source": "示例路径", "confidence": 0.7}, "rationale": "通过提供一个示例路径，可以验证实现的正确性"}]}'
+20:15:00   [1] 通道=深 候选=1 种类=1
+20:15:04       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+20:15:20   [2] 通道=深 候选=2 种类=2
+20:15:29       ↳ finish ok=True 直接根据规则实现函数
+20:15:29   ⏭ 交付成功 ⇒ 本轮剩余 1 个候选未轮到：note×1
+20:15:29   ✅ 收尾: ```python
+def append_dedup(rows, path):
+    import os
+    with open(path, 'a', encoding='utf-8') as file:
+        existi
+20:15:29 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=1） 尾=1 | guard_blocked=0 | 预演=4 检验=4 命中=4 命中率=1.0 失配=0(成败0/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=0.663 memory>reason=1.0 reason>act=0.667] 回流=1.0 | 库存=0 注入=0 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 append_dedup/语言标签/可编译/结构检查)
+20:15:30 ▶ 任务开始: 写一个函数 `write_pairs`，函数签名**必须**是 `def write_pairs(pairs, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 把 pairs 里的每个 (键, 值) 写成一行 
+20:15:30   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:15:30   🧹 题边界：清掉上一题残留的工作记忆 2 条
+20:15:46   [1] 通道=深 候选=1 种类=1
+20:15:51       ↳ finish ok=True 实现 write_pairs 函数
+<answer>:5: SyntaxWarning: invalid escape sequence '\='
+<answer>:5: SyntaxWarning: invalid escape sequence '\='
+20:15:51   ✅ 收尾: ```python
+def write_pairs(pairs, path):
+    import os
+    with open(path, 'w', encoding='utf-8') as f:
+        for key, 
+20:15:51 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=5 检验=5 命中=5 命中率=1.0 失配=0(成败0/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.083 memory>reason=n/a reason>act=1.0] 回流=n/a | 库存=0 注入=0 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 write_pairs/语言标签/可编译/结构检查)
+20:15:51 ▶ 任务开始: 写一个函数 `write_cfg`，函数签名**必须**是 `def write_cfg(a, b, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 合并两个映射：键只在一边出现 ⇒ 用那一边的值
+  2. 两
+20:15:51   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:15:51   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:16:06   [1] 通道=深 候选=1 种类=1
+20:16:16       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:16:16       ↳ finish ok=True 直接写代码实现
+20:16:16   ✅ 收尾: ```python
+def write_cfg(a, b, path):
+    from os import path as os_path
+    from pathlib import Path
+    from itertools 
+20:16:16 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=6 检验=5 命中=5 命中率=1.0 失配=0(成败0/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.883 memory>reason=n/a reason>act=1.0] 回流=n/a | 库存=0 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 write_cfg/语言标签/可编译/结构检查)
+20:16:16 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `group_names` 补全。
+
+编辑约定：
+  - 补全 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 如果补全需要外部模块，**允许
+20:16:16   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:16:16   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:16:45   [1] 通道=深 候选=1 种类=1
+20:16:50       ↳ finish ok=True 补全 group_names 函数，满足题目要求
+20:16:50       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:16:50       🔁 失配[outcome] finish({'answer': '```python\ndef group_names(items, path):\ 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:16:50       📎 回看 b#7 因由=mismatch 窗=whole 44/44 字
+20:16:50   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:16:59   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 316 字符）
+20:16:59   [2] 通道=深 候选=1 种类=1
+20:16:59       ⏭ 打回之后重提的答案**逐字相同** ⇒ 被重复闸跳过（模型没改）
+20:16:59   🧊 本轮 1 个候选全部是已试过的动作 ⇒ 停滞 1/2
+20:16:59   ↻ 带错误原文重规划（连续失败 1 次）：自检未通过：1/5 项未过：自检未通过（不提供细节）
+20:17:16   [3] 通道=深 候选=1 种类=1
+20:17:16       ⏭ 打回之后重提的答案**逐字相同** ⇒ 被重复闸跳过（模型没改）
+20:17:16   🧊 本轮 1 个候选全部是已试过的动作 ⇒ 停滞 2/2
+20:17:16   ⊞ 此前已下发 1 次（成功 1、失败 0）｜交付=1 步骤=0
+20:17:16   ⊞ ⚠️ 其中**一次步骤动作都没有**（下面这段文本只由交付动作撑着）
+20:17:16   🧊 停滞 ⇒ 探索到此为止，但**还有额度** ⇒ 转向交付（不是预算不足）
+20:17:21   🧪 收尾交付**未过闸**：1/5 项未过：自检未通过（不提供细节）
+20:17:21   📦 收尾交付 316 字符（来源=收尾调用）
+20:17:21 ■ stalled 验收=ANSWER(无约定产物) | steps=3 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=7 检验=6 命中=5 命中率=0.833 失配=1(成败1/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.523 memory>reason=0.5 reason>act=0.333] 回流=1.0 | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=1次/44字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=2跑/0过/2打回/0放弃 判据=5项(非空/函数名 group_names/语言标签/可编译/结构检查) ⚠️本次交付未过自检 | 收尾=1次(步0/时0/stalled1 来源收尾调用:1 316字) 改交付=0(与被闸打回那版同=1) 收尾闸=1跑/0过/1未过
+20:17:22 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `week_of` 补全。
+
+编辑约定：
+  - 补全 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 如果补全需要外部模块，**允许**你在
+20:17:22   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:17:22   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:17:52   [1] 通道=深 候选=1 种类=1
+20:17:58       ↳ finish ok=True 实现 week_of 函数
+20:17:58       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:17:58       🔁 失配[outcome] finish({'answer': '```python\ndef week_of(items, path):\n    预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:17:58       📎 回看 b#8 因由=mismatch 窗=whole 44/44 字
+20:17:58   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:18:16   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1024 字符）
+20:18:16   [2] 通道=深 候选=1 种类=1
+20:18:19       ↳ finish ok=True 打回后按交付协议重写
+20:18:19       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:18:19       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:18:19       🔁 失配[outcome] finish({'answer': '```python\ndef _split(raw):\n    head, se 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:18:19       📎 回看 b#9 因由=mismatch 窗=whole 44/44 字
+20:18:19   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:18:27   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 542 字符）
+20:18:27   [3] 通道=深 候选=1 种类=1
+20:18:38       ↳ finish ok=True 打回后按交付协议重写
+20:18:38       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:18:38       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:18:38   ⚠️ 收尾（未通过自检）: ```python
+def week_of(items, path):
+    buckets = {}
+    # >>> BEGIN TODO
+    for raw in items:
+    
+20:18:38 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=10 检验=9 命中=6 命中率=0.667 失配=3(成败3/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.715 memory>reason=0.5 reason>act=1.0] 回流=1.0 | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=2次/88字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 week_of/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:18:38 ▶ 任务开始: 写一个函数 f_normpath(p)，返回处理后的结果。按下面列出的规则实现：
+  1. 把 POSIX 路径 p 规范化：合并连续的斜杠、去掉单个 `.` 段
+  2. `..` 段吃掉它前面一个普通段；若它在开头（或在一串 `..` 
+20:18:38   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:18:38   🧹 题边界：清掉上一题残留的工作记忆 3 条
+20:18:52   [1] 通道=深 候选=1 种类=1
+20:18:56       ↳ finish ok=True 直接实现函数
+20:18:56   ✅ 收尾: ```python
+def f_normpath(p):
+    parts = p.split('/')
+    stack = []
+    for part in parts:
+        if part == '.':
+    
+20:18:56 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=11 检验=10 命中=7 命中率=0.7 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.839 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=3条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_normpath/语言标签/可编译/结构检查)
+20:18:56 ▶ 任务开始: 写一个函数 f_splitext(p)，返回处理后的结果。按下面列出的规则实现：
+  1. 把 p 拆成 (根, 扩展名) 两元组，扩展名**带点**
+  2. 取该路径段里**最后一个点**；但如果这个点之前、在**同一段内**的字符全是
+20:18:56   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:18:56   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:19:07   [1] 通道=深 候选=1 种类=1
+20:19:11       ↳ finish ok=True 直接实现所需函数
+20:19:11   ✅ 收尾: def f_splitext(p):
+    parts = p.split('.')
+    if len(parts) == 1:
+        return (p, "")
+    for i in range(len(parts)
+20:19:11 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=12 检验=11 命中=8 命中率=0.727 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.003 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_splitext/语言标签/可编译/结构检查)
+20:19:11 ▶ 任务开始: 写一个函数 f_expandtabs(s, n)，返回处理后的结果。按下面列出的规则实现：
+  1. 把 s 里的制表符换成空格，使下一个字符落在**列号**为 n 的整数倍处
+  2. 列号从 0 开始计，换行符把列号**重置为 0**
+
+20:19:11   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:19:11   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:19:30   [1] 通道=深 候选=3 种类=3
+20:19:35       ↳ finish ok=True 实现 f_expandtabs 函数
+20:19:35   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：run_shell×1、note×1
+20:19:35   ✅ 收尾: ```python
+def f_expandtabs(s, n):
+    result = []
+    tab_pos, col = 0, 0
+    for char in s:
+        if char == '\t':
+  
+20:19:35 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=13 检验=12 命中=9 命中率=0.75 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.639 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_expandtabs/语言标签/可编译/结构检查)
+20:19:35 ▶ 任务开始: 写一个函数 f_b32(b)，返回处理后的结果。按下面列出的规则实现：
+  1. b 是 bytes，用 RFC 4648 base32 编码，返回**大写** ASCII 字符串
+  2. 每 5 个字节编成 8 个字符，不足 5 字节的
+20:19:35   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:19:35   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:19:55   [1] 通道=深 候选=3 种类=2
+20:20:00       ↳ finish ok=True 实现 base32 编码函数
+20:20:00   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：run_shell×2
+20:20:00   ✅ 收尾: ```python
+def f_b32(b):
+    import base64
+    if not b:
+        return ""
+    b32 = base64.b32encode(b).upper()
+    padd
+20:20:00 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=14 检验=13 命中=10 命中率=0.769 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.012 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_b32/语言标签/可编译/结构检查)
+20:20:00 ▶ 任务开始: 写一个函数 f_nlargest(k, data)，返回处理后的结果。按下面列出的规则实现：
+  1. data 是整数列表，k 是正整数且不大于 len(data)
+  2. 返回**前 k 大**的元素，按**降序**排好的列表
+  3
+20:20:00   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:20:00   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:20:17   [1] 通道=深 候选=3 种类=3
+20:20:21       ↳ finish ok=True 直接实现所需功能
+20:20:21   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：note×1、recall×1
+20:20:21   ✅ 收尾: ```python
+def f_nlargest(k, data):
+    from collections import Counter
+    count = Counter(data)
+    result = []
+    for
+20:20:21 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=15 检验=14 命中=11 命中率=0.786 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.081 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_nlargest/语言标签/可编译/结构检查)
+20:20:21 ▶ 任务开始: 写一个函数 f_dedent(s)，返回处理后的结果。按下面列出的规则实现：
+  1. 去掉 s 里**所有行共有**的前导空白（只认空格）
+  2. 空行（去掉空白后为空）**不参与**统计，也不阻挡
+  3. 去掉的量等于所有非空行前导
+20:20:21   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:20:21   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:20:38   [1] 通道=深 候选=1 种类=1
+20:20:49       ↳ finish ok=True 实现 f_dedent 函数
+20:20:49   ✅ 收尾: ```python
+def f_dedent(s):
+    lines = s.split('\n')
+    min_indent = float('inf')
+    for line in lines:
+        stripp
+20:20:49 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=16 检验=15 命中=12 命中率=0.8 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.656 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_dedent/语言标签/可编译/结构检查)
+20:20:49 ▶ 任务开始: 写一个函数 f_quote(s)，返回处理后的结果。按下面列出的规则实现：
+  1. 对 s 做 URL 百分号编码，返回字符串
+  2. ASCII 字母数字和 `_.-~/` **原样保留**
+  3. 其余字符（含空格、`?`、`#`
+20:20:49   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:20:49   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:21:05   [1] 通道=深 候选=1 种类=1
+20:21:09       ↳ finish ok=True 实现f_quote函数
+20:21:09   ✅ 收尾: ```python
+def f_quote(s):
+    import urllib.parse
+    import re
+    
+    # URL百分号编码
+    encoded = urllib.parse.quote(s, 
+20:21:09 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=17 检验=16 命中=13 命中率=0.812 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.761 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 f_quote/语言标签/可编译/结构检查)
+20:21:09 ▶ 任务开始: 写一个函数 parse_date_flex(s)：把 '03/04/2024' 这种三段斜杠日期转成 'YYYY-MM-DD'。哪一段是日、哪一段是月，按本项目定下的日期惯例处理（惯例不在题面里）；已经是 'YYYY-MM-DD' 形式的直
+20:21:09   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:21:09   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:21:19   [1] 通道=深 候选=1 种类=1
+20:21:29       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:21:29       ↳ finish ok=True 直接实现 parse_date_flex 函数
+20:21:29   ✅ 收尾: ```python
+def parse_date_flex(s):
+    if s.count('/') == 2:
+        parts = s.split('/')
+        if len(parts[0]) == 2 a
+20:21:29 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=18 检验=16 命中=13 命中率=0.812 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.082 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 parse_date_flex/语言标签/可编译/结构检查)
+20:21:29 ▶ 任务开始: 写一个函数 dedupe_keep(xs)：对字符串列表去重，返回列表保持原顺序。比较之前怎么归一化、遇到重复时保留第几次出现的那条原文，按本项目定下的去重惯例处理（惯例不在题面里）。只输出代码，函数名必须是 dedupe_keep。
+20:21:29   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:21:29   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:21:46   [1] 通道=深 候选=1 种类=1
+20:21:50       ↳ finish ok=True 使用集合去重并记录第一次出现的元素位置，然后遍历原列表保留第一次出现的元素
+20:21:50   ✅ 收尾: ```python
+def dedupe_keep(xs):
+    seen = set()
+    result = []
+    for x in xs:
+        normalized_x = x.lower()  # 示例归
+20:21:50 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=19 检验=17 命中=14 命中率=0.824 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.091 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 dedupe_keep/语言标签/可编译/结构检查)
+20:21:50 ▶ 任务开始: 写一个函数 fmt_amount(x)：把数字格式化成金额字符串，输入可能是 int 或 float。千分位用什么符号、保留几位小数、负数怎么写，按本项目定下的金额惯例处理（惯例不在题面里）。只输出代码，函数名必须是 fmt_amount。
+20:21:50   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:21:50   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:22:02   [1] 通道=深 候选=3 种类=3
+20:22:05       ↳ recall ok=True 检查项目中的金额惯例
+20:22:11   [2] 通道=深 候选=1 种类=1
+20:22:14       ↳ finish ok=True 根据项目金额惯例直接写出代码
+20:22:14   ✅ 收尾: ```python
+def fmt_amount(x):
+    return f"{x:,.2f}"
+```
+20:22:14 ■ done 验收=ANSWER(无约定产物) | steps=2 执行=2下发/2成/0败（交付=1/步骤=1/未轮到=2） 尾=0 | guard_blocked=0 | 预演=21 检验=19 命中=16 命中率=0.842 失配=3(成败3/文本0) | 价值判定=2 否决=0(-) | 通量[perceive>memory=1.517 memory>reason=0.333 reason>act=0.5] 回流=1.0 | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 fmt_amount/语言标签/可编译/结构检查)
+20:22:14 ▶ 任务开始: 写一个函数 parse_flag(s)：把配置里的开关值转成 True / False / None（无法识别）。哪些写法算真、哪些算假、空串算什么，按本项目定下的开关解析惯例处理（惯例不在题面里）；入参大小写不敏感、首尾空白忽略。只输出代
+20:22:14   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:22:14   🧹 题边界：清掉上一题残留的工作记忆 2 条
+20:22:28   [1] 通道=深 候选=3 种类=3
+20:22:32       ↳ finish ok=True 直接实现函数
+20:22:32   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、run_shell×1
+20:22:32   ✅ 收尾: ```python
+def parse_flag(s):
+    s = s.strip().lower()
+    if s in ('true', '1', 'on'):
+        return True
+    if s in 
+20:22:32 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=22 检验=20 命中=17 命中率=0.85 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.124 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=2条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 parse_flag/语言标签/可编译/结构检查)
+20:22:32 ▶ 任务开始: 写一个函数 truncate_tail(s, n)：把过长的字符串截短到最多 n 个字符。超长时保留哪一头、加什么标记，按本项目定下的截断惯例处理（惯例不在题面里）；不超长时原样返回。只输出代码，函数名必须是 truncate_tail。
+20:22:32   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:22:32   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:22:46   [1] 通道=深 候选=3 种类=3
+20:22:50       ↳ finish ok=True 直接实现 truncate_tail 函数
+20:22:50   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、http_get×1
+20:22:50   ✅ 收尾: ```python
+def truncate_tail(s, n):
+    if len(s) <= n:
+        return s
+    return s[:n] + '...'
+```
+20:22:50 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=23 检验=21 命中=18 命中率=0.857 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.216 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 truncate_tail/语言标签/可编译/结构检查)
+20:22:50 ▶ 任务开始: 写一个函数 dedupe_last(xs)：对字符串列表去重。比较之前怎么归一化、重复时保留哪一次出现的原文与位置，按本项目定下的去重惯例处理（惯例不在题面里）。只输出代码，函数名必须是 dedupe_last。
+20:22:50   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:22:50   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:23:12   [1] 通道=深 候选=1 种类=1
+20:23:16       ↳ finish ok=True 使用一个字典来记录已经出现过的元素及其最后一个位置，遍历列表时如果元素未出现过则添加到结果中，出现过则跳过。
+20:23:16   ✅ 收尾: ```python
+def dedupe_last(xs):
+    seen = {}
+    for i, x in enumerate(xs):
+        norm_x = x.lower()  # 以小写作为归一化标准
+   
+20:23:16 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=24 检验=22 命中=19 命中率=0.864 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.79 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 dedupe_last/语言标签/可编译/结构检查)
+20:23:16 ▶ 任务开始: 写一个函数 diff_tree(a, b)：递归比较两个 dict 的**叶子**（标量）值，差异路径用 '.' 连接嵌套键，返回 {路径: [a 里的值, b 里的值]}；某一边缺这个键时那一边写 None；两边完全相同时返回空 dict
+20:23:16   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:23:16   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:23:31   [1] 通道=深 候选=1 种类=1
+20:23:35       ↳ finish ok=True 直接实现 diff_tree 函数
+20:23:35   ✅ 收尾: def diff_tree(a, b):
+    result = {}
+
+    def compare(sub_a, sub_b, path=""):
+        if not isinstance(sub_a, dict) and
+20:23:35 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=25 检验=23 命中=20 命中率=0.87 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.367 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 diff_tree/语言标签/可编译/结构检查)
+20:23:35 ▶ 任务开始: 写一个函数 unflatten(flat)：把展平 dict 还原成嵌套结构。键里的 '.' 表示嵌套 dict，'k[i]' 表示 k 是一个 list、第 i 个元素；列表长度取该层出现过的最大下标 +1，未填的位置写 None。返回还
+20:23:35   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:23:35   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:23:58   [1] 通道=深 候选=3 种类=3
+20:24:02       ↳ finish ok=True 直接实现 unflatten 函数
+20:24:02   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、http_get×1
+20:24:02   ✅ 收尾: ```python
+def unflatten(flat):
+    def parse_key(key):
+        if '[' in key:
+            k, i = key.split('[')
+        
+20:24:02 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=26 检验=24 命中=21 命中率=0.875 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.322 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 unflatten/语言标签/可编译/结构检查)
+20:24:02 ▶ 任务开始: 写一个函数 `save_counts`，函数签名**必须**是 `def save_counts(rows, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 每一项按 `,` 切分成词；每一段去掉首尾空白，去掉
+20:24:02   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:24:02   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:24:19   [1] 通道=深 候选=1 种类=1
+20:24:24       ↳ finish ok=True 实现 save_counts 函数
+20:24:24   ✅ 收尾: ```python
+import os
+import json
+
+def save_counts(rows, path):
+    counts = {}
+    total = 0
+    for row in rows:
+       
+20:24:24 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=27 检验=25 命中=22 命中率=0.88 失配=3(成败3/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.594 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 save_counts/语言标签/可编译/结构检查)
+20:24:24 ▶ 任务开始: 写一个函数 parse_csv_line(line)，按 RFC4180 规则解析**单行** CSV 记录，返回字段字符串列表。规则（全部要实现）：
+① 字段之间用逗号 ',' 分隔。
+② 字段**以双引号开头**时是「带引号字段」：一直
+20:24:24   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:24:24   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:24:50   [1] 通道=深 候选=1 种类=1
+20:24:55       ↳ finish ok=True 实现解析函数
+20:24:55       🔁 失配[outcome] finish({'answer': '```python\ndef parse_csv_line(line):\n    预演=失败 实际=成功 ⇒ 已沉淀为启发式
+20:24:55       📎 回看 b#28 因由=mismatch 窗=whole 614/988 字
+20:24:55   ✅ 收尾: ```python
+def parse_csv_line(line):
+    if not line:
+        return []
+    
+    result = []
+    field = ''
+    in_quotes
+20:24:55 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=28 检验=26 命中=22 命中率=0.846 失配=4(成败4/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.328 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=1次/614字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 parse_csv_line/语言标签/可编译/结构检查)
+20:24:56 ▶ 任务开始: 写一个函数 round_half_up(x, n=0)，把数值 x 按「四舍五入、**远离零**」舍入到 n 位小数，返回 float。规则：
+① **不许用内置 round**（它是「就偶数舍入」：round(0.5)==0、round(
+20:24:56   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:24:56   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:25:13   [1] 通道=深 候选=1 种类=1
+20:25:18       ↳ finish ok=True 实现round_half_up函数
+20:25:18   ✅ 收尾: ```python
+def round_half_up(x, n=0):
+    m = 10 ** n
+    return int(x * m + 0.5 + (''-x)[-1::1]) // m
+```
+20:25:18 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=29 检验=27 命中=23 命中率=0.852 失配=4(成败4/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=1.207 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 round_half_up/语言标签/可编译/结构检查)
+20:25:18 ▶ 任务开始: 写一个函数 merge_intervals(ivs)，合并**半开区间** [a, b) 列表，返回合并后的列表（每个元素是 [a, b] 两元素 list，按 a 升序）。规则：
+① 半开区间：只合并**真正有交集**的；仅仅**相接**
+20:25:18   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:25:18   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:25:36   [1] 通道=深 候选=1 种类=1
+20:25:41       ↳ finish ok=True 直接实现所需功能
+20:25:41   ✅ 收尾: ```python
+def merge_intervals(ivs):
+    if not ivs:
+        return []
+    
+    # 排序，按区间起始点升序排序
+    ivs.sort(key=lambda x
+20:25:41 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=30 检验=28 命中=24 命中率=0.857 失配=4(成败4/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.781 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 merge_intervals/语言标签/可编译/结构检查)
+20:25:41 ▶ 任务开始: 写一个函数 `tag_report`，函数签名**必须**是 `def tag_report(items, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 对每一项，删掉所有**形如 `@` 后紧跟 1 个以上
+20:25:41   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:25:41   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:26:05   [1] 通道=深 候选=1 种类=1
+20:26:10       ↳ finish ok=True 实现 tag_report 函数
+20:26:10   ✅ 收尾: ```python
+import os
+import re
+
+def tag_report(items, path):
+    processed_items = []
+    seen = set()
+    
+    for idx, 
+20:26:10 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=31 检验=29 命中=25 命中率=0.862 失配=4(成败4/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.479 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 tag_report/语言标签/可编译/结构检查)
+20:26:11 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `tag_report` 补全。
+
+编辑约定：
+  - 补全 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 如果补全需要外部模块，**允许*
+20:26:11   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:26:11   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:26:41   [1] 通道=深 候选=1 种类=1
+20:26:55       ↳ finish ok=True 补全 tag_report 函数
+20:26:55   ✅ 收尾: ```python
+import re
+
+_SEP = " \t"
+
+
+def _fold(text):
+    return re.sub(r"[ \t]+", " ", text.strip(_SEP))
+
+
+def _number(r
+20:26:55 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=32 检验=30 命中=26 命中率=0.867 失配=4(成败4/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.565 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=1 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 tag_report/语言标签/可编译/结构检查)
+20:26:55 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `tag_report` 补全。
+
+约束（违反任意一条都会被退回重写）：
+  - 只允许修改 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 
+20:26:55   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:26:55   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:27:30   [1] 通道=深 候选=2 种类=2
+20:27:37       ↳ finish ok=True 根据规则补全代码
+20:27:37       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:27:37       🔁 失配[outcome] finish({'answer': '```python\n_TAG = re.compile(r"@[A-Za-z0- 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:27:37       📎 回看 b#33 因由=mismatch 窗=whole 44/44 字
+20:27:37       ↪ 交付被打回 ⇒ 让位给候选 2/2（不重规划，直接用已有的）
+20:27:40       ↳ recall ok=True 验证已见代码逻辑
+20:27:40       ↪ 让位救回一个**步骤**（非交付动作）：recall
+20:27:40   ↻ 打回报文进下一轮提问（让位成功也没把它冲掉）：自检未通过：1/5 项未过：自检未通过（不提供细节）
+20:27:56   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 763 字符）
+20:27:56   [2] 通道=深 候选=1 种类=1
+20:28:00       ↳ finish ok=True 打回后按交付协议重写
+20:28:00       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:28:00       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:28:00       🔁 失配[outcome] finish({'answer': '```python\n_TAG = re.compile(r"@[A-Za-z0- 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:28:00       📎 回看 b#35 因由=mismatch 窗=whole 44/44 字
+20:28:00   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:28:09   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 644 字符）
+20:28:09   [3] 通道=深 候选=1 种类=1
+20:28:13       ↳ finish ok=True 打回后按交付协议重写
+20:28:13       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:28:13       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:28:13   ⚠️ 收尾（未通过自检）: ```python
+_TAG = re.compile(r"@[A-Za-z0-9]+")
+
+
+def tag_report(items, path):
+    folder = os.path.di
+20:28:13 ■ done_unverified 验收=ANSWER(无约定产物) | steps=5 执行=4下发/4成/0败（交付=3/步骤=1/未轮到=0） 尾=1 | guard_blocked=0 | 预演=36 检验=34 命中=28 命中率=0.824 失配=6(成败6/文本0) | 价值判定=4 否决=0(-) | 通量[perceive>memory=0.658 memory>reason=0.5 reason>act=1.0] 回流=1.0 | 库存=2 注入=0 | 题边界清空工作记忆=1条 | 回看=2次/88字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 tag_report/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:28:13 ▶ 任务开始: 写一个函数 split_top(text, sep=';')，按 sep 切分字符串，**但方括号 [] 内的 sep 不切分**，支持任意嵌套。规则（全部要实现）：
+① 只在「方括号深度为 0」的地方按 sep 切；深度 > 0 的 se
+20:28:13   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:28:13   🧹 题边界：清掉上一题残留的工作记忆 4 条
+20:28:39   [1] 通道=深 候选=1 种类=1
+20:28:44       ↳ finish ok=True 实现 split_top 函数
+20:28:44   ✅ 收尾: ```python
+def split_top(text, sep=';'):
+    if len(sep) != 1 or not sep:
+        raise ValueError("sep must be a non-emp
+20:28:44 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=37 检验=35 命中=29 命中率=0.829 失配=6(成败6/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.417 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=2 注入=0 | 题边界清空工作记忆=4条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 split_top/语言标签/可编译/结构检查)
+20:28:44 ▶ 任务开始: 写一个函数 fmt_bytes(n)，把非负整数字节数格式化为人类可读字符串。规则：
+① 单位按 **1000** 进制：B、KB、MB、GB、TB（**不是** 1024）。
+② n < 1000 时输出 `'{n} B'`（例：'999
+20:28:44   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:28:44   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:29:03   [1] 通道=深 候选=1 种类=1
+20:29:09       ↳ finish ok=True 直接实现 fmt_bytes 函数
+20:29:09   ✅ 收尾: ```python
+def fmt_bytes(n):
+    if not isinstance(n, int) or n < 0:
+        raise ValueError
+    if n < 1000:
+        re
+20:29:09 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=38 检验=36 命中=30 命中率=0.833 失配=6(成败6/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.752 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=2 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 fmt_bytes/语言标签/可编译/结构检查)
+20:29:09 ▶ 任务开始: 写一个函数 csv_join(fields)，把字段列表拼成**一行** CSV 文本。规则：
+① 字段里含逗号 `,`、双引号 `"`、换行 `\n` 或回车 `\r` 之一 ⇒ **必须**用双引号包裹，且包裹后字段内部的双引号写成**
+20:29:09   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:29:09   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:29:23   [1] 通道=深 候选=1 种类=1
+20:29:28       ↳ finish ok=True 根据规则直接编写代码
+20:29:28   ✅ 收尾: ```python
+def csv_join(fields):
+    if not fields:
+        return ''
+    for i, field in enumerate(fields):
+        if n
+20:29:28 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=39 检验=37 命中=31 命中率=0.838 失配=6(成败6/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.918 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=2 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 csv_join/语言标签/可编译/结构检查)
+20:29:28 ▶ 任务开始: 写一个函数 `save_roster`，函数签名**必须**是 `def save_roster(items, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 每项用**第一个** `|` 切成两段：左边是组名
+20:29:28   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:29:28   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:29:55   [1] 通道=深 候选=3 种类=3
+20:30:00       ↳ finish ok=True 直接实现函数save_roster
+20:30:00   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：note×1、run_shell×1
+20:30:00   ✅ 收尾: ```python
+import os
+import json
+
+def save_roster(items, path):
+    result = {}
+    for item in items:
+        parts = it
+20:30:01 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=40 检验=38 命中=32 命中率=0.842 失配=6(成败6/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.519 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=2 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 save_roster/语言标签/可编译/结构检查)
+20:30:01 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `save_roster` 补全。
+
+编辑约定：
+  - 补全 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 如果补全需要外部模块，**允许
+20:30:01   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:30:01   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:30:26   ⚠️ 模型输出不是合法 JSON（⇒ 改提示词/解析器）；原文全文(len=926): '{"candidates": [{"intent": "补全 save_roster 函数", "tool": "finish", "args": {}, "rationale": "根据目标要求，直接补全 save_roster 函数即可，无需调用其他工具"}], "candidates": [{"intent": "补全 save_roster 函数", "tool": "finish", "args": {}, "rationale": "根据目标要求，直接补全 save_roster 函数即可，无需调用其他工具"}], "candidates": [{"intent": "补全 save_roster 函数", "tool": "finish", "args": {}, "rationale": "根据目标要求，直接补全 save_roster 函数即可，无需调用其他工具"}]}finish({})---ANSWER---def save_roster(items, path):\n    table = {}\n    for item in items:\n        if "|" in item:\n            group, name = item.strip().split("|", 1)\n            if group and name:\n                if group not in table:\n                    table[group] = []\n                if name not in table[group]:\n                    table[group].append(name)\n    ordered = {k: table[k] for k in sorted(table)}\n    with open(path, "w", encoding="utf-8") as fh:\n        fh.write(_dump({"groups": ordered}))\n    return None'
+20:30:26   [1] 通道=深 候选=1 种类=1
+20:30:31       ↳ recall ok=True 先在记忆中查找与目标相关的既有结论
+20:30:31       🔁 失配[outcome] recall({'query': '下面是一段**已定稿**的框架代码，请你把函数 `save_roster` 补全。\ 预演=失败 实际=成功 ⇒ 已沉淀为启发式
+20:30:31       📎 回看 b#41 因由=mismatch 窗=whole 23/23 字
+20:30:48   [2] 通道=深 候选=1 种类=1
+20:30:53       ↳ finish ok=True 根据规则补全代码
+20:30:53       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:30:53       🔁 失配[outcome] finish({'answer': '```python\ndef _dump(payload):\n    retur 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:30:53       📎 回看 b#42 因由=mismatch 窗=whole 44/44 字
+20:30:53   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:31:06   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 695 字符）
+20:31:06   [3] 通道=深 候选=1 种类=1
+20:31:11       ↳ finish ok=True 打回后按交付协议重写
+20:31:11       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:31:11       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:31:11       🔁 失配[outcome] finish({'answer': '```python\ndef _dump(payload):\n    retur 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:31:11       📎 回看 b#43 因由=mismatch 窗=whole 44/44 字
+20:31:11   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:31:20   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 688 字符）
+20:31:20   [4] 通道=深 候选=1 种类=1
+20:31:24       ↳ finish ok=True 打回后按交付协议重写
+20:31:24       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:31:24       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:31:24   ⚠️ 收尾（未通过自检）: ```python
+def _dump(payload):
+    return json.dumps(payload, ensure_ascii=False)
+
+
+def save_roster(i
+20:31:24 ■ done_unverified 验收=ANSWER(无约定产物) | steps=4 执行=4下发/4成/0败（交付=3/步骤=1/未轮到=0） 尾=0 | guard_blocked=0 | 预演=44 检验=42 命中=33 命中率=0.786 失配=9(成败9/文本0) | 价值判定=4 否决=0(-) | 通量[perceive>memory=0.622 memory>reason=0.353 reason>act=1.0] 回流=1.0 | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=3次/111字(失配3/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 save_roster/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:31:24 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `save_roster` 补全。
+
+约束（违反任意一条都会被退回重写）：
+  - 只允许修改 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  -
+20:31:24   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:31:24   🧹 题边界：清掉上一题残留的工作记忆 4 条
+20:31:59   [1] 通道=深 候选=1 种类=1
+20:32:05       ↳ finish ok=True 根据规则补全 save_roster 函数
+20:32:05       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:32:05       🔁 失配[outcome] finish({'answer': '```python\ndef save_roster(items, path):\ 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:32:05       📎 回看 b#45 因由=mismatch 窗=whole 44/44 字
+20:32:06   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:32:19   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 734 字符）
+20:32:19   [2] 通道=深 候选=1 种类=1
+20:32:23       ↳ finish ok=True 打回后按交付协议重写
+20:32:23       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:32:23       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:32:23       🔁 失配[outcome] finish({'answer': '```python\ndef save_roster(items, path):\ 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:32:23       📎 回看 b#46 因由=mismatch 窗=whole 44/44 字
+20:32:23   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:32:32   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 662 字符）
+20:32:32   [3] 通道=深 候选=1 种类=1
+20:32:35       ↳ finish ok=True 打回后按交付协议重写
+20:32:35       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:32:35       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:32:35   ⚠️ 收尾（未通过自检）: ```python
+def save_roster(items, path):
+    folder = os.path.dirname(path)
+    if folder:
+        os
+20:32:35 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=47 检验=45 命中=34 命中率=0.756 失配=11(成败11/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.602 memory>reason=0.25 reason>act=1.0] 回流=1.0 | 库存=3 注入=0 | 题边界清空工作记忆=4条 | 回看=2次/88字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 save_roster/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:32:35 ▶ 任务开始: 写一个函数 `week_buckets`，函数签名**必须**是 `def week_buckets(items, path)`（参数名与顺序照此写，不要改）。按下面列出的规则实现：
+  1. 每项用**第一个** `|` 切成两段：左边是
+20:32:35   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:32:35   🧹 题边界：清掉上一题残留的工作记忆 3 条
+20:33:03   [1] 通道=深 候选=1 种类=1
+20:33:18       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:33:18       ↳ finish ok=True 实现 week_buckets 函数
+20:33:18   ✅ 收尾: ```python
+import os
+from datetime import datetime, timedelta
+
+def week_buckets(items, path):
+    def get_week_start(date
+20:33:18 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=48 检验=45 命中=34 命中率=0.756 失配=11(成败11/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.321 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=3条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 week_buckets/语言标签/可编译/结构检查)
+20:33:19 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `week_buckets` 补全。
+
+编辑约定：
+  - 补全 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  - 如果补全需要外部模块，**允
+20:33:19   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:33:19   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:33:46   [1] 通道=深 候选=1 种类=1
+20:34:01       ↳ finish ok=True 补全函数week_buckets
+20:34:01       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:34:01       🔁 失配[outcome] finish({'answer': '```python\ndef _monday_of(day):\n    retu 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:34:01       📎 回看 b#49 因由=mismatch 窗=whole 44/44 字
+20:34:01   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:34:19   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 976 字符）
+20:34:19   [2] 通道=深 候选=1 种类=1
+20:34:22       ↳ finish ok=True 打回后按交付协议重写
+20:34:22       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:34:22       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:34:22       🔁 失配[outcome] finish({'answer': '```python\ndef _monday_of(day):\n    retu 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:34:22       📎 回看 b#50 因由=mismatch 窗=whole 44/44 字
+20:34:22   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:34:36   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1007 字符）
+20:34:36   [3] 通道=深 候选=1 种类=1
+20:34:39       ↳ finish ok=True 打回后按交付协议重写
+20:34:39       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:34:39       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:34:39   ⚠️ 收尾（未通过自检）: ```python
+def _monday_of(day):
+    return (day - datetime.timedelta(days=day.weekday())).isoformat()
+20:34:39 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=51 检验=48 命中=35 命中率=0.729 失配=13(成败13/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.415 memory>reason=0.25 reason>act=1.0] 回流=1.0 | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=2次/88字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 week_buckets/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:34:39 ▶ 任务开始: 下面是一段**已定稿**的框架代码，请你把函数 `week_buckets` 补全。
+
+约束（违反任意一条都会被退回重写）：
+  - 只允许修改 `# >>> BEGIN TODO` 与 `# >>> END TODO` 之间的内容；
+  
+20:34:39   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:34:39   🧹 题边界：清掉上一题残留的工作记忆 3 条
+20:35:13   [1] 通道=深 候选=1 种类=1
+20:35:19       ↳ finish ok=True 根据约束直接填充值并完成函数
+20:35:19       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:35:19       🔁 失配[outcome] finish({'answer': '```python\ndef _monday_of(day):\n    retu 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:35:19       📎 回看 b#52 因由=mismatch 窗=whole 44/44 字
+20:35:19   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:35:38   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1006 字符）
+20:35:38   [2] 通道=深 候选=1 种类=1
+20:35:42       ↳ finish ok=True 打回后按交付协议重写
+20:35:42       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:35:42       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:35:42       🔁 失配[outcome] finish({'answer': '```python\ndef week_buckets(items, path): 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:35:42       📎 回看 b#53 因由=mismatch 窗=whole 44/44 字
+20:35:42   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:35:58   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 1038 字符）
+20:35:58   [3] 通道=深 候选=1 种类=1
+20:36:02       ↳ finish ok=True 打回后按交付协议重写
+20:36:02       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:36:02       ⚠️ 自检连续 3 次未过 （上限 2）⇒ 不再重写，如实交付未通过自检的答案
+20:36:02   ⚠️ 收尾（未通过自检）: ```python
+def _monday_of(day):
+    return (day - datetime.timedelta(days=day.weekday())).isoformat()
+20:36:02 ■ done_unverified 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=54 检验=51 命中=36 命中率=0.706 失配=15(成败15/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.404 memory>reason=0.25 reason>act=1.0] 回流=1.0 | 库存=3 注入=0 | 题边界清空工作记忆=3条 | 回看=2次/88字(失配2/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/0过/3打回/1放弃 判据=5项(非空/函数名 week_buckets/语言标签/可编译/结构检查) ⚠️本次交付未过自检
+20:36:02 ▶ 任务开始: 写一个函数 norm_sg01(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 去掉每行首尾的空白字符
+② 按去掉首尾空白并转成小写后相同的键去重，保留最后一次出现的那一行（输出仍按原来的先后顺序
+20:36:02   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:36:02   🧹 题边界：清掉上一题残留的工作记忆 3 条
+20:36:25   [1] 通道=深 候选=1 种类=1
+20:36:40       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:36:40       ↳ finish ok=True 实现规范函数
+20:36:40       🧪 自检未过（第 1/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:36:40   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:36:52   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 472 字符）
+20:36:52   [2] 通道=深 候选=1 种类=1
+20:36:56       ↳ finish ok=True 打回后按交付协议重写
+20:36:56       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:36:56       🧪 自检未过（第 2/2 次打回） ⇒ 退回重写：1/5 项未过：自检未通过（不提供细节）
+20:36:56       🔁 失配[outcome] finish({'answer': "```python\ndef norm_sg01(rows):\n    # 去掉 预演=成功 实际=失败 ⇒ 已沉淀为启发式
+20:36:56       📎 回看 b#56 因由=mismatch 窗=whole 44/44 字
+20:36:56   ⇢ 无候选可让位 ⇒ 早分支（REJECT_CARRY=6）
+20:37:07   ↻ 打回重写：走**交付协议**（REJECT_CARRY=6，answer(clean) 产出 461 字符）
+20:37:07   [3] 通道=深 候选=1 种类=1
+20:37:11       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:37:11       ↳ finish ok=True 打回后按交付协议重写
+20:37:11       ✎ 重写的答案与被打回那版**不同**（模型改了）
+20:37:11       ✅ 打回之后的重写**过了闸**
+20:37:11   ✅ 收尾: ```python
+def norm_sg01(rows):
+    # 去掉每行首尾的空白字符
+    rows = [row.strip() for row in rows]
+    # 按去掉首尾空白并转成小写后相同的键去重，保留最后
+20:37:11 ■ done 验收=ANSWER(无约定产物) | steps=3 执行=3下发/3成/0败（交付=3/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=57 检验=52 命中=36 命中率=0.692 失配=16(成败16/文本0) | 价值判定=3 否决=0(-) | 通量[perceive>memory=0.818 memory>reason=0.25 reason>act=1.0] 回流=1.0 | 库存=3 注入=0 | 题边界清空工作记忆=3条 | 回看=1次/44字(失配1/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=3跑/1过/2打回/0放弃 判据=5项(非空/函数名 norm_sg01/语言标签/可编译/结构检查)
+20:37:12 ▶ 任务开始: 写一个函数 norm_sg02(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 把每行内部连续的空白压成一个空格（制表符也算空白）
+② 去掉每行首尾的空白字符
+③ 每行前面加上固定前缀「[v2] 
+20:37:12   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:37:12   🧹 题边界：清掉上一题残留的工作记忆 3 条
+20:37:31   [1] 通道=深 候选=3 种类=3
+20:37:36       ↳ finish ok=True 直接按照要求写代码
+20:37:36   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、run_shell×1
+20:37:36   ✅ 收尾: ```python
+def norm_sg02(rows):
+    from collections import OrderedDict
+    import re
+
+    def clean_row(row):
+        ro
+20:37:36 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=58 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.741 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=3条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg02/语言标签/可编译/结构检查)
+20:37:36 ▶ 任务开始: 写一个函数 norm_sg05(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 去掉每行首尾的空白字符
+② 每行只保留前 9 个字符（超出的直接截掉，**不加省略号**）
+③ 按去掉首尾空白并转成
+20:37:36   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:37:36   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:37:56   [1] 通道=深 候选=1 种类=1
+20:38:10       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:38:10       ↳ finish ok=True 直接实现规范描述的函数逻辑
+20:38:10   ✅ 收尾: ```python
+def norm_sg05(rows):
+    # ① 去掉每行首尾的空白字符
+    trimmed = [row.strip() for row in rows]
+    # ② 每行只保留前 9 个字符
+    
+20:38:10 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=59 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.62 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg05/语言标签/可编译/结构检查)
+20:38:10 ▶ 任务开始: 写一个函数 norm_sg06(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 把每行内部连续的空白压成一个空格（制表符也算空白）
+② 按去掉首尾空白并转成小写后相同的键去重，保留第一次出现的那一
+20:38:10   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:38:10   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:38:42   [1] 通道=深 候选=3 种类=3
+20:38:57       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:38:57       ↳ finish ok=True 直接按照要求写代码
+20:38:57   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、run_shell×1
+20:38:57   ✅ 收尾: ```python
+def norm_sg06(rows):
+    # ① 把每行内部连续的空白压成一个空格
+    rows = [' '.join(r.split()) for r in rows]
+    # ② 按去掉首尾空白并转
+20:38:57 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=60 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.709 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg06/语言标签/可编译/结构检查)
+20:38:57 ▶ 任务开始: 写一个函数 norm_sg07(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 去掉每行首尾的空白字符
+② 每行里连续 2 个以上的空白字符都换成一个「-」（不足 2 个的空白原样保留）
+③ 去掉
+20:38:57   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:38:57   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:39:26   [1] 通道=深 候选=3 种类=3
+20:39:40       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:39:40       ↳ finish ok=True 直接写代码实现规范
+20:39:40   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：run_shell×1、recall×1
+20:39:40   ✅ 收尾: ```python
+def norm_sg07(rows):
+    # ① 去掉每行首尾的空白字符
+    rows = [row.strip() for row in rows]
+    # ② 每行里连续 2 个以上的空白字符都换成一
+20:39:40 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=61 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.585 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg07/语言标签/可编译/结构检查)
+20:39:40 ▶ 任务开始: 写一个函数 norm_sg08(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 把每行内部连续的空白压成一个空格（制表符也算空白）
+② 每行只保留**末尾**的 7 个字符（前面超出的直接截掉）
+
+20:39:40   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:39:40   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:40:03   [1] 通道=深 候选=3 种类=3
+20:40:15       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:40:15       ↳ finish ok=True 实现规范要求的字符串处理函数
+20:40:15   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：run_shell×1、note×1
+20:40:15   ✅ 收尾: ```python
+def norm_sg08(rows):
+    from collections import OrderedDict
+    import re
+
+    def compress_spaces(s):
+      
+20:40:15 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=62 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.602 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg08/语言标签/可编译/结构检查)
+20:40:15 ▶ 任务开始: 写一个函数 norm_sg09(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 每行里连续 3 个以上的空白字符都换成一个「-」（不足 3 个的空白原样保留）
+② 去掉每行首尾的空白字符
+③ 去掉
+20:40:15   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:40:15   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:40:42   [1] 通道=深 候选=3 种类=3
+20:40:56       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:40:56       ↳ finish ok=True 直接实现规范
+20:40:56   ⏭ 交付成功 ⇒ 本轮剩余 2 个候选未轮到：recall×1、run_shell×1
+20:40:56   ✅ 收尾: ```python
+def norm_sg09(rows):
+    import re
+    
+    def replace_long_whitespaces(s):
+        return re.sub(r'\s{3,}', 
+20:40:56 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=2） 尾=2 | guard_blocked=0 | 预演=63 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.391 memory>reason=0.0 reason>act=0.333] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg09/语言标签/可编译/结构检查)
+20:40:56 ▶ 任务开始: 写一个函数 norm_sg10(rows)，参数是字符串列表。按**下面列出的先后顺序**依次处理，返回处理完的列表：
+① 每行统一转成小写
+② 每行里连续 2 个以上的空白字符都换成一个「-」（不足 2 个的空白原样保留）
+③ 按字符数升
+20:40:56   budget[1x] steps=0/12 llm=0/320 cand=0(宽3) wall=0.0s/5400s | llm_kind=http | 外部能力 0 个
+20:40:56   🧹 题边界：清掉上一题残留的工作记忆 1 条
+20:41:16   [1] 通道=深 候选=1 种类=1
+20:41:31       🔮 预演置信度 0.00 过低 ⇒ 不进决策链
+20:41:31       ↳ finish ok=True 直接实现规范描述的函数
+20:41:31   ✅ 收尾: ```python
+def norm_sg10(rows):
+    # 每行统一转成小写
+    rows = [row.lower() for row in rows]
+    # 每行里连续 2 个以上的空白字符都换成一个「-」（不足
+20:41:31 ■ done 验收=ANSWER(无约定产物) | steps=1 执行=1下发/1成/0败（交付=1/步骤=0/未轮到=0） 尾=0 | guard_blocked=0 | 预演=64 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) | 价值判定=1 否决=0(-) | 通量[perceive>memory=0.624 memory>reason=0.0 reason>act=1.0] 回流=n/a | 库存=3 注入=0 | 题边界清空工作记忆=1条 | 回看=0次/0字(失配0/报错0) 跳过=0(超限)0(模式) 错误=0 | 校验=1跑/1过/0打回/0放弃 判据=5项(非空/函数名 norm_sg10/语言标签/可编译/结构检查)
+  内核/http qwen2.5:7b（复用同一内核，记忆跨题累积）@1x n=1 mean=0.3398 std=0.0000 [0.3398,0.3398] 极差=0.0000
+  attempted=45 recorded=45 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=45 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  血缘      llm_of_record=http 外部能力=0 个
+  世界模型  预演=64 检验=53 命中=37 命中率=0.698 失配=16(成败16/文本0) 混淆={'ok_ok': 37, 'ok_fail': 14, 'fail_ok': 2, 'fail_fail': 0}
+  规划器    调用=50 失败=3（json=3 截断响应=0 无工具=0 空计划=0） 率=0.06 重问=1 补救=41/0 修复=0/0（补完=0）
+  候选宽度  收=93 条 截断=0 条 进执行器=93 条（截断率=0.0 轮数=65 不适配=0）
+  候选让位  开关=1 用=1 救回=答案0/步骤1（finish=1 外部=0） 答案率=0.0 ｜代价：额外失败=0 无弹药=14
+
+--- 第 3 步  口径闸（尺子不能随退化下移）---
+  本次口径  sig=661f1d2d92ef4d99 scorer=6062bd622cc5 suite=eccde449daed repeat=1 budget=1x temperature=0.8 fresh=False memory_scope=shared_db memory_seed=(0, 0) limits=11e8eeb328 llm_cond=b34eac73ad max_tokens=2048 tool_catalog_sha=8decb60895d4 family_field=suite
+  读数已落盘 /Users/linshaojie/v340_mem/A2/bench/runs.jsonl
+  答案已落盘 /Users/linshaojie/v340_mem/A2/bench/answers.jsonl  45 条  共 22916 字符  最长 1038 字符  截断 0 条答案
+  判据      分母=1 道闸（读数可否用于判定）  可信=True
+::VERDICT:: GREEN  PASS=1  FAIL=0
+  读数复核  VERIFIED  — 重算 0.3398355555555555 == 写下的值（45 条明细 / 1 轮 / 分母 45）
+──────────────────────────────────────────────────────────────────────────
+  判据读回  GREEN  — 全部 1 条断言通过，退出码 0；账本已钉 GREEN
+  运行日志  /Users/linshaojie/v340_mem/A2/bench/last_run.log  （判据行唯一；同目录 `runs.jsonl` 是账本）

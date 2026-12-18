@@ -18183,6 +18183,38 @@ check(RS, "AZ180 ★★解析归宿计数进 stats 并落盘（V335/§404 S7）�
       f"exact={_AZ180_E} repaired={_AZ180_R} failed={_AZ180_F} "
       f"keys_in={sum(1 for k in _AZ180_KEYS if k in _run._KPL_NUM_KEYS)}/4")
 
+# ── AZ181（V342 §411）：日志不是合法 UTF-8 ⇒ CRASH（不许把判读打崩）──────────
+# 来源实测：V336 attempt1 —— 同路径双句柄互写把「答」的尾字节切坏（0x94）；
+# `judge_run_log` 只捕 OSError ⇒ UnicodeDecodeError 从 run.py 抛出，verdict 留 PENDING。
+_az181_dir = Path(tempfile.mkdtemp(prefix="v342_utf8_"))
+_az181_body = "  读数一行\n" + f"{SENTINEL} GREEN  PASS=1  FAIL=0\n"
+_az181_good = _az181_dir / "good.log"
+_az181_good.write_text(_az181_body, encoding="utf-8")
+# 同型夹具：判据行完整 + 孤立字节 0x94 —— 不是「没有判据行」的另一种说法。
+_az181_bad = _az181_dir / "bad_utf8.log"
+_az181_bad.write_bytes(_az181_body.encode("utf-8") + b"\x94\n")
+_az181_raised = ""
+try:
+    _az181_bad_res = judge_run_log(_az181_bad, 0)
+except BaseException as _e:  # noqa: BLE001
+    _az181_bad_res = ("RAISED", "")
+    _az181_raised = type(_e).__name__
+_az181_good_st = judge_run_log(_az181_good, 0)[0]
+_az181_ok = (
+    _az181_raised == ""
+    and _az181_bad_res[0] == "CRASH"
+    and "UTF-8" in _az181_bad_res[1]
+    and _az181_good_st == "GREEN"            # 对照：不是「一律 CRASH」
+    and _rc_after_readback(0, "CRASH") == 1  # 非 GREEN 而 rc=0 ⇒ 退出码抬 1
+)
+check(RS, "AZ181 日志不是合法 UTF-8 ⇒ CRASH，不许把判读打崩（V342/§411 维护轮）：\n"
+          "          ① 含孤立字节 0x94 的日志（判据行完整）⇒ 返回 CRASH、理由提 UTF-8、不抛异常；\n"
+          "          ② 对照：同内容合法 UTF-8 ⇒ GREEN（不是「一律 CRASH」）。\n"
+          "          撤回语义：except 分支的 `return \"CRASH\"` 改成 `\"GREEN\"` ⇒ ① 红。",
+      _az181_ok,
+      f"bad={_az181_bad_res[0]} raised={_az181_raised or '无'} "
+      f"why={_az181_bad_res[1][:44]!r} good={_az181_good_st}")
+
 print()
 print("=" * 74)
 print(f"V1 契约测试汇总  {RS.summary_line()}")# ⛔ `finish()` 必须在**打印判据行之前**调：它声明的就是「我已经跑到这里了」。

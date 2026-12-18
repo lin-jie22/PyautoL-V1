@@ -48222,3 +48222,40 @@ V337 用 V284（sd .2041）/V327（.1171）的 T=0 sd 说「45 题 N=45 1.47h �
    点估计差，⛔ 配对检验 / 「mix 孰优」因果（W6）。
 
 - **CI**：`f1d8dca` → run **50096565965**：py3.11 / py3.12 / py3.13 三档全绿。
+
+## §411（V342）—— 维护轮：`judge_run_log` 补捕 `UnicodeDecodeError`（V336 登记技术债；零 LLM、零 `mw/*`）
+
+> 判据 `bench/evidence/l98_s411/PREREG_v342.md`（跑前落盘）；读数 `readings_v342_pre.json` / `readings_v342.json`；
+> 结论 `RESULTS_v342.md`。**零 `mw/*` ⇒ `harness_sha` 仍 `b1a08766bafcf29d`**；改 `run.py` 1 个 `except` 分支 + 契约 `AZ181` + 撤回态 1 条。
+> 性质：**维护轮**（自认，630）——不是进展轮、不产出能力读数。
+
+### 411.1 起因
+
+- V336（§405）attempt1 实测事故：控制台重定向与 `_Tee` 同路径双写 `last_run.log`，日志含 1 个非法 UTF-8 字节（`0x94`，「答」的尾字节）；`judge_run_log` 只捕 `OSError`，`UnicodeDecodeError` 在 `run.py:1973` 抛出 ⇒ 判读进程崩、verdict 留 `PENDING`（数据行完整）。当轮登记技术债（不动 `run.py`）。
+- V341 末方向①按证据收尾（余 ≈5.84h）；换靶 / 新预算按 638 要用户拍板；用户「继续」⇒ 清已登记技术债（0 LLM、0 预算）。
+
+### 411.2 改动（最小面；7 文件 54+/11-）
+
+| 处 | 改前 | 改后 |
+|---|---|---|
+| `run.py:judge_run_log` | 只 `except OSError` | + `except UnicodeDecodeError as e: return "CRASH", f"日志不是合法 UTF-8（{e}）"` |
+| `tests/contract_test.py` | 870 条 | +`AZ181`：0x94 夹具 → CRASH 且理由含 UTF-8、不抛；对照 good → GREEN；`_rc_after_readback(0,"CRASH")==1` |
+| `bench/withdraw_check.py` | 395 CASES | +1：`("AZ181","run.py", return "CRASH"…, return "GREEN"…)`（fail-open 变异 ⇒ 只 AZ181 红） |
+| 文档 | 870 / 395 | README（含 V327/V334/V335/V336 历史行的现行值）/ demo/README.md / quickstart.sh / site/index.html：**871 / 396** |
+
+**语义（写死，防事后改口径）**：日志不是合法 UTF-8 ⇒ 与「文件不存在」同档 **CRASH**（判据没说话）；⛔ `errors="replace"` 硬读半份文本再判（fail-open）。
+
+### 411.3 读数
+
+- **P0（修前复现，`readings_v342_pre.json`）** ✅：`bad_utf8` **抛 `UnicodeDecodeError`**（`run.py:1973`，`'utf-8' codec can't decode byte 0x94 in position 49`）；`good` → GREEN；`absent` → CRASH。
+- **P1（修后，`readings_v342.json`）** ✅：`bad_utf8` → `("CRASH", "日志不是合法 UTF-8（…0x94…）")`，不抛；`good` → GREEN；`absent` → CRASH；`_rc_after_readback(0,"CRASH")==1`。
+- **P2（门禁）** ✅：契约 **871/0**（+`AZ181`）｜锚层 100/0｜撤回态 **396** 条（`--static` 396/396 锚点唯一；单跑 `AZ181`：基线 871/0 → 变异 870/1 红=`[AZ181]`/多红=无/崩溃=无 → 还原 871/0，≈1m51s）｜`check_counts` **21 处 0 漂移**｜`run_tests.sh` 七步绿｜`harness_sha` 仍 `b1a08766bafcf29d`、`mw/*` 零 diff。
+- 全量撤回态 396 条（8 分区副本）：**（跑完后填）**。
+- 自踩：W1 只跑契约 → `AZ44` 红（README 撤回态 395 vs `len(CASES)=396`）；W2 `check_counts` 7 处错位（历史行 `870/0`、`395 条` 也是活声明）；W3 探针异常定位先报 `<frozen codecs>` 后改取 `run.py` 帧。
+
+### 411.4 纪律
+
+**673.** ⭐⭐⭐⭐ **读别人的日志，失败面按「字节可解码」算，不只按「文件在不在」**：`judge_run_log` 只捕 `OSError` 是假设日志一定是合法 UTF-8 —— V336 实测（同路径双句柄互写切坏 1 个字节）把判读进程整个打崩、`verdict` 留 `PENDING`。⇒ 读取型判据的 except 面 = {不存在, 无权限, **不可解码**}，三者同判 CRASH（判据没说话）。
+**674.** ⭐⭐⭐ **不可解码的日志 ⛔ 用 `errors="replace"` 硬读**：replace 会在原文里插 U+FFFD、改变行内容；等于「从半份文本判绿」= fail-open。修法是 fail-closed（CRASH），不是尽量读。
+**675.** ⭐⭐⭐ **加一条契约断言的三件套要一次写清**：`AZ 断言` + `withdraw CASES` + 文档 5 处计数（README×2 / demo README / quickstart / site）+ README 历史行的现行值；`AZ44`/`check_counts` 会当场对不上（本轮实测 7 处错位后归零）。
+**676.** ⭐⭐ **维护轮也要预注册先行**（630 的落地）：先落 `PREREG_v342.md`（P0 复现 / P1 行为 / P2 门禁 / 语义选择 / 停止规则）再动代码；「修前先复现」让「修好了」不是一句自述。

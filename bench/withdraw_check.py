@@ -2818,6 +2818,12 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
       '                                  "parse_exact", "parse_lenient",\n'
       '                                  "parse_repaired", "parse_failed")'),
      '                                  "salvage_completed")'),
+    # ── AZ181（V342 §411）：日志不是合法 UTF-8 ⇒ CRASH ───────────────────────
+    #: 撤回语义：except 分支的 `return "CRASH"` 改成 `"GREEN"`（不可解码也照判绿的 fail-open 版）
+    #:   ⇒ 含 0x94 的日志被读成 GREEN ⇒ AZ181 的 ① 红（只它红、无 Traceback、汇总行在）。
+    ("AZ181", "run.py",
+     '        return "CRASH", f"日志不是合法 UTF-8（{e}）"',
+     '        return "GREEN", f"日志不是合法 UTF-8（{e}）"'),
 )
 
 #: 每条撤回**必然**连带转红的那些断言（同一行实现被两个断言锚定）。

@@ -1,0 +1,21 @@
+{
+  "good": {
+    "raised": null,
+    "state": "GREEN",
+    "why": "全部 1 条断言通过，退出码 0"
+  },
+  "bad_utf8": {
+    "raised": null,
+    "state": "CRASH",
+    "why": "日志不是合法 UTF-8（'utf-8' codec can't decode byte 0x94 in position 49: invalid start byte）"
+  },
+  "absent": {
+    "raised": null,
+    "state": "CRASH",
+    "why": "日志读不出来（FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/x7/pt_pky992jv04px88bwyxh140000gn/T/v342_probe_z3htsp26/absent.log'）"
+  },
+  "rc_after_readback_0_CRASH": 1,
+  "fixtures": {
+    "bad_bytes": 51
+  }
+}

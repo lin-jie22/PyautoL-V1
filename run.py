@@ -1974,6 +1974,11 @@ def judge_run_log(path, rc: int = 0) -> tuple[str, str]:
     except OSError as e:
         # 文件不在了 / 没权限：判据**没说话**，不是「零失败」。
         return "CRASH", f"日志读不出来（{type(e).__name__}: {e}）"
+    except UnicodeDecodeError as e:
+        # ★ V342（§411）：日志不是合法 UTF-8 ⇒ 同样「判据没说话」（与文件缺失同档：CRASH）。
+        #   来源实测（V336 attempt1）：同路径双句柄互写把「答」的尾字节切坏（0x94）。
+        #   ⛔ 不用 errors="replace" 硬读半份文本：读不出原文就不判、更不判绿（fail-closed）。
+        return "CRASH", f"日志不是合法 UTF-8（{e}）"
     return verdict_from(text, rc)
 
 

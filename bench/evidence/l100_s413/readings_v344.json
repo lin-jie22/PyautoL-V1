@@ -1,0 +1,81 @@
+{
+ "round": "V344",
+ "mode": "post",
+ "ts": "2026-12-19 01:03:54",
+ "hashes": {
+  "DESIGN.md": "3ec94a8ae53b6a3b4f22eb9d7833649cee1152443f7b30611f2dfb2ec3bb51c7",
+  "docs/VERDICTS.md": "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+  "docs/gen_verdicts.py": "34790cc3d96124a6c187b66ee0b6deeeaa9a519f3d26a820bcc2476cd5302e23",
+  "docs/REPORT.md": "41854f1d8bc2f43f24b444d60bb68929a9fabc4aaa8028ae88af60c11a53d406"
+ },
+ "harness_sha": "b1a08766bafcf29d",
+ "P1a": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": "❌ 漏 1 节（含轮次标记的 ## 标题 373 ≠ 抽出 372），判决索引拒绝更新：\n  行 48363: ## 第一百五十四轮（V344）—— 汉字开头漂移标题",
+  "out_sha_before": "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+  "out_sha_after": "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+  "out_unchanged": true,
+  "out_table_rows": 372,
+  "has_sentinel": false,
+  "stdout_has_371": false,
+  "stdout_has_372": false,
+  "stderr_has_leak1": true,
+  "stderr_has_sentinel": true,
+  "ok": true
+ },
+ "P1b": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": "❌ 漏 1 节（含轮次标记的 ## 标题 373 ≠ 抽出 372），判决索引拒绝更新：\n  行 48363: ## （V344）—— 全角括号开头漂移标题",
+  "out_sha_before": "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+  "out_sha_after": "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+  "out_unchanged": true,
+  "out_table_rows": 372,
+  "has_sentinel": false,
+  "stdout_has_371": false,
+  "stdout_has_372": false,
+  "stderr_has_leak1": true,
+  "stderr_has_sentinel": true,
+  "ok": true
+ },
+ "P1c": {
+  "rcs": [
+   0,
+   0
+  ],
+  "stdouts": [
+   "写出 docs/VERDICTS.md：372 轮（✗ 25 / ✓ 51 / · 296）",
+   "写出 docs/VERDICTS.md：372 轮（✗ 25 / ✓ 51 / · 296）"
+  ],
+  "shas": [
+   "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e",
+   "02fd571f201cea63dd19819497641da13929664ed47eb27a6cdfcfb92a435b4e"
+  ],
+  "idempotent": true,
+  "n_rows": 372,
+  "title": "# V1 判决索引（372 轮）",
+  "last_row": "· §413 （V344）—— 维护轮：把「漏 0」护栏内建进 `docs/gen_verdicts.py`（零 LLM、零 `mw/*`）",
+  "stats_in_file": {
+   "neg": 25,
+   "pos": 51,
+   "mid": 296
+  },
+  "stats_recomputed": {
+   "✗": 25,
+   "✓": 51,
+   "·": 296
+  },
+  "stats_ok": true,
+  "expected_round_headings": 372,
+  "independent_extracted": 372,
+  "duplicate_sec": 0,
+  "ok": true
+ },
+ "P1d": {
+  "n_pre_rows": 371,
+  "n_post_rows": 372,
+  "prefix_equal": true,
+  "ok": true
+ }
+}

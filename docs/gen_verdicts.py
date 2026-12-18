@@ -6,10 +6,16 @@
 所有轮次都判了什么，正文按需展开。
 
 ⛔ 不改 DESIGN、不猜结论，只搬运标题原文。
+
+V344（§413）：出口检查内建 —— 含轮次标记的 `## ` 标题数必须等于抽出数（漏 0），
+重复 sec 也算失败；任一不满足 ⇒ stderr 列缺失行号/原文、`sys.exit(1)`、**不写 OUT**
+（旧 `VERDICTS.md` 原样保留）。修前只有外部探针验过一次，生成器自身遇到不认的
+标题格式会 `continue` 静默跳过并 rc=0 覆盖旧产物（纪律 678）。
 """
 from __future__ import annotations
 
 import re
+import sys
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -41,9 +47,12 @@ def mark(title: str) -> str:
 def main() -> None:
     lines = SRC.read_text(encoding="utf-8").splitlines()
     rows: list[tuple[int, str, str, str]] = []
+    expected: list[tuple[int, str]] = []
     for i, ln in enumerate(lines, 1):
         if not ln.startswith("## "):
             continue
+        if RE_ROUND.search(ln):
+            expected.append((i, ln))
         m = RE_SECTION.match(ln)
         if not m:
             continue
@@ -51,6 +60,28 @@ def main() -> None:
         if not RE_ROUND.search(title):
             continue
         rows.append((i, sec, title, mark(title)))
+
+    # ── 出口检查（V344，fail-closed）：漏 0 + sec 不重；不过 ⇒ 报错退出、不写 OUT ──
+    got_idx = {r[0] for r in rows}
+    missing = [(i, ln) for i, ln in expected if i not in got_idx]
+    if missing or len(rows) != len(expected):
+        print(f"❌ 漏 {len(missing)} 节（含轮次标记的 ## 标题 {len(expected)} ≠ 抽出 {len(rows)}），"
+              "判决索引拒绝更新：", file=sys.stderr)
+        for i, ln in missing:
+            print(f"  行 {i}: {ln}", file=sys.stderr)
+        sys.exit(1)
+    seen: dict[str, int] = {}
+    dups: list[tuple[int, str]] = []
+    for i, sec, _t, _mk in rows:
+        if sec in seen:
+            dups.append((i, sec))
+        else:
+            seen[sec] = i
+    if dups:
+        print(f"❌ 重复 sec {len(dups)} 条，判决索引拒绝更新：", file=sys.stderr)
+        for i, sec in dups:
+            print(f"  行 {i}: {sec}（首见行 {seen[sec]}）", file=sys.stderr)
+        sys.exit(1)
 
     n_neg = sum(1 for r in rows if r[3] == "✗")
     n_pos = sum(1 for r in rows if r[3] == "✓")

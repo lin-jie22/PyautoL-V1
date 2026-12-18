@@ -101,8 +101,11 @@ _CLAIMS = [
     (re.compile(r"锚层\s*\**\s*(\d+)\s*条"), "anchor"),
     (re.compile(r"bench_test\.py[`*\s]*(\d+)\s*(?:条|/\s*0)"), "anchor"),
     # 撤回态
-    (re.compile(r"(\d+)\s*条撤回态(?!\s*：)"), "withdraw"),
-    (re.compile(r"撤回态\s*\**\s*(\d+)\s*条"), "withdraw"),
+    # ⚠️ 允许数字被 `**` 包裹（V346 实测：site/index.html 写 `**389** 条撤回态`，
+    #    旧式 `(\d+)\s*条撤回态` 被 `**` 挡住 ⇒ 陈旧数漏检、外层 396 仍过 ⇒ 假绿）。
+    #    末尾 `(?!\s*：)` 仍保留：`N 条撤回态：…` 是某几个组的子集清单，不是总数。
+    (re.compile(r"\*{0,2}(\d+)\*{0,2}\s*条撤回态(?!\s*：)"), "withdraw"),
+    (re.compile(r"撤回态\s*\**\s*\*{0,2}(\d+)\*{0,2}\s*条"), "withdraw"),
     # 契约（放最后：`契约 535 条` / `535 条契约` / `535 契约` / `535/0` 都要认）
     # ⚠️ 数字前必须不是数字/反引号：`448 条契约` 里能匹配到的 "48 条契约"
     #    会把引用句读成声明（第二版实测踩过，报出"声明 48"这种鬼数）。
@@ -114,6 +117,21 @@ _CLAIMS = [
     (re.compile(r"(?<![\d/])(\d+)\s*契约"), "contract"),
     (re.compile(r"contract_test\.py[`*\s]*(\d+)\s*(?:条|/\s*0)"), "contract"),
     (re.compile(r"契约[^\n]{0,6}?(\d+)\s*条断言"), "contract"),
+]
+
+# ── N/M 形态的撤回态总数声明（V346 补形）──────────────────────────────
+# 起因：落地页 site/index.html 写「389/389 锚点静态唯一」「389/389 全部逐条动态跑过」，
+#   而实测 len(CASES)=396、--static 396/396；这两句既不是 `N 条撤回态` 也不是 `N 条契约`，
+#   旧规则完全看不见 ⇒ 外层「396 条撤回态」绿了就掩盖了内部 389 的陈旧。
+# 口径：分子、分母都必须 == 实测撤回态条数（`len(CASES)`；访存静态唯一/动态精确在
+#   V342 实测均 396/396）⇒ 各报一条声明，任一不等即红（fail-closed）。
+# 不误伤的边界：只认这四个**完整短语**紧随其后；历史引用句的尾巴不是它们：
+#   `388/388 于 V286 时点逐条动态跑过`（时间限定）、`385/385 只证锚点`（引用）、
+#   `385/385 精确**（当时条数）`、`389/389 目标转红`（V323 批次史）都**不匹配**。
+_PAIR_CLAIMS = [
+    (re.compile(r"(\d+)\s*/\s*(\d+)\s*"
+                r"(?:锚点静态唯一|锚点在源码里恰好出现一次|全部逐条动态跑过|逐条精确转红)"),
+     "withdraw"),
 ]
 
 _KIND_CN = {"contract": "契约条数", "anchor": "锚层条数", "withdraw": "撤回态条数"}
@@ -166,6 +184,15 @@ def _scan(path: Path) -> list[tuple[int, str, int, str]]:
                     continue        # 已被更具体的规则吃掉
                 taken.append((s, e))
                 out.append((lineno, line, int(m.group(1)), kind))
+        # N/M pair：两个数各报一条，分子/分母任一 ≠ 实测即红
+        for rx, kind in _PAIR_CLAIMS:
+            for m in rx.finditer(line):
+                spans = [m.span(1), m.span(2)]
+                if any(s < e2 and s2 < e for s, e in spans for s2, e2 in taken):
+                    continue
+                taken.extend(spans)
+                out.append((lineno, line, int(m.group(1)), kind))
+                out.append((lineno, line, int(m.group(2)), kind))
     return out
 
 

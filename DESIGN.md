@@ -48250,8 +48250,8 @@ V337 用 V284（sd .2041）/V327（.1171）的 T=0 sd 说「45 题 N=45 1.47h �
 - **P0（修前复现，`readings_v342_pre.json`）** ✅：`bad_utf8` **抛 `UnicodeDecodeError`**（`run.py:1973`，`'utf-8' codec can't decode byte 0x94 in position 49`）；`good` → GREEN；`absent` → CRASH。
 - **P1（修后，`readings_v342.json`）** ✅：`bad_utf8` → `("CRASH", "日志不是合法 UTF-8（…0x94…）")`，不抛；`good` → GREEN；`absent` → CRASH；`_rc_after_readback(0,"CRASH")==1`。
 - **P2（门禁）** ✅：契约 **871/0**（+`AZ181`）｜锚层 100/0｜撤回态 **396** 条（`--static` 396/396 锚点唯一；单跑 `AZ181`：基线 871/0 → 变异 870/1 红=`[AZ181]`/多红=无/崩溃=无 → 还原 871/0，≈1m51s）｜`check_counts` **21 处 0 漂移**｜`run_tests.sh` 七步绿｜`harness_sha` 仍 `b1a08766bafcf29d`、`mw/*` 零 diff。
-- 全量撤回态 396 条（8 分区副本）：**（跑完后填）**。
-- 自踩：W1 只跑契约 → `AZ44` 红（README 撤回态 395 vs `len(CASES)=396`）；W2 `check_counts` 7 处错位（历史行 `870/0`、`395 条` 也是活声明）；W3 探针异常定位先报 `<frozen codecs>` 后改取 `run.py` 帧。
+- **全量撤回态 396 条（8 分区副本 ×2 轮）**：首轮 7/8 分区 rc=0，p2 rc=1 —— **只 1 条失败**：`AZ127d` 撤回 ⇒ 多红 `AZ181`（`红=['AZ127d','AZ181']`，汇总 869/2；W4），其余 395 条精确红、崩溃 0；修（AZ181 去掉重复的 `_rc_after_readback` 半句，归 AZ127d）⇒ 第二轮 **8/8 分区 rc=0、396/396 条精确红、多红=无、崩溃 0 / Traceback 0、380 唯一 tag、墙钟 39m13s**。
+- 自踩：W1 只跑契约 → `AZ44` 红（README 撤回态 395 vs `len(CASES)=396`）；W2 `check_counts` 7 处错位（历史行 `870/0`、`395 条` 也是活声明）；W3 探针异常定位先报 `<frozen codecs>` 后改取 `run.py` 帧；W4 全量撤回态抓出 `AZ127d` 多红 `AZ181`（AZ181 首版把 `_rc_after_readback` 也写进 OK）⇒ 去掉那半句，单跑各只红自己。
 
 ### 411.4 纪律
 
@@ -48259,3 +48259,6 @@ V337 用 V284（sd .2041）/V327（.1171）的 T=0 sd 说「45 题 N=45 1.47h �
 **674.** ⭐⭐⭐ **不可解码的日志 ⛔ 用 `errors="replace"` 硬读**：replace 会在原文里插 U+FFFD、改变行内容；等于「从半份文本判绿」= fail-open。修法是 fail-closed（CRASH），不是尽量读。
 **675.** ⭐⭐⭐ **加一条契约断言的三件套要一次写清**：`AZ 断言` + `withdraw CASES` + 文档 5 处计数（README×2 / demo README / quickstart / site）+ README 历史行的现行值；`AZ44`/`check_counts` 会当场对不上（本轮实测 7 处错位后归零）。
 **676.** ⭐⭐ **维护轮也要预注册先行**（630 的落地）：先落 `PREREG_v342.md`（P0 复现 / P1 行为 / P2 门禁 / 语义选择 / 停止规则）再动代码；「修前先复现」让「修好了」不是一句自述。
+**677.** ⭐⭐⭐ **新断言只锚自己的面，别重复别人的属性判据**：AZ181 首版 OK 式里写了 `_rc_after_readback(0,"CRASH")==1`（AZ127d 的面）⇒ 全量撤回态 `AZ127d` 多红 `AZ181`（`红=['AZ127d','AZ181']`，汇总 869/2，rc=1）。修法：把半句移回 AZ127d，单跑两条各 `红=['自己']`（870/1）。⛔ 以为「多测一个性质更稳」——撤回态里那是互锁。
+
+- **CI**：`767c761` → run **50306439799**：py3.11 / py3.12 / py3.13 三档全绿；修 `e9157fc` → run **50313110645**：三档全绿。

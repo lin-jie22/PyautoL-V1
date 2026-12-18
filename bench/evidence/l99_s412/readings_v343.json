@@ -1,0 +1,85 @@
+{
+ "round": "V343",
+ "mode": "post",
+ "ts": "2026-12-19 00:50:10",
+ "hashes": {
+  "DESIGN.md": "fa33cf780bb38b2867d45f4835baeed3dd779d37f01a7e37eff87de19d68f4aa",
+  "docs/VERDICTS.md": "8fe71ed823a12a812e07a8948255459606990d2693e164f8f1adaa805bc0480a",
+  "docs/gen_verdicts.py": "66ce9350f4ab7d44a34648d3b354128c9c60f4cc90c449cf09530f0f04a87eba",
+  "ASSESSMENT.md": "f08c6af896601398a0a6a78cfe8316e47a05edb3353b56429dc1e0bc42baa728",
+  "docs/REPORT.md": "41854f1d8bc2f43f24b444d60bb68929a9fabc4aaa8028ae88af60c11a53d406",
+  "README.md": "089a7f6108117d3deee78567877eb1b7cf8a84aa93d67278cc33d6c4aea796a8"
+ },
+ "harness_sha": "b1a08766bafcf29d",
+ "P1": {
+  "idempotent": true,
+  "gen_runs": [
+   {
+    "rc": 0,
+    "out": "写出 docs/VERDICTS.md：371 轮（✗ 25 / ✓ 51 / · 295）",
+    "sha": "8fe71ed823a12a812e07a8948255459606990d2693e164f8f1adaa805bc0480a"
+   },
+   {
+    "rc": 0,
+    "out": "写出 docs/VERDICTS.md：371 轮（✗ 25 / ✓ 51 / · 295）",
+    "sha": "8fe71ed823a12a812e07a8948255459606990d2693e164f8f1adaa805bc0480a"
+   }
+  ],
+  "n_round_headings": 371,
+  "n_extracted": 371,
+  "missing": 0,
+  "missing_sample": [],
+  "dup_secs": 0,
+  "last_row": [
+   48266,
+   "§412",
+   "（V343）—— 交付面维护：判决索引生成器修复 + 重生成 + `ASSESSMENT.md` §19 补记（零 LLM、零 `mw/*`）"
+  ],
+  "verdicts_rows": 371,
+  "row_mismatches": [],
+  "counts": {
+   "neg": 25,
+   "pos": 51,
+   "mid": 295
+  },
+  "stats_in_file": {
+   "neg": 25,
+   "pos": 51,
+   "mid": 295
+  },
+  "indep_mark_mismatch": 0,
+  "title": "# V1 判决索引（371 轮）",
+  "title_ok": true,
+  "total_ok": true,
+  "stats_ok": true,
+  "no_hardcoded": true,
+  "assessment_sec19": true,
+  "assessment_sec19_header": "## §19 V322~V342 补记：三条方向收尾，唯一可报量级仍来自开卷闸门槛（2026-12-19）",
+  "assessment_sec19_chars": 3150,
+  "v_labels_expected": [
+   "V322",
+   "V324",
+   "V325",
+   "V326",
+   "V327",
+   "V328",
+   "V329",
+   "V330",
+   "V331",
+   "V332",
+   "V333",
+   "V334",
+   "V335",
+   "V336",
+   "V337",
+   "V338",
+   "V339",
+   "V340",
+   "V341",
+   "V342"
+  ],
+  "v_labels_missing": [],
+  "report_md_unchanged": true,
+  "ok": true
+ }
+}

@@ -11,6 +11,11 @@ V344（§413）：出口检查内建 —— 含轮次标记的 `## ` 标题数�
 重复 sec 也算失败；任一不满足 ⇒ stderr 列缺失行号/原文、`sys.exit(1)`、**不写 OUT**
 （旧 `VERDICTS.md` 原样保留）。修前只有外部探针验过一次，生成器自身遇到不认的
 标题格式会 `continue` 静默跳过并 rc=0 覆盖旧产物（纪律 678）。
+
+V345（§414）：两种模式 ——
+  无参数    写 `docs/VERDICTS.md`（原行为）；
+  `--check` 只比对、⛔ 不写文件：一致 rc=0，过期/缺失 rc=1（接进 `run_tests.sh` 步骤 3c，
+            否则生成器的漏 0 护栏永远不会被执行 —— 没人跑它）。
 """
 from __future__ import annotations
 
@@ -44,7 +49,8 @@ def mark(title: str) -> str:
     return "·"
 
 
-def main() -> None:
+def build() -> tuple[str, str]:
+    """解析 DESIGN + 出口检查（fail-closed），返回 (VERDICTS 全文, 摘要)。"""
     lines = SRC.read_text(encoding="utf-8").splitlines()
     rows: list[tuple[int, str, str, str]] = []
     expected: list[tuple[int, str]] = []
@@ -117,10 +123,36 @@ def main() -> None:
         t = title.replace("|", "\\|")
         out.append(f"| {i} | {ln_no} | {mk} {sec} {t} |")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"写出 {OUT.relative_to(ROOT)}：{len(rows)} 轮（✗ {n_neg} / ✓ {n_pos} / · {n_mid}）")
+    text = "\n".join(out) + "\n"
+    summary = f"{len(rows)} 轮（✗ {n_neg} / ✓ {n_pos} / · {n_mid}）"
+    return text, summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    text, summary = build()
+    if not args:
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(text, encoding="utf-8")
+        print(f"写出 {OUT.relative_to(ROOT)}：{summary}")
+        return 0
+    if args == ["--check"]:
+        existing = OUT.read_text(encoding="utf-8") if OUT.exists() else None
+        if existing == text:
+            print(f"✅ 判决索引与 DESIGN 一致（{summary}）")
+            return 0
+        if existing is None:
+            print(f"❌ 判决索引过期（--check ⛔ 不改文件）：{OUT.relative_to(ROOT)} 不存在，"
+                  f"生成应为 {summary}；请重跑 docs/gen_verdicts.py", file=sys.stderr)
+        else:
+            print(f"❌ 判决索引过期（--check ⛔ 不改文件）：生成应为 {summary}，"
+                  f"现有 {OUT.relative_to(ROOT)} 与生成不一致"
+                  f"（现有 {len(existing.splitlines())} 行 / 生成 {len(text.splitlines())} 行）；"
+                  "请重跑 docs/gen_verdicts.py", file=sys.stderr)
+        return 1
+    print(f"用法：{pathlib.Path(__file__).name} [--check]", file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -48360,3 +48360,46 @@ V337 用 V284（sd .2041）/V327（.1171）的 T=0 sd 说「45 题 N=45 1.47h �
    入口修 + 出口闸（非零退出 + 不覆盖旧产物）才闭合。
 
 - **CI**：`2c82bee` → run **50345694663**：py3.11 / py3.12 / py3.13 三档全绿。
+
+## §414（V345）—— 维护轮：判决索引新鲜度进 CI 门禁（`docs/gen_verdicts.py --check` + `run_tests.sh` 步骤 3c）（零 LLM、零 `mw/*`）
+
+> 判据 `bench/evidence/l101_s414/PREREG_v345.md`（跑前落盘）；读数 `readings_v345_pre.json` / `readings_v345.json`（`probe_v345.py`）；
+> 结论 `RESULTS_v345.md`。**零 LLM、零 `mw/*`**（`harness_sha` 仍 `b1a08766bafcf29d`）；⛔ 无契约/撤回态/计数改动。
+> 性质：**维护轮**（自认，630）—— 不出能力读数。
+
+### 414.1 起因
+
+- V344（§413）把「漏 0」做成 `docs/gen_verdicts.py` 的出口检查，但**没有任何门禁步骤运行生成器**
+  （`run_tests.sh` 含 `gen_verdicts` 0 次；CI 只跑 `run_tests.sh`）⇒ 改了 DESIGN 的轮次标题/加节却忘重生成，
+  `docs/VERDICTS.md` 静默过期，护栏也不会被执行（纪律 681 的下一个洞：护栏要有人跑）。
+- V344 末方向①已收尾、余 ≈5.84h 未动；用户「继续」⇒ 不涉换靶，把 `--check` 接进门禁（零 LLM）。
+
+### 414.2 改动（2 文件）
+
+| 处 | 改前 | 改后 |
+|---|---|---|
+| `docs/gen_verdicts.py` | 无 `--check`/`sys.argv`/`argparse`（传 `--check` 被无视，直接重写 OUT） | 生成逻辑抽 `build()`；`main(argv)`：无参 = 写 OUT（原行为）；`--check` = 只比对、⛔ 不写文件（一致 rc=0 `✅ 判决索引与 DESIGN 一致（N 轮）`；过期/缺失 rc=1 stderr `❌ 判决索引过期（--check ⛔ 不改文件）…`）；其它参数 rc=2。漏 0 / 重复 sec 出口检查两种模式都先跑 |
+| `run_tests.sh` | 无 `gen_verdicts`/`VERDICTS` 检查（0 次） | 步骤 3b 后 +「步骤 3c 判决索引新鲜度」：`if "$PY" docs/gen_verdicts.py --check; then ✅ else ❌ FAIL=1`（与 3b 同构） |
+| `docs/VERDICTS.md` | 372 行（§413 止） | **373 行**（+§414；✗ 25 / ✓ 51 / · 297） |
+| 契约 / 撤回态 / 5 处计数 / `docs/REPORT.md` / `mw/*` | — | 未动 |
+
+### 414.3 读数
+
+- **P0 修前** ✅：`gen_verdicts.py` 无 `--check`/`sys.argv`/`argparse`（0 命中）；沙箱传 `--check` 被无视 → rc=0 stdout `写出 … 372 轮`；`run_tests.sh` 含 `gen_verdicts` 0 次 / `VERDICTS` 0 次；沙箱「过期」场景（DESIGN +1 节=373 vs VERDICTS 旧 372 行，差 1）门禁无任何检查。
+- **P1 修后** ✅：真仓 `--check` rc=0、stdout `✅ 判决索引与 DESIGN 一致（373 轮）`、VERDICTS sha 不变；沙箱过期（+`## §415（V346）—— 索引新鲜度测试标题`、旧 VERDICTS）`--check` rc=1、stderr 含「过期」、字节不变；沙箱漂移（汉字开头标题）rc=1、stderr `漏 1`、字节不变；默认模式（空沙箱）仍写出 373 行；`run_tests.sh` 含 `docs/gen_verdicts.py --check` + `bash -n` 过。
+- **门禁正/负控**：真仓 `run_tests.sh` 七步绿且含「步骤 3c … ✅」；/tmp 全仓副本（`git archive` + 本轮 `run_tests.sh`/`gen_verdicts.py` + DESIGN 加 1 节不重生成）⇒ 3c ❌、整体 rc=1。
+- **P2**：`check_counts` 21 处 0 漂移；契约 871/0；锚层 100/0；`harness_sha` 仍 `b1a08766bafcf29d`；`mw/*` 零 diff；`docs/REPORT.md` sha 未变。
+- **自踩**：W1 预注册 P1a/P1d 写死 `372 轮`（开工时点），本轮追加 §414 后真仓为 373 轮；探针改按当前实况动态比对，预注册原文不改（同 V343 W1 性质）。
+  W2 预注册 P1b 的过期夹具用 `## §414（V345）—— 索引新鲜度测试标题` 与真仓 §414 撞号 ⇒ 先命中「重复 sec」出口检查（rc=1、不写文件；stderr 非「过期」）造成探针假红；夹具改未占用节号 `## §415（V346）—— 索引新鲜度测试标题` 后 P1b 过。
+
+### 414.4 纪律
+
+**684.** ⭐⭐⭐⭐ **护栏必须被例行执行，否则等于不存在**：V344 把漏 0 检查写进生成器，但没有任何门禁步骤跑生成器
+   （`run_tests.sh` 0 处引用）⇒ 下次索引过期它一句话都不会说；把 `--check`（只比对不写文件）接进门禁，过期/漏节都能判红。
+**685.** ⭐⭐⭐ **校验模式（--check）必须零副作用**：只比对、⛔ 不写文件（写文件会让「过期」在检查的瞬间被修复 ⇒ 永远一致）；
+   失败 exit 1、一致 exit 0，才能被 `if` / CI 消费。
+**686.** ⭐⭐ **门禁加步骤要有负控**：真仓绿只证明「不红」；/tmp 全仓副本里造「DESIGN 加节不重生成」必须让整体 rc=1 且 3c 行 ❌，
+   才证明新步骤真的会红（不是装饰）。
+
+- **CI**：（待补记录填）
+

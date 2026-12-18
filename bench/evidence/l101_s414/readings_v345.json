@@ -1,0 +1,78 @@
+{
+ "round": "V345",
+ "mode": "post",
+ "ts": "2026-12-19 01:24:46",
+ "hashes": {
+  "DESIGN.md": "3782394bf62393fb5b54d560547a134e7017ec98ea866ba68762c23a0d71eb78",
+  "docs/VERDICTS.md": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "docs/gen_verdicts.py": "a98c06e28f634706705b16abba7f043de2e6a71c5e688f1ba720101aee7cc89e",
+  "run_tests.sh": "3d24cbd0c5d63c9293e698a45874c0707d708b2cf1155e8ab252981a70e6f419",
+  "docs/REPORT.md": "41854f1d8bc2f43f24b444d60bb68929a9fabc4aaa8028ae88af60c11a53d406"
+ },
+ "harness_sha": "b1a08766bafcf29d",
+ "P1a": {
+  "rc": 0,
+  "stdout": "✅ 判决索引与 DESIGN 一致（373 轮（✗ 25 / ✓ 51 / · 297））",
+  "stderr": "",
+  "sha_before": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "sha_after": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "n_rows_now": 373,
+  "out_unchanged": true,
+  "ok": true
+ },
+ "P1b": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": "❌ 判决索引过期（--check ⛔ 不改文件）：生成应为 374 轮（✗ 25 / ✓ 51 / · 298），现有 docs/VERDICTS.md 与生成不一致（现有 397 行 / 生成 398 行）；请重跑 docs/gen_verdicts.py",
+  "sha_before": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "sha_after": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "out_unchanged": true,
+  "out_exists_after": true,
+  "out_table_rows": 373,
+  "stdout_wrote": false,
+  "stdout_consistent": false,
+  "stdout_has_372": false,
+  "stderr_stale": true,
+  "stderr_leak1": false,
+  "ok": true
+ },
+ "P1c": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": "❌ 漏 1 节（含轮次标记的 ## 标题 374 ≠ 抽出 373），判决索引拒绝更新：\n  行 48406: ## 第一百五十五轮（V345）—— 汉字开头漂移标题",
+  "sha_before": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "sha_after": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "out_unchanged": true,
+  "out_exists_after": true,
+  "out_table_rows": 373,
+  "stdout_wrote": false,
+  "stdout_consistent": false,
+  "stdout_has_372": false,
+  "stderr_stale": false,
+  "stderr_leak1": true,
+  "ok": true
+ },
+ "P1d": {
+  "rc": 0,
+  "stdout": "写出 docs/VERDICTS.md：373 轮（✗ 25 / ✓ 51 / · 297）",
+  "stderr": "",
+  "sha_before": null,
+  "sha_after": "9d809ed3ead4c64d20e3989f75892fa227c061e566ebb89508ccf723b87cd8d5",
+  "out_unchanged": false,
+  "out_exists_after": true,
+  "out_table_rows": 373,
+  "stdout_wrote": true,
+  "stdout_consistent": false,
+  "stdout_has_372": false,
+  "stderr_stale": false,
+  "stderr_leak1": false,
+  "exp_rows": 373,
+  "ok": true
+ },
+ "P1e": {
+  "has_check_cmd": true,
+  "has_step_3c": true,
+  "bash_n_rc": 0,
+  "ok": true
+ }
+}

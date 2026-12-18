@@ -18205,8 +18205,9 @@ _az181_ok = (
     and _az181_bad_res[0] == "CRASH"
     and "UTF-8" in _az181_bad_res[1]
     and _az181_good_st == "GREEN"            # 对照：不是「一律 CRASH」
-    and _rc_after_readback(0, "CRASH") == 1  # 非 GREEN 而 rc=0 ⇒ 退出码抬 1
 )
+# ⛔ 不在这里重复 `_rc_after_readback` / AZ127d 的断言：V342 全量撤回态实测
+#    `AZ127d` 撤回 ⇒ 多红 `AZ181`（汇总 869/2）—— 一条断言只锚一个面（纪律 675）。
 check(RS, "AZ181 日志不是合法 UTF-8 ⇒ CRASH，不许把判读打崩（V342/§411 维护轮）：\n"
           "          ① 含孤立字节 0x94 的日志（判据行完整）⇒ 返回 CRASH、理由提 UTF-8、不抛异常；\n"
           "          ② 对照：同内容合法 UTF-8 ⇒ GREEN（不是「一律 CRASH」）。\n"

@@ -44,6 +44,12 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
  · `site/index.html` —— 落地页上的读数条。它比 README 更容易被复制到别处，
    也更容易在改代码时被忘掉。
 
+★ V349（§418）再补一类**非计数**当前态声明：README:38 的「最近核验：V<n> `<sha>` → run **<n>**」。
+  起因：V346 把它改到 V345（§415）后 3 轮没动，历史表末行已是 V348；纪律 689 只在文字里、没机制。
+  口径（结构，不依赖任何外部信息）：该声明的 V 号必须在 README 历史表里有对应行，且该行的
+  `（CI：`sha` → run **N**）` 与声明逐字相等；**允许停在末行或末行−1**（本轮新行刚加、顶部
+  还停上一轮），差 ≥2 轮即陈旧 ⇒ rc=1。⛔ 不计入 `seen`（它不是契约/锚层/撤回态三类之一）。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -135,6 +141,61 @@ _PAIR_CLAIMS = [
 ]
 
 _KIND_CN = {"contract": "契约条数", "anchor": "锚层条数", "withdraw": "撤回态条数"}
+
+# ── README「最近核验」CI 自证行（V349 补；非计数，不进 seen）────────────────
+_RE_RECENT_CI = re.compile(
+    r"最近核验：V(\d+)\s+`([0-9a-f]{7,40})`\s*→\s*run\s+\*\*(\d+)\*\*")
+_RE_TROW = re.compile(r"^\|\s*\*\*V(\d+)\*\*\s*\|")
+_RE_ROW_CI = re.compile(
+    r"（CI：`([0-9a-f]{7,40})`\s*→\s*run\s+\*\*(\d+)\*\*")
+
+
+def _check_recent_ci(readme: Path) -> int:
+    """README「最近核验：V…」单点声明 vs 历史表对应行。0=一致 / 1=陈旧或对不上。"""
+    print("  ── README.md 「最近核验」CI 自证行 ──")
+    if not readme.exists():
+        print(f"  ⚠️ 跳过不存在的文档 {readme}")
+        return 0
+    lines = readme.read_text(encoding="utf-8").splitlines()
+    hit = next(((i, l) for i, l in enumerate(lines, 1) if "最近核验：" in l), None)
+    if hit is None:
+        print("  ❌ 找不到「最近核验：V…」声明（活文档单点声明缺失）")
+        return 1
+    lineno, line = hit
+    m = _RE_RECENT_CI.search(line)
+    if not m:
+        print(f"  ❌ :{lineno} 「最近核验」行格式不认（需 V<n> `<sha>` → run **<n>**）")
+        print(f"           {line.strip()[:110]}")
+        return 1
+    v, sha, run = int(m.group(1)), m.group(2), int(m.group(3))
+
+    rows = []
+    for i, l in enumerate(lines, 1):
+        tm = _RE_TROW.match(l)
+        if tm:
+            cm = _RE_ROW_CI.search(l)
+            rows.append({"line": i, "v": int(tm.group(1)),
+                         "sha": cm.group(1) if cm else None,
+                         "run": int(cm.group(2)) if cm else None})
+    if not rows:
+        print("  ❌ README 历史表里找不到任何 `| **VNNN** |` 行")
+        return 1
+    last = rows[-1]
+    row = next((r for r in rows if r["v"] == v), None)
+    if row is None:
+        print(f"  ❌ :{lineno} 最近核验写 V{v}，但历史表里没有 V{v} 行（末行 V{last['v']}）")
+        return 1
+    if row["sha"] != sha or row["run"] != run:
+        print(f"  ❌ :{lineno} 最近核验 V{v} `{sha}` → run {run} "
+              f"≠ 该行 {row['sha']} / {row['run']}")
+        return 1
+    if last["v"] - v > 1:
+        print(f"  ❌ :{lineno} 最近核验停在 V{v}，历史表末行已是 V{last['v']}"
+              f"（差 {last['v'] - v} 轮 ≥2 ⇒ 陈旧）")
+        return 1
+    print(f"  ✅ :{lineno} 最近核验 V{v} `{sha}` → run {run} == 该行"
+          f"（末行 V{last['v']}，差 {last['v'] - v} ≤1）")
+    return 0
 
 
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
@@ -244,9 +305,15 @@ def main(argv: list[str] | None = None) -> int:
             print("     （无）")
         print()
 
+    ci_bad = _check_recent_ci(_ROOT / "README.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
+        return 1
+    if ci_bad:
+        print("❌ 最近核验 CI 自证行与历史表不一致/陈旧（见上）。"
+              f"改 README，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

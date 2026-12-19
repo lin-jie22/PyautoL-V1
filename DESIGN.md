@@ -48607,7 +48607,7 @@ V348 后实测（轮 376、提交 643、HEAD `5dd7a64`、证据 393 目录含本
   ② 再把 run 号改一位 ⇒ rc=1 `❌ … ≠ 该行`（两条 fail-closed 都通电）；`mw/*` 零 diff、`harness_sha` 同、`docs/REPORT.md` sha 未变。
 - **自踩**：W1 探针把 `docs/VERDICTS.md` 文件行数（400）当轮数，实际轮数读 `gen_verdicts --check` 输出「376 轮」（修后 377）⇒ 探针改读 gen 输出（pre 首跑 `P0_table_mismatch_rows=False`，修正后 pre 全过）。
   W2 预注册写「VERDICTS 377 行」口径错（文件 400 行含表头），实为「377 轮」；文档与探针按「377 轮」断言。预注册原文未改。
-- **CI**：填于提交后（见 README V349 行）。
+- **CI**：`0dd8e16` → run **50492904633**：py3.11 / py3.12 / py3.13 三档全绿。
 
 ### 418.4 纪律
 

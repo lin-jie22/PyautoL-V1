@@ -50,6 +50,12 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   `（CI：`sha` → run **N**）` 与声明逐字相等；**允许停在末行或末行−1**（本轮新行刚加、顶部
   还停上一轮），差 ≥2 轮即陈旧 ⇒ rc=1。⛔ 不计入 `seen`（它不是契约/锚层/撤回态三类之一）。
 
+★ V350（§419）再补**文档内自洽**检查：ASSESSMENT.md §19.5 的标题轮号（`V<n> 后` / `V<n> 补记录`）
+  必须 == 正文 `HEAD `<sha>`（V<m> 补记录后）` 的 m；且（完整 git 可查该 sha 时）该提交主题须以
+  `V<m> 补记录` 开头。起因：V349 写「### 19.5 现在的位置（…，V349 后）」而正文仍 `HEAD `5dd7a64`
+  （V348 补记录后）` ⇒ 标题与 HEAD 自相矛盾。⛔ 不计入 `seen`。浅克隆（CI）查不到旧 sha ⇒
+  显式打印「只验轮号一致」并放行（⛔ 不静默跳过，也不把「查不到」当失败）。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -68,6 +74,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -198,6 +205,55 @@ def _check_recent_ci(readme: Path) -> int:
     return 0
 
 
+# ── ASSESSMENT §19.5「当前态」自洽（V350 补；非计数，不进 seen）──────────────
+_RE_A195 = re.compile(r"^###\s+19\.5\s")
+_RE_A195_TITLE_V = re.compile(r"V(\d+)\s*(?:补记录|后)")
+_RE_A195_HEAD = re.compile(r"HEAD\s*`([0-9a-f]{7,40})`\s*（V(\d+)\s*补记录后）")
+
+
+def _check_current_state(assess: Path) -> int:
+    """§19.5 标题轮号 == 正文 HEAD 标注轮号；git 可查该 sha 时再核提交主题。0=一致 / 1=矛盾或查无。"""
+    print("  ── ASSESSMENT.md §19.5「当前态」自洽 ──")
+    if not assess.exists():
+        print(f"  ⚠️ 跳过不存在的文档 {assess}")
+        return 0
+    lines = assess.read_text(encoding="utf-8").splitlines()
+    i0 = next((i for i, l in enumerate(lines) if _RE_A195.match(l)), None)
+    if i0 is None:
+        print("  ❌ 找不到 `### 19.5 ` 标题（「现在的位置」节缺失）")
+        return 1
+    title = lines[i0]
+    body = "\n".join(lines[i0:i0 + 40])
+    mt = _RE_A195_TITLE_V.search(title)
+    if not mt:
+        print(f"  ❌ :{i0 + 1} §19.5 标题里认不出轮号（需 `V<n> 后` 或 `V<n> 补记录`）")
+        print(f"           {title.strip()[:110]}")
+        return 1
+    tv = int(mt.group(1))
+    mh = _RE_A195_HEAD.search(body)
+    if not mh:
+        print(f"  ❌ :{i0 + 1} §19.5 里找不到 `HEAD `<sha>`（V<n> 补记录后）` 标注")
+        return 1
+    sha, hv = mh.group(1), int(mh.group(2))
+    if tv != hv:
+        print(f"  ❌ :{i0 + 1} §19.5 标题轮号 V{tv} ≠ HEAD 标注 V{hv}（自相矛盾）")
+        print(f"           {title.strip()[:110]}")
+        return 1
+    # git 可查该 sha 时核提交主题（浅克隆/无 git ⇒ 显式降级，只验轮号一致）
+    proc = subprocess.run(["git", "-C", str(_ROOT), "log", "-1", "--format=%s", sha],
+                          capture_output=True, text=True)
+    subj = proc.stdout.strip()
+    if proc.returncode == 0 and subj:
+        if not subj.startswith(f"V{hv} 补记录"):
+            print(f"  ❌ :{i0 + 1} §19.5 HEAD `{sha}` 的提交主题不是「V{hv} 补记录…」：{subj[:60]}")
+            return 1
+        note = f"；git 主题 ✅ `{subj[:16]}…`"
+    else:
+        note = "（浅克隆/无 git：只验轮号一致）"
+    print(f"  ✅ :{i0 + 1} §19.5 标题 V{tv} == HEAD `{sha}`（V{hv} 补记录后）{note}")
+    return 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -307,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
 
     ci_bad = _check_recent_ci(_ROOT / "README.md")
     print()
+    st_bad = _check_current_state(_ROOT / "ASSESSMENT.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -314,6 +372,10 @@ def main(argv: list[str] | None = None) -> int:
     if ci_bad:
         print("❌ 最近核验 CI 自证行与历史表不一致/陈旧（见上）。"
               f"改 README，不许改核对器。")
+        return 1
+    if st_bad:
+        print("❌ ASSESSMENT §19.5「当前态」自相矛盾或 HEAD 标注对不上（见上）。"
+              f"改文档，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

@@ -62,6 +62,15 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   主体 + 补记录两枚提交）：写了锚点=当前 HEAD 时 dist 0、提交推送后 dist 2，跨一轮不更新 ⇒ ≥4 红。
   算不出（浅克隆/无 git）⇒ 显式降级说明「主题与新鲜度未验」（⛔ 静默跳过）。⛔ 不计入 `seen`。
 
+★ V352（§421）再把 §19 里**剩下的滚动轮号引用**交给机制：§19 区块内还有 5 处「右端跟着最新轮走」
+  的叙述型范围（导语逐节 `V324~…`｜§19.4 标题 `V343~…`｜§19.4 正文 `- **V343~…**（交付面`｜
+  §19.5 预算句 `（V342~… 零 LLM，未动预算）`｜§19.5 末句 `V343~… 维护清单见 §19.4`）+ §19.5 标题里
+  的「V<r> 收尾时复核」轮号。它们每轮都动（704：叙述型轮号范围也是死数），旧规则只把**锚点**放进了
+  `_check_current_state`，这 6 处无机制 ⇒ 漏改可静默（/tmp 副本模拟「下一轮只写 README 表+最近核验」
+  旧规则 rc=0）。补 `_check_19_round_refs`：L = README 历史表末行轮号；5 处范围右端 == L；
+  §19.5 标题锚 == L−1 且复核 == L。固定历史范围（`## §19 V322~V342`、`19.1（V322~V331）`、
+  `19.3（V333~V341）`）不是滚动 ⇒ ⛔ 不在此列。⛔ 不计入 `seen`。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -282,6 +291,65 @@ def _check_current_state(assess: Path) -> int:
     return 0
 
 
+# ── ASSESSMENT §19 滚动轮号引用（V352 补；非计数，不进 seen）────────────────
+# 5 处「右端跟着最新轮走」的叙述型范围 + §19.5 标题的「V<r> 收尾时复核」轮号。
+# 口径：右端 == README 历史表末行轮号 L；§19.5 标题锚 == L−1、复核 == L。
+# 固定历史范围（`## §19 V322~V342`、`19.1（V322~V331）`、`19.3（V333~V341）`）不是滚动 ⇒ ⛔ 不在此列。
+_RE_19_ROLLING: list[tuple[str, re.Pattern[str]]] = [
+    ("导语逐节范围", re.compile(
+        r"^> 上一条是 §18（V321，2026-12-12）。此后逐节（V322、V324~V(\d+)；无 V323）", re.M)),
+    ("19.4 标题范围", re.compile(r"^### 19\.4 维护轮（[^）]*?V343~V(\d+)）", re.M)),
+    ("19.4 正文范围", re.compile(r"^- \*\*V343~V(\d+)\*\*（交付面", re.M)),
+    ("19.5 预算句范围", re.compile(r"（V342~V(\d+) 零 LLM，未动预算）")),
+    ("19.5 末尾范围", re.compile(r"V343~V(\d+) 维护清单见 §19\.4")),
+]
+_RE_19_195_FULL = re.compile(
+    r"^### 19\.5 截至 V(\d+) 补记录 `([0-9a-f]{7,40})` 的位置（[^）]*；V(\d+) 收尾时复核）", re.M)
+
+
+def _check_19_round_refs(assess: Path, readme: Path) -> int:
+    """§19 滚动轮号引用（5 处范围 + §19.5 复核轮号）对拍 README 历史表末行轮号 L。0=全对 / 1=陈旧或缺失。"""
+    print("  ── ASSESSMENT.md §19 滚动轮号引用（对拍 README 历史表末行）──")
+    for p, what in ((assess, "ASSESSMENT.md"), (readme, "README.md")):
+        if not p.exists():
+            print(f"  ❌ 找不到 {what}（{p}）")
+            return 1
+    rows = [int(m.group(1))
+            for m in (re.match(r"^\|\s*\*\*V(\d+)\*\*\s*\|", l)
+                      for l in readme.read_text(encoding="utf-8").splitlines())
+            if m]
+    if not rows:
+        print("  ❌ README 历史表里找不到 `| **VNNN** |` 行（算不出 L）")
+        return 1
+    L = max(rows)
+    text = assess.read_text(encoding="utf-8")
+    bad = 0
+    for name, rx in _RE_19_ROLLING:
+        ms = rx.findall(text)
+        if len(ms) != 1:
+            print(f"  ❌ §19 滚动引用「{name}」匹配 {len(ms)} 次（需恰好 1 次；被改名/删掉 ⇒ 同步规则）")
+            bad += 1
+            continue
+        end = int(ms[0])
+        if end != L:
+            print(f"  ❌ §19 滚动引用「{name}」右端 V{end} ≠ 历史表末行 V{L}（陈旧）")
+            bad += 1
+        else:
+            print(f"  ✅ §19 滚动引用「{name}」右端 V{end} == 历史表末行 V{L}")
+    mf = _RE_19_195_FULL.search(text)
+    if not mf:
+        print("  ❌ §19.5 标题整句认不出（需 `### 19.5 截至 V<a> 补记录 `<sha>` 的位置（…；V<r> 收尾时复核）`）")
+        bad += 1
+    else:
+        a, r = int(mf.group(1)), int(mf.group(3))
+        if a != L - 1 or r != L:
+            print(f"  ❌ §19.5 标题锚 V{a}/复核 V{r} ≠ 期望 锚 V{L - 1}/复核 V{L}")
+            bad += 1
+        else:
+            print(f"  ✅ §19.5 标题锚 V{a} == L−1、复核 V{r} == L")
+    return 1 if bad else 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -393,6 +461,8 @@ def main(argv: list[str] | None = None) -> int:
     print()
     st_bad = _check_current_state(_ROOT / "ASSESSMENT.md")
     print()
+    rr_bad = _check_19_round_refs(_ROOT / "ASSESSMENT.md", _ROOT / "README.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -403,6 +473,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if st_bad:
         print("❌ ASSESSMENT §19.5「当前态」自相矛盾或 HEAD 标注对不上（见上）。"
+              f"改文档，不许改核对器。")
+        return 1
+    if rr_bad:
+        print("❌ ASSESSMENT §19 滚动轮号引用（范围/复核轮号）陈旧或缺失（见上）。"
               f"改文档，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")

@@ -83,6 +83,16 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   撤回态 N 条 == `len(CASES)`、M 唯一 tag == `len({c[0] for c in CASES})`；缺匹配/多次/≠ ⇒ ❌ rc=1；
   导入 `mw.loop` 失败也 ❌（fail-closed，显式打印）。⛔ 不计入 `seen`。
 
+★ V354（§423）再补两类「交叉引用/日期」对拍（都不是计数，⛔ 不计 `seen`）：
+   · README 历史表 `| **Vn** |` 行的**尾格**（最后一格）若含 `§`，首引用必须指向该轮在 DESIGN
+     的节：顶级节认**两种历史形态**（`## §N` 与 `## N.`，后者如 V336 的 `## 405. …`），且标题须含
+     `V<行轮>`（`V<v>` 后不接数字）；首引用是子节（`§392.6`，V323 的撤回态重跑挂在 §392 下）时只核子节
+     `### N.M` 存在；其余引用（多引用如 V325 的 `§394/§395`）只核存在。尾格不含 § 的旧格式行
+     （24 行）不回填、不核。洞：改错/错位（§422→§421）旧规则 rc=0。
+   · §19.5 标题的复核日期须 == `git log -1 --format=%cs HEAD`（HEAD 提交日；无 git/浅克隆 ⇒ 显式
+     「只验形态」）；且 ASSESSMENT 导语不得再写死 `最新在 §19（YYYY-MM-DD）`（V353 实测：导语还写
+     `2026-12-19`，§19.5 已是 `2026-12-20` 却无人红）⇒ 导语改为「复核日期见 §19.5」。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -444,6 +454,124 @@ def _check_195_state(assess: Path, truth: dict[str, int]) -> int:
     return 1 if bad else 0
 
 
+# ── README 历史表尾列「§ 引用」对拍 DESIGN 节标题（V354 补；非计数，不进 seen）─────
+_RE_TAIL_REF = re.compile(r"§(\d+(?:\.\d+)?)")
+_RE_SEC_HEAD = re.compile(r"^##\s+(?:§(\d+)(?![\d.])|(\d+)\.)\s*(.*)$")
+_RE_SUB_HEAD = re.compile(r"^#{3,4}\s+(\d+\.\d+)\b")
+
+
+def _check_readme_section_refs(readme: Path, design: Path) -> int:
+    """README 表行尾格 § 引用 ↔ DESIGN 顶级节标题/子节。0=全过 / 1=错配或缺失。"""
+    print("  ── README 历史表尾列 § 引用 ↔ DESIGN 节标题 ──")
+    for p, what in ((readme, "README.md"), (design, "DESIGN.md")):
+        if not p.exists():
+            print(f"  ❌ 找不到 {what}（{p}）")
+            return 1
+    secs: dict[int, list[str]] = {}
+    subs: set[str] = set()
+    for l in design.read_text(encoding="utf-8").splitlines():
+        m = _RE_SEC_HEAD.match(l)
+        if m:
+            secs.setdefault(int(m.group(1) or m.group(2)), []).append(l)
+            continue
+        ms = _RE_SUB_HEAD.match(l)
+        if ms:
+            subs.add(ms.group(1))
+    bad = 0
+    rows = with_sec = ok = subs_first = 0
+    for lineno, l in enumerate(readme.read_text(encoding="utf-8").splitlines(), 1):
+        m = _RE_TROW.match(l)
+        if not m:
+            continue
+        rows += 1
+        v = int(m.group(1))
+        mt = re.search(r"\|\s*([^|]*)\|\s*$", l)
+        tail = mt.group(1).strip() if mt else ""
+        if "§" not in tail:
+            continue                    # 旧格式行（无 § 尾列）：不回填、不核
+        with_sec += 1
+        refs = _RE_TAIL_REF.findall(tail)
+        if not refs:
+            print(f"  ❌ README :{lineno} V{v} 尾格含 § 但抽不出引用：{tail[:60]}")
+            bad += 1
+            continue
+        first = refs[0]
+        if "." in first:
+            subs_first += 1
+            if first not in subs:
+                print(f"  ❌ README :{lineno} V{v} 首引用 §{first} 子节在 DESIGN 不存在")
+                bad += 1
+                continue
+        else:
+            n = int(first)
+            if n not in secs:
+                print(f"  ❌ README :{lineno} V{v} 首引用 §{n} 在 DESIGN 找不到顶级节"
+                      f"（`## §{n}` 或 `## {n}.`）")
+                bad += 1
+                continue
+            if not any(re.search(rf"V{v}(?!\d)", h) for h in secs[n]):
+                print(f"  ❌ README :{lineno} V{v} 首引用 §{n} 的标题不含 V{v}："
+                      f"{secs[n][0][:70]}")
+                bad += 1
+                continue
+        row_ok = True
+        for ref in refs[1:]:
+            if "." in ref:
+                if ref not in subs:
+                    print(f"  ❌ README :{lineno} V{v} 引用 §{ref} 子节在 DESIGN 不存在")
+                    row_ok = False
+            elif int(ref) not in secs:
+                print(f"  ❌ README :{lineno} V{v} 引用 §{ref} 顶级节在 DESIGN 不存在")
+                row_ok = False
+        if row_ok:
+            ok += 1
+        else:
+            bad += 1
+    if bad:
+        return 1
+    print(f"  ✅ README 历史表 § 引用：{ok}/{with_sec} 通过（尾格带 § {with_sec} 行；"
+          f"子节首引用 {subs_first} 行只核存在；无 § 旧格式 {rows - with_sec} 行跳过）")
+    return 0
+
+
+# ── ASSESSMENT §19.5 复核日期 ↔ HEAD 提交日（V354 补；非计数，不进 seen）────────
+_RE_INTRO_DEAD = re.compile(r"最新在 §19（(\d{4}-\d{2}-\d{2})）")
+_RE_195_DATE = re.compile(
+    r"^### 19\.5 截至 V\d+ 补记录 `[0-9a-f]{7,40}` 的位置（(\d{4}-\d{2}-\d{2})；V\d+ 收尾时复核）",
+    re.M)
+
+
+def _check_19_dates(assess: Path) -> int:
+    """§19.5 标题日期 == HEAD 提交日；导语不得再写死 `最新在 §19（YYYY-MM-DD）`。0=过 / 1=红。"""
+    print("  ── ASSESSMENT.md §19.5 复核日期 ↔ HEAD 提交日 ──")
+    if not assess.exists():
+        print(f"  ⚠️ 跳过不存在的文档 {assess}")
+        return 0
+    text = assess.read_text(encoding="utf-8")
+    md = _RE_195_DATE.search(text)
+    if not md:
+        print("  ❌ §19.5 标题里认不出日期（需 `### 19.5 截至 V… 的位置（YYYY-MM-DD；V… 收尾时复核）`）")
+        return 1
+    title_date = md.group(1)
+    dead = _RE_INTRO_DEAD.findall(text)
+    if dead:
+        print(f"  ❌ ASSESSMENT 又出现写死的「最新在 §19（{dead[0]}）」{len(dead)} 处"
+              "（日期只留 §19.5 一处，导语写「复核日期见 §19.5」）")
+        return 1
+    proc = subprocess.run(["git", "-C", str(_ROOT), "log", "-1", "--format=%cs", "HEAD"],
+                          capture_output=True, text=True)
+    hd = proc.stdout.strip()
+    if proc.returncode != 0 or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", hd):
+        print(f"  ✅ §19.5 复核日期 {title_date}（算不出 HEAD 提交日：只验形态，新鲜度未验）")
+        return 0
+    if title_date != hd:
+        print(f"  ❌ §19.5 标题日期 {title_date} ≠ HEAD 提交日 {hd}"
+              "（陈旧/写错 ⇒ 更新标题日期，不许改核对器）")
+        return 1
+    print(f"  ✅ §19.5 复核日期 {title_date} == HEAD 提交日 {hd}；导语无写死日期")
+    return 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -560,6 +688,10 @@ def main(argv: list[str] | None = None) -> int:
     print()
     n195_bad = _check_195_state(_ROOT / "ASSESSMENT.md", truth)
     print()
+    sec_bad = _check_readme_section_refs(_ROOT / "README.md", _ROOT / "DESIGN.md")
+    print()
+    dt_bad = _check_19_dates(_ROOT / "ASSESSMENT.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -579,6 +711,14 @@ def main(argv: list[str] | None = None) -> int:
     if n195_bad:
         print("❌ ASSESSMENT §19.5 当前态数值与实测不一致（见上）。"
               f"改文档（或按 534 换代 harness_sha），不许改核对器。")
+        return 1
+    if sec_bad:
+        print("❌ README 历史表尾列 § 引用与 DESIGN 节标题不一致/缺失（见上）。"
+              f"改 README 或 DESIGN，不许改核对器。")
+        return 1
+    if dt_bad:
+        print("❌ ASSESSMENT §19.5 复核日期 ≠ HEAD 提交日，或导语又写死日期（见上）。"
+              f"改文档，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

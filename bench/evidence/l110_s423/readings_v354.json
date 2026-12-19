@@ -1,0 +1,122 @@
+{
+  "mode": "post",
+  "measure": {
+    "head_actual": "0b8d069",
+    "commits": "653",
+    "ev_dirs": 403,
+    "readme": {
+      "recent": {
+        "v": 353,
+        "sha": "7823cd3",
+        "run": 50510064036
+      },
+      "table_last": {
+        "line": 190,
+        "v": 354,
+        "sha": null,
+        "run": null
+      },
+      "claim_row": {
+        "line": 189,
+        "v": 353,
+        "sha": "7823cd3",
+        "run": 50510064036
+      },
+      "delta_v": 1,
+      "match_row": true
+    },
+    "a195": {
+      "anchor_v": 353,
+      "sha": "0b8d069",
+      "date": "2026-12-20",
+      "review_v": 354,
+      "title": "### 19.5 截至 V353 补记录 `0b8d069` 的位置（2026-12-20；V354 收尾时复核）",
+      "date_regex": "2026-12-20",
+      "head_sha": "0b8d069",
+      "head_v": 353,
+      "git_subject": "V353 补记录：README/DESIGN 填 CI 50510064036（py3.11/3.12/3.13 三档全绿）",
+      "dist": 0
+    },
+    "intro": {
+      "line5": "> §7 起是后续逐轮补记，最新在 §19（复核日期见 §19.5）。",
+      "dead_date": null,
+      "no_date_phrase": true
+    },
+    "head_date": "2026-12-20",
+    "refs": {
+      "rows": 101,
+      "with_sec": 77,
+      "multi": 1,
+      "sub": 1,
+      "no_sec": 24,
+      "pass": 77,
+      "bad": []
+    },
+    "rolling": {
+      "intro": 354,
+      "a194_title": 354,
+      "a194_body": 354,
+      "budget": 354,
+      "closing": 354
+    },
+    "check_counts": {
+      "has_rule_refs": true,
+      "has_rule_dates": true,
+      "rc": 0,
+      "seen": 43,
+      "hdr_refs": true,
+      "hdr_dates": true,
+      "refs_pass_line": "✅ README 历史表 § 引用：77/77 通过（尾格带 § 77 行；子节首引用 1 行只核存在；无 § 旧格式 24 行跳过）",
+      "dates_pass_line": "✅ §19.5 复核日期 2026-12-20 == HEAD 提交日 2026-12-20；导语无写死日期",
+      "fail_line": ""
+    },
+    "verdicts": {
+      "gen_rounds": 382,
+      "gen_check_rc": 0,
+      "out": "✅ 判决索引与 DESIGN 一致（382 轮（✗ 25 / ✓ 51 / · 306））"
+    },
+    "muts": {
+      "M1": {
+        "mut": "M1",
+        "cur_rc": 1,
+        "cur_fail": "❌ README :189 V353 首引用 §421 的标题不含 V353：## §421（V352）—— 维护轮：§19 滚动轮号引用（5 处范围 + §19.5 复核轮号）对拍 README 历史表末行 L +",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M2": {
+        "mut": "M2",
+        "cur_rc": 1,
+        "cur_fail": "❌ README :189 V353 首引用 §499 在 DESIGN 找不到顶级节（`## §499` 或 `## 499.`）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M3": {
+        "mut": "M3",
+        "cur_rc": 1,
+        "cur_fail": "❌ README :189 V353 首引用 §422 在 DESIGN 找不到顶级节（`## §422` 或 `## 422.`）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M4": {
+        "mut": "M4",
+        "cur_rc": 1,
+        "cur_fail": "❌ §19.5 标题日期 2026-12-19 ≠ HEAD 提交日 2026-12-20（陈旧/写错 ⇒ 更新标题日期，不许改核对器）",
+        "head_rc": 0,
+        "head_fail": ""
+      }
+    },
+    "harness16": "b1a08766bafcf29d"
+  },
+  "verdict": {
+    "P1_refs_all_pass": true,
+    "P1_has_both_rules_pass": true,
+    "P1_muts_new_rc1_old_rc0": true,
+    "P1_intro_dead_date_gone": true,
+    "P1_anchor_v353_dist0": true,
+    "P1_review_v354": true,
+    "P1_rolling_all_v354": true,
+    "P1_recent_v353_matches": true,
+    "P1_verdicts_382": true,
+    "P1_harness_unchanged": true
+  }
+}

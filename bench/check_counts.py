@@ -56,6 +56,12 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   （V348 补记录后）` ⇒ 标题与 HEAD 自相矛盾。⛔ 不计入 `seen`。浅克隆（CI）查不到旧 sha ⇒
   显式打印「只验轮号一致」并放行（⛔ 不静默跳过，也不把「查不到」当失败）。
 
+★ V351（§420）给 §19.5 自洽补**新鲜度**：V350 只核「标题轮号 == HEAD 标注轮号 == 提交主题」——
+  三处一致的陈旧锚（如把 §19.5 整体改到 V348 补记录 `5dd7a64`）旧规则仍 rc=0（实测洞：落后 HEAD
+  4 提交 / 2 轮照样绿）。补 `git rev-list --count <sha>..HEAD ≤ _MAX_STALE_COMMITS`（=2：一轮 =
+  主体 + 补记录两枚提交）：写了锚点=当前 HEAD 时 dist 0、提交推送后 dist 2，跨一轮不更新 ⇒ ≥4 红。
+  算不出（浅克隆/无 git）⇒ 显式降级说明「主题与新鲜度未验」（⛔ 静默跳过）。⛔ 不计入 `seen`。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -209,10 +215,17 @@ def _check_recent_ci(readme: Path) -> int:
 _RE_A195 = re.compile(r"^###\s+19\.5\s")
 _RE_A195_TITLE_V = re.compile(r"V(\d+)\s*(?:补记录|后)")
 _RE_A195_HEAD = re.compile(r"HEAD\s*`([0-9a-f]{7,40})`\s*（V(\d+)\s*补记录后）")
+# 锚点允许落后当前 HEAD 的提交数。**一轮 = 主体 + 补记录两枚提交**：写盘时锚点=HEAD（0），
+# 本推送后 HEAD 前进两枚（2）；下一轮再不更新锚点 ⇒ ≥4 红。⛔ 不是随手取的数（纪律 703）。
+_MAX_STALE_COMMITS = 2
 
 
 def _check_current_state(assess: Path) -> int:
-    """§19.5 标题轮号 == 正文 HEAD 标注轮号；git 可查该 sha 时再核提交主题。0=一致 / 1=矛盾或查无。"""
+    """§19.5 标题轮号 == 正文 HEAD 标注轮号；git 可查该 sha 时再核提交主题 + 新鲜度（≤2 提交）。
+
+    0=一致 / 1=矛盾、主题不符或锚点陈旧。注意：只验「内部自洽」不验「新鲜度」= 洞
+    （V351 前：三处一致指向 3 轮前的 `5dd7a64` 仍 rc=0）。
+    """
     print("  ── ASSESSMENT.md §19.5「当前态」自洽 ──")
     if not assess.exists():
         print(f"  ⚠️ 跳过不存在的文档 {assess}")
@@ -239,7 +252,7 @@ def _check_current_state(assess: Path) -> int:
         print(f"  ❌ :{i0 + 1} §19.5 标题轮号 V{tv} ≠ HEAD 标注 V{hv}（自相矛盾）")
         print(f"           {title.strip()[:110]}")
         return 1
-    # git 可查该 sha 时核提交主题（浅克隆/无 git ⇒ 显式降级，只验轮号一致）
+    # git 可查该 sha 时核提交主题 + 新鲜度（浅克隆/无 git ⇒ 显式降级，只验轮号一致）
     proc = subprocess.run(["git", "-C", str(_ROOT), "log", "-1", "--format=%s", sha],
                           capture_output=True, text=True)
     subj = proc.stdout.strip()
@@ -248,8 +261,23 @@ def _check_current_state(assess: Path) -> int:
             print(f"  ❌ :{i0 + 1} §19.5 HEAD `{sha}` 的提交主题不是「V{hv} 补记录…」：{subj[:60]}")
             return 1
         note = f"；git 主题 ✅ `{subj[:16]}…`"
+        # 新鲜度：锚点允许落后当前 HEAD ≤ _MAX_STALE_COMMITS（一轮 = 主体 + 补记录两枚提交）
+        head_p = subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "--short", "HEAD"],
+                                capture_output=True, text=True)
+        cnt_p = subprocess.run(["git", "-C", str(_ROOT), "rev-list", "--count", f"{sha}..HEAD"],
+                               capture_output=True, text=True)
+        cnt = cnt_p.stdout.strip()
+        if head_p.returncode == 0 and cnt_p.returncode == 0 and cnt.isdigit():
+            if int(cnt) > _MAX_STALE_COMMITS:
+                print(f"  ❌ :{i0 + 1} §19.5 HEAD 标注 `{sha}` 落后当前 HEAD "
+                      f"`{head_p.stdout.strip()}` {cnt} 个提交"
+                      f"（> {_MAX_STALE_COMMITS}：陈旧 ⇒ 按 698 更新 §19.5 锚点，不许改核对器）")
+                return 1
+            note += f"；距 HEAD {cnt} 提交 ✅"
+        else:
+            note += "（算不出距 HEAD：只验主题）"
     else:
-        note = "（浅克隆/无 git：只验轮号一致）"
+        note = "（浅克隆/无 git：只验轮号一致；主题与新鲜度未验）"
     print(f"  ✅ :{i0 + 1} §19.5 标题 V{tv} == HEAD `{sha}`（V{hv} 补记录后）{note}")
     return 0
 

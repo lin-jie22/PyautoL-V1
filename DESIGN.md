@@ -48833,7 +48833,7 @@ V352 后实测（轮 380、提交 651、HEAD `e045d52`、证据 402 目录含本
 - **P1 修后** ✅ 8/8（`readings_v353.json`）：五项一致；正控 rc=0 `seen=43`、输出 `§19.5「当前态」数值对拍实测` 5 项 ✅；**4 个变异副本新规则全 rc=1 且各点名对应项**（A/C `harness_sha`、B `撤回态`、D `契约`），对照旧（HEAD）版全 rc=0；锚 V352 `e045d52` dist 0；滚动范围 353；README 最近核验 V352 `9e5dc03` → 50507167791（`match_row=True`，末行 V353）；`gen_verdicts --check` 381 轮。
 - **P2 门禁** ✅：正控 `./run_tests.sh` **rc=0**（契约 871/0、锚层 100/0；3b **43 处** 0 漂移 + 最近核验 ✅ + §19.5 自洽 ✅（`距 HEAD 0 提交`）+ §19 滚动轮号引用 5+1 ✅ + §19.5 当前态数值 5 项 ✅；3c **381 轮**；3d 396/396）；负控 `/tmp/v353_neg/repo`（`cp -Rc` 完整仓副本含 `.git`）：A（`harness_sha`→旧代）⇒ rc=1、B（撤回态→395）⇒ rc=1、C（`mw/loop.py` 加注释）⇒ rc=1、D（契约→870）⇒ rc=1；对照旧 `check_counts`（`git show HEAD:`）A/B/C/D 全 rc=0；`mw/*` 零 diff、`docs/REPORT.md` sha 未变。
 - **自踩**：见 RESULTS。
-- **CI**：填于提交后（见 README V353 行）。
+- **CI**：`7823cd3` → run **50510064036**：py3.11 / py3.12 / py3.13 三档全绿。
 
 ### 422.4 纪律
 

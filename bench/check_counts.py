@@ -93,6 +93,16 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
      「只验形态」）；且 ASSESSMENT 导语不得再写死 `最新在 §19（YYYY-MM-DD）`（V353 实测：导语还写
      `2026-12-19`，§19.5 已是 `2026-12-20` 却无人红）⇒ 导语改为「复核日期见 §19.5」。
 
+★ V355（§424）再补**页首快照 ↔ git 基线**对拍：ASSESSMENT「一、事实盘点（可核）」表自称可核、每行有 `出处`，
+  但从不被核（计数扫描不含 ASSESSMENT、§19.5 规则只核 §19.5 块）。实测：提交 643 / 内核 18,273 行 / 29 模块 /
+  tests 19,009 行 / 评测面 73=46+27 / 轮次 376+1 都对，**证据目录 393/392 对不上 git 树 391/390**
+  （同一行出处 `bench/evidence/`，曾按工作树 `ls` 数，混入未受控目录）。补 `_check_assess_snapshot(assess)`：
+  只取 `## 一、事实盘点` 到其后首个 `---` 的块；六行对拍 `提交` 行写明基线 sha 的 git 对象（rev-list --count、
+  主题 `V<n> 补记录`、VERDICTS 轮数、含 V<n> §<m> 的节、mw/*.py 行数/模块数、tests/*.py 行数、
+  bench/tasks+heldout 行数/套件数、证据目录 `git ls-tree -d` 两 sha）；缺行/不符 ⇒ ❌ rc=1；
+  git 查不到基线（浅克隆/无 git）⇒ 显式打印「只验形态/算术，数值未验」并放行；⛔ 不计入 `seen`。
+  ⛔ 同行「契约/锚层/撤回态」三数**不在此核**（它们是当前态，由 `_check_195_state` 核；页首是时点快照）。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -572,6 +582,177 @@ def _check_19_dates(assess: Path) -> int:
     return 0
 
 
+# ── ASSESSMENT 页首「事实盘点（可核）」快照 ↔ git 基线（V355 补；非计数，不进 seen）──
+# 只取 `## 一、事实盘点` 到其后首个 `---` 的块；六行按现有形态锚定。
+# 口径：对拍 `提交` 行写明的基线 sha 的 git 对象；浅克隆/无 git 查不到基线 ⇒ 显式降级（只验形态/算术）。
+_RE_SNAP_COMMIT = re.compile(
+    r"^\|\s*提交\s*\|\s*\*\*(\d+)\*\*\s*（截至 V(\d+)\s*补记录\s*`([0-9a-f]{7,40})`）", re.M)
+_RE_SNAP_ROUNDS = re.compile(
+    r"^\|\s*轮次\s*\|\s*\*\*(\d+)\s*轮\*\*（含 V(\d+)\s*§(\d+)；基线 V(\d+)\s*`([0-9a-f]{7,40})`"
+    r"\s*时\s*(\d+)\s*轮[^）]*）", re.M)
+_RE_SNAP_KERNEL = re.compile(r"^\|\s*内核\s*\|\s*\*\*([\d,]+)\s*行\s*/\s*(\d+)\s*模块\*\*", re.M)
+_RE_SNAP_TESTS = re.compile(r"^\|\s*测试与契约\s*\|\s*\*\*([\d,]+)\s*行\*\*", re.M)
+_RE_SNAP_BENCH = re.compile(
+    r"^\|\s*评测面\s*\|\s*\*\*(\d+)\s*题\*\*（(\d+)\s*个 tasks 套件\s*(\d+)\s*题\s*\+\s*"
+    r"(\d+)\s*个 heldout 套件\s*(\d+)\s*题）", re.M)
+_RE_SNAP_EVID = re.compile(
+    r"^\|\s*证据\s*\|\s*\*\*(\d+)\s*个目录\*\*.*?提交\s*`([0-9a-f]{7,40})`\s*树内\s*(\d+)"
+    r"[^|]*?含本轮\s*`([^`]+)`[^|]*?基线\s*`([0-9a-f]{7,40})`\s*时\s*(\d+)", re.M)
+
+
+def _sgit(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(_ROOT), *args], capture_output=True, text=True)
+
+
+def _sgt_lines(sha: str, path: str, suffix: str) -> tuple[int, int] | None:
+    """git 树内 path 下以 suffix 结尾的文件数 / 总行数（splitlines）；查不到 ⇒ None。"""
+    p = _sgit("ls-tree", "-r", "--name-only", sha, path)
+    if p.returncode != 0:
+        return None
+    files = [f for f in p.stdout.splitlines() if f.endswith(suffix)]
+    total = 0
+    for f in files:
+        q = _sgit("show", f"{sha}:{f}")
+        if q.returncode != 0:
+            return None
+        total += len(q.stdout.splitlines())
+    return len(files), total
+
+
+def _sgt_dirs(sha: str, path: str) -> list[str] | None:
+    p = _sgit("ls-tree", "-d", "--name-only", sha, path)
+    return p.stdout.splitlines() if p.returncode == 0 else None
+
+
+def _check_assess_snapshot(assess: Path) -> int:
+    """页首「事实盘点（可核）」六行快照 ↔ git 基线。0=一致或显式降级 / 1=不符、缺失或认不出。"""
+    print("  ── ASSESSMENT.md 页首「事实盘点（可核）」快照 ↔ git 基线 ──")
+    if not assess.exists():
+        print(f"  ⚠️ 跳过不存在的文档 {assess}")
+        return 0
+    text = assess.read_text(encoding="utf-8")
+    i0 = text.find("## 一、事实盘点")
+    if i0 < 0:
+        print("  ❌ 找不到页首「## 一、事实盘点」节")
+        return 1
+    i1 = text.find("\n---", i0)
+    block = text[i0:i1 if i1 > 0 else len(text)]
+    mc, mr, mk = _RE_SNAP_COMMIT.search(block), _RE_SNAP_ROUNDS.search(block), _RE_SNAP_KERNEL.search(block)
+    mt, mb, me = _RE_SNAP_TESTS.search(block), _RE_SNAP_BENCH.search(block), _RE_SNAP_EVID.search(block)
+    miss = [n for n, m in (("提交", mc), ("轮次", mr), ("内核", mk), ("测试与契约", mt),
+                           ("评测面", mb), ("证据", me)) if m is None]
+    if miss:
+        print(f"  ❌ 页首表行认不出/缺失：{'、'.join(miss)}"
+              "（六行形态：提交/轮次/内核/测试与契约/评测面/证据，见 PREREG V355）")
+        return 1
+
+    c_claim, base_v, base_sha = int(mc.group(1)), int(mc.group(2)), mc.group(3)
+    r_total, r_v, r_sec, r_base_v, r_sha, r_base = (
+        int(mr.group(1)), int(mr.group(2)), int(mr.group(3)), int(mr.group(4)),
+        mr.group(5), int(mr.group(6)))
+    k_lines, k_mods = int(mk.group(1).replace(",", "")), int(mk.group(2))
+    t_lines = int(mt.group(1).replace(",", ""))
+    b_total, b_nt, b_nq, b_nh, b_nhq = (int(mb.group(i)) for i in range(1, 6))
+    e_claim, e_sha, e_in, e_dir, e_bsha, e_base = (
+        int(me.group(1)), me.group(2), int(me.group(3)), me.group(4), me.group(5), int(me.group(6)))
+
+    bad = 0
+    # —— 不依赖 git 的形态/算术 ——
+    for name, ok, msg in (
+        ("轮次总数", r_total == r_base + 1, f"{r_total} == 基线 {r_base} + 1（含本轮）"),
+        ("轮次基线轮号", r_v == r_base_v + 1 and r_sha == base_sha,
+         f"含 V{r_v} / 基线 V{r_base_v}；sha {r_sha} == 提交行 {base_sha}"),
+        ("证据基线 sha", e_bsha == base_sha, f"{e_bsha} == 提交行 {base_sha}"),
+        ("评测面总分", b_total == b_nq + b_nhq, f"{b_total} == {b_nq} + {b_nhq}"),
+    ):
+        if ok:
+            print(f"  ✅ 页首快照形态/算术「{name}」：{msg}")
+        else:
+            print(f"  ❌ 页首快照形态/算术「{name}」不符：{msg}")
+            bad += 1
+    if bad:
+        return 1
+
+    if _sgit("cat-file", "-e", f"{base_sha}^{{commit}}").returncode != 0 \
+            or _sgit("cat-file", "-e", f"{e_sha}^{{commit}}").returncode != 0:
+        print(f"  ✅ 页首快照形态/算术一致；git 查不到基线提交 `{base_sha}`/`{e_sha}`"
+              "（浅克隆/无 git）⇒ 数值未验（显式降级）")
+        return 0
+
+    # 1) 提交
+    p = _sgit("rev-list", "--count", base_sha)
+    cnt = p.stdout.strip()
+    subj = _sgit("log", "-1", "--format=%s", base_sha).stdout.strip()
+    if p.returncode == 0 and cnt.isdigit() and int(cnt) == c_claim and subj.startswith(f"V{base_v} 补记录"):
+        print(f"  ✅ 页首「提交」{c_claim} == git rev-list --count {base_sha}；主题「{subj[:18]}…」")
+    else:
+        print(f"  ❌ 页首「提交」声明 {c_claim} ≠ git 实测 {cnt or '?'}（基线 {base_sha}；"
+              f"主题 {subj[:24]!r} 需以 V{base_v} 补记录 开头）")
+        bad += 1
+
+    # 2) 轮次：基线轮数 == VERDICTS@<sha>；含 V<v> §<sec> 在对应提交的 DESIGN 里有节
+    vt = _sgit("show", f"{base_sha}:docs/VERDICTS.md")
+    mvr = re.search(r"（(\d+) 轮）", vt.stdout.splitlines()[0]) if (vt.returncode == 0 and vt.stdout) else None
+    base_git = int(mvr.group(1)) if mvr else None
+    vs = _sgit("log", "--format=%H", f"--grep=^V{r_v}:").stdout.split()
+    vsha = vs[0] if vs else ""
+    vdes = _sgit("show", f"{vsha}:DESIGN.md").stdout if vsha else ""
+    sec_ok = bool(vsha) and f"## §{r_sec}（V{r_v}）" in vdes
+    if base_git == r_base and sec_ok:
+        print(f"  ✅ 页首「轮次」基线 {r_base} == VERDICTS@{base_sha}；{r_total} == 基线+1；"
+              f"含 V{r_v} §{r_sec}（{vsha[:8]} 的 DESIGN 有该节）")
+    else:
+        print(f"  ❌ 页首「轮次」基线声明 {r_base} ≠ VERDICTS@{base_sha} 实测 {base_git}"
+              f"（或 V{r_v} §{r_sec} 查不到：vsha={vsha[:8] or '-'} sec_ok={sec_ok}）")
+        bad += 1
+
+    # 3) 内核：mw/*.py 行数 / 文件数
+    kl = _sgt_lines(base_sha, "mw/", ".py")
+    if kl and kl == (k_mods, k_lines):
+        print(f"  ✅ 页首「内核」{k_lines:,} 行 / {k_mods} 模块 == mw/*.py@{base_sha}")
+    else:
+        print(f"  ❌ 页首「内核」声明 {k_lines:,} 行 / {k_mods} 模块 ≠ mw/*.py@{base_sha} 实测 "
+              f"{kl[1] if kl else '?'} 行 / {kl[0] if kl else '?'} 模块")
+        bad += 1
+
+    # 4) 测试与契约：只核 tests/*.py 行数（契约/锚层/撤回态三数是 §19.5 当前态，不在此核）
+    tl = _sgt_lines(base_sha, "tests/", ".py")
+    if tl and tl[1] == t_lines:
+        print(f"  ✅ 页首「测试与契约」{t_lines:,} 行 == tests/*.py@{base_sha}"
+              "（契约/锚层/撤回态三数不在此核：§19.5 当前态由 _check_195_state 核）")
+    else:
+        print(f"  ❌ 页首「测试与契约」声明 {t_lines:,} 行 ≠ tests/*.py@{base_sha} 实测 "
+              f"{tl[1] if tl else '?'} 行")
+        bad += 1
+
+    # 5) 评测面：tasks / heldout 套件数与题数
+    bt = _sgt_lines(base_sha, "bench/tasks/", ".jsonl")
+    bh = _sgt_lines(base_sha, "bench/heldout/", ".jsonl")
+    if bt and bh and bt == (b_nt, b_nq) and bh == (b_nh, b_nhq):
+        print(f"  ✅ 页首「评测面」{b_total} 题 == tasks {b_nq}（{b_nt} 套件）+ "
+              f"heldout {b_nhq}（{b_nh} 套件）@{base_sha}")
+    else:
+        print(f"  ❌ 页首「评测面」声明 {b_total}=tasks {b_nq}（{b_nt} 套件）+ heldout {b_nhq}（{b_nh} 套件）"
+              f" ≠ @{base_sha} 实测 tasks={bt} heldout={bh}")
+        bad += 1
+
+    # 6) 证据目录：git ls-tree -d 两 sha + 含本轮目录
+    dv = _sgt_dirs(e_sha, "bench/evidence/")
+    db = _sgt_dirs(base_sha, "bench/evidence/")
+    has = bool(dv) and any(x.endswith("/" + e_dir) for x in dv)
+    if (dv is not None and db is not None and len(dv) == e_claim and len(dv) == e_in
+            and has and len(db) == e_base):
+        print(f"  ✅ 页首「证据」{e_claim} 个目录 == git ls-tree -d {e_sha} 树内 {len(dv)}"
+              f"（含 `{e_dir}`）；基线 {base_sha} 时 {len(db)}")
+    else:
+        print(f"  ❌ 页首「证据」声明 {e_claim}（树内 {e_in}）/ 基线 {e_base} ≠ git 树实测 "
+              f"{len(dv) if dv is not None else '?'}（{e_sha}，含 {e_dir}: {has}）/ "
+              f"{len(db) if db is not None else '?'}（{base_sha}）")
+        bad += 1
+
+    return 1 if bad else 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -692,6 +873,8 @@ def main(argv: list[str] | None = None) -> int:
     print()
     dt_bad = _check_19_dates(_ROOT / "ASSESSMENT.md")
     print()
+    snap_bad = _check_assess_snapshot(_ROOT / "ASSESSMENT.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -718,6 +901,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if dt_bad:
         print("❌ ASSESSMENT §19.5 复核日期 ≠ HEAD 提交日，或导语又写死日期（见上）。"
+              f"改文档，不许改核对器。")
+        return 1
+    if snap_bad:
+        print("❌ ASSESSMENT 页首「事实盘点（可核）」快照数值与 git 基线不符（见上）。"
               f"改文档，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")

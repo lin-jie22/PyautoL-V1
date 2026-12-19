@@ -111,6 +111,19 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   （demo/README 表三行名/读数/极差｜README「三臂参照点：」恰 1 处按序三数｜site 三个 `mean=` 各一次 + `极差全部`
   恰 1 处）；缺文件/缺行/多次/不等 ⇒ 逐条 ❌ rc=1；⛔ 不计入 `seen`。
 
+★ V357（§426）再补 **README 历史表「自述 CI 段」提交身份对拍**：每行括注 `（CI：`<sha>` → run **<N>**…）`
+  是自述（V304 起 52 行 / 56 对；V327/V334 一行多对），但一条规则都不核它 —— `_check_recent_ci` 只认顶部
+  「最近核验」与表里**该行**相等、不验 sha 存在与否；其余行写错 sha / 换成另一轮的真提交 / 删掉整段 /
+  run 号倒序，旧规则全 rc=0（/tmp 副本 5 变异实证）。
+  补 `_check_readme_ci_rows(readme)`：解析 `| **V<n>** | …` 行；① 轮号严格递增（重复/倒序 ⇒ ❌）；
+  ② 自述 CI 段 = 行内**最后一个** `CI：` 起至行尾，段内抽 `` `sha` → run [**]N[**] `` 对；V≥`_V_CI_START`（=304，
+  历史表第一行带自述 CI 段）的每个表行须 ≥1 对（缺段/0 对 ⇒ 逐行 ❌）；V<304 的历史行无此承诺、跳过；
+  ⚠️ 本轮行提交前拿不到自己的 sha/run ⇒ **仅末行**允许显式占位 `填于提交后`（补记录换回真对）；非末行占位 ⇒ ❌；
+  ③ 按表序展开所有对的 run 号须严格递增（不依赖 git，浅克隆也核）；④ 完整 git 仓：每对 sha 须
+  `cat-file -t` == commit、是 HEAD 祖先、提交主题含行轮号 `V<n>`（任一不符 ⇒ 点名 ❌）；
+  无 `.git` / 浅克隆（CI 单提交）⇒ 只核 ①②③ + 打印「N 对提交身份未验（显式降级）」并放行。
+  全过 4 条 ✅ 摘要；缺文件 ⇒ ❌ rc=1。⛔ 不计入 `seen`。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -859,6 +872,118 @@ def _check_demo_arms(root: Path) -> int:
     return 1 if bad else 0
 
 
+# ── README 历史表「自述 CI 段」提交身份对拍（V357 补；非计数，不进 seen）────────────
+# 表行 = `| **V<n>** | …`；自述 CI 段 = 行内**最后一个** `CI：` 起至行尾；
+# 段内 `` `sha` → run [**]<N>[**] `` 对（冒号后可能有 `**` 包裹，如 V327 的 `**CI：…**`）。
+_RE_HIST_ROW = re.compile(r"^\|\s*\*\*V(\d+)\*\*\s*\|(.*)$")
+_RE_CI_PAIR = re.compile(r"`([0-9a-f]{7,40})`\s*→\s*run\s*\*{0,2}(\d+)\*{0,2}")
+# 历史表第一行带自述 CI 段是 V304（此后逐轮有；V<304 的 51 行历史行无此承诺）。
+_V_CI_START = 304
+# 本轮行在提交前拿不到自己的 sha/run（CI 要推送后才跑）⇒ 允许**仅末行**写占位「填于提交后」，
+# 补记录时换回真 sha→run；占位出现在非末行 ⇒ ❌（防止用它躲掉已完结行的覆盖）。
+_CI_PENDING = "填于提交后"
+
+
+def _check_readme_ci_rows(readme: Path) -> int:
+    """README 历史表自述 CI 段（sha→run）↔ git 提交/祖先/行轮号 + 表序。0=过/显式降级 / 1=不符。"""
+    print("  ── README 历史表「自述 CI 段」提交身份对拍（sha → run ↔ git 提交/祖先/行轮号 + 表序）──")
+    if not readme.exists():
+        print(f"  ❌ 找不到 {readme}")
+        return 1
+    # (v, lineno, [(sha, run)], pending_placeholder)
+    rows: list[tuple[int, int, list[tuple[str, int]], bool]] = []
+    for ln, line in enumerate(readme.read_text(encoding="utf-8").splitlines(), 1):
+        m = _RE_HIST_ROW.match(line)
+        if not m:
+            continue
+        v, rest = int(m.group(1)), m.group(2)
+        i = rest.rfind("CI：")
+        seg = rest[i:] if i >= 0 else ""
+        pairs = [(sha, int(run)) for sha, run in _RE_CI_PAIR.findall(seg)]
+        rows.append((v, ln, pairs, _CI_PENDING in seg))
+    if not rows:
+        print("  ❌ README 里找不到历史表行 `| **V<n>** | …`")
+        return 1
+    bad = 0
+
+    # ① 轮号严格递增
+    viol = next(((rows[i][0], rows[i + 1][0], rows[i + 1][1])
+                 for i in range(len(rows) - 1) if rows[i + 1][0] <= rows[i][0]), None)
+    if viol:
+        print(f"  ❌ README 历史表轮号不严格递增：V{viol[0]} 后紧接 V{viol[1]}（行 {viol[2]}）")
+        bad += 1
+    else:
+        print(f"  ✅ README 历史表结构：{len(rows)} 行，轮号严格递增（V{rows[0][0]}→V{rows[-1][0]}）")
+
+    # ② 自述 CI 段覆盖（V≥_V_CI_START 的每个表行须 ≥1 对；⛔ 仅末行允许显式占位「填于提交后」）
+    cov_rows = [r for r in rows if r[0] >= _V_CI_START]
+    miss: list[str] = []
+    pending_last = False
+    for idx, (v, _ln, pts, pend) in enumerate(rows):
+        if v < _V_CI_START or pts:
+            continue
+        if pend and idx == len(rows) - 1:
+            pending_last = True       # 本轮行：提交前 CI 尚不可知，补记录会填回真 sha→run
+        elif pend:
+            miss.append(f"V{v}（占位仅允许末行）")
+        else:
+            miss.append(f"V{v}")
+    if miss:
+        print(f"  ❌ README 历史表 V≥{_V_CI_START} 自述 CI 段缺行/占位越界：{','.join(miss)}"
+              "（表行须含 `sha` → run 对；仅末行可占位「填于提交后」）")
+        bad += 1
+    else:
+        n_old = len(rows) - len(cov_rows)
+        n_with = sum(1 for r in cov_rows if r[2])
+        if pending_last:
+            print(f"  ✅ README 历史表自述 CI 段覆盖：V≥{_V_CI_START} 的 {len(cov_rows)} 行 = "
+                  f"{n_with} 行含 sha→run + 末行 V{rows[-1][0]} 占位「填于提交后」"
+                  f"（仅末行允许，补记录填 run；V<{_V_CI_START} 的 {n_old} 行历史行跳过）")
+        else:
+            print(f"  ✅ README 历史表自述 CI 段覆盖：V≥{_V_CI_START} 的 {len(cov_rows)}/{len(cov_rows)} 行"
+                  f"均含 sha→run（无缺口；V<{_V_CI_START} 的 {n_old} 行历史行无此承诺，跳过）")
+
+    # ③ run 号随表序严格递增（不依赖 git）
+    flat = [(v, sha, run) for v, _, pts, _pend in rows for sha, run in pts]
+    bad_run = next(((flat[i][0], flat[i][2], flat[i - 1][0], flat[i - 1][2])
+                    for i in range(1, len(flat)) if flat[i][2] <= flat[i - 1][2]), None)
+    if bad_run:
+        print(f"  ❌ README 历史表 run 号不随表序严格递增：V{bad_run[0]} run {bad_run[1]} "
+              f"≤ 前序 V{bad_run[2]} run {bad_run[3]}")
+        bad += 1
+    else:
+        print(f"  ✅ README 历史表 run 号随表序严格递增（{len(flat)}/{len(flat)}）")
+
+    # ④ 提交身份（完整 git 仓才验；无 git/浅克隆 ⇒ 显式降级）
+    if _sgit("rev-parse", "--git-dir").returncode != 0:
+        print(f"  ✅ 无 .git ⇒ {len(flat)} 对提交身份未验（显式降级）")
+        return 1 if bad else 0
+    if _sgit("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+        print(f"  ✅ 浅克隆 ⇒ {len(flat)} 对提交身份未验（显式降级）")
+        return 1 if bad else 0
+    id_bad = 0
+    for v, sha, _run in flat:
+        if _sgit("cat-file", "-t", sha).stdout.strip() != "commit":
+            print(f"  ❌ README 历史表 V{v} 自述 CI sha `{sha}` 不是 git 提交（cat-file 查不到）")
+            id_bad += 1
+            continue
+        if _sgit("merge-base", "--is-ancestor", sha, "HEAD").returncode != 0:
+            print(f"  ❌ README 历史表 V{v} 自述 CI sha `{sha}` 不是 HEAD 的祖先")
+            id_bad += 1
+            continue
+        subj = _sgit("log", "-1", "--format=%s", sha).stdout.strip()
+        if not re.search(rf"V{v}\b", subj):
+            print(f"  ❌ README 历史表 V{v} 自述 CI sha `{sha}` 提交主题不含 V{v}"
+                  f"（主题「{subj[:48]}」）")
+            id_bad += 1
+    if id_bad:
+        bad += 1
+    else:
+        print(f"  ✅ README 历史表 {len(flat)} 对 sha→run：提交存在 + 是 HEAD 祖先 + 主题含行轮号"
+              f"（{len(flat)}/{len(flat)}）")
+    return 1 if bad else 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -983,6 +1108,8 @@ def main(argv: list[str] | None = None) -> int:
     print()
     demo_bad = _check_demo_arms(_ROOT)
     print()
+    cirows_bad = _check_readme_ci_rows(_ROOT / "README.md")
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -1018,6 +1145,10 @@ def main(argv: list[str] | None = None) -> int:
     if demo_bad:
         print("❌ demo 三臂参照读数 4 副本不一致/缺失（见上）。"
               f"改副本或 demo/run_demo.sh，不许改核对器。")
+        return 1
+    if cirows_bad:
+        print("❌ README 历史表自述 CI 段（sha→run）提交身份/覆盖/表序不符（见上）。"
+              "改 README 历史表，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

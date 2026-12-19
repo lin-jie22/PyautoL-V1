@@ -1,0 +1,135 @@
+{
+  "mode": "post",
+  "measure": {
+    "head": "662d97e",
+    "commits": "659",
+    "hist": {
+      "n_rows": 104,
+      "first_v": 248,
+      "last_v": 357,
+      "mono_v": true,
+      "cov_rows": 53,
+      "cov_with_pairs": 52,
+      "cov_pending_last": true,
+      "cov_missing": [],
+      "n_pairs": 56,
+      "mono_run": true,
+      "bad_id": []
+    },
+    "cc": {
+      "has_rule": true,
+      "rc": 0,
+      "seen": 43,
+      "hdr": true,
+      "ok_lines": [
+        "✅ README 历史表结构：104 行，轮号严格递增（V248→V357）",
+        "✅ README 历史表自述 CI 段覆盖：V≥304 的 53 行 = 52 行含 sha→run + 末行 V357 占位「填于提交后」（仅末行允许，补记录填 run；V<304 的 51 行历史行跳过）",
+        "✅ README 历史表 run 号随表序严格递增（56/56）",
+        "✅ README 历史表 56 对 sha→run：提交存在 + 是 HEAD 祖先 + 主题含行轮号（56/56）"
+      ],
+      "fail_line": ""
+    },
+    "readme": {
+      "recent": {
+        "v": 356,
+        "sha": "7a9bcbb",
+        "run": 50521119143
+      },
+      "table_last": {
+        "line": 193,
+        "v": 357,
+        "sha": null,
+        "run": null
+      },
+      "claim_row": {
+        "line": 192,
+        "v": 356,
+        "sha": "7a9bcbb",
+        "run": 50521119143
+      },
+      "delta_v": 1,
+      "match_row": true
+    },
+    "a195": {
+      "anchor_v": 356,
+      "sha": "662d97e",
+      "date": "2026-12-20",
+      "review_v": 357,
+      "head_sha": "662d97e",
+      "head_v": 356,
+      "git_subject": "V356 补记录：README/DESIGN 填 CI 50521119143（py3.11/3.12/3.13 三档全绿）",
+      "dist": 0
+    },
+    "rolling": {
+      "intro": 357,
+      "a194_title": 357,
+      "a194_body": 357,
+      "budget": 357,
+      "closing": 357
+    },
+    "verdicts": {
+      "gen_rounds": 385,
+      "gen_check_rc": 0
+    },
+    "muts": {
+      "M1": {
+        "mut": "M1",
+        "cur_rc": 1,
+        "cur_fail": "❌ README 历史表 V340 自述 CI sha `fe05478` 不是 git 提交（cat-file 查不到）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M2": {
+        "mut": "M2",
+        "cur_rc": 1,
+        "cur_fail": "❌ README 历史表 V340 自述 CI sha `716cd54` 提交主题不含 V340（主题「V339: 可部署干预 pilot——评审记忆在 pool45 × T=0 单 pass（pil」）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M3": {
+        "mut": "M3",
+        "cur_rc": 1,
+        "cur_fail": "❌ README 历史表轮号不严格递增：V255 后紧接 V255（行 92）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M4": {
+        "mut": "M4",
+        "cur_rc": 1,
+        "cur_fail": "❌ README 历史表 V≥304 自述 CI 段缺行/占位越界：V350（表行须含 `sha` → run 对；仅末行可占位「填于提交后」）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M5": {
+        "mut": "M5",
+        "cur_rc": 1,
+        "cur_fail": "❌ README 历史表 run 号不随表序严格递增：V340 run 49832737103 ≤ 前序 V339 run 49832737104",
+        "head_rc": 0,
+        "head_fail": ""
+      }
+    },
+    "harness16": "b1a08766bafcf29d",
+    "degrade": {
+      "nogit_rc": 0,
+      "nogit_degrade": true,
+      "nogit_fail": "",
+      "shallow_rc": 0,
+      "shallow_degrade": true,
+      "shallow_fail": ""
+    }
+  },
+  "verdict": {
+    "P1_hist_structure": true,
+    "P1_hist_coverage": true,
+    "P1_hist_pairs_ok": true,
+    "P1_rule_green_43": true,
+    "P1_muts_new_rc1_old_rc0": true,
+    "P1_degrade": true,
+    "P1_anchor_v356_dist0": true,
+    "P1_review_v357_date": true,
+    "P1_rolling_357": true,
+    "P1_recent_v356": true,
+    "P1_verdicts_385": true,
+    "P1_harness_unchanged": true
+  }
+}

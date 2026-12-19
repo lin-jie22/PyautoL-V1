@@ -103,6 +103,14 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   git 查不到基线（浅克隆/无 git）⇒ 显式打印「只验形态/算术，数值未验」并放行；⛔ 不计入 `seen`。
   ⛔ 同行「契约/锚层/撤回态」三数**不在此核**（它们是当前态，由 `_check_195_state` 核；页首是时点快照）。
 
+★ V356（§425）再补 **demo 三臂参照读数 4 副本单源对拍**：`demo/run_demo.sh` 的 `arm <val> "…" --solver <name>`
+  与 `极差 <val>` 行是**可执行期望**（实跑不等就 exit 1）；但 `demo/README.md` 预期读数表、`README.md:28`
+  「三臂参照点：a / b / c」、`site/index.html` 三个 `mean=` 与 `极差全部` 三处是它的手抄副本，旧规则一条都不认
+  （AZ43 只查脚本里**含**三个字符串、断言文字写「demo/README.md 同源」却无核对；门禁七步不跑 demo）。
+  补 `_check_demo_arms(root)`：源 = 脚本按序恰好三臂 oracle/null/partial + 唯一 `极差 <val>`；三副本逐位对拍
+  （demo/README 表三行名/读数/极差｜README「三臂参照点：」恰 1 处按序三数｜site 三个 `mean=` 各一次 + `极差全部`
+  恰 1 处）；缺文件/缺行/多次/不等 ⇒ 逐条 ❌ rc=1；⛔ 不计入 `seen`。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -753,6 +761,104 @@ def _check_assess_snapshot(assess: Path) -> int:
     return 1 if bad else 0
 
 
+# ── demo 三臂参照读数 4 副本单源对拍（V356 补；非计数，不进 seen）────────────────
+# 源 = demo/run_demo.sh 的可执行期望（`arm <val> "<label>" --solver <name>` + 唯一 `极差 <val>`）。
+# 三个副本 = demo/README.md 预期读数表｜README.md「三臂参照点：」行｜site/index.html 三个 mean= + 极差全部。
+_RE_DEMO_ARM = re.compile(r'^arm\s+([0-9]+\.[0-9]{4})\s+"[^"]+"\s+--solver\s+([a-z_]+)\s*$', re.M)
+_RE_DEMO_RANGE = re.compile(r"极差\s+([0-9]+\.[0-9]{4})")
+_RE_DEMO_ROW = re.compile(
+    r"^\|\s*(\d+)\s*\|\s*`([a-z_]+)`[^|]*\|\s*\*\*([0-9]+\.[0-9]{4})\*\*\s*\|\s*([0-9]+\.[0-9]{4})\s*\|", re.M)
+_RE_DEMO_RLINE = re.compile(
+    r"三臂参照点：\s*([0-9]+\.[0-9]{4})\s*/\s*([0-9]+\.[0-9]{4})\s*/\s*([0-9]+\.[0-9]{4})")
+_RE_DEMO_SITE_MEAN = re.compile(r"(oracle|null|partial)\s+mean=([0-9]+\.[0-9]{4})")
+_RE_DEMO_SITE_RANGE = re.compile(r"极差全部\s*<code>([0-9]+\.[0-9]{4})</code>")
+_DEMO_ORDER = ["oracle", "null", "partial"]
+
+
+def _check_demo_arms(root: Path) -> int:
+    """demo 三臂读数 4 副本单源对拍（源=demo/run_demo.sh）。0=全一致 / 1=缺/多次/不等。"""
+    print("  ── demo 三臂参照读数 4 副本单源对拍（run_demo.sh ↔ demo/README ↔ README ↔ site）──")
+    sp = root / "demo" / "run_demo.sh"
+    dp = root / "demo" / "README.md"
+    rp = root / "README.md"
+    ip = root / "site" / "index.html"
+    for p in (sp, dp, rp, ip):
+        if not p.exists():
+            print(f"  ❌ demo 对拍缺文件：{os.path.relpath(p, root)}")
+            return 1
+    src = sp.read_text(encoding="utf-8")
+    arms = [(m.group(2), m.group(1)) for m in _RE_DEMO_ARM.finditer(src)]
+    rngs = _RE_DEMO_RANGE.findall(src)
+    if [a[0] for a in arms] != _DEMO_ORDER or len(rngs) != 1:
+        print(f"  ❌ demo/run_demo.sh 三臂期望形态不符（需按序 {_DEMO_ORDER} + 唯一 `极差 <val>`；"
+              f"实测 arms={arms} ranges={rngs}）")
+        return 1
+    exp = dict(arms)
+    rv = rngs[0]
+    bad = 0
+
+    # 1) demo/README.md 三臂表
+    dtext = dp.read_text(encoding="utf-8")
+    rows = [(m.group(2), m.group(3), m.group(4)) for m in _RE_DEMO_ROW.finditer(dtext)]
+    names = [r[0] for r in rows]
+    if len(rows) != 3 or sorted(names) != sorted(_DEMO_ORDER):
+        print(f"  ❌ demo/README.md 三臂表行数 {len(rows)} ≠ 3 / 名字 {names}（oracle/null/partial 各须 1 行）")
+        bad += 1
+    else:
+        row_ok = True
+        for name, val, rng in rows:
+            if val != exp[name] or rng != rv:
+                print(f"  ❌ demo/README.md 三臂表 {name} 读数 {val} / 极差 {rng} "
+                      f"≠ run_demo.sh {exp[name]} / {rv}")
+                row_ok = False
+        if row_ok:
+            print(f"  ✅ demo/README.md 三臂表 == run_demo.sh（3/3，极差 {rv}）")
+        else:
+            bad += 1
+
+    # 2) README.md「三臂参照点：」行
+    rline = _RE_DEMO_RLINE.findall(rp.read_text(encoding="utf-8"))
+    want_t = (exp["oracle"], exp["null"], exp["partial"])
+    if len(rline) != 1:
+        print(f"  ❌ README.md 三臂参照点行匹配 {len(rline)} 次（需恰好 1 处「三臂参照点：a / b / c」）")
+        bad += 1
+    elif rline[0] != want_t:
+        print(f"  ❌ README.md 三臂参照点 {' / '.join(rline[0])} ≠ run_demo.sh {' / '.join(want_t)}")
+        bad += 1
+    else:
+        print(f"  ✅ README.md 三臂参照点行 == run_demo.sh（{' / '.join(want_t)}）")
+
+    # 3) site/index.html：三个 mean= + 极差全部
+    stext = ip.read_text(encoding="utf-8")
+    means = _RE_DEMO_SITE_MEAN.findall(stext)
+    mnames = [m[0] for m in means]
+    site_mean_ok = False
+    if len(means) != 3 or sorted(mnames) != sorted(_DEMO_ORDER):
+        print(f"  ❌ site/index.html 三臂 mean= 匹配 {len(means)} 次 / 名字 {mnames}"
+              f"（oracle/null/partial 各须 1 处）")
+        bad += 1
+    else:
+        got = dict(means)
+        if any(got[n] != exp[n] for n in _DEMO_ORDER):
+            print(f"  ❌ site/index.html 三臂 mean= partial={got['partial']} 等 "
+                  f"≠ run_demo.sh（{' '.join(f'{n}={exp[n]}' for n in _DEMO_ORDER)}；"
+                  f"got={' '.join(f'{n}={got[n]}' for n in _DEMO_ORDER)}）")
+            bad += 1
+            site_mean_ok = False
+        else:
+            site_mean_ok = True
+    srng = _RE_DEMO_SITE_RANGE.findall(stext)
+    if len(srng) != 1 or srng[0] != rv:
+        print(f"  ❌ site/index.html 极差全部 {srng} ≠ run_demo.sh 极差 {rv}（需恰好 1 处）")
+        bad += 1
+    elif len(means) == 3 and sorted(mnames) == sorted(_DEMO_ORDER) and site_mean_ok:
+        print(f"  ✅ site/index.html 三臂读数 == run_demo.sh（3/3，极差 {srng[0]}）")
+    if bad == 0:
+        print(f"  ✅ demo/run_demo.sh 三臂期望（源）：oracle={exp['oracle']} null={exp['null']} "
+              f"partial={exp['partial']}（极差 {rv}）")
+    return 1 if bad else 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -875,6 +981,8 @@ def main(argv: list[str] | None = None) -> int:
     print()
     snap_bad = _check_assess_snapshot(_ROOT / "ASSESSMENT.md")
     print()
+    demo_bad = _check_demo_arms(_ROOT)
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -906,6 +1014,10 @@ def main(argv: list[str] | None = None) -> int:
     if snap_bad:
         print("❌ ASSESSMENT 页首「事实盘点（可核）」快照数值与 git 基线不符（见上）。"
               f"改文档，不许改核对器。")
+        return 1
+    if demo_bad:
+        print("❌ demo 三臂参照读数 4 副本不一致/缺失（见上）。"
+              f"改副本或 demo/run_demo.sh，不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

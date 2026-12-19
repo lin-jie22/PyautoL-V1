@@ -1,0 +1,201 @@
+{
+  "mode": "post",
+  "measure": {
+    "head_actual": "1a939bb",
+    "commits": "657",
+    "ev_ls": 405,
+    "demo": {
+      "script_arms": [
+        [
+          "oracle",
+          "1.0000"
+        ],
+        [
+          "null",
+          "0.0000"
+        ],
+        [
+          "partial",
+          "0.6194"
+        ]
+      ],
+      "script_ranges": [
+        "0.0000"
+      ],
+      "demo_readme_rows": [
+        [
+          "oracle",
+          "1.0000",
+          "0.0000"
+        ],
+        [
+          "null",
+          "0.0000",
+          "0.0000"
+        ],
+        [
+          "partial",
+          "0.6194",
+          "0.0000"
+        ]
+      ],
+      "readme_lines": [
+        [
+          "1.0000",
+          "0.0000",
+          "0.6194"
+        ]
+      ],
+      "site_means": [
+        [
+          "oracle",
+          "1.0000"
+        ],
+        [
+          "null",
+          "0.0000"
+        ],
+        [
+          "partial",
+          "0.6194"
+        ]
+      ],
+      "site_ranges": [
+        "0.0000"
+      ],
+      "live": {
+        "rc": 0,
+        "arms": [
+          [
+            "oracle",
+            "1.0000",
+            "0.0000"
+          ],
+          [
+            "null",
+            "0.0000",
+            "0.0000"
+          ],
+          [
+            "partial",
+            "0.6194",
+            "0.0000"
+          ]
+        ]
+      },
+      "consistent": true
+    },
+    "readme": {
+      "recent": {
+        "v": 355,
+        "sha": "9419eb4",
+        "run": 50513860962
+      },
+      "table_last": {
+        "line": 192,
+        "v": 356,
+        "sha": null,
+        "run": null
+      },
+      "claim_row": {
+        "line": 191,
+        "v": 355,
+        "sha": "9419eb4",
+        "run": 50513860962
+      },
+      "delta_v": 1,
+      "match_row": true
+    },
+    "a195": {
+      "anchor_v": 355,
+      "sha": "1a939bb",
+      "date": "2026-12-20",
+      "review_v": 356,
+      "head_sha": "1a939bb",
+      "head_v": 355,
+      "git_subject": "V355 补记录：README/DESIGN 填 CI 50513860962（py3.11/3.12/3.13 三档全绿）",
+      "dist": 0
+    },
+    "rolling": {
+      "intro": 356,
+      "a194_title": 356,
+      "a194_body": 356,
+      "budget": 356,
+      "closing": 356
+    },
+    "check_counts": {
+      "has_rule_demo": true,
+      "rc": 0,
+      "seen": 43,
+      "hdr_demo": true,
+      "demo_pass_lines": [
+        "✅ demo/README.md 三臂表 == run_demo.sh（3/3，极差 0.0000）",
+        "✅ README.md 三臂参照点行 == run_demo.sh（1.0000 / 0.0000 / 0.6194）",
+        "✅ site/index.html 三臂读数 == run_demo.sh（3/3，极差 0.0000）",
+        "✅ demo/run_demo.sh 三臂期望（源）：oracle=1.0000 null=0.0000 partial=0.6194（极差 0.0000）"
+      ],
+      "fail_line": ""
+    },
+    "verdicts": {
+      "gen_rounds": 384,
+      "gen_check_rc": 0
+    },
+    "muts": {
+      "M1": {
+        "mut": "M1",
+        "cur_rc": 1,
+        "cur_fail": "❌ demo/README.md 三臂表 partial 读数 0.6195 / 极差 0.0000 ≠ run_demo.sh 0.6194 / 0.0000",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M2": {
+        "mut": "M2",
+        "cur_rc": 1,
+        "cur_fail": "❌ README.md 三臂参照点 1.0000 / 0.0000 / 0.6195 ≠ run_demo.sh 1.0000 / 0.0000 / 0.6194",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M3": {
+        "mut": "M3",
+        "cur_rc": 1,
+        "cur_fail": "❌ site/index.html 三臂 mean= partial=0.6195 等 ≠ run_demo.sh（oracle=1.0000 null=0.0000 partial=0.6194；got=oracle=1.0000 null=0.0000 partial=0.6195）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M4": {
+        "mut": "M4",
+        "cur_rc": 1,
+        "cur_fail": "❌ demo/README.md 三臂表 partial 读数 0.6194 / 极差 0.0000 ≠ run_demo.sh 0.6195 / 0.0000",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M5": {
+        "mut": "M5",
+        "cur_rc": 1,
+        "cur_fail": "❌ demo/README.md 三臂表行数 2 ≠ 3 / 名字 ['oracle', 'null']（oracle/null/partial 各须 1 行）",
+        "head_rc": 0,
+        "head_fail": ""
+      },
+      "M6": {
+        "mut": "M6",
+        "cur_rc": 1,
+        "cur_fail": "❌ demo/README.md 三臂表 partial 读数 0.6194 / 极差 0.0010 ≠ run_demo.sh 0.6194 / 0.0000",
+        "head_rc": 0,
+        "head_fail": ""
+      }
+    },
+    "harness16": "b1a08766bafcf29d"
+  },
+  "verdict": {
+    "P1_demo_copies_consistent": true,
+    "P1_live_ok": true,
+    "P1_rule_green_43": true,
+    "P1_muts_new_rc1_old_rc0": true,
+    "P1_anchor_v355_dist0": true,
+    "P1_review_v356_date": true,
+    "P1_rolling_356": true,
+    "P1_recent_v355": true,
+    "P1_verdicts_384": true,
+    "P1_harness_unchanged": true
+  }
+}

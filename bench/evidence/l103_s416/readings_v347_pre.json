@@ -1,0 +1,121 @@
+{
+  "P0": {
+    "mode": "pre",
+    "facts": {
+      "rounds": 374,
+      "commits": 639,
+      "mw_lines": 18273,
+      "mw_files": 29,
+      "tests_lines": 19009,
+      "contract": 871,
+      "anchor": 100,
+      "withdraw": 396,
+      "tasks_total": 73,
+      "tasks_main": 46,
+      "tasks_heldout": 27,
+      "task_files": 9,
+      "heldout_files": 9,
+      "tasks_fn": 67,
+      "tasks_files_dict": 3,
+      "tasks_class": 3,
+      "tasks_non_fn": 6,
+      "evidence_dirs": 391,
+      "evidence_mb": 129
+    },
+    "claims": {
+      "rounds": 172,
+      "commits": 271,
+      "mw_lines": 12461,
+      "mw_files": 23,
+      "tests_lines": 14103,
+      "contract": 631,
+      "anchor": 97,
+      "withdraw": 212,
+      "tasks_total": 67,
+      "tasks_main": 40,
+      "tasks_heldout": 27,
+      "evidence_dirs": 175
+    },
+    "compare": {
+      "rounds": {
+        "claimed": 172,
+        "actual": 374,
+        "match": false
+      },
+      "commits": {
+        "claimed": 271,
+        "actual": 639,
+        "match": false
+      },
+      "mw_lines": {
+        "claimed": 12461,
+        "actual": 18273,
+        "match": false
+      },
+      "mw_files": {
+        "claimed": 23,
+        "actual": 29,
+        "match": false
+      },
+      "tests_lines": {
+        "claimed": 14103,
+        "actual": 19009,
+        "match": false
+      },
+      "contract": {
+        "claimed": 631,
+        "actual": 871,
+        "match": false
+      },
+      "anchor": {
+        "claimed": 97,
+        "actual": 100,
+        "match": false
+      },
+      "withdraw": {
+        "claimed": 212,
+        "actual": 396,
+        "match": false
+      },
+      "tasks_total": {
+        "claimed": 67,
+        "actual": 73,
+        "match": false
+      },
+      "tasks_main": {
+        "claimed": 40,
+        "actual": 46,
+        "match": false
+      },
+      "tasks_heldout": {
+        "claimed": 27,
+        "actual": 27,
+        "match": true
+      },
+      "evidence_dirs": {
+        "claimed": 175,
+        "actual": 391,
+        "match": false
+      }
+    },
+    "mismatch_rows": [
+      "轮次",
+      "提交",
+      "内核",
+      "测试与契约",
+      "评测面",
+      "证据"
+    ],
+    "title": "# V1 横向评估（2026-11-14，第 184 轮，V104 之后）",
+    "star": "",
+    "qs_line": "零第三方依赖由 AST 审计钉死。`quickstart.sh` 零模型零网络跑完 631 + 97 条。",
+    "wd_line": "| 撤回态 | 212 条，每条都证明「撤了实现就红」，不是恒真 |",
+    "has_old_pure_claim": true,
+    "tail_sha": "5a25b0eb4c0f6f9bb642de91ef4f8ee8ca04654671c1a331f77f3f0aa9afc4a7",
+    "title_has_2026_11_14": true,
+    "title_has_V346": false,
+    "qs_has_631_97": true,
+    "wd_has_212": true,
+    "ok": true
+  }
+}

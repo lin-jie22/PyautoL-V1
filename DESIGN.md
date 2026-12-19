@@ -48722,7 +48722,7 @@ V350 后实测（轮 378、提交 647、HEAD `2eb4d75`、证据 394 目录、`ch
   新规则 **rc=1**、旧 `check_counts`（`git show HEAD:bench/check_counts.py`）同副本 **rc=0**；B（只改 HEAD 标注 V349）仍 rc=1；
   `mw/*` 零 diff、`harness_sha` 同、`docs/REPORT.md` sha 未变。
 - **自踩**：见 RESULTS。
-- **CI**：填于提交后（见 README V351 行）。
+- **CI**：`fdce321` → run **50505018005**：py3.11 / py3.12 / py3.13 三档全绿。
 
 ### 420.4 纪律
 

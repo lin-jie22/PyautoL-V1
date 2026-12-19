@@ -48782,7 +48782,7 @@ V351 后实测（轮 379、提交 649、HEAD `65f9c61`、证据 396 目录含本
   A（§19.4 标题范围回退 351）⇒ rc=1；B（§19.5 复核回退 351）⇒ rc=1；C（§19.5 锚回退 V350）⇒ rc=1；
   对照旧 `check_counts`（`git show HEAD:bench/check_counts.py`）同副本 **rc=0**；`mw/*` 零 diff、`docs/REPORT.md` sha 未变。
 - **自踩**：见 RESULTS。
-- **CI**：填于提交后（见 README V352 行）。
+- **CI**：`9e5dc03` → run **50507167791**：py3.11 / py3.12 / py3.13 三档全绿。
 
 ### 421.4 纪律
 

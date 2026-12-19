@@ -22,7 +22,9 @@ say "4/4 测量模式（stub 模型；--repeat≥2 即进入测量）"
 
 say "下一步"
 cat << 'NEXT'
-  · 完整验证:  ./run_tests.sh   （契约 + 锚层 + R13 撤回态全量）
+  · 完整验证:  ./run_tests.sh   （依赖审计 + 契约 + 锚层 + 撤回态锚点静态唯一 + 端到端 + 冒烟 + 自证探针 + 指纹）
+  · 撤回态:    python3 bench/withdraw_check.py --static   （秒级：锚点静态唯一，也含在 run_tests 步骤 3d）
+               python3 bench/withdraw_check.py            （全量逐条动态演练，约 40 分钟；⛔ 不进 CI）
   · 真模型:    export V1_LLM_BASE_URL=... V1_LLM_API_KEY=... V1_LLM_MODEL=...
                python3 run.py --bench --solver llm --suite bench/heldout/g7j_n0_heldout.jsonl
   · 读 README 第六节「怎么跑」+ 第七节「V1 明确没有做到的事」。

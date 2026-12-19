@@ -330,20 +330,34 @@ def _verdict_post(m: dict) -> dict:
     }
 
 
+def _verdict_final(m: dict) -> dict:
+    """补记录填回后的终态：已填态 53/53、57 对、无占位、规则正控绿。"""
+    h, c = m["hist"], m["cc"]
+    return {
+        "FINAL_hist_filled": (h["n_rows"] == 104 and h["last_v"] == 357 and h["mono_v"]
+                              and h["cov_rows"] == 53 and h["cov_with_pairs"] == 53
+                              and not h["cov_pending_last"] and h["cov_missing"] == []
+                              and h["n_pairs"] == 57 and h["mono_run"] and h["bad_id"] == []),
+        "FINAL_rule_green_43": bool(c["has_rule"] and c["rc"] == 0 and c["seen"] == 43
+                                    and c["hdr"] and len(c["ok_lines"]) == 4),
+        "FINAL_harness": m["harness16"] == "b1a08766bafcf29d",
+    }
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 3 or argv[1] not in ("pre", "post"):
-        print("usage: probe_v357.py pre|post <out.json> [pre.json]", file=sys.stderr)
+    if len(argv) < 3 or argv[1] not in ("pre", "post", "final"):
+        print("usage: probe_v357.py pre|post|final <out.json> [pre.json]", file=sys.stderr)
         return 2
     mode, out_path = argv[1], pathlib.Path(argv[2])
     pre_path = pathlib.Path(argv[3]) if len(argv) > 3 else None
     m = _measure()
-    if mode == "post":
-        m["degrade"] = _degrade()
-    v = (_verdict_pre if mode == "pre" else _verdict_post)(m)
+    if mode in ("post", "final"):
+        m["degrade"] = _degrade() if mode == "post" else {"skipped": "final"}
+    v = {"pre": _verdict_pre, "post": _verdict_post, "final": _verdict_final}[mode](m)
     out_path.write_text(json.dumps({"mode": mode, "measure": m, "verdict": v},
                                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{mode} verdict:", json.dumps(v, ensure_ascii=False))
-    tag = "P0" if mode == "pre" else "P1"
+    tag = {"pre": "P0", "post": "P1", "final": "FINAL"}[mode]
     ok = all(v.values())
     if mode == "post" and pre_path and pre_path.exists():
         pre = json.loads(pre_path.read_text(encoding="utf-8"))

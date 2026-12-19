@@ -1,0 +1,126 @@
+{
+  "mode": "post",
+  "measure": {
+    "head_actual": "e045d52",
+    "commits": "651",
+    "ev_dirs": 402,
+    "readme": {
+      "recent": {
+        "v": 352,
+        "sha": "9e5dc03",
+        "run": 50507167791
+      },
+      "table_last": {
+        "line": 189,
+        "v": 353,
+        "sha": null,
+        "run": null
+      },
+      "claim_row": {
+        "line": 188,
+        "v": 352,
+        "sha": "9e5dc03",
+        "run": 50507167791
+      },
+      "delta_v": 1,
+      "match_row": true
+    },
+    "a195": {
+      "anchor_v": 352,
+      "sha": "e045d52",
+      "date": "2026-12-20",
+      "review_v": 353,
+      "title": "### 19.5 截至 V352 补记录 `e045d52` 的位置（2026-12-20；V353 收尾时复核）",
+      "line": 5156,
+      "head_sha": "e045d52",
+      "head_v": 352,
+      "git_subject": "V352 补记录：README/DESIGN 填 CI 50507167791（py3.11/3.12/3.13 三档全绿）",
+      "dist": 0,
+      "claims": {
+        "harness_sha": "b1a08766bafcf29d",
+        "contract": 871,
+        "anchor": 100,
+        "withdraw": 396,
+        "tags": 380
+      }
+    },
+    "actual": {
+      "harness_sha": "b1a08766bafcf29d",
+      "harness_sha64": "b1a08766bafcf29d2609da90a8d31d8bc0b6ff3329e124a264cfabc72712c0a9",
+      "withdraw": 396,
+      "tags": 380
+    },
+    "rolling": {
+      "intro": 353,
+      "a194_title": 353,
+      "a194_body": 353,
+      "budget": 353,
+      "closing": 353
+    },
+    "check_counts": {
+      "has_rule": true,
+      "rc": 0,
+      "seen": 43,
+      "section_header": true,
+      "state_ok_lines": [
+        "✅ §19.5 标题锚 V352 == L−1、复核 V353 == L",
+        "✅ §19.5 harness_sha 声明 `b1a08766bafcf29d` == mw/*.py 实测指纹前缀（64 位 `b1a08766bafcf29d…`）",
+        "✅ §19.5 契约 N/0 声明 871 == 本次实测 871",
+        "✅ §19.5 锚层 N/0 声明 100 == 本次实测 100",
+        "✅ §19.5 撤回态声明 396 条 == 本次实测 len(CASES)=396",
+        "✅ §19.5 唯一 tag 声明 380 == 实测 380"
+      ],
+      "state_ok_count": 5,
+      "fail_line": ""
+    },
+    "verdicts": {
+      "gen_rounds": 381,
+      "gen_check_rc": 0,
+      "out": "✅ 判决索引与 DESIGN 一致（381 轮（✗ 25 / ✓ 51 / · 305））"
+    },
+    "muts": {
+      "A": {
+        "mut": "A",
+        "cur_rc": 1,
+        "cur_fail": "❌ §19.5 harness_sha 声明 `84a69931a7dd6483` ≠ mw/*.py 实测 `b1a08766bafcf29d…`（改了 mw/*.py 就按 534 换代并同步此处，不许改核对器）",
+        "head_rc": 0,
+        "head_fail": "",
+        "copy_harness16": "b1a08766bafcf29d"
+      },
+      "B": {
+        "mut": "B",
+        "cur_rc": 1,
+        "cur_fail": "❌ §19.5 撤回态声明 395 条 ≠ 本次实测 len(CASES)=396",
+        "head_rc": 0,
+        "head_fail": "",
+        "copy_harness16": "b1a08766bafcf29d"
+      },
+      "C": {
+        "mut": "C",
+        "cur_rc": 1,
+        "cur_fail": "❌ §19.5 harness_sha 声明 `b1a08766bafcf29d` ≠ mw/*.py 实测 `814085660aafba57…`（改了 mw/*.py 就按 534 换代并同步此处，不许改核对器）",
+        "head_rc": 0,
+        "head_fail": "",
+        "copy_harness16": "814085660aafba57"
+      },
+      "D": {
+        "mut": "D",
+        "cur_rc": 1,
+        "cur_fail": "❌ §19.5 契约 N/0 声明 870 ≠ 本次实测 871",
+        "head_rc": 0,
+        "head_fail": "",
+        "copy_harness16": "b1a08766bafcf29d"
+      }
+    }
+  },
+  "verdict": {
+    "P1_195_state_all_match": true,
+    "P1_195_anchor_v352_dist0": true,
+    "P1_195_review_v353": true,
+    "P1_rolling_all_v353": true,
+    "P1_cc_has_rule_and_pass": true,
+    "P1_mut_new_rc1_all4_named": true,
+    "P1_readme_recent_v352_matches": true,
+    "P1_verdicts_381": true
+  }
+}

@@ -71,6 +71,18 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   §19.5 标题锚 == L−1 且复核 == L。固定历史范围（`## §19 V322~V342`、`19.1（V322~V331）`、
   `19.3（V333~V341）`）不是滚动 ⇒ ⛔ 不在此列。⛔ 不计入 `seen`。
 
+★ V353（§422）再补 §19.5「当前态」**数值**对拍实测：V349~V352 都在核「锚点/轮号/范围」的
+  自洽与新鲜，但 §19.5 块里的 **数值本身**（`harness_sha` 声明｜契约 N/0｜锚层 N/0｜
+  撤回态 N 条（M 唯一 tag））从来没被核过 —— 计数扫描范围不含 ASSESSMENT.md（它整篇是历史
+  台账），`_check_current_state` 只核轮号/主题/新鲜度。实测洞：/tmp 副本把 `harness_sha` 写回旧代
+  `84a69931a7dd6483`、`撤回态 396 条`→`395 条`、`契约 871/0`→`870/0`、或给 `mw/loop.py` 加一行
+  注释（实际指纹变成 `814085660aafba57…`、文档不动）⇒ 旧规则全部 rc=0。
+  补 `_check_195_state(assess, truth)`：块 = `### 19.5 ` 起到下一个 `### `/`## ` 行之前；
+  `harness_sha` 声明须为 `mw/loop.py:harness_sha()` **唯一实现**（no-arg，根 = `mw/` 目录；
+  ⛔ 不在这里重写哈希、⛔ 不传仓库根）的 64 位十六进制前缀；契约/锚层 == 本次运行 truth；
+  撤回态 N 条 == `len(CASES)`、M 唯一 tag == `len({c[0] for c in CASES})`；缺匹配/多次/≠ ⇒ ❌ rc=1；
+  导入 `mw.loop` 失败也 ❌（fail-closed，显式打印）。⛔ 不计入 `seen`。
+
 ⛔ **不扫** DESIGN.md 与 bench/evidence/**/PROVENANCE.md：
 它们是**历史台账**，每个数字记录的是**当时**的实测值（"第五十五轮：契约 535"）。
 按今天的真值去改历史 = 伪造记录 —— 与本文件要防的病正好相反。
@@ -350,6 +362,88 @@ def _check_19_round_refs(assess: Path, readme: Path) -> int:
     return 1 if bad else 0
 
 
+# ── ASSESSMENT §19.5「当前态」数值对拍实测（V353 补；非计数，不进 seen）──────
+# 块口径：从 `### 19.5 ` 行起到下一个 `### ` / `## ` 行之前（只认这一块，不扫 ASSESSMENT 全文 ——
+# 它是历史台账，前面每节记的都是当时的数）。
+_RE_195_HARNESS = re.compile(r"`harness_sha`\s*=\s*`([0-9a-f]{7,64})`")
+_RE_195_CONTRACT = re.compile(r"契约\s+(\d+)/0")
+_RE_195_ANCHOR = re.compile(r"锚层\s+(\d+)/0")
+_RE_195_WITHDRAW = re.compile(r"撤回态\s+(\d+)\s*条（(\d+)\s*唯一 tag）")
+
+
+def _check_195_state(assess: Path, truth: dict[str, int]) -> int:
+    """§19.5 当前态数值 vs 实测源：mw 指纹（`mw/loop.py:harness_sha()` 唯一实现）+
+    本次运行三类计数 + 唯一 tag 数。0=五项全一致 / 1=任一不一致、缺匹配或算不出。"""
+    print("  ── ASSESSMENT.md §19.5「当前态」数值对拍实测 ──")
+    if not assess.exists():
+        print(f"  ⚠️ 跳过不存在的文档 {assess}")
+        return 0
+    lines = assess.read_text(encoding="utf-8").splitlines()
+    i0 = next((i for i, l in enumerate(lines) if _RE_A195.match(l)), None)
+    if i0 is None:
+        print("  ❌ 找不到 `### 19.5 ` 标题（「当前的位置」节缺失）")
+        return 1
+    i1 = next((i for i in range(i0 + 1, len(lines))
+               if lines[i].startswith("### ") or lines[i].startswith("## ")), len(lines))
+    body = "\n".join(lines[i0:i1])
+    bad = 0
+
+    # 1) harness_sha：⛔ 不在这里重写哈希 —— 调被测源码里的唯一实现；
+    #    ⚠️ 它的参数是「含 *.py 的目录」（no-arg 默认 = mw/）；传仓库根会去哈希 run.py 等错文件。
+    try:
+        if str(_ROOT) not in sys.path:
+            sys.path.insert(0, str(_ROOT))
+        from mw.loop import harness_sha  # noqa: PLC0415
+        actual = harness_sha()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ❌ 算不出 harness_sha（导入 mw.loop 失败：{exc!r}）⇒ §19.5 当前态未核（fail-closed）")
+        return 1
+    mh = _RE_195_HARNESS.findall(body)
+    if len(mh) != 1:
+        print(f"  ❌ §19.5 里 `harness_sha` = `…` 声明匹配 {len(mh)} 次（需恰好 1 次）")
+        bad += 1
+    elif not actual.startswith(mh[0]):
+        print(f"  ❌ §19.5 harness_sha 声明 `{mh[0]}` ≠ mw/*.py 实测 `{actual[:16]}…`"
+              f"（改了 mw/*.py 就按 534 换代并同步此处，不许改核对器）")
+        bad += 1
+    else:
+        print(f"  ✅ §19.5 harness_sha 声明 `{mh[0]}` == mw/*.py 实测指纹前缀"
+              f"（64 位 `{actual[:16]}…`）")
+
+    # 2) 契约 / 锚层：== 本次运行实测
+    for label, rx, key in (("契约 N/0", _RE_195_CONTRACT, "contract"),
+                           ("锚层 N/0", _RE_195_ANCHOR, "anchor")):
+        ms = rx.findall(body)
+        if len(ms) != 1:
+            print(f"  ❌ §19.5 里「{label}」声明匹配 {len(ms)} 次（需恰好 1 次）")
+            bad += 1
+        elif int(ms[0]) != truth[key]:
+            print(f"  ❌ §19.5 {label} 声明 {ms[0]} ≠ 本次实测 {truth[key]}")
+            bad += 1
+        else:
+            print(f"  ✅ §19.5 {label} 声明 {ms[0]} == 本次实测 {truth[key]}")
+
+    # 3) 撤回态条数 + 唯一 tag：== len(CASES) / len({tag})
+    mw = _RE_195_WITHDRAW.findall(body)
+    if len(mw) != 1:
+        print(f"  ❌ §19.5 里「撤回态 N 条（M 唯一 tag）」声明匹配 {len(mw)} 次（需恰好 1 次）")
+        bad += 1
+    else:
+        n, tags = int(mw[0][0]), int(mw[0][1])
+        if n != truth["withdraw"]:
+            print(f"  ❌ §19.5 撤回态声明 {n} 条 ≠ 本次实测 len(CASES)={truth['withdraw']}")
+            bad += 1
+        else:
+            print(f"  ✅ §19.5 撤回态声明 {n} 条 == 本次实测 len(CASES)={truth['withdraw']}")
+        if tags != truth["withdraw_tags"]:
+            print(f"  ❌ §19.5 唯一 tag 声明 {tags} ≠ 实测 {truth['withdraw_tags']}"
+                  f"（len({{c[0] for c in CASES}})）")
+            bad += 1
+        else:
+            print(f"  ✅ §19.5 唯一 tag 声明 {tags} == 实测 {truth['withdraw_tags']}")
+    return 1 if bad else 0
+
+
 def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
     """本次运行的实测真值。⛔ 只读日志，不重跑（重跑就等于换了一次运行）。"""
     if not contract_log.exists():
@@ -377,6 +471,7 @@ def _measured(contract_log: Path, anchor_log: Path) -> dict[str, int]:
         "contract": int(cm.group(1)),
         "anchor": int(am.group(1)),
         "withdraw": len(withdraw_check.CASES),
+        "withdraw_tags": len({c[0] for c in withdraw_check.CASES}),
     }
 
 
@@ -463,6 +558,8 @@ def main(argv: list[str] | None = None) -> int:
     print()
     rr_bad = _check_19_round_refs(_ROOT / "ASSESSMENT.md", _ROOT / "README.md")
     print()
+    n195_bad = _check_195_state(_ROOT / "ASSESSMENT.md", truth)
+    print()
     if bad:
         print(f"❌ {bad} 处声明与实测不一致（共核对 {seen} 处）。"
               f"改文档，不许改核对器 —— 数字的唯一来源是本次运行。")
@@ -478,6 +575,10 @@ def main(argv: list[str] | None = None) -> int:
     if rr_bad:
         print("❌ ASSESSMENT §19 滚动轮号引用（范围/复核轮号）陈旧或缺失（见上）。"
               f"改文档，不许改核对器。")
+        return 1
+    if n195_bad:
+        print("❌ ASSESSMENT §19.5 当前态数值与实测不一致（见上）。"
+              f"改文档（或按 534 换代 harness_sha），不许改核对器。")
         return 1
     print(f"✅ 全部一致（核对 {seen} 处声明，0 处漂移）。")
     return 0

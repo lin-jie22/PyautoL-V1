@@ -107,5 +107,7 @@
 ## 10 交付 / CI
 
 - 交付面：DESIGN §428（纪律 728~731）、ASSESSMENT §19.4/§19.5（锚→V358 补记录 `6da6c21`、复核 V359、预算 23.41h/0.99h）、README 历史表 V359 行、`docs/VERDICTS.md` 387 轮。
-- 门禁：`./run_tests.sh`（见交付记录）；零 `mw/*` 改动；`docs/REPORT.md` 未动。
-- CI：主体 `填于提交后` → run `填于提交后`（补记录填）。
+- 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0；3b 43 处 0 漂移；3c **387 轮**；3d 396/396 静态唯一）；
+  零 `mw/*` 改动；`docs/REPORT.md` 未动。`bench/check_counts.py` 预算句正则同步（规则放宽，右端仍对拍 L；
+  /tmp 负控右端写 V358 实测 `_check_19_round_refs` rc=1）。
+- **CI**：主体 `169ec36` → run **50654182596**，py3.11 / py3.12 / py3.13 三档全绿。

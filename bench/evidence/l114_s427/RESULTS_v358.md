@@ -70,4 +70,4 @@
 - 本轮提交：主体 + 补记录两枚（CI 填于补记录；三档全绿记录见 README 历史表 V358 行）。
 - 门禁（本地正控）：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0；3b 43 处 0 漂移；3c **386 轮**；3d 396/396 静态唯一）；
   `py_compile price_v358.py` 过、`bash -n run_v358.sh` 过；`mw/*` 零 diff；读数 `readings_v358_delivery.json`。
-  （本地绿 ≠ CI 绿，614；CI run 见 README 历史表 V358 行与顶部最近核验。）
+  （本地绿 ≠ CI 绿，614；**CI**：主体 `14ac1cc` → run **50620377323**，py3.11/3.12/3.13 三档全绿。）

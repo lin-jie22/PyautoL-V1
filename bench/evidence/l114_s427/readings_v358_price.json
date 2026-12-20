@@ -1,0 +1,175 @@
+{
+ "round": "V358",
+ "zero_llm": true,
+ "suite": {
+  "n": 45,
+  "sha16": "a7c247616b02feaf",
+  "n_unique_keys": 45,
+  "sha_ok": true,
+  "n_ok": true,
+  "keys_ok": true
+ },
+ "v333_per_pass_s": {
+  "A": [
+   1620,
+   1247,
+   1420,
+   1251,
+   1892,
+   1668,
+   1385,
+   1154
+  ],
+  "B": [
+   1981,
+   2723,
+   1878,
+   1798,
+   2587,
+   1963,
+   1579,
+   1658
+  ]
+ },
+ "v333_mean_s": {
+  "A": 1454.6,
+  "B": 2020.9
+ },
+ "scaled_45": {
+  "A": 1678.4,
+  "B": 2331.8,
+  "pair_per_k": 4010.2
+ },
+ "v341_pass_s": {
+  "A1": 2303,
+  "B1": 2440,
+  "A2": 1558,
+  "B2": 1887
+ },
+ "v341_mean_pass_s": 2025.7,
+ "sd_check_v333": {
+  "k2": {
+   "measured_sd": 0.2389,
+   "pred_lo": 0.2475,
+   "pred_hi": 0.3182
+  },
+  "k4": {
+   "measured_sd": 0.1624,
+   "pred_lo": 0.175,
+   "pred_hi": 0.225
+  },
+  "k8": {
+   "measured_sd": 0.1349,
+   "pred_lo": 0.1237,
+   "pred_hi": 0.1591
+  }
+ },
+ "v338_sd_k1": 0.3893,
+ "v341_sigma_d": 0.4104,
+ "budget": {
+  "total_h": 24.4,
+  "used_h": 18.56,
+  "remaining_h": 5.84
+ },
+ "cost_per_k_pair_h": 1.114,
+ "table": [
+  {
+   "k": 2,
+   "passes": 4,
+   "hours": 2.23,
+   "sd_lo": 0.2475,
+   "sd_hi": 0.3182,
+   "mde_lo": 0.1033,
+   "mde_hi": 0.1328
+  },
+  {
+   "k": 4,
+   "passes": 8,
+   "hours": 4.46,
+   "sd_lo": 0.175,
+   "sd_hi": 0.225,
+   "mde_lo": 0.073,
+   "mde_hi": 0.0939
+  },
+  {
+   "k": 8,
+   "passes": 16,
+   "hours": 8.91,
+   "sd_lo": 0.1237,
+   "sd_hi": 0.1591,
+   "mde_lo": 0.0516,
+   "mde_hi": 0.0664
+  },
+  {
+   "k": 12,
+   "passes": 24,
+   "hours": 13.37,
+   "sd_lo": 0.101,
+   "sd_hi": 0.1299,
+   "mde_lo": 0.0422,
+   "mde_hi": 0.0542
+  },
+  {
+   "k": 16,
+   "passes": 32,
+   "hours": 17.82,
+   "sd_lo": 0.0875,
+   "sd_hi": 0.1125,
+   "mde_lo": 0.0365,
+   "mde_hi": 0.0469
+  }
+ ],
+ "max_k_within_remaining": {
+  "k": 5,
+  "hours": 5.57,
+  "sd_lo": 0.1565,
+  "sd_hi": 0.2012,
+  "mde_lo": 0.0653,
+  "mde_hi": 0.084,
+  "note": "按剩余预算 5.84h 的墙钟上限（只看时间）"
+ },
+ "targets": [
+  {
+   "delta": 0.1065,
+   "need_sd_k": 0.2552,
+   "sigma_lo": {
+    "k": 1.9,
+    "hours": 2.1
+   },
+   "sigma_hi": {
+    "k": 3.1,
+    "hours": 3.5
+   }
+  },
+  {
+   "delta": 0.0435,
+   "need_sd_k": 0.1042,
+   "sigma_lo": {
+    "k": 11.3,
+    "hours": 12.6
+   },
+   "sigma_hi": {
+    "k": 18.6,
+    "hours": 20.8
+   }
+  },
+  {
+   "delta": 0.0298,
+   "need_sd_k": 0.0714,
+   "sigma_lo": {
+    "k": 24.0,
+    "hours": 26.8
+   },
+   "sigma_hi": {
+    "k": 39.7,
+    "hours": 44.2
+   }
+  }
+ ],
+ "verdict": {
+  "P0_suite_ok": true,
+  "k4_hours_le_remaining": true,
+  "k4_mde_lt_v333_delta_lo": true,
+  "k3_hours_le_remaining": true
+ }
+}

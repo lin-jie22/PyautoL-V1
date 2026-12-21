@@ -1,0 +1,185 @@
+{
+  "round": "V365",
+  "section": "§434",
+  "kind": "verdict_stat_recompute_loo_audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "inputs": {
+    "v359_runs": "l114_s427/runs_*.jsonl(8)",
+    "readings_v359": "l115_s428/readings_v359.json",
+    "readings_v360": "l116_s429/readings_v360.json"
+  },
+  "P0": {
+    "all_ok": true,
+    "checks": {
+      "runs_one_line": true,
+      "per_task_45": true,
+      "id_order_identical": true,
+      "mean_A_eq": true,
+      "mean_B_eq": true,
+      "delta_eq": true,
+      "sd_eq": true,
+      "mde_eq": true,
+      "counts_eq": true
+    },
+    "recomputed": {
+      "N": 45,
+      "k": 4,
+      "mean_A": 0.33241,
+      "mean_B": 0.4638933333333333,
+      "delta": 0.1314833333333333,
+      "sd": 0.29332944169250447,
+      "MDE80": 0.12240928381675645,
+      "up": 27,
+      "down": 8,
+      "tie": 10
+    }
+  },
+  "P1": {
+    "pass": true,
+    "bootstrap": {
+      "pass": true,
+      "checks": {
+        "all_lo_positive": true,
+        "lo_range_le_0.01": true,
+        "lo_median_close_0.003": true,
+        "hi_median_close_0.003": true
+      },
+      "lo_min": 0.04742166666666667,
+      "lo_max": 0.05147444444444444,
+      "lo_median": 0.04888388888888888,
+      "hi_min": 0.21671277777777778,
+      "hi_max": 0.22052999999999995,
+      "hi_median": 0.21815027777777773,
+      "v359_lo": 0.04932666666666666,
+      "v359_hi": 0.21929888888888888
+    },
+    "t_ci": {
+      "tcrit_df44": 2.0153675744437782,
+      "implied_tcrit": 2.0153675744437574,
+      "abs_diff_tcrit": 2.0872192862952943e-14,
+      "lo": 0.0433574129878391,
+      "hi": 0.21960925367882753,
+      "v359_lo": 0.04335741298784,
+      "v359_hi": 0.2196092536788266,
+      "abs_diff_lo": 9.020562075079397e-16,
+      "abs_diff_hi": 9.159339953157541e-16
+    },
+    "sign": {
+      "pass": true,
+      "checks": {
+        "p_rel_le_1e-12": true,
+        "p_lt_0.01": true
+      },
+      "exact_num_over_2pow35": "64535336/34359738368",
+      "p_exact": 0.001878225477412343,
+      "p_v359": 0.001878225477412343,
+      "rel_diff": 0.0,
+      "up": 27,
+      "down": 8
+    },
+    "wald": {
+      "lo": 0.045778469333603855,
+      "hi": 0.21718819733306277,
+      "lo_positive": true,
+      "centered_on_delta": true
+    }
+  },
+  "P2": {
+    "n": 45,
+    "n_delta_positive": 45,
+    "n_ci_lo_positive": 45,
+    "P2_1_pass": true,
+    "m_flip": 3,
+    "flip_ids": [
+      "ex06",
+      "ex08",
+      "sg06"
+    ],
+    "flips": [
+      {
+        "id": "ex06",
+        "delta": 0.11991193181818181,
+        "sd": 0.2861426860123994,
+        "mde": 0.12075948982116771,
+        "t_lo": 0.03291660385323124,
+        "margin": -0.0008475580029859014
+      },
+      {
+        "id": "ex08",
+        "delta": 0.11671590909090908,
+        "sd": 0.27928742379464927,
+        "mde": 0.11786639484277656,
+        "t_lo": 0.0318047713361988,
+        "margin": -0.0011504857518674777
+      },
+      {
+        "id": "sg06",
+        "delta": 0.11986079545454546,
+        "sd": 0.28604723931900994,
+        "mde": 0.12071920888944287,
+        "t_lo": 0.03289448593668609,
+        "margin": -0.0008584134348974121
+      }
+    ],
+    "min_delta": {
+      "id": "at08",
+      "delta": 0.11174431818181817,
+      "sd": 0.2647680088558242,
+      "mde": 0.11173883252431009,
+      "t_lo": 0.03124748603828663
+    },
+    "max_abs_delta_shift": 0.019739015151515146,
+    "jackknife_se": 0.04372697142843339,
+    "se_over_sqrtN": 0.043726971428433396,
+    "jackknife_ratio": 0.9999999999999999
+  },
+  "P3": {
+    "tau2": 0.0428017891969697,
+    "sig2": 0.17296148866666666,
+    "tau2_plus_sig2_over_k": 0.08604216136363636,
+    "sd_squared": 0.08604216136363638,
+    "identity_abs_diff": 1.3877787807814457e-17,
+    "tau_share_k4": 0.4974513484857534,
+    "tau_share_round": 0.4975,
+    "tau_d": 0.2068859328155728,
+    "floor_mde_inf": 0.08633555064091947,
+    "floor_mde_readings_v360": 0.08633555064091947,
+    "delta": 0.1314833333333333,
+    "mde80": 0.12240928381675645,
+    "margin_ratio_MDE_over_delta": 0.9309870742813269,
+    "margin_abs": 0.009074049516576865,
+    "v360_sd_pred": 0.29332944169250447,
+    "v360_sd_obs": 0.29332944169250447,
+    "sd_match": true
+  },
+  "verdict": {
+    "recompute": "P0+P1 全过",
+    "robust_ci": "CI 下界对单题删除稳健（45/45）",
+    "magnitude_label_sensitive": true,
+    "sentence": "V359 原始分数→P1/P2 数值复现；独立实现（SplitMix64 bootstrap 20 seed×10k、Simpson t 分位、整数精确二项）复算一致（bootstrap 下界 0.0474~0.0515、t 区间差 9.02e-16/9.16e-16、p 相对差 0.0e+00）；单题删除：δ>0 且 CI 下界>0 为 45/45，但『量级可报』标签在 3/45 次删除后翻转为『方向正（量级不可报）』（ex06,ex08,sg06）；不改 V359 判决与入账，限定句如实报。"
+  },
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 393
+  },
+  "ci": {
+    "body": "f9cf23c",
+    "run": 50806002682,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  }
+}

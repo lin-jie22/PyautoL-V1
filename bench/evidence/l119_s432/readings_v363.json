@@ -1,0 +1,205 @@
+{
+  "round": "V363",
+  "section": "§432",
+  "kind": "wallclock_attribution_audit_zero_llm",
+  "prereg": "bench/evidence/l119_s432/PREREG_v363.md",
+  "P0": {
+    "P0-1_lines1_ids45_same_order": true,
+    "P0-2_elapsed_positive_calls_positive_sum_diff_le_0.1": true,
+    "P0-3_timeline_8_rc0_overhead_and_sum": true,
+    "sum_abs_diff_elapsed_vs_pertask": {
+      "A1": 0.026,
+      "B1": 0.003,
+      "A2": 0.062,
+      "B2": 0.029,
+      "A3": 0.042,
+      "B3": 0.042,
+      "A4": 0.041,
+      "B4": 0.06
+    },
+    "overhead_timeline_minus_report_s": {
+      "A1": 24.394,
+      "B1": 21.837,
+      "A2": 19.668,
+      "B2": 20.131,
+      "A3": 20.508,
+      "B3": 20.968,
+      "A4": 21.089,
+      "B4": 20.98
+    },
+    "timeline_total_s": 17472,
+    "failures": [],
+    "all_ok": true
+  },
+  "P1": {
+    "n_slower_than_A_other_mean": 41,
+    "n_total": 45,
+    "median_ratio_A1_over_Aother": 1.7442,
+    "A1_total_s": 3280.606,
+    "A_other_mean_total_s": 1402.53,
+    "excess_total_s": 1878.05,
+    "excess_frac_of_A_other_total": 1.339,
+    "top5_excess": [
+      {
+        "id": "e2ni",
+        "excess_s": 333.9,
+        "A1_s": 389.86,
+        "A_other_mean_s": 55.96
+      },
+      {
+        "id": "ex02",
+        "excess_s": 212.52,
+        "A1_s": 236.48,
+        "A_other_mean_s": 23.96
+      },
+      {
+        "id": "ex10",
+        "excess_s": 184.71,
+        "A1_s": 201.92,
+        "A_other_mean_s": 17.21
+      },
+      {
+        "id": "g7d1_parse_date_flex",
+        "excess_s": 101.05,
+        "A1_s": 124.64,
+        "A_other_mean_s": 23.59
+      },
+      {
+        "id": "e3ni",
+        "excess_s": 99.9,
+        "A1_s": 148.42,
+        "A_other_mean_s": 48.52
+      }
+    ],
+    "top5_share_of_excess": 0.4963,
+    "s_per_call_A1": 63.089,
+    "s_per_call_A_other_mean": 26.656,
+    "s_per_call_ratio": 2.3668,
+    "first_task_elapsed": {
+      "A1": 125.59,
+      "B1": 25.45,
+      "A2": 47.03,
+      "B2": 20.62,
+      "A3": 12.81,
+      "B3": 44.88,
+      "A4": 18.4,
+      "B4": 24.68
+    },
+    "criteria": {
+      "P1-1_n_slower_ge_36": true,
+      "P1-2_median_ratio_ge_1.5": true,
+      "P1-3_excess_ge_25pct": true,
+      "P1-4_top5_share_lt_0.70": true,
+      "P1-5_s_per_call_ratio_ge_2.0": true
+    },
+    "pass": true,
+    "verdict": "全 pass 级广泛变慢（非单题尾部）"
+  },
+  "P2": {
+    "per_pass": {
+      "A1": {
+        "elapsed_s": 3280.606,
+        "calls": 52,
+        "s_per_call": 63.089,
+        "redelivered": 15,
+        "verify_runs": 59
+      },
+      "B1": {
+        "elapsed_s": 2560.163,
+        "calls": 65,
+        "s_per_call": 39.387,
+        "redelivered": 72,
+        "verify_runs": 113
+      },
+      "A2": {
+        "elapsed_s": 1457.332,
+        "calls": 54,
+        "s_per_call": 26.988,
+        "redelivered": 20,
+        "verify_runs": 64
+      },
+      "B2": {
+        "elapsed_s": 2287.869,
+        "calls": 60,
+        "s_per_call": 38.131,
+        "redelivered": 73,
+        "verify_runs": 113
+      },
+      "A3": {
+        "elapsed_s": 1381.492,
+        "calls": 50,
+        "s_per_call": 27.63,
+        "redelivered": 18,
+        "verify_runs": 62
+      },
+      "B3": {
+        "elapsed_s": 2614.032,
+        "calls": 64,
+        "s_per_call": 40.844,
+        "redelivered": 84,
+        "verify_runs": 122
+      },
+      "A4": {
+        "elapsed_s": 1368.911,
+        "calls": 54,
+        "s_per_call": 25.35,
+        "redelivered": 20,
+        "verify_runs": 63
+      },
+      "B4": {
+        "elapsed_s": 2352.02,
+        "calls": 61,
+        "s_per_call": 38.558,
+        "redelivered": 77,
+        "verify_runs": 119
+      }
+    },
+    "A2_4_mean_elapsed_s": 1402.578,
+    "B1_4_mean_elapsed_s": 2453.521,
+    "elapsed_ratio_B_over_A": 1.7493,
+    "calls_ratio_B_over_A": 1.1867,
+    "s_per_call_ratio_B_over_A": 1.4741,
+    "identity_product": 1.7493,
+    "identity_abs_err": 0.0,
+    "n_tasks_B_slower_than_A": 41,
+    "median_ratio_B_over_A_pertask": 2.0364,
+    "redelivered_ratio_B_over_A": 3.9569,
+    "verify_runs_ratio_B_over_A": 1.8532,
+    "redelivered_mean_A": 19.33,
+    "redelivered_mean_B": 76.5,
+    "verify_runs_mean_A": 63,
+    "verify_runs_mean_B": 116.75,
+    "criteria": {
+      "P2-1_elapsed_ratio_ge_1.3": true,
+      "P2-2_calls_gt1_and_sc_gt1_and_identity_le_0.01": true,
+      "P2-3_n_slower_ge_36_and_median_ge_1.5": true
+    },
+    "pass": true,
+    "verdict": "B 臂墙钟 ≈ 调用数比 × 每调用耗时比（恒等式）；后者与 rework/verify 同行（描述）"
+  },
+  "P3": {
+    "cost_per_k_pair_h": 1.114,
+    "price_k4_s": 16041.6,
+    "price_k4_h": 4.456,
+    "actual_s": 17472.0,
+    "actual_h": 4.8533,
+    "gap_h": 0.3973,
+    "gap_pct": 8.92,
+    "a1_excess_h": 0.5217,
+    "residual_h": -0.1243,
+    "residual_pct": -2.79,
+    "pack_overhead_total_s": 169.57,
+    "criteria": {
+      "gap_gt_0.25h": true,
+      "abs_residual_le_0.25h": true
+    },
+    "pass": true,
+    "verdict": "定价偏差被 A1 超额吸收；正常 pass 对账 ≈ 定价"
+  },
+  "verdict": {
+    "p0_ok": true,
+    "headline": "A1=全 pass 级广泛变慢（非单题尾部）；B/A 墙钟=调用数×每调用耗时（后者含本地校验）；定价 +0.397h 被 A1 超额吸收，正常 pass 对账 −0.12h",
+    "no_change_to_v359_verdict": true,
+    "non_progress_round_630": true
+  }
+}

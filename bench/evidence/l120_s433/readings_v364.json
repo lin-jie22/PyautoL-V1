@@ -1,0 +1,180 @@
+{
+  "round": "V364",
+  "section": "§433",
+  "kind": "intrapass_wallclock_shape_audit_zero_llm",
+  "prereg": "bench/evidence/l120_s433/PREREG_v364.md",
+  "P0": {
+    "P0-1_runs_45_ids_same_order": true,
+    "P0-2_log_45_starts_gaps_le_2s": true,
+    "P0-3_block_sum_equals_total": true,
+    "gaps": {
+      "all_adjacent_abs_gap_le_2s": true,
+      "n_pairs": 352,
+      "max_abs_gap_s": 0.93,
+      "median_gap_s": 0.01,
+      "per_pass": {
+        "A1": {
+          "n_starts": 45,
+          "raw_first": 71632,
+          "raw_last": 74862,
+          "unwrapped_span_s": 3230,
+          "gaps_min_s": -0.75,
+          "gaps_max_s": 0.64,
+          "gaps_abs_max_s": 0.75,
+          "gaps_median_s": 0.01,
+          "sum_pertask_s": 3280.58,
+          "report_elapsed_s": 3280.606
+        },
+        "B1": {
+          "n_starts": 45,
+          "raw_first": 74980,
+          "raw_last": 77475,
+          "unwrapped_span_s": 2495,
+          "gaps_min_s": -0.86,
+          "gaps_max_s": 0.91,
+          "gaps_abs_max_s": 0.91,
+          "gaps_median_s": 0.035,
+          "sum_pertask_s": 2560.16,
+          "report_elapsed_s": 2560.163
+        },
+        "A2": {
+          "n_starts": 45,
+          "raw_first": 77599,
+          "raw_last": 79009,
+          "unwrapped_span_s": 1410,
+          "gaps_min_s": -0.86,
+          "gaps_max_s": 0.87,
+          "gaps_abs_max_s": 0.87,
+          "gaps_median_s": -0.02,
+          "sum_pertask_s": 1457.27,
+          "report_elapsed_s": 1457.332
+        },
+        "B2": {
+          "n_starts": 45,
+          "raw_first": 79112,
+          "raw_last": 81353,
+          "unwrapped_span_s": 2241,
+          "gaps_min_s": -0.71,
+          "gaps_max_s": 0.76,
+          "gaps_abs_max_s": 0.76,
+          "gaps_median_s": -0.02,
+          "sum_pertask_s": 2287.84,
+          "report_elapsed_s": 2287.869
+        },
+        "A3": {
+          "n_starts": 45,
+          "raw_first": 81456,
+          "raw_last": 82778,
+          "unwrapped_span_s": 1322,
+          "gaps_min_s": -0.75,
+          "gaps_max_s": 0.75,
+          "gaps_abs_max_s": 0.75,
+          "gaps_median_s": 0.055,
+          "sum_pertask_s": 1381.45,
+          "report_elapsed_s": 1381.492
+        },
+        "B3": {
+          "n_starts": 45,
+          "raw_first": 82894,
+          "raw_last": 85447,
+          "unwrapped_span_s": 2553,
+          "gaps_min_s": -0.78,
+          "gaps_max_s": 0.68,
+          "gaps_abs_max_s": 0.78,
+          "gaps_median_s": 0.1,
+          "sum_pertask_s": 2613.99,
+          "report_elapsed_s": 2614.032
+        },
+        "A4": {
+          "n_starts": 45,
+          "raw_first": 85565,
+          "raw_last": 505,
+          "unwrapped_span_s": 1340,
+          "gaps_min_s": -0.93,
+          "gaps_max_s": 0.93,
+          "gaps_abs_max_s": 0.93,
+          "gaps_median_s": -0.015,
+          "sum_pertask_s": 1368.87,
+          "report_elapsed_s": 1368.911
+        },
+        "B4": {
+          "n_starts": 45,
+          "raw_first": 589,
+          "raw_last": 2877,
+          "unwrapped_span_s": 2288,
+          "gaps_min_s": -0.78,
+          "gaps_max_s": 0.83,
+          "gaps_abs_max_s": 0.83,
+          "gaps_median_s": -0.01,
+          "sum_pertask_s": 2351.96,
+          "report_elapsed_s": 2352.02
+        }
+      }
+    },
+    "all_ok": true
+  },
+  "P1": {
+    "block_median_ratio": [
+      5.5679,
+      2.4078,
+      1.2544,
+      1.3604,
+      1.1704
+    ],
+    "block_excess_s": [
+      988.34,
+      487.75,
+      120.51,
+      157.9,
+      123.56
+    ],
+    "spearman_index_vs_ratio": -0.7166,
+    "first15_excess_share": 0.7564,
+    "block1_median": 5.5679,
+    "block5_median": 1.1704,
+    "last18_median": 1.2885,
+    "criteria": {
+      "P1-1_block1_median_ge_3.0": true,
+      "P1-2_spearman_le_minus0.40": true,
+      "P1-3_block5_le_1.5_and_last18_le_1.5": true,
+      "P1-4_first15_share_ge_0.70": true
+    },
+    "pass": true,
+    "verdict": "A1 慢 = 前置载荷、pass 内衰减"
+  },
+  "P2": {
+    "block2_median": 2.4078,
+    "block3_median": 1.2544,
+    "block4_median": 1.3604,
+    "block5_median": 1.1704,
+    "rest_median_ratio_tasks10_45": 1.4291,
+    "rest_excess_s_tasks10_45": 889.71,
+    "rest_excess_share": 0.4737,
+    "last18_excess_s": 281.46,
+    "verdict": "尾部仍有 1.2~1.4× 轻度残留"
+  },
+  "P3": {
+    "A1_pass_group": {
+      "n": 6,
+      "median_ratio": 2.623
+    },
+    "A1_fail_group": {
+      "n": 39,
+      "median_ratio": 1.7025
+    },
+    "spearman_baseline_vs_ratio": -0.502,
+    "A1_last_task": {
+      "id": "sg10",
+      "elapsed_s": 50.8,
+      "log_start_unwrapped": 74862,
+      "span_plus_last_minus_report_s": 0.19
+    }
+  },
+  "verdict": {
+    "p0_ok": true,
+    "p1_pass": true,
+    "headline": "前置载荷 + pass 内衰减（block 中位 5.57/2.41/1.25/1.36/1.17；Spearman -0.717；前 15 题超额 75.6%）；尾部残留中位 1.43×；日志相邻起点 |g| ≤ 0.93s ⇒ 无任务间空转",
+    "no_change_to_v359_or_v363_verdict": true,
+    "non_progress_round_630": true
+  }
+}

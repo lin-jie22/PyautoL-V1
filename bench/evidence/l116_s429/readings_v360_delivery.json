@@ -1,0 +1,89 @@
+{
+  "round": "V360",
+  "section": "§429",
+  "kind": "analysis_pricing_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "input": {
+    "path": "bench/evidence/l115_s428/readings_v359.json",
+    "sha256": "72179b3ab823f6993d6c1206f17a1ad64ee819daf3d168b8bf67038ba62c119a",
+    "bytes": 32301
+  },
+  "decomp": {
+    "tau2": 0.042802,
+    "tau_d": 0.2069,
+    "sig2": 0.172961,
+    "sigma_d": 0.4159,
+    "tau_share_at_k4": 0.4975,
+    "floor_MDE_inf_k": 0.0863,
+    "sd_k4": 0.2933
+  },
+  "pricing": {
+    "hours_per_pair": 1.2133,
+    "k8": {
+      "MDE": 0.1059,
+      "h": 9.71
+    },
+    "k12": {
+      "MDE": 0.0998,
+      "h": 14.56
+    },
+    "k24": {
+      "MDE": 0.0933,
+      "h": 29.12
+    },
+    "target_0.10": {
+      "k_star": 11.83,
+      "h": 14.35,
+      "x_k4": 3.0
+    },
+    "target_0.09": {
+      "k_star": 46.61,
+      "h": 56.56,
+      "x_k4": 11.7
+    },
+    "le_0.0863": "infeasible_N45",
+    "N_needed_k4": {
+      "0.05": 270,
+      "0.10": 68
+    }
+  },
+  "sensitivity_exploratory": {
+    "per_pair": [
+      0.109,
+      0.1097,
+      0.0845,
+      0.2227
+    ],
+    "loo_excl_p4": 0.10108,
+    "excl_top5": {
+      "delta": 0.05841,
+      "tau2_raw": -0.00132,
+      "MDE4": 0.09453
+    }
+  },
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 388
+  },
+  "ci": {
+    "body": "4dab68e",
+    "run": 50791500643,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  },
+  "recorded_at": "2026-12-21 19:36:56"
+}

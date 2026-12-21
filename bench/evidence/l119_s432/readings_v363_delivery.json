@@ -1,0 +1,67 @@
+{
+  "round": "V363",
+  "section": "§432",
+  "kind": "wallclock_attribution_audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "inputs": {
+    "v359_runs": "l114_s427/runs_*.jsonl(8)",
+    "timeline": "l114_s427/timeline.txt",
+    "price": "l114_s427/readings_v358_price.json"
+  },
+  "P1": {
+    "n_slower": 41,
+    "n_total": 45,
+    "median_ratio": 1.7442,
+    "excess_s": 1878.05,
+    "excess_frac": 1.339,
+    "top5_share": 0.4963,
+    "s_per_call_A1": 63.089,
+    "s_per_call_A_other": 26.656,
+    "s_per_call_ratio": 2.3668
+  },
+  "P2": {
+    "elapsed_ratio_B_over_A": 1.7493,
+    "calls_ratio": 1.1867,
+    "s_per_call_ratio": 1.4741,
+    "identity_err": 0.0,
+    "n_tasks_B_slower": 41,
+    "median_ratio_pertask": 2.0364,
+    "redelivered_ratio_excl_A1": 3.9569,
+    "verify_runs_ratio": 1.8532
+  },
+  "P3": {
+    "price_h": 4.456,
+    "actual_h": 4.8533,
+    "gap_h": 0.3973,
+    "gap_pct": 8.92,
+    "a1_excess_h": 0.5217,
+    "residual_h": -0.1243,
+    "residual_pct": -2.79
+  },
+  "verdict": "A1=全 pass 级广泛变慢（非单题尾部）；B/A 墙钟=调用数×每调用耗时（后者含本地校验）；定价 +0.397h 被 A1 超额吸收；不改 V359 判决/入账",
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 391
+  },
+  "ci": {
+    "body": "a60b61e",
+    "run": 50800602021,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  },
+  "recorded_at": "2026-12-21 20:40:00"
+}

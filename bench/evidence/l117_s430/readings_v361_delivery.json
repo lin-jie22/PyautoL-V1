@@ -1,0 +1,92 @@
+{
+  "round": "V361",
+  "section": "§430",
+  "kind": "audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_before_h": 23.413,
+    "spent_h": 0.0,
+    "remaining_h": 0.99
+  },
+  "inputs": {
+    "readings_v359": "l115_s428/readings_v359.json",
+    "raw_runs": "l114_s427/runs_{A1..B4}.jsonl",
+    "calibration_v333": "l90_s402/runs_{A1..A8,B1..B8}.jsonl",
+    "suite_sha16": "a7c247616b02feaf"
+  },
+  "p0": {
+    "all_ok": true,
+    "checks": 11,
+    "positions": 556,
+    "even_n": 282,
+    "odd_n": 274,
+    "v333_calibration": {
+      "even": {
+        "n": 110,
+        "delta": 0.119318
+      },
+      "odd": {
+        "n": 81,
+        "delta": 0.095679
+      }
+    }
+  },
+  "p1": {
+    "even": {
+      "n": 282,
+      "delta": 0.132979,
+      "up": 112,
+      "down": 52,
+      "tie": 118
+    },
+    "odd": {
+      "n": 274,
+      "delta": 0.131387,
+      "up": 105,
+      "down": 49,
+      "tie": 120
+    },
+    "ratio_odd_over_even": 0.988,
+    "mechanical_upper_bound": 0.012,
+    "verdict": "同源机械通道不主导"
+  },
+  "exploratory_task_level": {
+    "N": 45,
+    "even_mean": 0.136144,
+    "even_ci": [
+      0.051918,
+      0.226124
+    ],
+    "odd_mean": 0.125893,
+    "odd_ci": [
+      0.042956,
+      0.21422
+    ],
+    "diff": 0.010251,
+    "diff_ci": [
+      -0.017956,
+      0.043684
+    ]
+  },
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 389,
+    "readme_ci_rows": 57
+  },
+  "ci": {
+    "body": "918df57",
+    "run": 50795089300,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  },
+  "recorded_at": "2026-12-21 19:59:07"
+}

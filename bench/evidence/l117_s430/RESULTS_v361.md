@@ -84,4 +84,4 @@ N=45（按题聚合 `δE_i`/`δO_i`，bootstrap 10000、seed 20261220）：
 ## 10 交付 / 门禁 / CI
 
 - 交付面：`bench/evidence/l117_s430/`（PREREG_v361.md、parity_v361.py、readings_v361.json、RESULTS_v361.md、readings_v361_delivery.json）；DESIGN §430、ASSESSMENT §19.4/§19.5、README 历史表 V361 行、`docs/VERDICTS.md` 389 轮。
-- 门禁（本地正控）：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0；3b 43 处 0 漂移 + README 历史表 57 行 = 56 行含 sha→run\n  + 末行 V361 占位、60 对提交身份 60/60；3c VERDICTS **389 轮**；3d 396/396 静态唯一）；`py_compile parity_v361.py` 过；\n  零 `mw/*` 改动（`harness_sha` 仍 `b1a08766bafcf29d`）；本地绿 ≠ CI 绿（614）。\n- CI：填于提交后。
+- 门禁（本地正控）：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0；3b 43 处 0 漂移 + README 历史表 57 行 = 56 行含 sha→run\n  + 末行 V361 占位、60 对提交身份 60/60；3c VERDICTS **389 轮**；3d 396/396 静态唯一）；`py_compile parity_v361.py` 过；\n  零 `mw/*` 改动（`harness_sha` 仍 `b1a08766bafcf29d`）；本地绿 ≠ CI 绿（614）。\n- **CI**：主体 `918df57` → run **50795089300**，py3.11 / py3.12 / py3.13 三档全绿。

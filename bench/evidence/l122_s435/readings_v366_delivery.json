@@ -1,0 +1,134 @@
+{
+  "round": "V366",
+  "section": "§435",
+  "kind": "answer_to_vec_replay_audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "P0": {
+    "suite_n": 45,
+    "suite_tests_sum": 556,
+    "suite_ids_unique": true,
+    "suite_sha16": "a7c247616b02feaf",
+    "all_ok": true
+  },
+  "P1": {
+    "n_pairs": 360,
+    "n_tests_instances": 4448,
+    "matched": 360,
+    "mismatch": 0,
+    "scorer_err": 0,
+    "m_vec": 0,
+    "m_score": 0,
+    "all_match": true,
+    "per_pass": {
+      "A1": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B1": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.1
+      },
+      "A2": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B2": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 17.2
+      },
+      "A3": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B3": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.3
+      },
+      "A4": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.8
+      },
+      "B4": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.5
+      }
+    }
+  },
+  "P2": {
+    "m_vec": 0,
+    "m_score": 0,
+    "m_err": 0,
+    "replay_seconds": 97.7
+  },
+  "P3": {
+    "pass_means": {
+      "A1": 0.377744,
+      "B1": 0.486771,
+      "A2": 0.33386,
+      "B2": 0.443567,
+      "A3": 0.339389,
+      "B3": 0.423889,
+      "A4": 0.278647,
+      "B4": 0.501347
+    },
+    "delta": 0.1314833333333333,
+    "sd": 0.29332944169250447,
+    "MDE80": 0.12240928381675645,
+    "delta_eq_v359": true,
+    "sd_eq_v359": true,
+    "MDE_eq_v359": true,
+    "note": "V361 验 vec→score 算术；本轮验 answer→vec 重放；合起来 = 答案→分 链端到端可复算（若 P1 全过）。"
+  },
+  "verdict": {
+    "pass": true,
+    "sentence": "端到端重放一致：360/360 答案原文经 code_exec 重放得 vec/score 与 V359 落盘逐位一致（4448 条 test 实例，重放 97.7s）。"
+  },
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 394
+  },
+  "ci": {
+    "body": "e71ae0a",
+    "run": 50809188820,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  }
+}

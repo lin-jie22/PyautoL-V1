@@ -1,0 +1,97 @@
+{
+  "round": "V364",
+  "section": "§433",
+  "kind": "intrapass_wallclock_shape_audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "inputs": {
+    "v359_runs": "l114_s427/runs_*.jsonl(8)",
+    "logs": "l114_s427/run_*.log(8)"
+  },
+  "P1": {
+    "block_median_ratio": [
+      5.5679,
+      2.4078,
+      1.2544,
+      1.3604,
+      1.1704
+    ],
+    "block_excess_s": [
+      988.34,
+      487.75,
+      120.51,
+      157.9,
+      123.56
+    ],
+    "spearman_index_vs_ratio": -0.7166,
+    "first15_excess_share": 0.7564,
+    "block1_median": 5.5679,
+    "block5_median": 1.1704,
+    "last18_median": 1.2885,
+    "criteria": {
+      "P1-1_block1_median_ge_3.0": true,
+      "P1-2_spearman_le_minus0.40": true,
+      "P1-3_block5_le_1.5_and_last18_le_1.5": true,
+      "P1-4_first15_share_ge_0.70": true
+    },
+    "pass": true,
+    "verdict": "A1 慢 = 前置载荷、pass 内衰减"
+  },
+  "P2": {
+    "block2_median": 2.4078,
+    "block3_median": 1.2544,
+    "block4_median": 1.3604,
+    "block5_median": 1.1704,
+    "rest_median_ratio_tasks10_45": 1.4291,
+    "rest_excess_s_tasks10_45": 889.71,
+    "rest_excess_share": 0.4737,
+    "last18_excess_s": 281.46,
+    "verdict": "尾部仍有 1.2~1.4× 轻度残留"
+  },
+  "P3": {
+    "A1_pass_group": {
+      "n": 6,
+      "median_ratio": 2.623
+    },
+    "A1_fail_group": {
+      "n": 39,
+      "median_ratio": 1.7025
+    },
+    "spearman_baseline_vs_ratio": -0.502,
+    "A1_last_task": {
+      "id": "sg10",
+      "elapsed_s": 50.8,
+      "log_start_unwrapped": 74862,
+      "span_plus_last_minus_report_s": 0.19
+    }
+  },
+  "gaps": {
+    "max_abs_gap_s": 0.93,
+    "median_gap_s": 0.01,
+    "n_pairs": 352
+  },
+  "verdict": "A1 前置载荷 + pass 内衰减（block 中位 5.57/2.41/1.25/1.36/1.17、Spearman −0.717、前 15 题超额 75.6%）+ 尾部 1.2~1.4× 残留；352 个相邻起点间隔 |g|≤0.93s 排除任务间空转；不改 V363/V359 判决与入账",
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 392
+  },
+  "ci": {
+    "body": "797327b",
+    "run": 50803140076,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  }
+}

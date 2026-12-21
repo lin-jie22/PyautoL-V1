@@ -1,0 +1,262 @@
+{
+  "round": "V362",
+  "section": "§431",
+  "kind": "apparatus_reconciliation_audit_zero_llm",
+  "prereg": "bench/evidence/l118_s431/PREREG_v362.md",
+  "commits": {
+    "v333": "61b2986",
+    "v359": "169ec36"
+  },
+  "P0": {
+    "n_runs_v333": 16,
+    "n_runs_v359": 8,
+    "single_line_v333": true,
+    "single_line_v359": true,
+    "caliber_uniform_v333": true,
+    "caliber_uniform_v359": true,
+    "sig_v333": [
+      "410a069234a36888"
+    ],
+    "sig_v359": [
+      "661f1d2d92ef4d99"
+    ],
+    "sig_unique_v333": true,
+    "sig_unique_v359": true,
+    "gate_files_diff_empty": {
+      "bench/evidence/l31_s337/run_holdout.py": true,
+      "mw/verify.py": true
+    },
+    "mw_changes": [
+      {
+        "file": "mw/config.py",
+        "added": 2,
+        "deleted": 2
+      },
+      {
+        "file": "mw/core.py",
+        "added": 1,
+        "deleted": 1
+      },
+      {
+        "file": "mw/llm.py",
+        "added": 192,
+        "deleted": 6
+      },
+      {
+        "file": "mw/planner.py",
+        "added": 63,
+        "deleted": 30
+      }
+    ],
+    "mw_changed_any": true,
+    "mw_touches_gate_file": false,
+    "all_ok": true
+  },
+  "P1": {
+    "diffs": [
+      {
+        "path": "/limits/max_llm_calls",
+        "v333": 260,
+        "v359": 320
+      },
+      {
+        "path": "/limits/max_wall_s",
+        "v333": 4200.0,
+        "v359": 5400.0
+      },
+      {
+        "path": "/llm_cond/timeout_s",
+        "v333": 120.0,
+        "v359": 400.0
+      },
+      {
+        "path": "/suite_sha",
+        "v333": "28953326501881ac13ef187297398a39",
+        "v359": "eccde449daed600466d1691abfce6e74"
+      }
+    ],
+    "diff_paths": [
+      "/limits/max_llm_calls",
+      "/limits/max_wall_s",
+      "/llm_cond/timeout_s",
+      "/suite_sha"
+    ],
+    "expected": [
+      "/limits/max_llm_calls",
+      "/limits/max_wall_s",
+      "/llm_cond/timeout_s",
+      "/suite_sha"
+    ],
+    "unexpected": [],
+    "expected_missing": [],
+    "ok_subset_expected": true,
+    "n_equal_leaves": null,
+    "verdict": "配置差异全在「3 项上限 + 池」"
+  },
+  "P2": {
+    "v333": {
+      "caps": {
+        "max_wall_s": 4200.0,
+        "max_llm_calls": 260,
+        "max_steps": 12,
+        "llm_timeout_s": 120.0
+      },
+      "transport": {
+        "exhausted": 0,
+        "retries": 4,
+        "wall_refused_first": 0,
+        "wall_refused_retry": 0,
+        "wall_shortened": 0
+      },
+      "closeout_by_reason": {
+        "steps": 0,
+        "wall": 0,
+        "stalled": 3
+      },
+      "closeout_triggered": 3,
+      "max_task_elapsed_s": 231.91,
+      "max_planner_calls_per_pass": 63,
+      "wall_ok": true,
+      "steps_ok": true,
+      "calls_ok": true,
+      "transport_exhausted_zero": true
+    },
+    "v359": {
+      "caps": {
+        "max_wall_s": 5400.0,
+        "max_llm_calls": 320,
+        "max_steps": 12,
+        "llm_timeout_s": 400.0
+      },
+      "transport": {
+        "exhausted": 0,
+        "retries": 1,
+        "wall_refused_first": 0,
+        "wall_refused_retry": 0,
+        "wall_shortened": 0
+      },
+      "closeout_by_reason": {
+        "stalled": 21,
+        "steps": 0,
+        "wall": 0
+      },
+      "closeout_triggered": 21,
+      "max_task_elapsed_s": 389.86,
+      "max_planner_calls_per_pass": 65,
+      "wall_ok": true,
+      "steps_ok": true,
+      "calls_ok": true,
+      "transport_exhausted_zero": true
+    },
+    "timeout_directly_checkable": false,
+    "all_caps_unbound": true,
+    "verdict": "上限未绑定（timeout 仅间接）"
+  },
+  "P3": {
+    "planner_keys_v333": [
+      "answer_retry_fail",
+      "answer_retry_ok",
+      "calls",
+      "degraded",
+      "empty_plan",
+      "fail_rate",
+      "fail_total",
+      "json_fail",
+      "no_tool_fit",
+      "reseek",
+      "salvage_completed",
+      "salvage_fail",
+      "salvage_ok",
+      "truncated_responses"
+    ],
+    "planner_keys_v359": [
+      "answer_retry_fail",
+      "answer_retry_ok",
+      "calls",
+      "degraded",
+      "empty_plan",
+      "fail_rate",
+      "fail_total",
+      "json_fail",
+      "no_tool_fit",
+      "parse_exact",
+      "parse_failed",
+      "parse_lenient",
+      "parse_repaired",
+      "reseek",
+      "salvage_completed",
+      "salvage_fail",
+      "salvage_ok",
+      "truncated_responses"
+    ],
+    "planner_keys_only_v333": [],
+    "planner_keys_only_v359": [
+      "parse_exact",
+      "parse_failed",
+      "parse_lenient",
+      "parse_repaired"
+    ],
+    "field_sets_differ": true,
+    "mw_numstat": [
+      {
+        "file": "mw/config.py",
+        "added": 2,
+        "deleted": 2
+      },
+      {
+        "file": "mw/core.py",
+        "added": 1,
+        "deleted": 1
+      },
+      {
+        "file": "mw/llm.py",
+        "added": 192,
+        "deleted": 6
+      },
+      {
+        "file": "mw/planner.py",
+        "added": 63,
+        "deleted": 30
+      }
+    ],
+    "totals_v333": {
+      "fail_total": 245,
+      "degraded": 245,
+      "truncated_responses": 117,
+      "json_fail": 127
+    },
+    "totals_v359": {
+      "fail_total": 35,
+      "degraded": 35,
+      "truncated_responses": 2,
+      "json_fail": 33,
+      "parse_exact": 286,
+      "parse_repaired": 139,
+      "parse_failed": 35,
+      "parse_lenient": 0
+    },
+    "v359_by_arm": {
+      "A": {
+        "fail_total": 13,
+        "degraded": 13,
+        "parse_exact": 129,
+        "parse_repaired": 68,
+        "parse_failed": 13,
+        "truncated_responses": 1
+      },
+      "B": {
+        "fail_total": 22,
+        "degraded": 22,
+        "parse_exact": 157,
+        "parse_repaired": 71,
+        "parse_failed": 22,
+        "truncated_responses": 1
+      }
+    },
+    "verdict": "同干预实现、异装置世代：闸（wrapper+verify.py）同字节，内核解析层两代不同"
+  },
+  "verdict": {
+    "p0_ok": true,
+    "headline": "同干预实现、异装置世代、异配置（3 项上限均未绑定；timeout 仅间接） ⇒ 跨轮参照成立，不是同装置复制"
+  }
+}

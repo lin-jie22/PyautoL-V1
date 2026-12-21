@@ -49368,3 +49368,79 @@ k=8 时 .05→202；k=12 时 .05→180。库存 45（非天花板）/ 已有唯�
    ⛔ 只看「未检位 >0」就说排除。
 **740.** ⭐ **断言级 n 不是独立样本**（题内相关）：位置级只作份额描述，⛔ 拿 556 当独立 n 做二项 p；
    另报题级聚合 CI（本轮 even−odd 差值 CI 含 0）。
+
+## §431（V362）—— 装置对账审计：V333↔V359「同干预」逐项 diff 与上限绑定检查（零 LLM、零 `mw/*`）
+
+> 性质：**审计/对账轮**（用户「继续」；余 ≈0.99h < 实测 1.213h/对 ⇒ 不新开 LLM 靶，按 638）。
+> 零 LLM、零 `mw/*`（`harness_sha` 仍 `b1a08766bafcf29d`）、零新数据；按 630 自认非进展轮。
+> 预注册 `bench/evidence/l118_s431/PREREG_v362.md`（跑脚本前落盘）→ `audit_v362.py` →
+> `readings_v362.json` → `RESULTS_v362.md`；⛔ 不改 V359 主判决。
+
+### 431.1 起因
+
+- V359 交付写「同干预、异池/异配置」，但两轮账本 `caliber` 不同：V333 `limits` 为
+  260/4200/timeout 120，V359 为 320/5400/timeout 400；`harness_sha` 也不同
+  （`c01a114591edfcc1` → `b1a08766bafcf29d`，V334/V335 改过 `mw/`）。⇒ 逐项对账。
+
+### 431.2 P0（全过）
+
+- 16 + 8 个 runs 各 1 行；实验内 `caliber` 字典 16/8 个全同、`caliber_sig` 各自唯一
+  （V333 `410a069234a36888`、V359 `661f1d2d92ef4d99`）。
+- **闸代码同字节**：`git diff 61b2986 169ec36` 对 `bench/evidence/l31_s337/run_holdout.py`（wrapper patch）
+  与 `mw/verify.py`（`blocks` 分支）均为空。
+- **内核改过**：`mw/` numstat：`config.py +2/−2`、`core.py +1/−1`、`llm.py +192/−6`、`planner.py +63/−30`。
+
+### 431.3 P1 配置 diff：恰 4 处，全在预期集合
+
+`/limits/max_llm_calls` 260→320｜`/limits/max_wall_s` 4200→5400｜`/llm_cond/timeout_s` 120→400｜
+`/suite_sha`（suite39→pool45）。预期外差异 **0**；其余叶子（温度 .8、打分器、工具目录、记忆域、
+verify/recall/reject_carry 等）逐字同。
+
+### 431.4 P2 上限绑定：均未绑定（timeout 仅间接）
+
+| 项 | V333（16 pass） | V359（8 pass） |
+|---|---:|---:|
+| per-task 最大耗时 / `max_wall_s` | 231.91s / 4200s | 389.86s / 5400s |
+| 单 pass 最大 planner calls / `max_llm_calls` | 63 / 260 | 65 / 320 |
+| `closeout.by_reason` wall / steps | 0 / 0 | 0 / 0 |
+| `transport` wall_shortened / refused / exhausted | 0 / 0 / 0 | 0 / 0 / 0 |
+| `transport.retries`（抖动重试） | 4 | 1 |
+
+- wall/steps/calls/传输四项全未绑定；**timeout 无每请求时延字段 ⇒ 不可直接核**（只报间接：exhausted=0、重试数）。
+
+### 431.5 P3 装置世代：同干预实现、异装置世代
+
+- planner 字段集：V333 无 `parse_*`；V359 有 `parse_exact/parse_repaired/parse_failed/parse_lenient`（V334/V335）。
+- 描述性总量（不检验）：V333 `fail_total=245`、`degraded=245`、`truncated_responses=117`、`json_fail=127`；
+  V359 `fail_total=35`、`degraded=35`、`truncated_responses=2`、`json_fail=33`、`parse_exact=286`、
+  `parse_repaired=139`、`parse_failed=35`（A 129/68/13，B 157/71/22）。
+- ⇒ 解析层行为两代不同；V359 内部两臂同代（对比仍成立），跨轮不是同装置复制。
+
+### 431.6 判决与限定
+
+**同干预实现（wrapper + `mw/verify.py` 同字节）、异装置世代（`c01a114…` → `b1a08766…`）、
+异配置（3 项上限差异均未绑定；timeout 仅间接不可核）** ⇒ V359 跨轮对照是「同干预参照」，
+⛔ 称「精确复制/同装置复现」；V359 主判决（§428）不改。交付措辞补全：见 §19.4/§19.5 与 README V362 行。
+
+### 431.7 自踩
+
+- **W1**：timeout 120 vs 400 无每请求时延字段 ⇒ 只报间接，标「不可直接核」。
+- **W2**：P3 的 245 vs 35 等总量是描述（不同池、不同 pass 数），⛔ 当因果量。
+- **W3**：读已落盘 runs 的 `caliber`/计数器，未重跑；命令与环境以脚本与账本为准。
+- **W4**：预注册前为确认字段可读做过 scoping（看过 3 项上限与字段名），判据在写脚本前落盘。
+- **W5**：按 630 自认审计/对账轮（零 LLM、零新判决、零预算）。
+- **W6**：V359 历史措辞「同干预、异池/异配置」需补全为「异装置世代 + 异上限（未绑定）」。
+
+### 431.8 纪律
+
+**741.** ⭐⭐ **「同干预」要说清是三样东西里的哪几样**：干预实现（wrapper + `verify.py`）／装置世代（`harness_sha`）／
+   配置（上限、池、温度）。V359 与 V333：干预同字节、世代不同（`llm.py` +192、`planner.py` +63/−30）、
+   配置 4 处差；⇒ 跨轮只能称「同干预参照」，⛔ 称「同装置复现」。
+**742.** ⭐ **上限差异先查绑定再谈「同配置」**：V333/V359 的 260/4200/120 vs 320/5400/400 全部未绑定
+   （per-task 峰 232s/390s、pass 峰 63/65 calls、wall/steps closeout 0）⇒ 上限差不构成混杂；
+   ⛔ 只看「env 不同」就判不可比，也 ⛔ 只看「参数都在默认内」就假定没绑。
+**743.** ⭐ **不可直接核的项要显式写「不可直接核」**：timeout 120 vs 400 账本没有每请求时延 ⇒ 只报间接
+   （exhausted=0、retries 4/1），成立理由是「其余三项未绑定 + 传输耗尽 0」，⛔ 写成「已验证 timeout 未触发」。
+**744.** ⭐ **世代差的数值对照只作描述**：245 vs 35 的 fail_total 混了池/pass 数/k，⛔ 当「修复级改善」的因果读数；
+   同代内的对比（V359 A/B）才可判。
+**745.** ⭐ **审计轮也按 630 自认**：零 LLM、零新判决 ⇒ 明写「非进展轮」，结果只能收紧措辞边界，⛔ 包装成新进展。

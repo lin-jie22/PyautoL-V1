@@ -1,0 +1,911 @@
+{
+ "round": "V367",
+ "section": "§436",
+ "prereg": "bench/evidence/l123_s436/PREREG_v367.md",
+ "P0": {
+  "screen": {
+   "path": "/Users/linshaojie/v336_screen3/bench/runs.jsonl",
+   "sha16": "24e3a105a327d577",
+   "run_id": "17736@1797361723",
+   "n": 73,
+   "cats_pool45": {
+    "ceiling": 0,
+    "floor": 19,
+    "space": 26
+   }
+  }
+ },
+ "P1": {
+  "per_pass": {
+   "A1": {
+    "log_sums": [
+     59,
+     38,
+     21,
+     6
+    ],
+    "record": [
+     59,
+     38,
+     21,
+     6
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 1,
+    "passed_after_rec": 1,
+    "passed_after_match": true
+   },
+   "B1": {
+    "log_sums": [
+     113,
+     16,
+     97,
+     26
+    ],
+    "record": [
+     113,
+     16,
+     97,
+     26
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 10,
+    "passed_after_rec": 10,
+    "passed_after_match": true
+   },
+   "A2": {
+    "log_sums": [
+     64,
+     36,
+     28,
+     8
+    ],
+    "record": [
+     64,
+     36,
+     28,
+     8
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 2,
+    "passed_after_rec": 2,
+    "passed_after_match": true
+   },
+   "B2": {
+    "log_sums": [
+     113,
+     15,
+     98,
+     25
+    ],
+    "record": [
+     113,
+     15,
+     98,
+     25
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 7,
+    "passed_after_rec": 7,
+    "passed_after_match": true
+   },
+   "A3": {
+    "log_sums": [
+     62,
+     37,
+     25,
+     7
+    ],
+    "record": [
+     62,
+     37,
+     25,
+     7
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 1,
+    "passed_after_rec": 1,
+    "passed_after_match": true
+   },
+   "B3": {
+    "log_sums": [
+     122,
+     12,
+     110,
+     28
+    ],
+    "record": [
+     122,
+     12,
+     110,
+     28
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 9,
+    "passed_after_rec": 9,
+    "passed_after_match": true
+   },
+   "A4": {
+    "log_sums": [
+     63,
+     36,
+     27,
+     7
+    ],
+    "record": [
+     63,
+     36,
+     27,
+     7
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 1,
+    "passed_after_rec": 1,
+    "passed_after_match": true
+   },
+   "B4": {
+    "log_sums": [
+     119,
+     17,
+     102,
+     26
+    ],
+    "record": [
+     119,
+     17,
+     102,
+     26
+    ],
+    "match": true,
+    "runs_eq_passed_failed": true,
+    "rejected_eq_failed": true,
+    "dropped_eq_exhausted": true,
+    "passed_after_log": 14,
+    "passed_after_rec": 14,
+    "passed_after_match": true
+   }
+  },
+  "totals": {
+   "A": [
+    248,
+    147,
+    101,
+    28
+   ],
+   "B": [
+    467,
+    60,
+    407,
+    105
+   ]
+  },
+  "passed_after": {
+   "A": 5,
+   "B": 40
+  },
+  "rates": {
+   "A": 0.40725806451612906,
+   "B": 0.8715203426124197,
+   "ratio": 2.1399707422562386,
+   "count_ratio": 4.02970297029703
+  },
+  "F1": {
+   "v359_label": "打回率 .4073 / .8715 / **4.03×**",
+   "rate_a": 0.40725806451612906,
+   "rate_b": 0.8715203426124197,
+   "rate_ratio": 2.1399707422562386,
+   "rate_ratio_2dp": 2.14,
+   "count_ratio": 4.02970297029703,
+   "count_ratio_2dp": 4.03,
+   "rejected_counts": [
+    101,
+    407
+   ],
+   "label_mismatch": true,
+   "note": "4.03× = 打回次数比 407/101；打回率比 = .8715/.4073 = 2.14×。数值不改，只订正标签口径。"
+  }
+ },
+ "P2": {
+  "planner": {
+   "A": {
+    "answer_retry_fail": 0,
+    "answer_retry_ok": 182,
+    "calls": 210,
+    "degraded": 13,
+    "empty_plan": 0,
+    "fail_rate": 0.248,
+    "fail_total": 13,
+    "json_fail": 12,
+    "no_tool_fit": 0,
+    "parse_exact": 129,
+    "parse_failed": 13,
+    "parse_lenient": 0,
+    "parse_repaired": 68,
+    "reseek": 6,
+    "salvage_completed": 0,
+    "salvage_fail": 0,
+    "salvage_ok": 0,
+    "truncated_responses": 1
+   },
+   "B": {
+    "answer_retry_fail": 0,
+    "answer_retry_ok": 197,
+    "calls": 250,
+    "degraded": 22,
+    "empty_plan": 0,
+    "fail_rate": 0.352,
+    "fail_total": 22,
+    "json_fail": 21,
+    "no_tool_fit": 0,
+    "parse_exact": 157,
+    "parse_failed": 22,
+    "parse_lenient": 0,
+    "parse_repaired": 71,
+    "reseek": 25,
+    "salvage_completed": 0,
+    "salvage_fail": 0,
+    "salvage_ok": 0,
+    "truncated_responses": 1
+   }
+  },
+  "rework": {
+   "A": {
+    "carried": 4,
+    "diff": 63,
+    "dup_skipped": 10,
+    "passed_after": 5,
+    "redelivered": 73,
+    "rework_gap": 0,
+    "same": 10,
+    "task_runs_rejected": 38,
+    "tasks": 180,
+    "via_answer": 66
+   },
+   "B": {
+    "carried": 41,
+    "diff": 272,
+    "dup_skipped": 34,
+    "passed_after": 40,
+    "redelivered": 306,
+    "rework_gap": 0,
+    "same": 34,
+    "task_runs_rejected": 161,
+    "tasks": 180,
+    "via_answer": 274
+   }
+  },
+  "ratios": {
+   "calls": 1.1904761904761905,
+   "redelivered": 4.191780821917808
+  },
+  "v359_match": true
+ },
+ "P3": {
+  "mean_A": 0.33241,
+  "mean_B": 0.463893,
+  "delta": 0.1314833333333333,
+  "ceiling": {
+   "ids": [
+    "at02",
+    "at08",
+    "ex06",
+    "ex08",
+    "sg09"
+   ],
+   "A_only": [
+    "at02",
+    "sg09"
+   ],
+   "B_only": [
+    "at08",
+    "ex06",
+    "ex08"
+   ]
+  },
+  "strata": {
+   "space": {
+    "N": 26,
+    "delta": 0.12179807692307693,
+    "sd": 0.2682401701761946,
+    "MDE80": 0.14726586756326113,
+    "up": 18,
+    "down": 5,
+    "tie": 3
+   },
+   "floor": {
+    "N": 19,
+    "delta": 0.14473684210526316,
+    "sd": 0.3317679086860544,
+    "MDE80": 0.21307011142160795,
+    "up": 9,
+    "down": 3,
+    "tie": 7
+   }
+  },
+  "top5": [
+   {
+    "id": "at08",
+    "d": 1.0
+   },
+   {
+    "id": "ex08",
+    "d": 0.78125
+   },
+   {
+    "id": "sg06",
+    "d": 0.642875
+   },
+   {
+    "id": "ex06",
+    "d": 0.640625
+   },
+   {
+    "id": "ex03",
+    "d": 0.515625
+   }
+  ],
+  "top5_sum_share": 0.6051252799256349,
+  "top5_abs_share": 0.37428717782528476,
+  "excl_top5": {
+   "N": 40,
+   "delta": 0.058409375,
+   "sd": 0.21045942112127441,
+   "MDE80": 0.09315439167595502
+  },
+  "excl_top8": {
+   "N": 37,
+   "delta": 0.04866621621621621,
+   "sd": 0.17164801195326296,
+   "MDE80": 0.07899559489106117
+  },
+  "big_gt_0p5": [
+   {
+    "id": "at08",
+    "A": 0.0,
+    "B": 1.0,
+    "d": 1.0
+   },
+   {
+    "id": "ex08",
+    "A": 0.21875,
+    "B": 1.0,
+    "d": 0.78125
+   },
+   {
+    "id": "sg06",
+    "A": 0.1964,
+    "B": 0.839275,
+    "d": 0.642875
+   },
+   {
+    "id": "ex06",
+    "A": 0.359375,
+    "B": 1.0,
+    "d": 0.640625
+   },
+   {
+    "id": "ex03",
+    "A": 0.234375,
+    "B": 0.75,
+    "d": 0.515625
+   },
+   {
+    "id": "p20_split_nested",
+    "A": 0.41664999999999996,
+    "B": 0.916675,
+    "d": 0.500025
+   }
+  ],
+  "max_negative": {
+   "id": "sg09",
+   "A": 1.0,
+   "B": 0.5357,
+   "d": -0.46430000000000005
+  }
+ },
+ "P4": {
+  "pairs": {
+   "A": [
+    {
+     "pair": "A1_vs_A2",
+     "score_same": 21,
+     "ans_sha_same": 3,
+     "n": 45
+    },
+    {
+     "pair": "A1_vs_A3",
+     "score_same": 20,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "A1_vs_A4",
+     "score_same": 23,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "A2_vs_A3",
+     "score_same": 23,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "A2_vs_A4",
+     "score_same": 21,
+     "ans_sha_same": 1,
+     "n": 45
+    },
+    {
+     "pair": "A3_vs_A4",
+     "score_same": 26,
+     "ans_sha_same": 2,
+     "n": 45
+    }
+   ],
+   "B": [
+    {
+     "pair": "B1_vs_B2",
+     "score_same": 25,
+     "ans_sha_same": 1,
+     "n": 45
+    },
+    {
+     "pair": "B1_vs_B3",
+     "score_same": 22,
+     "ans_sha_same": 1,
+     "n": 45
+    },
+    {
+     "pair": "B1_vs_B4",
+     "score_same": 23,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "B2_vs_B3",
+     "score_same": 21,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "B2_vs_B4",
+     "score_same": 26,
+     "ans_sha_same": 2,
+     "n": 45
+    },
+    {
+     "pair": "B3_vs_B4",
+     "score_same": 21,
+     "ans_sha_same": 1,
+     "n": 45
+    }
+   ]
+  },
+  "ranges": {
+   "A": {
+    "score_min": 20,
+    "score_max": 26,
+    "ans_min": 1,
+    "ans_max": 3
+   },
+   "B": {
+    "score_min": 21,
+    "score_max": 26,
+    "ans_min": 1,
+    "ans_max": 2
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "runs_lines_1_each",
+   "ok": true,
+   "detail": {
+    "A1": 1,
+    "B1": 1,
+    "A2": 1,
+    "B2": 1,
+    "A3": 1,
+    "B3": 1,
+    "A4": 1,
+    "B4": 1
+   }
+  },
+  {
+   "name": "per_task_45_same_order",
+   "ok": true,
+   "detail": {
+    "n": 45,
+    "unique": 45,
+    "order_ok": true
+   }
+  },
+  {
+   "name": "logs_45_lines_parsed",
+   "ok": true,
+   "detail": {
+    "A1": [
+     45,
+     45,
+     45
+    ],
+    "B1": [
+     45,
+     45,
+     45
+    ],
+    "A2": [
+     45,
+     45,
+     45
+    ],
+    "B2": [
+     45,
+     45,
+     45
+    ],
+    "A3": [
+     45,
+     45,
+     45
+    ],
+    "B3": [
+     45,
+     45,
+     45
+    ],
+    "A4": [
+     45,
+     45,
+     45
+    ],
+    "B4": [
+     45,
+     45,
+     45
+    ]
+   }
+  },
+  {
+   "name": "suite_n45_sha16",
+   "ok": true,
+   "detail": {
+    "n": 45,
+    "sha16": "a7c247616b02feaf"
+   }
+  },
+  {
+   "name": "suite_ids_eq_pertask",
+   "ok": true,
+   "detail": {
+    "n": 45
+   }
+  },
+  {
+   "name": "screen_file_linkage",
+   "ok": true,
+   "detail": {
+    "sha16": "24e3a105a327d577",
+    "n": 73,
+    "run_id": "17736@1797361723",
+    "pool_ids_present": 45,
+    "cats": {
+     "ceiling": 0,
+     "floor": 19,
+     "space": 26
+    }
+   }
+  },
+  {
+   "name": "P1_all_pass_log_match",
+   "ok": true,
+   "detail": {
+    "A1": true,
+    "B1": true,
+    "A2": true,
+    "B2": true,
+    "A3": true,
+    "B3": true,
+    "A4": true,
+    "B4": true
+   }
+  },
+  {
+   "name": "P1_arm_totals_match_v359",
+   "ok": true,
+   "detail": {
+    "A": [
+     248,
+     147,
+     101,
+     28
+    ],
+    "B": [
+     467,
+     60,
+     407,
+     105
+    ],
+    "passed_after": {
+     "A": 5,
+     "B": 40
+    }
+   }
+  },
+  {
+   "name": "P1_rates_match_v359",
+   "ok": true,
+   "detail": {
+    "rate_a": 0.40725806451612906,
+    "rate_b": 0.8715203426124197
+   }
+  },
+  {
+   "name": "F1_label_check",
+   "ok": true,
+   "detail": {
+    "v359_label": "打回率 .4073 / .8715 / **4.03×**",
+    "rate_a": 0.40725806451612906,
+    "rate_b": 0.8715203426124197,
+    "rate_ratio": 2.1399707422562386,
+    "rate_ratio_2dp": 2.14,
+    "count_ratio": 4.02970297029703,
+    "count_ratio_2dp": 4.03,
+    "rejected_counts": [
+     101,
+     407
+    ],
+    "label_mismatch": true,
+    "note": "4.03× = 打回次数比 407/101；打回率比 = .8715/.4073 = 2.14×。数值不改，只订正标签口径。"
+   }
+  },
+  {
+   "name": "P2_planner_sums_match",
+   "ok": true,
+   "detail": {
+    "calls": [
+     210,
+     250
+    ],
+    "parse_exact": [
+     129,
+     157
+    ],
+    "parse_repaired": [
+     68,
+     71
+    ],
+    "parse_failed": [
+     13,
+     22
+    ],
+    "degraded": [
+     13,
+     22
+    ],
+    "truncated_responses": [
+     1,
+     1
+    ],
+    "reseek": [
+     6,
+     25
+    ]
+   }
+  },
+  {
+   "name": "P2_rework_sums_match",
+   "ok": true,
+   "detail": {
+    "redelivered": [
+     73,
+     306
+    ],
+    "diff": [
+     63,
+     272
+    ],
+    "same": [
+     10,
+     34
+    ],
+    "passed_after": [
+     5,
+     40
+    ],
+    "task_runs_rejected": [
+     38,
+     161
+    ],
+    "carried": [
+     4,
+     41
+    ],
+    "via_answer": [
+     66,
+     274
+    ]
+   }
+  },
+  {
+   "name": "P2_match_readings_v359",
+   "ok": true,
+   "detail": {
+    "ok": true
+   }
+  },
+  {
+   "name": "P2_ratios_2dp",
+   "ok": true,
+   "detail": {
+    "calls_ratio": 1.1904761904761905,
+    "redelivered_ratio": 4.191780821917808
+   }
+  },
+  {
+   "name": "P3_ceiling_ids",
+   "ok": true,
+   "detail": {
+    "ceil": [
+     "at02",
+     "at08",
+     "ex06",
+     "ex08",
+     "sg09"
+    ],
+    "A_only": [
+     "at02",
+     "sg09"
+    ],
+    "B_only": [
+     "at08",
+     "ex06",
+     "ex08"
+    ]
+   }
+  },
+  {
+   "name": "P3_strata_match",
+   "ok": true,
+   "detail": {
+    "space": {
+     "N": 26,
+     "delta": 0.12179807692307693,
+     "sd": 0.2682401701761946,
+     "MDE80": 0.14726586756326113,
+     "up": 18,
+     "down": 5,
+     "tie": 3
+    },
+    "floor": {
+     "N": 19,
+     "delta": 0.14473684210526316,
+     "sd": 0.3317679086860544,
+     "MDE80": 0.21307011142160795,
+     "up": 9,
+     "down": 3,
+     "tie": 7
+    }
+   }
+  },
+  {
+   "name": "P3_top5_ids_vals",
+   "ok": true,
+   "detail": {
+    "at08": 1.0,
+    "ex08": 0.78125,
+    "sg06": 0.642875,
+    "ex06": 0.640625,
+    "ex03": 0.515625
+   }
+  },
+  {
+   "name": "P3_top5_shares",
+   "ok": true,
+   "detail": {
+    "sum_share": 0.6051252799256349,
+    "abs_share": 0.37428717782528476,
+    "v359_sum_share": 0.6051252799256348,
+    "v359_abs_share": 0.37428717782528476
+   }
+  },
+  {
+   "name": "P3_excl_top5_top8",
+   "ok": true,
+   "detail": {
+    "excl5": {
+     "N": 40,
+     "delta": 0.058409375,
+     "sd": 0.21045942112127441,
+     "MDE80": 0.09315439167595502
+    },
+    "excl8": {
+     "N": 37,
+     "delta": 0.04866621621621621,
+     "sd": 0.17164801195326296,
+     "MDE80": 0.07899559489106117
+    }
+   }
+  },
+  {
+   "name": "P3_big_gt_0p5",
+   "ok": true,
+   "detail": {
+    "at08": 1.0,
+    "ex08": 0.78125,
+    "sg06": 0.642875,
+    "ex06": 0.640625,
+    "ex03": 0.515625,
+    "p20_split_nested": 0.500025
+   }
+  },
+  {
+   "name": "P3_max_negative",
+   "ok": true,
+   "detail": {
+    "id": "sg09",
+    "A": 1.0,
+    "B": 0.5357,
+    "d": -0.46430000000000005
+   }
+  },
+  {
+   "name": "P4_temp_match",
+   "ok": true,
+   "detail": {
+    "ok": true
+   }
+  },
+  {
+   "name": "P4_temp_ranges",
+   "ok": true,
+   "detail": {
+    "A": {
+     "score_min": 20,
+     "score_max": 26,
+     "ans_min": 1,
+     "ans_max": 3
+    },
+    "B": {
+     "score_min": 21,
+     "score_max": 26,
+     "ans_min": 1,
+     "ans_max": 2
+    }
+   }
+  }
+ ],
+ "checks_summary": {
+  "n": 23,
+  "failed": []
+ },
+ "verdict": {
+  "all_numeric_ok": true,
+  "failed": [],
+  "F1_label_mismatch": true,
+  "headline": "P3/P4 次级读数与日志↔记录独立复算一致；F1 订正：V359「打回率 4.03×」实为打回次数比（407/101），打回率比=.8715/.4073=2.14×；不改 V359 判决与入账",
+  "no_ledger_change": true
+ }
+}

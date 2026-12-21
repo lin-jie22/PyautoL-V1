@@ -85,7 +85,7 @@
 ## 8. 交付 / CI
 
 - 新增 `bench/evidence/l123_s436/`：`PREREG_v367.md`、`audit_v367.py`、`readings_v367.json`、`RESULTS_v367.md`、`readings_v367_delivery.json`。
-- **CI**：主体（待提交）→ run **（待查）**，py3.11 / py3.12 / py3.13 三档全绿。
+- **CI**：主体 `17cce99` → run **50812184519**，py3.11 / py3.12 / py3.13 三档全绿。
 
 ## 9. 纪律（763~766）
 

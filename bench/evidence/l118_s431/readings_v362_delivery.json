@@ -1,0 +1,109 @@
+{
+  "round": "V362",
+  "section": "§431",
+  "kind": "apparatus_reconciliation_audit_zero_llm",
+  "harness_sha": "b1a08766bafcf29d",
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "inputs": {
+    "v333_runs": "l90_s402/runs_*.jsonl(16)",
+    "v359_runs": "l114_s427/runs_*.jsonl(8)",
+    "git_range": "61b2986..169ec36"
+  },
+  "config_diff": [
+    {
+      "path": "/limits/max_llm_calls",
+      "v333": 260,
+      "v359": 320
+    },
+    {
+      "path": "/limits/max_wall_s",
+      "v333": 4200.0,
+      "v359": 5400.0
+    },
+    {
+      "path": "/llm_cond/timeout_s",
+      "v333": 120.0,
+      "v359": 400.0
+    },
+    {
+      "path": "/suite_sha",
+      "v333": "28953326501881ac13ef187297398a39",
+      "v359": "eccde449daed600466d1691abfce6e74"
+    }
+  ],
+  "caps": {
+    "v333": {
+      "max_task_elapsed_s": 231.91,
+      "max_planner_calls_per_pass": 63,
+      "closeout_wall": 0,
+      "closeout_steps": 0,
+      "transport_wall_zero": true,
+      "retries": 4
+    },
+    "v359": {
+      "max_task_elapsed_s": 389.86,
+      "max_planner_calls_per_pass": 65,
+      "closeout_wall": 0,
+      "closeout_steps": 0,
+      "transport_wall_zero": true,
+      "retries": 1
+    },
+    "all_caps_unbound": true,
+    "timeout_directly_checkable": false
+  },
+  "generation": {
+    "gate_files_diff_empty": true,
+    "mw_numstat": {
+      "mw/llm.py": [
+        192,
+        6
+      ],
+      "mw/planner.py": [
+        63,
+        30
+      ],
+      "mw/config.py": [
+        2,
+        2
+      ],
+      "mw/core.py": [
+        1,
+        1
+      ]
+    },
+    "planner_new_keys": [
+      "parse_exact",
+      "parse_failed",
+      "parse_lenient",
+      "parse_repaired"
+    ],
+    "fail_total_v333": 245,
+    "fail_total_v359": 35,
+    "parse_repaired_v359": 139
+  },
+  "verdict": "同干预实现、异装置世代、异配置（上限未绑定；timeout 仅间接）⇒ 跨轮参照成立，非同装置复制",
+  "gates": {
+    "run_tests_rc": 0,
+    "contract": 871,
+    "anchor": 100,
+    "withdraw_static": "396/396",
+    "check_counts_seen": 43,
+    "check_counts_drift": 0,
+    "verdicts_rounds": 390
+  },
+  "ci": {
+    "body": "e08deb2",
+    "run": 50797535793,
+    "conclusion": "success",
+    "jobs": [
+      "py3.11",
+      "py3.12",
+      "py3.13"
+    ]
+  },
+  "recorded_at": "2026-12-21 20:13:41"
+}

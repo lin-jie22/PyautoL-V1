@@ -1,0 +1,215 @@
+{
+  "round": "V366",
+  "section": "§435",
+  "kind": "answer_to_vec_replay_audit_zero_llm",
+  "prereg": "bench/evidence/l122_s435/PREREG_v366.md",
+  "inputs": {
+    "suite": "bench/evidence/l93_s406/suite_pool45.jsonl",
+    "answers": "bench/evidence/l114_s427/ansrs_*.jsonl(8)",
+    "runs": "bench/evidence/l114_s427/runs_*.jsonl(8)",
+    "scorer": "bench/scorers/code_exec.py"
+  },
+  "budget": {
+    "used_h": 23.413,
+    "remaining_h": 0.99,
+    "spent_this_round_h": 0.0
+  },
+  "P0": {
+    "suite_n": 45,
+    "suite_tests_sum": 556,
+    "suite_ids_unique": true,
+    "suite_sha16": "a7c247616b02feaf",
+    "passes": {
+      "A1": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "B1": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "A2": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "B2": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "A3": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "B3": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "A4": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      },
+      "B4": {
+        "n_answers": 45,
+        "ids_ok": true,
+        "sha_ok": true,
+        "truncated_all_false": true,
+        "n_per_task": 45,
+        "pt_ids_ok": true,
+        "vec_len_ok": true,
+        "score_formula_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "P1": {
+    "n_pairs": 360,
+    "n_tests_instances": 4448,
+    "matched": 360,
+    "mismatch": 0,
+    "scorer_err": 0,
+    "m_vec": 0,
+    "m_score": 0,
+    "all_match": true,
+    "P1_1_vec_exact": true,
+    "P1_2_score_exact": true,
+    "P1_3_scorer_ok": true,
+    "per_pass": {
+      "A1": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B1": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.1
+      },
+      "A2": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B2": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 17.2
+      },
+      "A3": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.6
+      },
+      "B3": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.3
+      },
+      "A4": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.8
+      },
+      "B4": {
+        "n": 45,
+        "matched": 45,
+        "mismatch": 0,
+        "err": 0,
+        "seconds": 11.5
+      }
+    },
+    "mismatch_samples": []
+  },
+  "P2": {
+    "m_vec": 0,
+    "m_score": 0,
+    "m_err": 0,
+    "replay_seconds": 97.7,
+    "mismatch_samples": []
+  },
+  "P3": {
+    "pass_means": {
+      "A1": 0.377744,
+      "B1": 0.486771,
+      "A2": 0.33386,
+      "B2": 0.443567,
+      "A3": 0.339389,
+      "B3": 0.423889,
+      "A4": 0.278647,
+      "B4": 0.501347
+    },
+    "delta": 0.1314833333333333,
+    "sd": 0.29332944169250447,
+    "MDE80": 0.12240928381675645,
+    "delta_eq_v359": true,
+    "sd_eq_v359": true,
+    "MDE_eq_v359": true,
+    "note": "V361 验 vec→score 算术；本轮验 answer→vec 重放；合起来 = 答案→分 链端到端可复算（若 P1 全过）。"
+  },
+  "verdict": {
+    "pass": true,
+    "sentence": "端到端重放一致：360/360 答案原文经 code_exec 重放得 vec/score 与 V359 落盘逐位一致（4448 条 test 实例，重放 97.7s）。"
+  },
+  "self_strikes": [
+    "W1：预注册前只做了静态 scoping（数题集 tests 数=556、记录 vec 的 True/False 计数以估时，未执行任何重放）；阈值在写脚本前落盘。",
+    "W2：单次重放（未做重复重放测 flaky）；单条 test 仍是 8s 超时（code_exec 原样）。",
+    "W3：打分器用仓库原样的 bench/scorers/code_exec.py（同一实现，重放语义）；未做打分器变异对照。",
+    "W4：只覆盖 pool45 × 8 pass 的 360 答案；不涉及 V333 的 suite39 历史产物。",
+    "W5：按 630 自认：审计轮，零 LLM、零新判决、零预算、零 mw/*，⛔ 包装成进展轮。"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "all_checks": false,
+  "baseline": {
+    "carrier": {
+      "default": 0,
+      "rules": [],
+      "v": 1
+    },
+    "carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "scores": {
+      "test": 0.44043,
+      "train": 0.46875,
+      "val": 0.455078
+    }
+  },
+  "checks": {
+    "S1_test_gain_ge_0.15": true,
+    "S2_abs_val_test_gap_le_0.05": false,
+    "S3_deterministic_replay": true,
+    "S4_final_valid": true,
+    "S5_no_test_in_lineage": true
+  },
+  "evolved": {
+    "accept_rate": 0.006,
+    "accepted": 24,
+    "carrier": {
+      "default": 0,
+      "rules": [
+        {
+          "act": 2,
+          "lits": [
+            [
+              ">",
+              2,
+              0.64
+            ],
+            [
+              "<",
+              3,
+              0.48
+            ],
+            [
+              "<",
+              3,
+              0.41
+            ],
+            [
+              "<=",
+              3,
+              0.5
+            ]
+          ]
+        },
+        {
+          "act": 2,
+          "lits": [
+            [
+              ">",
+              0,
+              0.61
+            ],
+            [
+              ">=",
+              0,
+              0.13
+            ],
+            [
+              "<",
+              1,
+              0.39
+            ]
+          ]
+        },
+        {
+          "act": 1,
+          "lits": [
+            [
+              ">=",
+              1,
+              0.72
+            ],
+            [
+              ">",
+              3,
+              0.29
+            ]
+          ]
+        },
+        {
+          "act": 1,
+          "lits": [
+            [
+              ">",
+              1,
+              0.69
+            ],
+            [
+              ">",
+              3,
+              0.62
+            ],
+            [
+              "<",
+              3,
+              0.97
+            ]
+          ]
+        }
+      ],
+      "v": 1
+    },
+    "carrier_sha": "7a913aeff542960bd230727d19422cdc1ab6c6ec1fa553f6fe64656811c7a854",
+    "complexity": 16,
+    "gain_vs_baseline": {
+      "test": 0.385742,
+      "train": 0.390625,
+      "val": 0.455078
+    },
+    "invalid": 0,
+    "lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+    "rejected": 3976,
+    "scores": {
+      "test": 0.826172,
+      "train": 0.859375,
+      "val": 0.910156
+    },
+    "val_incumbent": 0.91015625,
+    "val_minus_test": 0.083984
+  },
+  "meta": {
+    "code_sha16": {
+      "carrier.py": "9773cc226f4177ab",
+      "env.py": "9c511bd06e1da2a1",
+      "evolve.py": "8e1af06e0451c67a",
+      "mutate.py": "68daec34988f688b",
+      "run_proto.py": "274b0fee6519a544"
+    },
+    "ev_seconds_round2": 1.141,
+    "kind": "prototype/mechanism (zero LLM, zero mw/*)",
+    "n_eval": 4000,
+    "probe_n": 200,
+    "probe_seconds": 0.063,
+    "probe_seed": 7777,
+    "round": "V368",
+    "section": "§437",
+    "seed": 20261222,
+    "seeds": {
+      "test": 1003,
+      "train": 1001,
+      "val": 1002
+    },
+    "sizes": {
+      "test": 2048,
+      "train": 512,
+      "val": 512
+    },
+    "total_seconds": 2.326
+  },
+  "replay": {
+    "carrier_sha_equal": true,
+    "lineage_sha_equal": true,
+    "val_equal": true
+  },
+  "selection_signal_probe": {
+    "n": 101,
+    "spearman": 0.935248,
+    "test_mean": 0.408305,
+    "val_mean": 0.415958
+  }
+}

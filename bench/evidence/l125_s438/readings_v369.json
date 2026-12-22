@@ -1,0 +1,500 @@
+{
+  "all_checks": true,
+  "baseline": {
+    "carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "scores": {
+      "test": 0.44043,
+      "train": 0.46875,
+      "val4096": 0.463623,
+      "val512": 0.455078
+    }
+  },
+  "cells": {
+    "val4096_strict": {
+      "accepted": 42,
+      "accepted_ts": [
+        6,
+        8,
+        25,
+        80,
+        89,
+        97,
+        107,
+        118,
+        139,
+        144,
+        155,
+        158,
+        238,
+        264,
+        266,
+        276,
+        302,
+        310,
+        338,
+        439,
+        464,
+        773,
+        877,
+        948,
+        1111,
+        1230,
+        1353,
+        1645,
+        1652,
+        1653,
+        1665,
+        1753,
+        1806,
+        1821,
+        1830,
+        1839,
+        1846,
+        1906,
+        1945,
+        2539,
+        2624,
+        3524
+      ],
+      "counts_sum_ok": true,
+      "final": {
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 2,
+              "lits": [
+                [
+                  "<=",
+                  1,
+                  0.37
+                ],
+                [
+                  ">",
+                  0,
+                  0.62
+                ]
+              ]
+            },
+            {
+              "act": 0,
+              "lits": [
+                [
+                  "<=",
+                  3,
+                  0.37
+                ],
+                [
+                  "<",
+                  3,
+                  0.95
+                ],
+                [
+                  "<=",
+                  2,
+                  0.62
+                ]
+              ]
+            },
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">=",
+                  2,
+                  0.68
+                ],
+                [
+                  "<=",
+                  3,
+                  0.37
+                ]
+              ]
+            },
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">",
+                  1,
+                  0.72
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "7325bbbce14bd3d8fba2d670ff48de3e6c55dcdbe8f0a1828a68dcbc339a0384",
+        "complexity": 12,
+        "gain_vs_baseline_test": 0.362305,
+        "scores": {
+          "test": 0.802734,
+          "train": 0.839844,
+          "val": 0.833496
+        },
+        "val_minus_test": 0.030762,
+        "validate_ok": true
+      },
+      "gate": "strict",
+      "invalid": 0,
+      "lineage_file": "lineage_v369_val4096_strict.jsonl",
+      "lineage_keys_all_exact": true,
+      "lineage_sha256": "0c4893cb52c5fd57488d575b9a928f8323568070c71b8693866baaad4e60323d",
+      "lineage_sha_roundtrip_ok": true,
+      "rejected": 3958,
+      "replay": null,
+      "seconds": 9.704,
+      "val_n": 4096,
+      "z_audit": null,
+      "z_crit": null
+    },
+    "val4096_z": {
+      "accepted": 12,
+      "accepted_ts": [
+        48,
+        55,
+        70,
+        79,
+        91,
+        177,
+        488,
+        660,
+        992,
+        1016,
+        1071,
+        1508
+      ],
+      "counts_sum_ok": true,
+      "final": {
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">=",
+                  3,
+                  0.29
+                ],
+                [
+                  ">",
+                  1,
+                  0.71
+                ]
+              ]
+            },
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  0,
+                  0.63
+                ],
+                [
+                  "<=",
+                  1,
+                  0.47
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+        "complexity": 6,
+        "gain_vs_baseline_test": 0.279297,
+        "scores": {
+          "test": 0.719727,
+          "train": 0.748047,
+          "val": 0.736572
+        },
+        "val_minus_test": 0.016846,
+        "validate_ok": true
+      },
+      "gate": "z",
+      "invalid": 0,
+      "lineage_file": "lineage_v369_val4096_z.jsonl",
+      "lineage_keys_all_exact": true,
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "lineage_sha_roundtrip_ok": true,
+      "rejected": 3988,
+      "replay": {
+        "carrier_sha_equal": true,
+        "lineage_sha_equal": true,
+        "val_equal": true
+      },
+      "seconds": 7.44,
+      "val_n": 4096,
+      "z_audit": {
+        "gate_audit_ok": true,
+        "gate_mismatch": 0,
+        "min_abs_margin_se_gt_0": 0.000764075927,
+        "n_se0": 574,
+        "n_valid": 4000
+      },
+      "z_crit": 4.214799669993037
+    },
+    "val512_strict": {
+      "accepted": 24,
+      "accepted_ts": [
+        6,
+        8,
+        25,
+        132,
+        148,
+        162,
+        166,
+        336,
+        510,
+        538,
+        546,
+        586,
+        729,
+        778,
+        875,
+        962,
+        1046,
+        1508,
+        1879,
+        2045,
+        2592,
+        2666,
+        3049,
+        3198
+      ],
+      "anchor_v368": {
+        "accepted_equal": true,
+        "carrier_sha_equal": true,
+        "expected_lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+        "lineage_sha_equal": true,
+        "projected_lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+        "test_equal": true,
+        "val_equal": true
+      },
+      "counts_sum_ok": true,
+      "final": {
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  2,
+                  0.64
+                ],
+                [
+                  "<",
+                  3,
+                  0.48
+                ],
+                [
+                  "<",
+                  3,
+                  0.41
+                ],
+                [
+                  "<=",
+                  3,
+                  0.5
+                ]
+              ]
+            },
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  0,
+                  0.61
+                ],
+                [
+                  ">=",
+                  0,
+                  0.13
+                ],
+                [
+                  "<",
+                  1,
+                  0.39
+                ]
+              ]
+            },
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">=",
+                  1,
+                  0.72
+                ],
+                [
+                  ">",
+                  3,
+                  0.29
+                ]
+              ]
+            },
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">",
+                  1,
+                  0.69
+                ],
+                [
+                  ">",
+                  3,
+                  0.62
+                ],
+                [
+                  "<",
+                  3,
+                  0.97
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "7a913aeff542960bd230727d19422cdc1ab6c6ec1fa553f6fe64656811c7a854",
+        "complexity": 16,
+        "gain_vs_baseline_test": 0.385742,
+        "scores": {
+          "test": 0.826172,
+          "train": 0.859375,
+          "val": 0.910156
+        },
+        "val_minus_test": 0.083984,
+        "validate_ok": true
+      },
+      "gate": "strict",
+      "invalid": 0,
+      "lineage_file": "lineage_v369_val512_strict.jsonl",
+      "lineage_keys_all_exact": true,
+      "lineage_sha256": "b83f14e580f0cf9fd403b7e5a2b1182b731abfbea8b054b6c51cbf1272e4b8f1",
+      "lineage_sha_roundtrip_ok": true,
+      "rejected": 3976,
+      "replay": null,
+      "seconds": 1.241,
+      "val_n": 512,
+      "z_audit": null,
+      "z_crit": null
+    },
+    "val512_z": {
+      "accepted": 3,
+      "accepted_ts": [
+        48,
+        2006,
+        2024
+      ],
+      "counts_sum_ok": true,
+      "final": {
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  0,
+                  0.79
+                ],
+                [
+                  "<=",
+                  1,
+                  0.25
+                ]
+              ]
+            },
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">=",
+                  3,
+                  0.2
+                ],
+                [
+                  ">",
+                  1,
+                  0.66
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "d64844981b418fc8fcc500e770df9e8bc535a1ea6c106065f0af0a9adad2a19f",
+        "complexity": 6,
+        "gain_vs_baseline_test": 0.177246,
+        "scores": {
+          "test": 0.617676,
+          "train": 0.609375,
+          "val": 0.677734
+        },
+        "val_minus_test": 0.060059,
+        "validate_ok": true
+      },
+      "gate": "z",
+      "invalid": 0,
+      "lineage_file": "lineage_v369_val512_z.jsonl",
+      "lineage_keys_all_exact": true,
+      "lineage_sha256": "5febce19c4c0f4c37cfdf6dca6fde88df090fd7cc9296951af26d5c16b1ad54b",
+      "lineage_sha_roundtrip_ok": true,
+      "rejected": 3997,
+      "replay": null,
+      "seconds": 0.813,
+      "val_n": 512,
+      "z_audit": {
+        "gate_audit_ok": true,
+        "gate_mismatch": 0,
+        "min_abs_margin_se_gt_0": 0.002145863507,
+        "n_se0": 681,
+        "n_valid": 4000
+      },
+      "z_crit": 4.214799669993037
+    }
+  },
+  "meta": {
+    "alpha": 0.05,
+    "cells": [
+      "val512_strict",
+      "val512_z",
+      "val4096_strict",
+      "val4096_z"
+    ],
+    "code_sha16": {
+      "carrier.py": "9773cc226f4177ab",
+      "env.py": "9c511bd06e1da2a1",
+      "env_v1.py": "4005741b9b45faa9",
+      "evolve.py": "8e1af06e0451c67a",
+      "evolve_v1.py": "3ba8d7f2e2f42d1f",
+      "gate.py": "a62e4efdb1021c3e",
+      "mutate.py": "68daec34988f688b",
+      "run_v369.py": "44b7765c518ab884"
+    },
+    "kind": "prototype v1 / gate calibration (zero LLM, zero mw/*)",
+    "n_eval": 4000,
+    "primary": "val4096_z",
+    "round": "V369",
+    "section": "§438",
+    "seed": 20261222,
+    "total_seconds": 26.707,
+    "val_prefix_superset_ok": true,
+    "z_crit": 4.214799669993037
+  },
+  "primary_checks": {
+    "S1_test_gain_ge_0.15": true,
+    "S2_abs_val_test_gap_le_0.05": true,
+    "S3_deterministic_replay": true,
+    "S4_final_valid_complexity_le_40": true,
+    "S5_no_test_leak": true,
+    "S6_gate_audit": true
+  }
+}

@@ -104,7 +104,7 @@ python3 bench/evidence/l133_s446/analyze_reopen.py --data bench/evidence/l114_s4
 - 文档同步：DESIGN §446 + 纪律 803~806 + §445 指针；README V377 行 + 最近核验；`docs/VERDICTS.md` 重生成；
   ASSESSMENT §19 滚动 / §19.4 / §19.5 锚（V376 补记录 `87d6400`）。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c 405 轮、3d 396/396）；补记录后复跑 rc=0。
-- **CI**：待提交后补填。
+- **CI**：主体 `db7a385` → run **51073197343**（py3.11/3.12/3.13 三档全绿）。
 
 ## 8 纪律（803~806）
 

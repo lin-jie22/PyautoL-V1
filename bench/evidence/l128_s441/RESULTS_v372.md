@@ -109,7 +109,7 @@ python3 -m bench.carrier_proto.explore_v372     # readings_v372_explore.json
   `docs/VERDICTS.md` 重生成（399→400 轮）；`ASSESSMENT.md §19` 滚动范围与 §19.5 锚点/预算说明
   （不改 `mw/*`、不改预算）。
 - 门禁：`./run_tests.sh` 七步（契约 871/0、锚层 100/0、3b 0 漂移、3c 400 轮、3d 396/396）。
-- **CI**：待提交后补填。
+- **CI**：主体 `fcd05ff` → run **51049507295**，py3.11 / py3.12 / py3.13 三档全绿。
 
 ## 9. 纪律（783~786）
 

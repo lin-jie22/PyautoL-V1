@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "lineage": "bench/evidence/l124_s437/lineage_v368.jsonl",
+    "prereg": "bench/evidence/l124_s437/PREREG_v368.md",
+    "proposal": "bench/carrier_proto/PROPOSAL.md",
+    "readings": "bench/evidence/l124_s437/readings_v368.json",
+    "readings_explore": "bench/evidence/l124_s437/readings_v368_explore.json",
+    "results": "bench/evidence/l124_s437/RESULTS_v368.md"
+  },
+  "ci": {
+    "conclusion": "success",
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "run": 51032262679,
+    "subject_sha": "07ed0c1"
+  },
+  "headline": {
+    "accepted": 24,
+    "all_checks": false,
+    "baseline_test": 0.44043,
+    "carrier_sha": "7a913aeff542960bd230727d19422cdc1ab6c6ec1fa553f6fe64656811c7a854",
+    "checks": {
+      "S1_test_gain_ge_0.15": true,
+      "S2_abs_val_test_gap_le_0.05": false,
+      "S3_deterministic_replay": true,
+      "S4_final_valid": true,
+      "S5_no_test_in_lineage": true
+    },
+    "complexity": 16,
+    "evolved_test": 0.826172,
+    "evolved_val": 0.910156,
+    "gain_test": 0.385742,
+    "invalid": 0,
+    "lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+    "probe_n": 101,
+    "probe_spearman": 0.935248,
+    "rejected": 3976,
+    "val_minus_test": 0.083984
+  },
+  "round": "V368",
+  "section": "§437",
+  "tests": {
+    "gate": "rc=0 (contract 871/0, anchor 100/0, VERDICTS 396, withdraw static 396/396)",
+    "proto_selftest": "PASS=43 FAIL=0"
+  }
+}

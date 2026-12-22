@@ -125,4 +125,4 @@ python3 bench/evidence/l130_s443/audit_power_v374.py    # all_checks=true，p0 6
 - 文档同步：DESIGN §443 + 纪律 791~794（并给 §442、纪律 788 挂订正指针）；V373 RESULTS 末尾加订正注；README V374 行 + 最近核验；
   `docs/VERDICTS.md` 重生成（402 轮）；ASSESSMENT §19 滚动 / §19.5 锚（V373 补记录 `208aaa3`）。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c 402 轮、3d 396/396）；补记录后复跑 rc=0。
-- **CI**：待提交后补填。
+- **CI**：主体 `d08df95` → run **51057739266**，py3.11 / py3.12 / py3.13 三档全绿。

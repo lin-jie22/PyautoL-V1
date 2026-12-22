@@ -1,0 +1,188 @@
+{
+  "round": "V375",
+  "section": "§444",
+  "artifacts": {
+    "prereg": "bench/evidence/l131_s444/PREREG_v375.md",
+    "script": "bench/evidence/l131_s444/price_g009_v375.py",
+    "readings": "bench/evidence/l131_s444/readings_v375.json",
+    "results": "bench/evidence/l131_s444/RESULTS_v375.md"
+  },
+  "ci": {
+    "conclusion": "success",
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "run": 51064092197,
+    "subject_sha": "bfc1def"
+  },
+  "headline": {
+    "all_checks": true,
+    "p0": {
+      "rows_45_ok": true,
+      "split_25_20_ok": true,
+      "d_decomp_match_v360": true,
+      "g_stats_match_v374": true,
+      "delta_match_v373": true,
+      "identity_sd_pred_eq_obs": true,
+      "mde4_formula_ok": true
+    },
+    "headline": {
+      "target_gain": 0.09,
+      "c_mde": 2.7994,
+      "primary_frame": "test20 (protocol unchanged; val25/test20, seed 20261240)",
+      "f1": {
+        "g": {
+          "mde80_k4": 0.072744,
+          "k_star": 2.521,
+          "new_pairs": 0,
+          "new_hours": 0.0
+        },
+        "delta": {
+          "mde80_k4": 0.035213,
+          "k_star": 0.608,
+          "new_pairs": 0,
+          "new_hours": 0.0
+        },
+        "d": {
+          "mde80_k4": 0.184055,
+          "floor": 0.121189,
+          "infeasible": true
+        }
+      },
+      "f2": {
+        "g": {
+          "mde80_k4": 0.055004,
+          "new_pairs": 0
+        },
+        "delta": {
+          "mde80_k4": 0.046645,
+          "new_pairs": 0
+        },
+        "d": {
+          "mde80_k4": 0.122409,
+          "floor": 0.086336,
+          "k_star": 46.614,
+          "k_used": 47,
+          "new_pairs": 43,
+          "new_hours": 52.17
+        }
+      },
+      "recommend": {
+        "option": "B_fresh_k4_block",
+        "new_hours": 4.853,
+        "with_buffer_10pct": 5.338,
+        "net_after_old_remainder": 3.863
+      },
+      "hard_cap_alternative_C_hours": 52.17
+    },
+    "task_add_g009": {
+      "formula": "n_test=(2.8*sd/g)^2; N_total=n_test*45/20; hours=N_total*0.1078444h",
+      "cost_per_task": 0.10784444444444444,
+      "rows": [
+        {
+          "sd_label": "oracle_all45",
+          "sd": 0.131805,
+          "target_gain": 0.09,
+          "n_test": 16.82,
+          "N_total": 37.83,
+          "hours": 4.08,
+          "over_ceiling_117": false,
+          "reuse45_extra_tasks": 0.0,
+          "reuse45_extra_hours": 0.0
+        },
+        {
+          "sd_label": "oracle_val25",
+          "sd": 0.144965,
+          "target_gain": 0.09,
+          "n_test": 20.34,
+          "N_total": 45.77,
+          "hours": 4.936,
+          "over_ceiling_117": false,
+          "reuse45_extra_tasks": 0.77,
+          "reuse45_extra_hours": 0.083
+        },
+        {
+          "sd_label": "mid_hyp_0.20",
+          "sd": 0.2,
+          "target_gain": 0.09,
+          "n_test": 38.72,
+          "N_total": 87.11,
+          "hours": 9.394,
+          "over_ceiling_117": false,
+          "reuse45_extra_tasks": 42.11,
+          "reuse45_extra_hours": 4.541
+        },
+        {
+          "sd_label": "d_sd_test",
+          "sd": 0.294034,
+          "target_gain": 0.09,
+          "n_test": 83.68,
+          "N_total": 188.28,
+          "hours": 20.305,
+          "over_ceiling_117": true,
+          "reuse45_extra_tasks": 143.28,
+          "reuse45_extra_hours": 15.452
+        },
+        {
+          "sd_label": "cand2_sd_test",
+          "sd": 0.321693,
+          "target_gain": 0.09,
+          "n_test": 100.16,
+          "N_total": 225.37,
+          "hours": 24.305,
+          "over_ceiling_117": true,
+          "reuse45_extra_tasks": 180.37,
+          "reuse45_extra_hours": 19.452
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "A_no_new_passes_gain_type",
+        "desc": "现有 45×4 记录对增益型统计量（g / Δ）在 g*=.09 已 ≥80% 功效（test20 MDE .0727/.0352；全45 .0550/.0466）⇒ 加买 pass = 0 对 = 0h；但这只是复用旧记录（非新数据）。",
+        "new_pairs": 0,
+        "new_hours": 0.0,
+        "power_g_test20": 0.9336,
+        "power_delta_test20": 1.0
+      },
+      {
+        "id": "B_fresh_k4_block",
+        "desc": "同靶 pool45 重收一轮全新 k=4（A1..A4+B1..B4，8 pass，45 题）实测价 4.853h；对 sd≤.1438（test20；oracle .1162 / Δ .0563）的增益型统计量 ≥80% 功效。",
+        "pairs": 4,
+        "new_hours": 4.853,
+        "with_10pct_buffer_hours": 5.338,
+        "net_after_remaining_0.99h": 3.863,
+        "power_g_test20": 0.9336,
+        "power_delta_test20": 1.0
+      },
+      {
+        "id": "C_all45_d_type_47pairs",
+        "desc": "覆盖 d 型 sd（.2933）最坏口径：F1 test20 不可达（floor .1212 > .09）；须改 F2 全 45 题评估 ⇒ k*=46.61 → 47 对，新增 43 对 ×1.21325h。",
+        "pairs_total": 47,
+        "new_pairs": 43,
+        "new_hours": 52.17,
+        "protocol_change_required": true
+      }
+    ],
+    "constants": {
+      "target_gain": 0.09,
+      "c_mde": 2.7994,
+      "c_mde_task": 2.8,
+      "k_have": 4,
+      "n_all": 45,
+      "n_val": 25,
+      "n_test": 20,
+      "hours_per_pair": 1.21325,
+      "cost_per_task": 0.10784444444444444,
+      "v359_hours": 4.853,
+      "remaining_hours": 0.99,
+      "task_ceiling": 117
+    }
+  },
+  "tests": {
+    "gate": "rc=0 (contract 871/0, anchor 100/0, check_counts 43 places 0 drift, VERDICTS 403, withdraw static 396/396)",
+    "script_rerun": "all_checks=true, p0 7/7"
+  }
+}

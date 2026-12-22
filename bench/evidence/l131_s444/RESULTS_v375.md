@@ -120,4 +120,4 @@ python3 bench/evidence/l131_s444/price_g009_v375.py   # p0 7/7；all_checks=true
 - 文档同步：DESIGN §444 + 纪律 795~798；§443 指针；README V375 行 + 最近核验；`docs/VERDICTS.md` 重生成（403 轮）；
   ASSESSMENT §19 滚动 / §19.5 锚（V374 补记录 `d0e9b13`）。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c 403 轮、3d 396/396）；补记录后复跑 rc=0。
-- **CI**：待提交后补填。
+- **CI**：主体 `bfc1def` → run **51064092197**，py3.11 / py3.12 / py3.13 三档全绿。

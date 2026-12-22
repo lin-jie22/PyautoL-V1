@@ -1,0 +1,387 @@
+{
+  "round": "V372-exploratory",
+  "note": "PREREG 外探索；不参与判据；含设计期已知量，仅作描述",
+  "feature_stats": {
+    "n_candidates": 360,
+    "n_tasks": 45,
+    "overall": {
+      "task_sim": {
+        "pearson": -0.4501,
+        "spearman": -0.4555
+      },
+      "len_norm": {
+        "pearson": -0.0881,
+        "spearman": -0.1393
+      },
+      "kw_norm": {
+        "pearson": -0.0533,
+        "spearman": -0.1028
+      },
+      "dup_ratio": {
+        "pearson": -0.1828,
+        "spearman": -0.1784
+      }
+    },
+    "within_task": {
+      "task_sim": {
+        "pearson": 0.0574
+      },
+      "len_norm": {
+        "pearson": 0.0165
+      },
+      "kw_norm": {
+        "pearson": -0.0572
+      },
+      "dup_ratio": {
+        "pearson": -0.0928
+      }
+    }
+  },
+  "fixed_feature_rules": {
+    "task_sim": {
+      "argmax": 0.407362,
+      "argmin": 0.360276
+    },
+    "len_norm": {
+      "argmax": 0.384533,
+      "argmin": 0.339202
+    },
+    "kw_norm": {
+      "argmax": 0.309744,
+      "argmin": 0.351304
+    },
+    "dup_ratio": {
+      "argmax": 0.3633,
+      "argmin": 0.385244
+    }
+  },
+  "fixed_rules_test_only": {
+    "task_sim": {
+      "argmax": 0.42636,
+      "argmin": 0.389135
+    },
+    "len_norm": {
+      "argmax": 0.38285,
+      "argmin": 0.296365
+    },
+    "kw_norm": {
+      "argmax": 0.338385,
+      "argmin": 0.4002
+    },
+    "dup_ratio": {
+      "argmax": 0.393565,
+      "argmin": 0.423565
+    }
+  },
+  "strict_test_delta_bootstrap": {
+    "delta": 0.00333,
+    "sd": 0.321693,
+    "normal_ci95": [
+      -0.137658,
+      0.144318
+    ],
+    "boot_n": 10000,
+    "boot_seed": 20261243,
+    "boot_ci95": [
+      -0.14459,
+      0.14
+    ],
+    "perm_n": 20000,
+    "perm_seed": 20261244,
+    "perm_p_one_sided": 0.496175,
+    "n": 20
+  },
+  "strict_test_per_task": [
+    {
+      "id": "g7d3_fmt_amount",
+      "base": 0.0,
+      "sel": 0.0,
+      "d": 0.0,
+      "picked": "B1"
+    },
+    {
+      "id": "e3ni",
+      "base": 0.0,
+      "sel": 0.0,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "g7d1_parse_date_flex",
+      "base": 1.0,
+      "sel": 1.0,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p1ni",
+      "base": 0.0625,
+      "sel": 0.0625,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "g7e3_dedupe_last",
+      "base": 0.4,
+      "sel": 0.4,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "ex02",
+      "base": 0.6875,
+      "sel": 0.875,
+      "d": 0.1875,
+      "picked": "A2"
+    },
+    {
+      "id": "g7d2_dedupe_keep",
+      "base": 0.6,
+      "sel": 0.6,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p2bf",
+      "base": 1.0,
+      "sel": 0.0,
+      "d": -1.0,
+      "picked": "A4"
+    },
+    {
+      "id": "p3bf",
+      "base": 0.75,
+      "sel": 0.75,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p10_csv_rfc4180",
+      "base": 0.3333,
+      "sel": 0.3333,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p20_split_nested",
+      "base": 0.6667,
+      "sel": 0.3333,
+      "d": -0.3334,
+      "picked": "A4"
+    },
+    {
+      "id": "sg01",
+      "base": 0.3571,
+      "sel": 0.3571,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "ex06",
+      "base": 0.1875,
+      "sel": 1.0,
+      "d": 0.8125,
+      "picked": "A2"
+    },
+    {
+      "id": "sg10",
+      "base": 0.3571,
+      "sel": 0.3571,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "g7e2_truncate_tail",
+      "base": 0.2,
+      "sel": 0.2,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "ex08",
+      "base": 0.8125,
+      "sel": 0.8125,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p2ni",
+      "base": 0.0,
+      "sel": 0.0,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "p11_round_half_up",
+      "base": 0.0,
+      "sel": 0.0,
+      "d": 0.0,
+      "picked": "A1"
+    },
+    {
+      "id": "k03_unflatten",
+      "base": 0.0,
+      "sel": 0.4,
+      "d": 0.4,
+      "picked": "B2"
+    },
+    {
+      "id": "sg07",
+      "base": 0.8571,
+      "sel": 0.8571,
+      "d": 0.0,
+      "picked": "A1"
+    }
+  ],
+  "strict_accept_trajectory": [
+    {
+      "t": 10,
+      "val": 0.366232,
+      "delta": 0.017144
+    },
+    {
+      "t": 12,
+      "val": 0.395068,
+      "delta": 0.028836
+    },
+    {
+      "t": 51,
+      "val": 0.420784,
+      "delta": 0.025716
+    },
+    {
+      "t": 274,
+      "val": 0.457928,
+      "delta": 0.037144
+    },
+    {
+      "t": 283,
+      "val": 0.464092,
+      "delta": 0.006164
+    },
+    {
+      "t": 701,
+      "val": 0.472092,
+      "delta": 0.008
+    },
+    {
+      "t": 896,
+      "val": 0.512092,
+      "delta": 0.04
+    },
+    {
+      "t": 1254,
+      "val": 0.538736,
+      "delta": 0.026644
+    },
+    {
+      "t": 2128,
+      "val": 0.539904,
+      "delta": 0.001168
+    },
+    {
+      "t": 2196,
+      "val": 0.570736,
+      "delta": 0.030832
+    },
+    {
+      "t": 2269,
+      "val": 0.577404,
+      "delta": 0.006668
+    },
+    {
+      "t": 2675,
+      "val": 0.582404,
+      "delta": 0.005
+    }
+  ],
+  "strict_final_complexity": 10,
+  "strict_key_distribution": {
+    "test": {
+      "A1": 14,
+      "A2": 2,
+      "A3": 0,
+      "A4": 2,
+      "B1": 1,
+      "B2": 1,
+      "B3": 0,
+      "B4": 0
+    },
+    "val": {
+      "A1": 12,
+      "A2": 4,
+      "A3": 1,
+      "A4": 0,
+      "B1": 4,
+      "B2": 2,
+      "B3": 1,
+      "B4": 1
+    }
+  },
+  "baseline_key_distribution_test": {
+    "A1": 20,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "B1": 0,
+    "B2": 0,
+    "B3": 0,
+    "B4": 0
+  },
+  "strict_all45_gain_vs_base": 0.1311,
+  "z_key_distribution_test": {
+    "A1": 20,
+    "A2": 0,
+    "A3": 0,
+    "A4": 0,
+    "B1": 0,
+    "B2": 0,
+    "B3": 0,
+    "B4": 0
+  },
+  "oracle_refs": {
+    "test": {
+      "n_tasks": 20,
+      "a1_mean": 0.413565,
+      "pool_mean": 0.398043,
+      "oracle_mean": 0.781605,
+      "arm_A_mean": 0.325404,
+      "arm_B_mean": 0.470682,
+      "per_key_mean": {
+        "A1": 0.413565,
+        "A2": 0.218295,
+        "A3": 0.37705,
+        "A4": 0.292705,
+        "B1": 0.433985,
+        "B2": 0.448415,
+        "B3": 0.486905,
+        "B4": 0.513425
+      }
+    },
+    "val": {
+      "n_tasks": 25,
+      "a1_mean": 0.349088,
+      "pool_mean": 0.398238,
+      "oracle_mean": 0.681,
+      "arm_A_mean": 0.338015,
+      "arm_B_mean": 0.458462,
+      "per_key_mean": {
+        "A1": 0.349088,
+        "A2": 0.426312,
+        "A3": 0.30926,
+        "A4": 0.2674,
+        "B1": 0.529,
+        "B2": 0.439688,
+        "B3": 0.373476,
+        "B4": 0.491684
+      }
+    }
+  },
+  "strict_accepted_ops": {
+    "add_rule": 3,
+    "edit_feat": 1,
+    "add_lit": 3,
+    "move_rule": 1,
+    "edit_thr": 4
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "artifacts": {
+    "lineages": [
+      "bench/evidence/l125_s438/lineage_v369_val4096_strict.jsonl",
+      "bench/evidence/l125_s438/lineage_v369_val4096_z.jsonl",
+      "bench/evidence/l125_s438/lineage_v369_val512_strict.jsonl",
+      "bench/evidence/l125_s438/lineage_v369_val512_z.jsonl"
+    ],
+    "modules": [
+      "env_v1.py",
+      "gate.py",
+      "evolve_v1.py",
+      "run_v369.py",
+      "test_v369.py",
+      "explore_v369.py"
+    ],
+    "prereg": "bench/evidence/l125_s438/PREREG_v369.md",
+    "readings": "bench/evidence/l125_s438/readings_v369.json",
+    "readings_explore": "bench/evidence/l125_s438/readings_v369_explore.json",
+    "results": "bench/evidence/l125_s438/RESULTS_v369.md"
+  },
+  "ci": {
+    "conclusion": "success",
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "run": 51036404541,
+    "subject_sha": "23cad08"
+  },
+  "headline": {
+    "all_checks": true,
+    "anchor_v368": {
+      "accepted_equal": true,
+      "carrier_sha_equal": true,
+      "expected_lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+      "lineage_sha_equal": true,
+      "projected_lineage_sha256": "e400af8f1e9475af75883f154a9e0d73cc67708cab6f5255ce581d524ed77ab0",
+      "test_equal": true,
+      "val_equal": true
+    },
+    "baseline_test": 0.44043,
+    "cells_summary": {
+      "val4096_strict": {
+        "accepted": 42,
+        "carrier_sha": "7325bbbce14bd3d8fba2d670ff48de3e6c55dcdbe8f0a1828a68dcbc339a0384",
+        "complexity": 12,
+        "gap": 0.030762,
+        "gate": "strict",
+        "lineage_sha256": "0c4893cb52c5fd57488d575b9a928f8323568070c71b8693866baaad4e60323d",
+        "scores": {
+          "test": 0.802734,
+          "train": 0.839844,
+          "val": 0.833496
+        },
+        "val_n": 4096
+      },
+      "val4096_z": {
+        "accepted": 12,
+        "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+        "complexity": 6,
+        "gap": 0.016846,
+        "gate": "z",
+        "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+        "scores": {
+          "test": 0.719727,
+          "train": 0.748047,
+          "val": 0.736572
+        },
+        "val_n": 4096
+      },
+      "val512_strict": {
+        "accepted": 24,
+        "carrier_sha": "7a913aeff542960bd230727d19422cdc1ab6c6ec1fa553f6fe64656811c7a854",
+        "complexity": 16,
+        "gap": 0.083984,
+        "gate": "strict",
+        "lineage_sha256": "b83f14e580f0cf9fd403b7e5a2b1182b731abfbea8b054b6c51cbf1272e4b8f1",
+        "scores": {
+          "test": 0.826172,
+          "train": 0.859375,
+          "val": 0.910156
+        },
+        "val_n": 512
+      },
+      "val512_z": {
+        "accepted": 3,
+        "carrier_sha": "d64844981b418fc8fcc500e770df9e8bc535a1ea6c106065f0af0a9adad2a19f",
+        "complexity": 6,
+        "gap": 0.060059,
+        "gate": "z",
+        "lineage_sha256": "5febce19c4c0f4c37cfdf6dca6fde88df090fd7cc9296951af26d5c16b1ad54b",
+        "scores": {
+          "test": 0.617676,
+          "train": 0.609375,
+          "val": 0.677734
+        },
+        "val_n": 512
+      }
+    },
+    "primary": "val4096_z",
+    "primary_checks": {
+      "S1_test_gain_ge_0.15": true,
+      "S2_abs_val_test_gap_le_0.05": true,
+      "S3_deterministic_replay": true,
+      "S4_final_valid_complexity_le_40": true,
+      "S5_no_test_leak": true,
+      "S6_gate_audit": true
+    },
+    "primary_final": {
+      "carrier": {
+        "default": 0,
+        "rules": [
+          {
+            "act": 1,
+            "lits": [
+              [
+                ">=",
+                3,
+                0.29
+              ],
+              [
+                ">",
+                1,
+                0.71
+              ]
+            ]
+          },
+          {
+            "act": 2,
+            "lits": [
+              [
+                ">",
+                0,
+                0.63
+              ],
+              [
+                "<=",
+                1,
+                0.47
+              ]
+            ]
+          }
+        ],
+        "v": 1
+      },
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "complexity": 6,
+      "gain_vs_baseline_test": 0.279297,
+      "scores": {
+        "test": 0.719727,
+        "train": 0.748047,
+        "val": 0.736572
+      },
+      "val_minus_test": 0.016846,
+      "validate_ok": true
+    },
+    "z_crit": 4.214799669993037
+  },
+  "round": "V369",
+  "section": "§438",
+  "tests": {
+    "gate": "rc=0 (contract 871/0, anchor 100/0, check_counts 43 places 0 drift, VERDICTS 397, withdraw static 396/396)",
+    "proto_v1_selftest": "PASS=40 FAIL=0"
+  }
+}

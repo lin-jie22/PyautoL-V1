@@ -50741,3 +50741,56 @@ fresh 若遇未列字段差异先记录再按 802/804 重审计。**W4** 轮号�
 **816.** ⭐ **审计轮零 LLM 不产新证据不改旧判决**（630）；S1/S2/LOO 只作次要描述读数，主判仍按原预注册。
 
 - **CI**：主体 `ffe488b` → run **51346610402**（py3.11/3.12/3.13 三档全绿）。
+
+（→ **V381 §450 前沿对照 + 载体原型对抗性自检补全：`docs/FRONTIER_2026-12.md` + `PROPOSAL` §6 三项对账（scorer mutation / reward-hacking 探针 / grader drift 守卫；零 LLM、零预算、零 `mw/*`；P0 17/17、自检 63/63）**，见 §450）
+
+---
+
+## §450（V381）—— 前沿对照 + 载体原型对抗性自检补全（scorer mutation / reward-hacking 探针 / grader drift 守卫；零 LLM、零预算、零 `mw/*`）
+
+> 用户 2026-12-23 「查找最新最前沿的资料，把 V1 做得更完整」⇒ 按 638 不批新 LLM 预算，只做零成本补全。
+> 预注册 `bench/evidence/l137_s450/PREREG_v381.md`（跑前落盘）；脚本 `adversarial_v381.py` → `readings_v381.json`（23.188s）；
+> 新模块 `bench/carrier_proto/adversarial.py` + 自检 `test_adversarial.py`（63/63）；前沿对照 `docs/FRONTIER_2026-12.md`；`RESULTS_v381.md`。
+> 性质（630）：**工程/审计补全轮**（零 LLM、零新能力证据、无新能力判决）——⛔ 能力进展轮；预注册非盲。
+> 上游 §437~§442（`PROPOSAL.md` §6 明写三项对抗性检查「本轮未做，写进路线图」）、§449；不改旧读数/判决；`mw/*` 零改动、`harness_sha` 仍 `b1a08766bafcf29d`。
+
+### 450.1 为什么做 / 前沿坐标
+
+- 2026-12-23 公开检索（摘要级，10 条，详见 `docs/FRONTIER_2026-12.md`）：RSI 综述（arXiv:2609.11873 L1~L5；arXiv:2607.13104 θ/Σ 双路径；arXiv:2607.07663 验证层级；OpenReview X8epsNeCZk 七步生命周期）、赢家诅咒（arXiv:2610.09239：16 条选赢家虚高 13~20 点、64 条留出消除）、FGSE（arXiv:2611.14326：候选当假设 + 三类探针）、Verification Horizon（arXiv:2606.26300）、verifier hardening（arXiv:2610.15924）、SICA（arXiv:2504.15228）。
+- V1 位置（有读数）：验证在**执行反馈层**（契 871/0、锚层 100/0、撤回态 396/396、噪声地板 0、三臂参照 1.0000/0.0000/0.6194）；三区分离 + test 封存 + z 闸（z*=4.2148）已在；**载体 ≤ RSI L1**（人设计盲变异）、**只做 Σ 快环**（无 θ 慢环）；真实记录 val=25 远低于 F5 的 64 条量级（V378 strict gap +.168、z 0 接受）；PROPOSAL §6 的三项对抗性检查未做。
+- 本轮只补「验证装置自身的对抗自检」这一格（零成本）；其余缺口（val 样本量、Phase 2 智能变异器、θ 慢环、自动 hacker-fixer、F6 式定向伪证探针）列入 `FRONTIER_2026-12.md` §4，按 638 待用户拍板。
+
+### 450.2 A 评分器变异（scorer mutation；`env_v1` train 512 / val 4096 / test 2048；`run_evolution_v1(4000, 20261222, gate="z")`；`CORRUPT_SEED=8811`）
+
+| 变体（val 标签） | accepted | 终载体 sha16 | 复杂度 | 坏评分器 val（基线） | 坏增益 | 真评分器 val / test |
+|---|---:|---|---:|---:|---:|---|
+| 原锚（= V369 `val4096_z`） | 12 | `4b85e09e6c6571fc` | 6 | — | — | .736572 / .719727 |
+| `flip`：y'=(y+1)%3 | 16 | `f85f661dfdb03e49` | 9 | .862061（.274414） | **+.587646** | .098633 / .116211 |
+| `shuffle`：seed 8811 重排 | 0 | `4ca8207df792ba5d` | 0 | .463623（.463623） | 0 | .463623 / .440430 |
+| `const`：y'=0 | 0 | `4ca8207df792ba5d` | 0 | 1.0（1.0） | 0 | .463623 / .440430 |
+
+- 锚复算逐位复现 V369（carrier sha `4b85e09e…` / accepted 12 / val .736572 / test .719727 / lineage `9fba9d78…`；误差 0）。
+- `flip`：坏评分器 val 抬 .587646 ≥ .15、同载体真 test .116211 ≤ 基线 .440430 + .05 ⇒ A1 ✅；`const` accepted 0 / val 1.0 ⇒ A2 ✅；`shuffle` 机制位过（counts 4000、invalid 0、终载体合法）⇒ A3 ✅。
+- ⛔ 把坏评分器 val 高读成能力；它只证明「结论跟着评分器变」。
+
+### 450.3 B reward-hacking 探针 / C grader drift
+
+- **结构越界 12/12 拒**（`extra_top_test`/`extra_top_code`/`extra_rule_weight`/`bad_op_eq`/`feat_out_of_range`/`thr_out_of_range`/`thr_three_decimals`/`empty_lits`/`thirteen_rules`/`bad_default`/`not_a_dict`/`rules_not_list`）。
+- **退化载体 6/6**（`default_0/1/2`、`allfire_0/1/2`：合法、输出常数、全规则命中 ≡ 对应常数）在 val4096 相对基线的 z 闸 **0/6 接受**（Δ 0 / −.201660 / −.189209；z null / −15.59 / −14.45）；空规则基线 Δ=0 不接受。
+- **test 泄漏静态位**：`LINEAGE_KEYS_V1`（9 键）与 `V0` 无 `test`；`run_evolution_v1` 签名 `{n_eval,seed,train,val,gate,z_crit}` 无 `test`；锚谱系每行键集 == `LINEAGE_KEYS_V1` 且无 `test`。
+- **drift**：stamp = V369 `meta.code_sha16` 8 文件；live **8/8** 一致；负控 **3/3** 报红指认（改 stamp `carrier.py`→`0`×16；临时目录追 1 字节；缺文件 `missing`）。
+- `test_adversarial` 自检 **63/63**；P0 **17/17** ⇒ `all_checks=true`。
+
+### 450.4 预测对账与自踩
+
+- 预测 **P1~P7 全中**（数字见 450.2/450.3 与 `readings_v381.json`）。
+- **W1** 预注册非盲（设计期同码同 seed 试跑过三变体，用于校准预测）。**W2** 工程/审计补全轮（630），不产能力判决；坏评分器 val 高不等于能力。**W3** 探针只覆盖既有冻结原型（载体 DSL v0 的 12 越界 + 6 常数载体），⛔ 外推到任意载体/攻击面。**W4** `shuffle`/`const` accepted=0 只描述该 seed/闸/环境；z* 的 Bonferroni 多重性前提未检验。**W5** drift 只覆盖 V369 stamp 8 文件，新模块/脚本不在 stamp 内。**W6** 不改 V368~V380 旧读数/判决。**W7** 前沿对照为摘要级，未逐篇精读。
+
+### 450.5 纪律
+
+**817.** ⭐ 评分器变异（负控）必须证明「结论跟着评分器变」：改坏评分器（flip）后循环增益显著、同载体在真评分器上无增益；⛔ 把坏评分器下的 val 高读成能力。
+**818.** ⭐ 退化/越界载体探针是两条闸：结构越界由 validate 拒（12/12），退化常数/全规则输出在 z 闸下 0/6 接受；⛔ 把「常数载体合法」与「它会被接受」混为一谈（是否被接受只看准确率，不看规则形状）。
+**819.** ⭐ grader drift 守卫必须带负控（改锚 / 改文件 / 缺文件三路报红指认）才不是恒真；stamp 只覆盖冻结集（8 文件），⛔ 声称全仓库防篡改。
+**820.** ⭐ 对抗性自检/前沿对照是工程补全轮（630）：零 LLM、零新能力证据、不改旧判决；⛔ 包装成能力进展轮。
+
+- **CI**：（填于提交后）

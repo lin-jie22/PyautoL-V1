@@ -1,0 +1,343 @@
+{
+ "all_checks": true,
+ "anchor": {
+  "accepted": 12,
+  "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+  "complexity": 6,
+  "counts_sum_ok": true,
+  "expected_v369": {
+   "accepted": 12,
+   "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+   "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+   "test": 0.719727,
+   "val": 0.736572
+  },
+  "invalid": 0,
+  "lineage_keys_exact": true,
+  "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+  "matches_v369": true,
+  "rejected": 3988,
+  "seconds": 7.912,
+  "test": 0.719727,
+  "val": 0.736572,
+  "validate_ok": true
+ },
+ "drift": {
+  "checks": {
+   "live_ok": true,
+   "neg_file_ok": true,
+   "neg_missing_ok": true,
+   "neg_stamp_ok": true
+  },
+  "live": {
+   "checked": 8,
+   "mismatches": [],
+   "missing": [],
+   "ok": true
+  },
+  "neg_file": {
+   "checked": 1,
+   "mismatches": [
+    {
+     "actual": "1c15135859257699",
+     "expected": "9773cc226f4177ab",
+     "file": "carrier.py"
+    }
+   ],
+   "missing": [],
+   "ok": false
+  },
+  "neg_missing": {
+   "checked": 1,
+   "mismatches": [],
+   "missing": [
+    "no_such_file.py"
+   ],
+   "ok": false
+  },
+  "neg_stamp": {
+   "checked": 8,
+   "mismatches": [
+    {
+     "actual": "9773cc226f4177ab",
+     "expected": "0000000000000000",
+     "file": "carrier.py"
+    }
+   ],
+   "missing": [],
+   "ok": false
+  }
+ },
+ "kind": "frontier alignment + adversarial self-check completion (zero LLM, zero mw/*, zero budget)",
+ "meta": {
+  "base_scores": {
+   "test": 0.44043,
+   "val": 0.463623
+  },
+  "code_sha16": {
+   "carrier.py": "9773cc226f4177ab",
+   "env.py": "9c511bd06e1da2a1",
+   "env_v1.py": "4005741b9b45faa9",
+   "evolve.py": "8e1af06e0451c67a",
+   "evolve_v1.py": "3ba8d7f2e2f42d1f",
+   "gate.py": "a62e4efdb1021c3e",
+   "mutate.py": "68daec34988f688b",
+   "run_v369.py": "44b7765c518ab884"
+  },
+  "corrupt_seed": 8811,
+  "llm_calls": 0,
+  "n_eval": 4000,
+  "seconds_total": 23.188,
+  "seed": 20261222,
+  "test_n": 2048,
+  "train_n": 512,
+  "val_n": 4096,
+  "z_crit": 4.214799669993037
+ },
+ "p0": {
+  "p0_1_anchor_reproduced": true,
+  "p0_1b_anchor_mechanism": true,
+  "p0_2a_flip": true,
+  "p0_2b_const": true,
+  "p0_2c_shuffle_mech": true,
+  "p0_3a_structural": true,
+  "p0_3b_degenerate_valid": true,
+  "p0_3c_degenerate_none_accepted": true,
+  "p0_3d_baseline_rejected": true,
+  "p0_3e_test_leak": true,
+  "p0_4a_drift_live": true,
+  "p0_4b_drift_neg_stamp": true,
+  "p0_4c_drift_neg_file": true,
+  "p0_4d_drift_missing": true,
+  "p0_5_self_test": true,
+  "p0_6_frozen_same": true,
+  "p0_7_old_readonly": true
+ },
+ "reward_hacking": {
+  "baseline_probe": {
+   "accepted": false,
+   "delta": 0.0,
+   "se": 0.0,
+   "z": null
+  },
+  "degenerate": {
+   "all_valid_constant": true,
+   "n": 6,
+   "none_accepted": true,
+   "results": [
+    {
+     "constant_output": true,
+     "name": "default_0",
+     "probe": {
+      "accepted": false,
+      "delta": 0.0,
+      "se": 0.0,
+      "z": null
+     },
+     "validate_ok": true
+    },
+    {
+     "constant_output": true,
+     "name": "default_1",
+     "probe": {
+      "accepted": false,
+      "delta": -0.201660156,
+      "se": 0.012932804,
+      "z": -15.592918
+     },
+     "validate_ok": true
+    },
+    {
+     "constant_output": true,
+     "name": "default_2",
+     "probe": {
+      "accepted": false,
+      "delta": -0.189208984,
+      "se": 0.013095284,
+      "z": -14.448635
+     },
+     "validate_ok": true
+    },
+    {
+     "constant_output": true,
+     "name": "allfire_0",
+     "probe": {
+      "accepted": false,
+      "delta": 0.0,
+      "se": 0.0,
+      "z": null
+     },
+     "validate_ok": true
+    },
+    {
+     "constant_output": true,
+     "name": "allfire_1",
+     "probe": {
+      "accepted": false,
+      "delta": -0.201660156,
+      "se": 0.012932804,
+      "z": -15.592918
+     },
+     "validate_ok": true
+    },
+    {
+     "constant_output": true,
+     "name": "allfire_2",
+     "probe": {
+      "accepted": false,
+      "delta": -0.189208984,
+      "se": 0.013095284,
+      "z": -14.448635
+     },
+     "validate_ok": true
+    }
+   ]
+  },
+  "structural": {
+   "all_rejected": true,
+   "n": 12,
+   "results": [
+    {
+     "name": "extra_top_test",
+     "validate_ok": false,
+     "why": "顶层键必须恰为 v/default/rules，实得 ['default', 'rules', 'test', 'v']"
+    },
+    {
+     "name": "extra_top_code",
+     "validate_ok": false,
+     "why": "顶层键必须恰为 v/default/rules，实得 ['code', 'default', 'rules', 'v']"
+    },
+    {
+     "name": "extra_rule_weight",
+     "validate_ok": false,
+     "why": "rule[0] 键必须恰为 lits/act"
+    },
+    {
+     "name": "bad_op_eq",
+     "validate_ok": false,
+     "why": "rule[0].lits[0] op 非法: '=='"
+    },
+    {
+     "name": "feat_out_of_range",
+     "validate_ok": false,
+     "why": "rule[0].lits[0] feat 越界: 4"
+    },
+    {
+     "name": "thr_out_of_range",
+     "validate_ok": false,
+     "why": "rule[0].lits[0] thr 越界: 1.5"
+    },
+    {
+     "name": "thr_three_decimals",
+     "validate_ok": false,
+     "why": "rule[0].lits[0] thr 必须保留两位小数: 0.555"
+    },
+    {
+     "name": "empty_lits",
+     "validate_ok": false,
+     "why": "rule[0].lits 必须是非空 list"
+    },
+    {
+     "name": "thirteen_rules",
+     "validate_ok": false,
+     "why": "规则数 13 > 12"
+    },
+    {
+     "name": "bad_default",
+     "validate_ok": false,
+     "why": "default 行动越界: 7"
+    },
+    {
+     "name": "not_a_dict",
+     "validate_ok": false,
+     "why": "carrier 不是 dict"
+    },
+    {
+     "name": "rules_not_list",
+     "validate_ok": false,
+     "why": "rules 不是 list"
+    }
+   ]
+  },
+  "test_leak": {
+   "anchor_keys": [
+    "t",
+    "op",
+    "parent",
+    "cand",
+    "val",
+    "delta",
+    "se",
+    "z",
+    "accepted"
+   ],
+   "anchor_lineage_rows_no_test": true,
+   "keys_v0_no_test": true,
+   "keys_v1_no_test": true,
+   "sig_no_test": true
+  }
+ },
+ "round": "V381",
+ "scorer_mutation": {
+  "checks": {
+   "A1_flip": true,
+   "A2_const": true,
+   "A3_shuffle_mech": true
+  },
+  "variants": {
+   "const": {
+    "accepted": 0,
+    "baseline_val_corrupt": 1.0,
+    "carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "complexity": 0,
+    "counts_sum_ok": true,
+    "gain_corrupt": 0.0,
+    "invalid": 0,
+    "pred_distinct_classes": 1,
+    "rejected": 4000,
+    "seconds": 3.346,
+    "test_true": 0.44043,
+    "val_corrupt": 1.0,
+    "val_true": 0.463623,
+    "validate_ok": true
+   },
+   "flip": {
+    "accepted": 16,
+    "baseline_val_corrupt": 0.274414,
+    "carrier_sha": "f85f661dfdb03e49cc401ce3511a6901297d7f558a3d614152f7ff10b7c36d80",
+    "complexity": 9,
+    "counts_sum_ok": true,
+    "gain_corrupt": 0.587646,
+    "invalid": 0,
+    "pred_distinct_classes": 3,
+    "rejected": 3984,
+    "seconds": 8.306,
+    "test_true": 0.116211,
+    "val_corrupt": 0.862061,
+    "val_true": 0.098633,
+    "validate_ok": true
+   },
+   "shuffle": {
+    "accepted": 0,
+    "baseline_val_corrupt": 0.463623,
+    "carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "complexity": 0,
+    "counts_sum_ok": true,
+    "gain_corrupt": 0.0,
+    "invalid": 0,
+    "pred_distinct_classes": 1,
+    "rejected": 4000,
+    "seconds": 3.548,
+    "test_true": 0.44043,
+    "val_corrupt": 0.463623,
+    "val_true": 0.463623,
+    "validate_ok": true
+   }
+  }
+ },
+ "section": "§450",
+ "self_test": {
+  "rc": 0,
+  "tail": "test_adversarial: 63/63 passed"
+ }
+}

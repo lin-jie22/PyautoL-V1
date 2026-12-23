@@ -1,0 +1,90 @@
+{
+ "round": "V381",
+ "section": "§450",
+ "nature": "frontier alignment + adversarial self-check completion for the evolvable-carrier prototype (scorer mutation / reward-hacking probes / grader drift guard); zero LLM, zero budget, no capability verdict, no old verdict change",
+ "artifacts": {
+  "prereg": "bench/evidence/l137_s450/PREREG_v381.md",
+  "script": "bench/evidence/l137_s450/adversarial_v381.py",
+  "readings": "bench/evidence/l137_s450/readings_v381.json",
+  "results": "bench/evidence/l137_s450/RESULTS_v381.md",
+  "modules": [
+   "bench/carrier_proto/adversarial.py",
+   "bench/carrier_proto/test_adversarial.py"
+  ],
+  "frontier_doc": "docs/FRONTIER_2026-12.md"
+ },
+ "ci": {
+  "conclusion": "success",
+  "python": [
+   "3.11",
+   "3.12",
+   "3.13"
+  ],
+  "run": 51352373718,
+  "subject_sha": "1a0dcd4"
+ },
+ "headline": {
+  "p0": {
+   "p0_1_anchor_reproduced": true,
+   "p0_1b_anchor_mechanism": true,
+   "p0_2a_flip": true,
+   "p0_2b_const": true,
+   "p0_2c_shuffle_mech": true,
+   "p0_3a_structural": true,
+   "p0_3b_degenerate_valid": true,
+   "p0_3c_degenerate_none_accepted": true,
+   "p0_3d_baseline_rejected": true,
+   "p0_3e_test_leak": true,
+   "p0_4a_drift_live": true,
+   "p0_4b_drift_neg_stamp": true,
+   "p0_4c_drift_neg_file": true,
+   "p0_4d_drift_missing": true,
+   "p0_5_self_test": true,
+   "p0_6_frozen_same": true,
+   "p0_7_old_readonly": true
+  },
+  "p0_pass": 17,
+  "p0_total": 17,
+  "all_checks": true,
+  "anchor_matches_v369": true,
+  "anchor_carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+  "variants": {
+   "const": {
+    "accepted": 0,
+    "val_corrupt": 1.0,
+    "gain_corrupt": 0.0,
+    "test_true": 0.44043
+   },
+   "flip": {
+    "accepted": 16,
+    "val_corrupt": 0.862061,
+    "gain_corrupt": 0.587646,
+    "test_true": 0.116211
+   },
+   "shuffle": {
+    "accepted": 0,
+    "val_corrupt": 0.463623,
+    "gain_corrupt": 0.0,
+    "test_true": 0.44043
+   }
+  },
+  "structural_rejected": "12/12",
+  "degenerate_none_accepted": true,
+  "drift": {
+   "live_ok": true,
+   "neg_file_ok": true,
+   "neg_missing_ok": true,
+   "neg_stamp_ok": true
+  },
+  "self_test": {
+   "rc": 0,
+   "tail": "test_adversarial: 63/63 passed"
+  },
+  "seconds_total": 23.188,
+  "llm_calls": 0
+ },
+ "tests": {
+  "gate": "rc=0 (contract 871/0, anchor 100/0, check_counts 43 places 0 drift, VERDICTS 409, withdraw static 396/396)",
+  "script_rerun": "P0 17/17, self_test 63/63, all_checks=true (23.188s)"
+ }
+}

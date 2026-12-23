@@ -88,4 +88,4 @@
 - `bench/evidence/l134_s447/`：`readings_v378.json`（主分析读数）、补回的 B4 五文件、`timeline.txt`（含 `source=V379_redo`）、V378 七个 pass 的 `run_*.log`、`RESULTS_v378.md`、`readings_v378_delivery.json`、`failed_b4_attempt1/`（归档）。
 - 文档：DESIGN §448 + §447 指针 + 纪律 809~812；README V379 行 + 最近核验；ASSESSMENT §19 滚动 / §19.4 / §19.5 锚（V378 补记录 `fc46e48`）；`docs/VERDICTS.md` 407 轮。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c 407 轮、3d 撤回态 396/396）。
-- **CI**：待提交后补填。
+- **CI**：主体 `12cb907` → run **51340354809**（py3.11/3.12/3.13 三档全绿）。

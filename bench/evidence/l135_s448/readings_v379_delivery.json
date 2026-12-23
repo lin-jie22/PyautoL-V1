@@ -1,0 +1,171 @@
+{
+  "round": "V379",
+  "section": "§448",
+  "nature": "single-pass redo of corrupted B4 (V378 attempt1) + fresh main analysis (verdict: fresh not replicated; Phase 1 stays stopped)",
+  "artifacts": {
+    "prereg": "bench/evidence/l135_s448/PREREG_v379.md",
+    "prep": "bench/evidence/l135_s448/prep_v379.py",
+    "runner": "bench/evidence/l135_s448/run_v379_b4.sh",
+    "readings_v379": "bench/evidence/l135_s448/readings_v379.json",
+    "results_v379": "bench/evidence/l135_s448/RESULTS_v379.md",
+    "readings_v378_fresh": "bench/evidence/l134_s447/readings_v378.json",
+    "results_v378": "bench/evidence/l134_s447/RESULTS_v378.md",
+    "archive": "bench/evidence/l134_s447/failed_b4_attempt1/"
+  },
+  "ci": {
+    "conclusion": "success",
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "run": 51340354809,
+    "subject_sha": "12cb907"
+  },
+  "headline": {
+    "preflight_all_ok": true,
+    "b4_redo": {
+      "rc": 0,
+      "secs": 2962,
+      "verdict": "GREEN",
+      "attempted": 45,
+      "recorded": 45,
+      "errors": [],
+      "skipped_no_answer": 0
+    },
+    "fresh_analysis": {
+      "readings_path": "bench/evidence/l134_s447/readings_v378.json",
+      "G0_ok": true,
+      "checks": {
+        "G0_data_anchor": true,
+        "G1_mechanism": true,
+        "G2_policy_gain_vs_always_reject": false,
+        "G3_gap_le_0.05": false
+      },
+      "all_checks": false,
+      "strict": {
+        "accepted": 9,
+        "val": 0.531392,
+        "test": 0.36315875,
+        "gap": 0.16823325,
+        "carrier_sha": "ab31b039aeca11c533788429f216798aa2e063a6e6aee35bd29cc0eb428ae492",
+        "complexity": 10,
+        "lineage_sha256": "b0a3c47c534c61c3c64fe8a70f887ec00895a15116f638ab3dd090d17187e6bb",
+        "vs_B1": {
+          "delta": -0.0077525,
+          "delta_raw": -0.007752500000000001,
+          "sd": 0.104473629,
+          "mde80": 0.065396821,
+          "up": 4,
+          "down": 5,
+          "tie": 11,
+          "sign_test_one_sided_p": 0.74609375,
+          "sign_test_one_sided_p_raw": 0.74609375
+        },
+        "vs_B0": {
+          "delta": 0.07121375,
+          "delta_raw": 0.07121374999999999,
+          "sd": 0.171861357,
+          "mde80": 0.107579172,
+          "up": 6,
+          "down": 1,
+          "tie": 13,
+          "sign_test_one_sided_p": 0.0625,
+          "sign_test_one_sided_p_raw": 0.0625
+        },
+        "audit": {
+          "gate_mismatch": 0,
+          "n_valid": 4000,
+          "n_delta0": 1063,
+          "min_abs_delta": 0.0
+        }
+      },
+      "z": {
+        "accepted": 0,
+        "rejected": 4000,
+        "invalid": 0,
+        "val": 0.411908,
+        "test": 0.291945,
+        "audit": {
+          "gate_mismatch": 0,
+          "n_valid": 4000,
+          "n_se0": 1085,
+          "min_abs_margin_se_gt_0": 0.00869307105
+        }
+      },
+      "S1": {
+        "ok": true,
+        "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+        "complexity": 14,
+        "test": 0.36377,
+        "vs_B1": {
+          "delta": -0.00714125,
+          "delta_raw": -0.007141249999999999,
+          "sd": 0.031936641,
+          "mde80": 0.019991215,
+          "up": 0,
+          "down": 1,
+          "tie": 19,
+          "sign_test_one_sided_p": 1.0,
+          "sign_test_one_sided_p_raw": 1.0
+        }
+      },
+      "S3": {
+        "d": {
+          "n": 20,
+          "k": 4,
+          "mean": 0.07896625,
+          "msw": 0.176689488,
+          "msb": 0.152321534,
+          "tau2_raw": -0.006091988,
+          "tau2": 0.0,
+          "sig2": 0.176689488,
+          "sd4_obs": 0.195141957,
+          "mde80": 0.12215201
+        },
+        "g": {
+          "n": 20,
+          "k": 4,
+          "mean": 0.08948625,
+          "msw": 0.043251309,
+          "msb": 0.040524302,
+          "tau2_raw": -0.000681752,
+          "tau2": 0.0,
+          "sig2": 0.043251309,
+          "sd4_obs": 0.100653243,
+          "mde80": 0.063005394
+        },
+        "delta": {
+          "n": 20,
+          "k": 4,
+          "mean": -0.0077525,
+          "msw": 0.086161273,
+          "msb": 0.043658956,
+          "tau2_raw": -0.010625579,
+          "tau2": 0.0,
+          "sig2": 0.086161273,
+          "sd4_obs": 0.104473629,
+          "mde80": 0.065396821
+        }
+      }
+    },
+    "budget": {
+      "v378_elapsed_wall_s": 76649,
+      "v378_sleep_est_s": 55165,
+      "v378_effective_s": 21484,
+      "v379_redo_s": 2962,
+      "effective_total_s": 24446,
+      "effective_total_h": 6.7906,
+      "wall_total_s": 79611,
+      "approved_b_h": 4.853,
+      "approved_with_buffer_h": 5.338,
+      "approved_extra_redo_h": 0.81,
+      "note": "effective口径超 B 档 4.853h + 追加 0.81h = 5.663h；超含缓冲 5.338+0.81=6.148h；墙钟含系统休眠 55165s"
+    },
+    "verdict": "G0' ✅ / G1' ✅ / G2' ❌ (Δ −0.0077525, 4↑/5↓/11=, p=.7461) / G3' ❌ (gap +.16823325) ⇒ all_checks'=false ⇒ fresh 样本未复现（Phase 1 保持停）; 不写策略无效/无差异；n_test=20"
+  },
+  "tests": {
+    "gate": "rc=0 (contract 871/0, anchor 100/0, check_counts 43 places 0 drift, VERDICTS 407, withdraw static 396/396)",
+    "script_rerun": "prep_v379 preflight all_ok=true"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "round": "V378",
+  "section": "§447",
+  "nature": "execution round (B-budget approved): 8-pass fresh k=4 collection; 7 ok / B4 RED by environment failure; G0' fail-closed => no fresh verdict",
+  "artifacts": {
+    "prereg": "bench/evidence/l134_s447/PREREG_v378.md",
+    "results": "bench/evidence/l134_s447/RESULTS_v378.md",
+    "archive": "bench/evidence/l134_s447/failed_b4_attempt1/",
+    "runner": "bench/evidence/l133_s446/run_v378.sh",
+    "analyzer": "bench/evidence/l133_s446/analyze_reopen.py"
+  },
+  "ci": {
+    "conclusion": "success",
+    "python": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "run": 51337612682,
+    "subject_sha": "7e34bfe"
+  },
+  "headline": {
+    "passes": {
+      "A1": "rc=0 2027s",
+      "B1": "rc=0 2730s",
+      "A2": "rc=0 1973s",
+      "B2": "rc=0 2991s",
+      "A3": "rc=0 1870s",
+      "B3": "rc=0 2867s",
+      "A4": "rc=0 1697s",
+      "B4": "rc=1 RED 60494s (sleep 55165s; skipped_no_answer 3: sg02/sg05/sg06)"
+    },
+    "g0_ok": false,
+    "failure": {
+      "per_pass": "B4 failed 5 checks",
+      "aggregate": "sig/split ok; passes_all_ok false"
+    },
+    "verdict": "no fresh judgment (G0' fail-closed rc=3, no readings written)",
+    "budget": {
+      "wall_s": 76649,
+      "sleep_est_s": 55165,
+      "effective_s": 21484
+    }
+  },
+  "tests": {
+    "gate": "rc=0 (contract 871/0, anchor 100/0, 3b 43 places 0 drift, VERDICTS 406, withdraw static 396/396)"
+  },
+  "status": "awaiting user decision on B4 single-pass redo (option A) - subsequently approved 19:55 and executed in V379 (§448)"
+}

@@ -1,0 +1,143 @@
+{
+  "round": "V383",
+  "section": "§452",
+  "script": "bench/evidence/l139_s452/probe_v383.py",
+  "prereg": "bench/evidence/l139_s452/PREREG_v383.md",
+  "elapsed_s": 0.261,
+  "p0": {
+    "passed": 24,
+    "total": 24,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "pre_no_backlog_file",
+      "ok": true,
+      "detail": "HEAD has no backlog doc"
+    },
+    {
+      "name": "pre_frontier_no_backlog_pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pre_design_no_452",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pre_frozen8_stamp_intact",
+      "ok": true,
+      "detail": "n=8"
+    },
+    {
+      "name": "post_backlog_file_headers",
+      "ok": true,
+      "detail": "exists=True"
+    },
+    {
+      "name": "post_d4_rules_b1_b6",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_d4_frozen8_sha16_matches_v369",
+      "ok": true,
+      "detail": "present=8/8"
+    },
+    {
+      "name": "post_d4_boundary_tokens",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_d4_not_implemented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_d5_three_probes",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_d5_dependency_and_flagship_numbers",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_d5_not_executed_no_power",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_d6_two_labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_d6_mapping_rows_with_sources",
+      "ok": true,
+      "detail": "rows=9 tags=8/8"
+    },
+    {
+      "name": "post_d6_no_new_reading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_backlog_no_false_claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_frontier_pointer_s4",
+      "ok": true,
+      "detail": "rows=6 lens=[7, 7, 7, 7, 7, 7] unchanged=True"
+    },
+    {
+      "name": "post_design_section_452_and_pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_readme_row_v383",
+      "ok": true,
+      "detail": "last=| **V383** | **维护/设计轮：0 "
+    },
+    {
+      "name": "post_assessment_anchor_v383",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_verdicts_411",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（411 轮（✗ 25 / ✓ 54 / · 332））"
+    },
+    {
+      "name": "post_mw_untouched",
+      "ok": true,
+      "detail": "diff='' harness_sha='b1a08766bafcf29d'"
+    },
+    {
+      "name": "post_old_evidence_untouched",
+      "ok": true,
+      "detail": "changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/FRONTIER_2026-12.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "post_prereg_before_docs",
+      "ok": true,
+      "detail": "prereg=1798039115.219881 backlog=1798039137.8589494"
+    }
+  ],
+  "sha16": {
+    "docs/DESIGN_BACKLOG_2026-12.md": "2be7683cb950ca48",
+    "docs/FRONTIER_2026-12.md": "e2bf6a1a92ec4472",
+    "DESIGN.md": "68ac34bf3c852406",
+    "README.md": "6e3a1b19094a708d",
+    "ASSESSMENT.md": "578a52d9b6bd6cad",
+    "docs/VERDICTS.md": "f968b05c1c2f35fe"
+  },
+  "note": "零 LLM、零 mw/*、零预算；只读文档；不改任何旧读数/判决；三段设计均未实施。"
+}

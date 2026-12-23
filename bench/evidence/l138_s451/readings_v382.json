@@ -1,0 +1,127 @@
+{
+  "round": "V382",
+  "section": "§451",
+  "script": "bench/evidence/l138_s451/probe_v382.py",
+  "prereg": "bench/evidence/l138_s451/PREREG_v382.md",
+  "elapsed_s": 0.117,
+  "p0": {
+    "passed": 21,
+    "total": 21,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "pre_old_section4_header_4col",
+      "ok": true,
+      "detail": "| 缺口 | 前沿依据 | 现状 / 为什么没做 | 谁拍板"
+    },
+    {
+      "name": "pre_old_section4_6_gap_rows",
+      "ok": true,
+      "detail": "rows=6"
+    },
+    {
+      "name": "pre_old_section4_lacks_638_fields",
+      "ok": true,
+      "detail": "present=[]"
+    },
+    {
+      "name": "pre_design_638_rule",
+      "ok": true,
+      "detail": "DESIGN 638 rule text"
+    },
+    {
+      "name": "pre_old_section4_lacks_tiers_and_opinion",
+      "ok": true,
+      "detail": "old has no tiers/opinion"
+    },
+    {
+      "name": "post_section4_header_7col",
+      "ok": true,
+      "detail": "| # | 待办（前沿依据） | 现状 / 卡点（读数） | 638 类别 | "
+    },
+    {
+      "name": "post_section4_6_rows_numbered_1_6",
+      "ok": true,
+      "detail": "nums=[1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "name": "post_rows_have_7_columns",
+      "ok": true,
+      "detail": "lens=[7, 7, 7, 7, 7, 7]"
+    },
+    {
+      "name": "post_rows_638_class",
+      "ok": true,
+      "detail": "col3=['**换靶** + 解禁「⛔ 造新题集」', '**小预算**（PROPOSAL §9）', '**新预算**', '**方向**（0 预算设计）', '**方向**（依赖 #1）', '**方向**（0 预算）']"
+    },
+    {
+      "name": "post_rows_end_with_redline",
+      "ok": true,
+      "detail": "last col contains 红线"
+    },
+    {
+      "name": "post_tiers_abc",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_opinion_labeled_not_reading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_budget_numbers_traced",
+      "ok": true,
+      "detail": "miss_doc=[] miss_src=[]"
+    },
+    {
+      "name": "post_gap_numbers_traced",
+      "ok": true,
+      "detail": "miss_doc=[] miss_src=[]"
+    },
+    {
+      "name": "post_cost_numbers_traced",
+      "ok": true,
+      "detail": "miss_doc=[] miss_src=[]"
+    },
+    {
+      "name": "post_v381_probe_numbers_traced",
+      "ok": true,
+      "detail": "miss_doc=[] miss_src=[]"
+    },
+    {
+      "name": "post_sections_1_2_3_5_unchanged",
+      "ok": true,
+      "detail": "parts=6/6 idx=4"
+    },
+    {
+      "name": "post_design_section_451",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post_readme_row_v382",
+      "ok": true,
+      "detail": "last=| **V382** | **维护轮：`docs"
+    },
+    {
+      "name": "post_assessment_rolling_anchor",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "post_verdicts_410",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（410 轮（✗ 25 / ✓ 54 / · 331））"
+    }
+  ],
+  "sha16": {
+    "docs/FRONTIER_2026-12.md": "44f76eada4430caa",
+    "DESIGN.md": "f64db1d54cedb49a",
+    "README.md": "5d7558493ef58199",
+    "ASSESSMENT.md": "cad72dec834b2768",
+    "docs/VERDICTS.md": "5235a5874a36a3ef"
+  },
+  "note": "零 LLM、零 mw/*、零预算；只读文档；不改任何旧读数/判决。"
+}

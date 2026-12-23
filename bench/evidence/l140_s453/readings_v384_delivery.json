@@ -1,0 +1,43 @@
+{
+  "round": "V384",
+  "section": "§453",
+  "kind": "approval registration / prereg / pricing / design (0 LLM, 0 budget)",
+  "llm": "0",
+  "budget_h": 0,
+  "p0": {
+    "passed": 107,
+    "total": 107,
+    "all_checks": true
+  },
+  "probe_elapsed_s": 0.345,
+  "commit_main": "bc63e04",
+  "ci_run_main": 51373361374,
+  "ci_jobs": {
+    "py3.11": "success",
+    "py3.12": "success",
+    "py3.13": "success"
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, check_counts 43 decl 0 drift, verdicts 412, withdraw static 396/396)",
+  "files": [
+    "bench/evidence/l140_s453/PREREG_v384.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/FRONTIER_2026-12.md",
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l140_s453/probe_v384.py",
+    "bench/evidence/l140_s453/readings_v384.json",
+    "bench/evidence/l140_s453/RESULTS_v384.md"
+  ],
+  "sha16": {
+    "docs/DESIGN_BACKLOG_2026-12.md": "d8c62358b97dae9b",
+    "docs/FRONTIER_2026-12.md": "00b02bbe4b7eb39c",
+    "DESIGN.md": "646ef902efa82416",
+    "README.md": "1909c72f650007e8",
+    "ASSESSMENT.md": "6215831a78a4438f",
+    "docs/VERDICTS.md": "aa7845114081d16e",
+    "PREREG_v384.md": "206a19968730ba1b"
+  },
+  "note": "A 档三项按 638 获批后的落地：批的是方向/范围（档位/额度未给）；#1 三档题池 T1/T2/T3 报价 7.87/12.08/13.81h；#2 1 pass pilot K=20 报价 <=0.95h；#3 D3 theta 慢环 0 预算设计。零 LLM、零 mw/*、零预算；未开跑；不改任何旧读数/判决；Phase 1 保持停。"
+}

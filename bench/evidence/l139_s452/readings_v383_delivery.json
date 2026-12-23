@@ -1,0 +1,42 @@
+{
+  "round": "V383",
+  "section": "§452",
+  "kind": "maintenance/design (0-budget design docs)",
+  "llm": "0",
+  "budget_h": 0,
+  "p0": {
+    "passed": 24,
+    "total": 24,
+    "all_checks": true
+  },
+  "probe_elapsed_s": 0.261,
+  "commit_main": "9bfddd7",
+  "ci_run_main": 51368498063,
+  "ci_jobs": {
+    "py3.11": "success",
+    "py3.12": "success",
+    "py3.13": "success"
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, check_counts 43 decl 0 drift, verdicts 411, withdraw static 396/396)",
+  "files": [
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/FRONTIER_2026-12.md",
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l139_s452/PREREG_v383.md",
+    "bench/evidence/l139_s452/probe_v383.py",
+    "bench/evidence/l139_s452/readings_v383.json",
+    "bench/evidence/l139_s452/RESULTS_v383.md"
+  ],
+  "sha16": {
+    "docs/DESIGN_BACKLOG_2026-12.md": "2be7683cb950ca48",
+    "docs/FRONTIER_2026-12.md": "e2bf6a1a92ec4472",
+    "DESIGN.md": "68ac34bf3c852406",
+    "README.md": "6e3a1b19094a708d",
+    "ASSESSMENT.md": "578a52d9b6bd6cad",
+    "docs/VERDICTS.md": "f968b05c1c2f35fe"
+  },
+  "note": "B 档 #4/#5/#6 的 0 预算设计文档落盘；仅设计、均未实施；零 LLM、零 mw/*、零预算；不改任何旧读数/判决；A 档 #1~#3 仍待拍板，C 档任何 LLM 跑批不做。"
+}

@@ -50566,3 +50566,56 @@ fresh 若遇未列字段差异先记录再按 802/804 重审计。**W4** 轮号�
    fresh 若触发未列字段差异须先记录再按 802/804 重审计，⛔ 静默改分析器补数据。
 
 - **CI**：主体 `db7a385` → run **51073197343**（py3.11/3.12/3.13 三档全绿）。
+
+---
+
+## §447（V378）—— 重开同靶重放 · B 档执行轮（pool45 全新 k=4 采集 8 pass：7 成 1 败；B4 环境故障 RED；G0' fail-closed 无 fresh 判决）
+
+> 判据 `bench/evidence/l134_s447/PREREG_v378.md`（跑前落盘；用户 2026-12-22 22:21 批准 B 档）；采集器 `bench/evidence/l133_s446/run_v378.sh`；主分析器 `bench/evidence/l133_s446/analyze_reopen.py`。
+> 证据 `bench/evidence/l134_s447/`。性质（630）：**执行轮**（有真实采集与预算消耗；G0' 不过 ⇒ 无 fresh 判决；⛔ 写成「未复现/无差异」，也⛔ 写成能力进展轮）。
+> 上游 §445/§446 预注册；不改 V372/V373/V374 旧读数与判决；`mw/*` 零改动、`harness_sha` 仍 `b1a08766bafcf29d`。
+
+### 447.1 采集输出（8 pass；2026-12-22 22:23:16 起）
+
+| pass | rc | 耗时 | 状态 |
+|---|---:|---:|---|
+| A1 | 0 | 2027s | ✅ sig `661f1d2d92ef4d99`、att/rec 45/45、errors 0、skip 0、fs 0、holdout armed=0/n=0/hits={} |
+| B1 | 0 | 2730s | ✅ 同上 + holdout armed=45/n=45/hits 45 全 1/missed 去空=[] |
+| A2 | 0 | 1973s | ✅ |
+| B2 | 0 | 2991s | ✅ |
+| A3 | 0 | 1870s | ✅ |
+| B3 | 0 | 2867s | ✅ |
+| A4 | 0 | 1697s | ✅ |
+| **B4（attempt1）** | **1** | **60494s（含休眠 ≈55165s）** | **❌ RED**：attempted 45 / recorded 42 / skipped_no_answer 3 / errors 3（`[r1] sg02/sg05/sg06: solver 未产出答案`） |
+
+- 7 pass 合计 16155s（4.488h）。B4 attempt1 起 12-23 02:57:46；机器在 04:08:12→19:27:37 休眠约 15h19m（日志空白；`elapsed_sum` 记 60494s 墙钟）。
+  唤醒后 19:42:31 三题连发 `LLMError: 请求失败: URLError: <urlopen error [Errno 61] Connection refused>`（本地 ollama 端口瞬时拒连），19:43 恢复。
+- 损坏 B4 原样归档：`bench/evidence/l134_s447/failed_b4_attempt1/`（rc/runs/ansrs/holdout/run_B4.log + timeline/elapsed 副本 + collect/analyze 日志 = 9 文件）。
+
+### 447.2 判定：G0' fail-closed ⇒ 无 fresh 判决
+
+- 分析器（`analyze_reopen.py --data l134_s447 --out ...`）：**G0' FAILED ⇒ fail-closed，不写 `readings_v378.json`，rc=3**。
+  逐项：A1~A4/B1~B3 全 ok；B4 `failed=[rc0, recorded_45, errors_empty, skipped_0, per_task_45_ids]`；
+  `aggregate: sig_same/expected true、split_ok/split_matches_v373 true、passes_all_ok/features_ok false、fatal null`。
+- ⇒ **G1'/G2'/G3' 未评**；⛔ 记作「fresh 未复现」「无差异」。
+- 自踩：首次长后台任务（21h23m）结束时 shell broker 过期（`Brokered program policy check unavailable`）致 `cp runs_B4` 失败、分析器首跑报 `_BrokerProtocolError`（同样 fail-closed 不写 out）；新 shell 重跑得 fatal null + 上述 B4 五项失败。
+- 采集器缺陷：`run_pass "$i" || echo "  (rc!=0 recorded)"` 未把 rc≠0 传播到 `FAIL` ⇒ 脚本 exit 0（分析器 fail-closed 兜住）；V379 补跑脚本已改 `|| FAIL=1`。
+
+### 447.3 预算账（如实）
+
+- `elapsed_sum` 墙钟合计 **76649s = 21.29h**；其中休眠 ≈55165s（15.32h）；**有效 ≈21484s（5.97h）**（7 pass 16155s + B4 有效段 ≈5329s）。
+- B 档批准 4.853h（含 10% 缓冲 5.338h）⇒ 有效口径已超（+1.12h / +0.63h）；等待补跑拍板。
+
+### 447.4 自踩
+
+**W1** 预注册非盲。**W2** G0' 失败 ≠ 未复现（⛔ 误读）。**W3** 机器休眠 15.32h 未察觉；装置无睡眠检测；预算记账须分「墙钟/有效」。
+**W4** 采集器 rc 传播缺陷（`|| echo` 吞 rc）——靠分析器 fail-closed 兜住。**W5** B4 损坏根因是本地 ollama 瞬时拒连（Errno 61），非模型失败。
+**W6** 长后台任务末尾 shell broker 过期，cp 失败/分析器首跑 `_BrokerProtocolError`；新 shell 复跑正常。
+**W7** 采集后手动补复制 B4 两文件又被归档 mv 入 `failed_b4_attempt1/`（sha 可溯）。**W8** 630 自认执行轮（有采集与预算消耗；G0' 不过 ⇒ 无 fresh 判决）。
+
+### 447.5 纪律
+
+**807.** ⭐⭐ **单 pass 坏数据必须 G0' fail-closed，⛔ 用缺数据出判决**：8 pass 任一 `rc≠0/RED/skipped>0/recorded<45` ⇒ 分析器 rc=3 不写 out；⛔ 记作「未复现/无差异」。
+**808.** ⭐ **采集脚本必须传播 rc**：`run_pass || FAIL=1` 且 `exit $FAIL`；⛔ `|| echo` 吞 rc（V378 已踩）；退出码只可当信号，最终仍由 G0' 判。
+
+- **CI**：待提交后补填。

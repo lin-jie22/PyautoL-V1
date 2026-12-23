@@ -50619,3 +50619,59 @@ fresh 若遇未列字段差异先记录再按 802/804 重审计。**W4** 轮号�
 **808.** ⭐ **采集脚本必须传播 rc**：`run_pass || FAIL=1` 且 `exit $FAIL`；⛔ `|| echo` 吞 rc（V378 已踩）；退出码只可当信号，最终仍由 G0' 判。
 
 - **CI**：主体 `7e34bfe` → run **51337612682**（py3.11/3.12/3.13 三档全绿）。
+
+（→ **V379 §448 已补跑 B4 并出终局：G0'✅ G1'✅ G2'❌ G3'❌ ⇒ fresh 样本未复现（Phase 1 保持停）**，见 §448）
+
+---
+
+## §448（V379）—— B4 单 pass 明示补跑 + fresh 主分析终局（G0'✅ G1'✅ G2'❌ G3'❌ ⇒ fresh 样本未复现，Phase 1 保持停）
+
+> 判据 `bench/evidence/l135_s448/PREREG_v379.md`（跑前落盘；用户 2026-12-23 19:55 「A」批准单 pass 补跑，追加 ~0.81h）；采集器 `bench/evidence/l135_s448/run_v379_b4.sh`；分析器沿用 `bench/evidence/l133_s446/analyze_reopen.py`（零改动）。
+> 证据 `bench/evidence/l135_s448/` + `bench/evidence/l134_s447/`（补回后读数 `readings_v378.json`）。性质（630）：**执行轮终局**（单 pass 明示补跑 + 判决）。
+> 上游 §445/§446/§447；不改 V372/V373/V374 旧读数与判决；`mw/*` 零改动、`harness_sha` 仍 `b1a08766bafcf29d`。
+
+### 448.1 补跑与 preflight（P0 8/8）
+
+- 损坏 B4 原样归档 `l134_s447/failed_b4_attempt1/`（9 文件）；7 有效 pass 28 文件 sha 前后不变。
+- `run_v379_b4.sh` vs `run_v378.sh`：diff 白名单（21 删 12 增：头注释/EV/RUNDIR/RUNDIR 存在检查/timeline+elapsed 重置/timeline 标签/循环固定 i=8/rc 传播 `|| FAIL=1`）；19 export 逐字同；`bash -n` rc=0。
+- 补跑：19:58:09 起，probe 18.48 tok/s；**rc=0、2962s（0.823h）、verdict GREEN、sig `661f1d2d92ef4d99`、att/rec 45/45、errors []、skip 0、fs 0、ext 0**；holdout armed=45/n=45/hits 45 全 1、missed `['','','','']`；ansrs 46 行。
+- 补回：`l135_s448` 五文件复制到 `l134_s447`（sha 核对）；timeline 追加 `pass=B4 arm=B rc=0 secs=2962 source=V379_redo`；`elapsed_sum.txt` 保留原 8 行不改。
+
+### 448.2 fresh 主分析（`l134_s447/readings_v378.json`，G0'~G3'）
+
+- **G0' ✅**：8 pass per_pass 全 ok；aggregate `sig_same/expected true、passes_all_ok true、features_ok true、split_ok true、split_matches_v373 true`。
+- **G1' ✅**（15/15）：strict/z invalid 0；counts_sum 4000；谱系 4000 行 9 键无 test；签名无 test；strict 复跑一致（main_replay ok）；strict/z 审计 0 mismatch；z `n_se0=1085`、`min_abs_margin_se_gt_0=0.00869307105`；两终载体 validate 过、复杂度 ≤40；谱系往返 sha 一致。
+- **G2' ❌**：strict 终载体 test 相对 B1 Δ = **−0.0077525**（4↑/5↓/11=；单侧精确符号检验 **p=0.74609375**）——需 Δ>0 且 p<.05 ⇒ 不过。
+  - strict 终载体：sha `ab31b039aeca11c533788429f216798aa2e063a6e6aee35bd29cc0eb428ae492`、复杂度 10、accepted 9 / rejected 3991 / invalid 0、lineage `b0a3c47c534c61c3c64fe8a70f887ec00895a15116f638ab3dd090d17187e6bb`、val .531392、test .36315875。
+  - vs B0（恒收下）：Δ +0.07121375（6↑/1↓/13=；p=.0625，仅参照）；baselines：B1 val .4187 / test .37091125；B0 sha `4ca8207d…`。
+- **G3' ❌**：`val − test = 0.531392 − 0.36315875 = +0.16823325 > 0.05`。
+- **`all_checks' = false`**。z 对照格：accepted 0 / rejected 4000 / invalid 0 / audit 0 mismatch、val .411908、test .291945。
+- 次要读数（只描述）：
+  - **S1**（V373 冻结 strict 载体在 fresh 4 对）：test .36377、vs B1 Δ −0.00714125（0↑/1↓/19=）、p=1.0、sd .031936641、MDE80 .019991215。
+  - **S3**（fresh test20 ANOVA）：d mean .07896625 / τ² 0（raw −.006091988）/ σ² .176689488 / sd4 .195141957 / MDE80 .12215201；
+    g .08948625 / 0（raw −.000681752）/ .043251309 / .100653243 / .063005394；
+    Δ −.0077525 / 0（raw −.010625579）/ .086161273 / .104473629 / .065396821。
+  - S2（V372 答案选择重放）不在分析器范围（PREREG_v377 §1）；本轮未跑。
+
+### 448.3 判决（按 PREREG_v376 §1.2 口径）
+
+- **G2' 不过 ⇒ fresh 样本未复现（Phase 1 保持停）**。⛔ 写「策略无效/无差异」；n_test=20 限度照写。
+- 观察（描述，不改判）：fresh 样本上 strict 终载体与 V373 冻结载体相对 B1 的 Δ 均为小幅负值（−.0078 / −.0071；符号平衡），vs B0 为正（+0.0712、6↑1↓、p=.0625）但未达 .05；G3' gap +.1682 与 V372（+.1655）同形（val 增益未泛化到 test）。
+- 预算账：V378 有效 21484s（5.97h）+ V379 补跑 2962s（0.823h）= **24446s（6.7906h）**；墙钟 76649+2962=79611s（22.11h，含休眠 55165s）。
+  批准：B 档 4.853h（缓冲 5.338h）+ 补跑 ~0.81h ⇒ 有效 6.79h 超批准 5.663h 约 1.13h、超含缓冲 6.148h 约 0.64h（主因 V378 有效 5.97h > 设计 4.853h）。如实记账。
+
+### 448.4 自踩
+
+**W1** 预注册非盲。**W2** 补跑 P1~P3 命中（preflight、rc=0、耗时 2962s∈[2000,3600]、G0' 全过、readings 落盘）；P4 不预设。
+**W3** 补跑是「替换损坏 B4 的 1→1 明示补跑」，非「收第 5 对」（PREREG_v379 落盘、用户批准、归档留痕）。**W4** G0' 全过（features_ok true、sig 一致、split 同 V373）。
+**W5** 判决只写「fresh 样本未复现（Phase 1 保持停）」，⛔ 策略无效/无差异。**W6** S3 τ² 全被 clamp 0（raw 负）；n=20/k=4 的描述性差异，⛔ 用来推翻旧定价或宣称「无轮间变异」。
+**W7** 预算有效口径超批准 +1.13h（含缓冲 +0.64h），如实记。**W8** 补跑脚本为单 pass 特化（diff 21 删 12 增），已静态审计。**W9** 630 自认执行轮终局。
+
+### 448.5 纪律
+
+**809.** ⭐⭐ **环境故障损坏的 pass 只能「归档 + 明示单次补跑」**：损坏 pass 原样归档（不删证）、新 PREREG 落盘、用户批追加、只补一次；⛔ 静默重跑、⛔ 顺手多收一对；补跑产物先落新 EV，再补回（有效 pass sha 不变）。
+**810.** ⭐ **补跑脚本必须修 rc 传播并重新审计**：`|| FAIL=1` + `exit $FAIL`；相对原采集器 diff 白名单 + 19 export 逐字同 + `bash -n`；⛔ 用被吞 rc 的旧脚本重跑。
+**811.** ⭐ **预算记账分「墙钟 elapsed」与「有效运行」**：墙钟含系统休眠（V378 60494s 含 55165s）、有效 = 墙钟 − 休眠；⛔ 拿墙钟当算力、⛔ 只报有效不算超支；超批准必须如实写。
+**812.** ⭐ **fresh 重开 G2'/G3' 不过只写「fresh 样本未复现（Phase 1 保持停）」**：附 S1/S3 描述、n_test=20 限度、⛔ 「策略无效/无差异」；τ²=0 的 fresh S3 不得反推定价（⛔ 宣称无轮间变异）。
+
+- **CI**：待提交后补填。

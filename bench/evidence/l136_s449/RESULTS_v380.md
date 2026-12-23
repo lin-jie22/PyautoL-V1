@@ -96,7 +96,7 @@ val .582404、test .416895、gap +.165509、Δ +.00333（3↑/2↓/15=、p .5）
 - 证据：`bench/evidence/l136_s449/`：`PREREG_v380.md`、`audit_v380.py`、`readings_v380.json`、`RESULTS_v380.md`、
   `readings_v380_delivery.json`。`mw/*` 零改动、`harness_sha` 仍 `b1a08766bafcf29d`。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c VERDICTS 408 轮、3d 396/396）。
-- **CI**：待提交后补填。
+- **CI**：主体 `ffe488b` → run **51346610402**（py3.11/3.12/3.13 三档全绿）。
 
 ## 8 纪律（813~816）
 

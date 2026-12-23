@@ -1,0 +1,40 @@
+{
+  "round": "V382",
+  "section": "§451",
+  "kind": "maintenance (doc)",
+  "llm": "0",
+  "budget_h": 0,
+  "p0": {
+    "passed": 21,
+    "total": 21,
+    "all_checks": true
+  },
+  "probe_elapsed_s": 0.117,
+  "commit_main": "1dfe52e",
+  "ci_run_main": 51360558169,
+  "ci_jobs": {
+    "py3.11": "success",
+    "py3.12": "success",
+    "py3.13": "success"
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, check_counts 43 decl 0 drift, verdicts 410, withdraw static 396/396)",
+  "files": [
+    "docs/FRONTIER_2026-12.md",
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l138_s451/PREREG_v382.md",
+    "bench/evidence/l138_s451/probe_v382.py",
+    "bench/evidence/l138_s451/readings_v382.json",
+    "bench/evidence/l138_s451/RESULTS_v382.md"
+  ],
+  "sha16": {
+    "docs/FRONTIER_2026-12.md": "44f76eada4430caa",
+    "DESIGN.md": "f64db1d54cedb49a",
+    "README.md": "5d7558493ef58199",
+    "ASSESSMENT.md": "cad72dec834b2768",
+    "docs/VERDICTS.md": "5235a5874a36a3ef"
+  },
+  "note": "零 LLM、零 mw/*、零预算；不改任何旧读数/判决；Phase 1 保持停。"
+}

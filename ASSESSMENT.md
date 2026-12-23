@@ -5286,6 +5286,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
   #1 三档题池（T1 pool73 7.87h val37/test36；T2 pool112 12.08h val56/test56；T3 pool128 13.81h val64/test64 + 新造 ≥16 题）+ 切分 seed 20261223 + 功效外推 + K1~K4；#2 1 pass pilot（env_v1 val4096 / z* / K=20 / a≥1 判斜率 / 报价 ≤0.95h / 红线）；#3 D3 θ 慢环 0 预算设计（`docs/DESIGN_BACKLOG_2026-12.md`）；预算汇总 推荐 13.03h・上限 14.76h。
 - **V385**：执行轮：A 档 #2 Phase 2 智能变异器 1 pass pilot（`bench/evidence/l141_s454/`：`PREREG_v385.md` / `pilot_v385.py` / `probe_v385.py` / `readings_v385.json` / `RESULTS_v385.md`）：
   K=20 次本地 qwen2.5:7b 提案（6 条 train 错误样例 → 完整载体 JSON → validate → val 4096 配对 z 闸 z*=4.2148 → 谱系 LINEAGE_KEYS_V1 无 test）；valid 13/20=0.65；a=0（12 负 / 1 微正 +0.0071 z=1.997）；70.347s（上限 0.95h）；P1✅ P3✅ ⇒ a=0 判「1 pass pilot 不见斜率」停；test 未生成未读；不改旧读数/判决。
+  补记录（无 LLM）：跨日 CI 修正（`54bc557` run 51378722864 红 → `4f5c85d` run 51380334740 三档绿）+ §19.5 新鲜度口径改按轮（§454.5，纪律 834；controls 6/6）。
 
 ### 19.5 截至 V384 补记录 `977fd70` 的位置（2026-12-24；V385 收尾时复核）
 

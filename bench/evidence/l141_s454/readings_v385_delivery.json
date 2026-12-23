@@ -1,0 +1,83 @@
+{
+  "round": "V385",
+  "section": "§454 / §454.5",
+  "kind": "execution round (#2 pilot, real LLM) + supplementary record commit (0 LLM)",
+  "llm": "20 calls (qwen2.5:7b, pilot) ; supplementary: 0",
+  "budget_h": 0.0195,
+  "pilot": {
+    "k_target": 20,
+    "k_done": 20,
+    "stop_reason": "completed",
+    "a_accepted": 0,
+    "valid": 13,
+    "invalid": 7,
+    "valid_frac": 0.65,
+    "elapsed_total_s": 70.347,
+    "sum_call_elapsed_s": 70.278,
+    "final_val": 0.463623047,
+    "final_carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "lineage_sha256": "2e0a2f7088325eace36dcca7106db02b80200ced629319ce81e0a80bdd6a7e67",
+    "P1_link_integrity": true,
+    "P2_signal": false,
+    "P2_verdict": "a=0: 1 pass pilot 不见斜率 => 停；不加跑到 k=4",
+    "P3_valid_frac_ge_0.5": true,
+    "P4_elapsed_le_900": true
+  },
+  "p0": {
+    "passed": 32,
+    "total": 32,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "54bc557",
+    "subject_run": 51378722864,
+    "subject_conclusion": "failure",
+    "reason": "§19.5 title date 2026-12-23 != HEAD commit date 2026-12-24 (cross-midnight)",
+    "fix_sha": "4f5c85d",
+    "fix_run": 51380334740,
+    "fix_conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate_change": {
+    "file": "bench/check_counts.py",
+    "what": "§19.5 freshness: per-round (all commits after anchor must be round hv+1) replaces rev-list count<=2",
+    "controls": {
+      "all_temp_ok": true,
+      "old_hole_confirmed": true,
+      "cross_round_still_red": true,
+      "real_repo_rc": 0,
+      "delta_observed": [
+        "A_same_round_3_commits",
+        "C_unlabeled_commit",
+        "E_next_round_only",
+        "F_same_round_4_commits"
+      ]
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 43 decl 0 drift, 3c 413 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l141_s454/RESULTS_v385.md",
+    "bench/evidence/l141_s454/controls_v385_freshness.py",
+    "bench/evidence/l141_s454/controls_v385_freshness.json",
+    "bench/evidence/l141_s454/readings_v385.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "5b111e8cd2c5bab8",
+    "README.md": "e9c55c888678f279",
+    "ASSESSMENT.md": "d7dfe0bbb41321c8",
+    "docs/VERDICTS.md": "9ff1febc9c1da400",
+    "bench/evidence/l141_s454/RESULTS_v385.md": "a14a589def0d9c26",
+    "bench/evidence/l141_s454/controls_v385_freshness.py": "441de992fc7bf8e8",
+    "bench/evidence/l141_s454/controls_v385_freshness.json": "ee751741465cc10b",
+    "bench/evidence/l141_s454/readings_v385.json": "c81a2b9edcb7663a"
+  },
+  "note": "V385 补记录：填 CI 51380334740（4f5c85d 三档绿）+ README 最近核验→V385 + §19.5 新鲜度口径改按轮（同轮多枚提交允许、跨轮仍红）+ 交付读数。不改读数/判决；mw/* 零改动；冻结 8 文件未动；预算 0.0195h ≤ 0.95h 内。"
+}

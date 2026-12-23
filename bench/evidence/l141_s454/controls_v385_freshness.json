@@ -1,0 +1,83 @@
+{
+  "round": "V385",
+  "section": "§454.5",
+  "what": "§19.5 freshness: per-round (new) vs rev-list count<=2 (old)",
+  "temp_cases": [
+    {
+      "case": "A_same_round_3_commits",
+      "tail": [
+        "V385 主",
+        "V385 修正",
+        "V385 补记录：c"
+      ],
+      "new_rc": 0,
+      "old_rc": 1,
+      "expect_new": 0,
+      "ok": true
+    },
+    {
+      "case": "B_cross_round",
+      "tail": [
+        "V385 主",
+        "V385 补记录：c",
+        "V386 主"
+      ],
+      "new_rc": 1,
+      "old_rc": 1,
+      "expect_new": 1,
+      "ok": true
+    },
+    {
+      "case": "C_unlabeled_commit",
+      "tail": [
+        "V385 主",
+        "hotfix without round"
+      ],
+      "new_rc": 1,
+      "old_rc": 0,
+      "expect_new": 1,
+      "ok": true
+    },
+    {
+      "case": "D_anchor_is_head",
+      "tail": [],
+      "new_rc": 0,
+      "old_rc": 0,
+      "expect_new": 0,
+      "ok": true
+    },
+    {
+      "case": "E_next_round_only",
+      "tail": [
+        "V386 主"
+      ],
+      "new_rc": 1,
+      "old_rc": 0,
+      "expect_new": 1,
+      "ok": true
+    },
+    {
+      "case": "F_same_round_4_commits",
+      "tail": [
+        "V385 主",
+        "V385 修正1",
+        "V385 修正2",
+        "V385 补记录：c"
+      ],
+      "new_rc": 0,
+      "old_rc": 1,
+      "expect_new": 0,
+      "ok": true
+    }
+  ],
+  "all_temp_ok": true,
+  "real_repo_rc": 0,
+  "delta_observed": [
+    "A_same_round_3_commits",
+    "C_unlabeled_commit",
+    "E_next_round_only",
+    "F_same_round_4_commits"
+  ],
+  "old_hole_confirmed": true,
+  "cross_round_still_red": true
+}

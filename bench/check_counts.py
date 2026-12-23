@@ -61,6 +61,9 @@ CI 文件里写着"让『契约 N/0』这句话别人 clone 后能自证"，
   4 提交 / 2 轮照样绿）。补 `git rev-list --count <sha>..HEAD ≤ _MAX_STALE_COMMITS`（=2：一轮 =
   主体 + 补记录两枚提交）：写了锚点=当前 HEAD 时 dist 0、提交推送后 dist 2，跨一轮不更新 ⇒ ≥4 红。
   算不出（浅克隆/无 git）⇒ 显式降级说明「主题与新鲜度未验」（⛔ 静默跳过）。⛔ 不计入 `seen`。
+  ★ V385（§454.5）：该提交数阈值假定「一轮两枚提交」（主体+补记录）；V385 跨日先补一枚修正提交
+  4f5c85d 再补记录，第 3 枚就被判陈旧 ⇒ 改**按轮**：锚点之后 `sha..HEAD` 的提交轮号须全部
+  == hv+1（本轮），跨轮才红；无轮号提交 ⇒ 显式 ❌。同轮几枚提交不设上限。
 
 ★ V352（§421）再把 §19 里**剩下的滚动轮号引用**交给机制：§19 区块内还有 5 处「右端跟着最新轮走」
   的叙述型范围（导语逐节 `V324~…`｜§19.4 标题 `V343~…`｜§19.4 正文 `- **V343~…**（交付面`｜
@@ -279,13 +282,16 @@ def _check_recent_ci(readme: Path) -> int:
 _RE_A195 = re.compile(r"^###\s+19\.5\s")
 _RE_A195_TITLE_V = re.compile(r"V(\d+)\s*(?:补记录|后)")
 _RE_A195_HEAD = re.compile(r"HEAD\s*`([0-9a-f]{7,40})`\s*（V(\d+)\s*补记录后）")
-# 锚点允许落后当前 HEAD 的提交数。**一轮 = 主体 + 补记录两枚提交**：写盘时锚点=HEAD（0），
-# 本推送后 HEAD 前进两枚（2）；下一轮再不更新锚点 ⇒ ≥4 红。⛔ 不是随手取的数（纪律 703）。
-_MAX_STALE_COMMITS = 2
+# 锚点新鲜度（V351 立 / **V385 改为按「轮」算**，⛔ 不再按提交数硬阈值）。
+# 旧口径 `git rev-list --count <sha>..HEAD <= 2` 假定「一轮 = 主体 + 补记录两枚提交」；V385 因跨日
+# 先补一枚修正提交（4f5c85d）再补记录，正常流程的第 3 枚提交也被判「落后 3 提交」陈旧（口径洞，
+# 纪律 703/834）。新口径：锚点之后 `sha..HEAD` 的提交**轮号必须全部 == hv+1（本轮）**；跨到更晚
+# 的轮 ⇒ 陈旧 rc=1。同轮几枚提交（主体 / 修正 / 补记录）不设上限；落后一整轮仍红（见负控）。
+_SET_NUMBER_RE = re.compile(r"^V(\d+)\s")
 
 
 def _check_current_state(assess: Path) -> int:
-    """§19.5 标题轮号 == 正文 HEAD 标注轮号；git 可查该 sha 时再核提交主题 + 新鲜度（≤2 提交）。
+    """§19.5 标题轮号 == 正文 HEAD 标注轮号；git 可查该 sha 时再核提交主题 + 新鲜度（按轮）。
 
     0=一致 / 1=矛盾、主题不符或锚点陈旧。注意：只验「内部自洽」不验「新鲜度」= 洞
     （V351 前：三处一致指向 3 轮前的 `5dd7a64` 仍 rc=0）。
@@ -325,19 +331,32 @@ def _check_current_state(assess: Path) -> int:
             print(f"  ❌ :{i0 + 1} §19.5 HEAD `{sha}` 的提交主题不是「V{hv} 补记录…」：{subj[:60]}")
             return 1
         note = f"；git 主题 ✅ `{subj[:16]}…`"
-        # 新鲜度：锚点允许落后当前 HEAD ≤ _MAX_STALE_COMMITS（一轮 = 主体 + 补记录两枚提交）
+        # 新鲜度（V385 起按轮）：锚点之后 `sha..HEAD` 的提交轮号必须全部 == hv+1（本轮）
         head_p = subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "--short", "HEAD"],
                                 capture_output=True, text=True)
-        cnt_p = subprocess.run(["git", "-C", str(_ROOT), "rev-list", "--count", f"{sha}..HEAD"],
+        log_p = subprocess.run(["git", "-C", str(_ROOT), "log", "--format=%s", f"{sha}..HEAD"],
                                capture_output=True, text=True)
-        cnt = cnt_p.stdout.strip()
-        if head_p.returncode == 0 and cnt_p.returncode == 0 and cnt.isdigit():
-            if int(cnt) > _MAX_STALE_COMMITS:
-                print(f"  ❌ :{i0 + 1} §19.5 HEAD 标注 `{sha}` 落后当前 HEAD "
-                      f"`{head_p.stdout.strip()}` {cnt} 个提交"
-                      f"（> {_MAX_STALE_COMMITS}：陈旧 ⇒ 按 698 更新 §19.5 锚点，不许改核对器）")
+        if head_p.returncode == 0 and log_p.returncode == 0:
+            subjs = [s for s in log_p.stdout.splitlines() if s.strip()]
+            labels: list[int] = []
+            unlabeled: list[str] = []
+            for s in subjs:
+                mm = _SET_NUMBER_RE.match(s)
+                if mm:
+                    labels.append(int(mm.group(1)))
+                else:
+                    unlabeled.append(s[:40])
+            off = sorted({r for r in labels if r != hv + 1})
+            if unlabeled:
+                print(f"  ❌ :{i0 + 1} §19.5 HEAD 标注 `{sha}` 之后存在无轮号提交"
+                      f"（须以 `V<n> ` 开头，算不出是否本轮）：{unlabeled[:3]}")
                 return 1
-            note += f"；距 HEAD {cnt} 提交 ✅"
+            if off:
+                print(f"  ❌ :{i0 + 1} §19.5 HEAD 标注 `{sha}` 落后当前 HEAD "
+                      f"`{head_p.stdout.strip()}`：锚点之后出现别的轮 V{off}（非本轮 V{hv + 1}"
+                      f"：陈旧 ⇒ 按 698 更新 §19.5 锚点，不许改核对器）")
+                return 1
+            note += f"；距 HEAD {len(subjs)} 提交、均属本轮 V{hv + 1} ✅"
         else:
             note += "（算不出距 HEAD：只验主题）"
     else:

@@ -50924,3 +50924,44 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **830.** ⭐ θ 慢环设计：⛔ 用 torch / LoRA / 新依赖充「慢环固化」；θ 只在慢环边界按「快环过闸谱系」更新、须过同 z 闸与全部护栏、可回滚（sha）；⛔ 快环内动 θ。
 
 - **CI**：主体 `bc63e04` → run **51373361374**（py3.11/3.12/3.13 三档全绿）。
+
+（→ **V385 §454 A 档 #2 Phase 2 智能变异器 1 pass pilot 执行（K=20；a=0 ⇒ 停；70.347s / 上限 0.95h；真实 LLM 调用）**，见 §454）
+
+## §454（V385）—— A 档 #2 Phase 2 智能变异器：1 pass pilot 执行（K=20；a=0 ⇒ 「1 pass pilot 不见斜率」停；用 70.347s / 上限 0.95h）
+
+> 用户 2026-12-24 00:00「#1 选 T2，#2 也批 ≤0.95h」；上游 `bench/evidence/l140_s453/PREREG_v384.md` §2。
+> 判据 `bench/evidence/l141_s454/PREREG_v385.md`（跑前落盘）；运行器 `pilot_v385.py`；探针 `probe_v385.py` → `readings_v385.json`；结论 `RESULTS_v385.md`。
+> 真实 LLM 调用（本地 `qwen2.5:7b`）；不改旧读数/判决（Phase 1 仍停）；`mw/*` 零改动（`harness_sha` 仍 `b1a08766bafcf29d`）；冻结 8 文件零改动。
+
+### 454.1 起因 / 范围
+
+| 项 | 内容 |
+|---|---|
+| 批准 | 用户 2026-12-24 00:00「#2 也批 ≤0.95h」 |
+| 规模 | K=20 次 LLM 提案（1 pass pilot，只估斜率，不报效应量） |
+| 预算 | 上限 3420s（0.95h）；实耗 **70.347s**（0.0195h） |
+| 模型 | 本地 `qwen2.5:7b`（`/api/chat`，T=0.2、num_predict 512、seed 20261224） |
+
+### 454.2 装置（不改冻结 8 文件）
+
+- 环境：train `make_split("train")` 512、val `env_v1.make_split_n("val", 4096)` 4096；**test 未生成未读**。
+- 起点 `baseline()`；闸 `accept_z(delta, se, Z_CRIT=4.214799669993037)`（val 4096 配对差）。
+- 提议：当前载体 JSON + 6 条 train 错误样例（x/y/pred）+ `OPS_NAMES` 10 算子 + 结构约束；要求只回一个完整载体 JSON；解析 = 第一个平衡 `{...}`；`validate` 拒 ⇒ invalid。
+- 谱系键集恰等 `LINEAGE_KEYS_V1`（9 键，无 test）；落盘 `pilot_raw_v385.jsonl` / `lineage_v385.jsonl` / `candidates_v385.jsonl` / `pilot_meta_v385.json`。
+
+### 454.3 读数（P0 32/32；`readings_v385.json`，70.347s 运行）
+
+- **装置/护栏 6 项 ✅**：冻结 8 文件 sha16 == V369 锚（`check_drift` 8/8）；`mw/*` 相对 `977fd70` 零 diff；`harness_sha` 前 16 `b1a08766bafcf29d`（64 位）；pilot 源码 `test` 0 次、无 `splits_v1(` 调用；PREREG mtime ≤ pilot mtime ≤ raw mtime。
+- **落盘/时序 7 项 ✅**：raw / lineage / candidates 各 20 行；`k_done=20`、`stop_reason=completed`；`elapsed_total 70.347s ≤ 3420s`；20 条响应全落盘且 `elapsed_s>0`、`attempts=1`；call 合计 70.278s ≤ total。
+- **独立重放 8 项 ✅**：probe 重建 train/val 后逐步重放 z 闸，20 行谱系 `val/delta/se/z/accepted/cand/parent` 全等；终载体 sha `4ca8207d…`；final_val 0.463623047；谱系 sha256 `2e0a2f70…`；键集恰等 `LINEAGE_KEYS_V1`；无 test 键；a=0；valid=13（0.65）。
+- **判据 4 项 ✅**：P1 链路完整 ✅；P2 规则判定（a=0 ⇒ 停）✅；P3 valid 0.65 ≥ 0.5 ✅；P4 70.347s ≤ 900s ✅。
+- **记录面 6 项 ✅**：DESIGN §454；README V385 行；`最近核验：` 行在（V385 由补记录填）；ASSESSMENT 有 V385；VERDICTS 413 轮；RESULTS 在。
+- 门禁：`./run_tests.sh` **rc=0**（契约 871/0、锚层 100/0、3b 43 处 0 漂移、3c 413 轮、3d 396/396）。
+
+### 454.4 纪律
+
+**831.** ⭐ 执行轮按预注册停：pilot a=0 ⇒ 判「1 pass pilot 不见斜率」即停；⛔ 加跑到 k=4；⛔ 换 prompt/改阈值续命（要续须新 PREREG + 另批）。
+**832.** ⭐ pilot 只报斜率读数（a / valid / elapsed）；⛔ 报效应量；⛔ 把 pilot 读成 k=4 实验结论。
+**833.** ⭐ 每次 LLM 提案必须落盘原始响应 + 耗时 + 解析/校验结果；invalid 也进谱系（null 行），⛔ 静默丢步。
+
+- **CI**：（填于提交后）

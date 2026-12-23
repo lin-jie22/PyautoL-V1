@@ -1,0 +1,197 @@
+{
+  "round": "V385",
+  "section": "§454",
+  "elapsed_s": 70.347,
+  "p0": {
+    "passed": 32,
+    "total": 32,
+    "all_checks": true,
+    "checks": [
+      {
+        "name": "frozen_8_sha16_ok",
+        "ok": true,
+        "detail": "{\"ok\": true, \"checked\": 8, \"mismatches\": [], \"missing\": []}"
+      },
+      {
+        "name": "mw_zero_diff_vs_base",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "harness_sha_b1a",
+        "ok": true,
+        "detail": "b1a08766bafcf29d2609"
+      },
+      {
+        "name": "pilot_src_no_test_word",
+        "ok": true,
+        "detail": "count=0"
+      },
+      {
+        "name": "pilot_src_no_splits_v1",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "prereg_le_pilot_le_raw_mtime",
+        "ok": true,
+        "detail": "{\"prereg\": 1798041854.4586706, \"pilot\": 1798041883.1189625, \"raw\": 1798041959.8654575}"
+      },
+      {
+        "name": "raw_lines_20",
+        "ok": true,
+        "detail": "20"
+      },
+      {
+        "name": "lineage_lines_20",
+        "ok": true,
+        "detail": "20"
+      },
+      {
+        "name": "cand_lines_20",
+        "ok": true,
+        "detail": "20"
+      },
+      {
+        "name": "meta_k_done_20_completed",
+        "ok": true,
+        "detail": "20/completed"
+      },
+      {
+        "name": "elapsed_within_cap",
+        "ok": true,
+        "detail": "70.347 <= 3420.0"
+      },
+      {
+        "name": "all_responses_saved_with_elapsed",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "sum_call_elapsed_le_total",
+        "ok": true,
+        "detail": "70.278 <= 70.347"
+      },
+      {
+        "name": "replay_all_rows_match",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "final_carrier_sha_matches",
+        "ok": true,
+        "detail": "4ca8207df792ba5d"
+      },
+      {
+        "name": "final_val_matches",
+        "ok": true,
+        "detail": "0.463623047 vs 0.463623047"
+      },
+      {
+        "name": "lineage_digest_matches",
+        "ok": true,
+        "detail": "2e0a2f7088325eac"
+      },
+      {
+        "name": "lineage_keys_exact",
+        "ok": true,
+        "detail": "['accepted', 'cand', 'delta', 'op', 'parent', 'se', 't', 'val', 'z']"
+      },
+      {
+        "name": "lineage_no_test_key",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "accepted_0",
+        "ok": true,
+        "detail": "a=0"
+      },
+      {
+        "name": "valid_13",
+        "ok": true,
+        "detail": "valid=13"
+      },
+      {
+        "name": "valid_frac_0.65",
+        "ok": true,
+        "detail": "0.65"
+      },
+      {
+        "name": "P1_link_integrity",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "P2_verdict_matches_prereg_rule",
+        "ok": true,
+        "detail": "a=0: 1 pass pilot 不见斜率 => 停；不加跑到 k=4"
+      },
+      {
+        "name": "P3_valid_frac_ge_0.5",
+        "ok": true,
+        "detail": "13/20"
+      },
+      {
+        "name": "P4_elapsed_le_900",
+        "ok": true,
+        "detail": "70.347"
+      },
+      {
+        "name": "design_454",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "readme_v385_row",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "readme_recent_line_exists",
+        "ok": true,
+        "detail": "V385 由补记录填"
+      },
+      {
+        "name": "assessment_v385",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "verdicts_413",
+        "ok": true,
+        "detail": "lines=437"
+      },
+      {
+        "name": "results_exists",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  "pilot": {
+    "k_target": 20,
+    "k_done": 20,
+    "stop_reason": "completed",
+    "a_accepted": 0,
+    "valid": 13,
+    "invalid": 7,
+    "valid_frac": 0.65,
+    "elapsed_total_s": 70.347,
+    "sum_call_elapsed_s": 70.278,
+    "final_val": 0.463623047,
+    "final_carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "lineage_sha256": "2e0a2f7088325eace36dcca7106db02b80200ced629319ce81e0a80bdd6a7e67",
+    "P1_link_integrity": true,
+    "P2_signal": false,
+    "P2_verdict": "a=0: 1 pass pilot 不见斜率 => 停；不加跑到 k=4",
+    "P3_valid_frac_ge_0.5": true,
+    "P4_elapsed_le_900": true
+  },
+  "sha16": {
+    "pilot_v385.py": "79fc69aa01e0a419",
+    "PREREG_v385.md": "9beeb2296a77eb3b",
+    "pilot_raw_v385.jsonl": "12f8d568f2c89b59",
+    "lineage_v385.jsonl": "7c4ab5f97d3f175f"
+  }
+}

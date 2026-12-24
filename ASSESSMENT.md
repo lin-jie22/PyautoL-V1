@@ -5287,6 +5287,11 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 - **V385**：执行轮：A 档 #2 Phase 2 智能变异器 1 pass pilot（`bench/evidence/l141_s454/`：`PREREG_v385.md` / `pilot_v385.py` / `probe_v385.py` / `readings_v385.json` / `RESULTS_v385.md`）：
   K=20 次本地 qwen2.5:7b 提案（6 条 train 错误样例 → 完整载体 JSON → validate → val 4096 配对 z 闸 z*=4.2148 → 谱系 LINEAGE_KEYS_V1 无 test）；valid 13/20=0.65；a=0（12 负 / 1 微正 +0.0071 z=1.997）；70.347s（上限 0.95h）；P1✅ P3✅ ⇒ a=0 判「1 pass pilot 不见斜率」停；test 未生成未读；不改旧读数/判决。
   补记录（无 LLM）：跨日 CI 修正（`54bc557` run 51378722864 红 → `4f5c85d` run 51380334740 三档绿）+ §19.5 新鲜度口径改按轮（§454.5，纪律 834；controls 6/6）。
+- **V386**：执行轮：A 档 #1 T2（`bench/evidence/l142_s455/`：`PREREG_v386.md` / `prep_v386.py` / `suite_pool112.jsonl` / `split_v386.json` / `analyze_t2_v386.py` / `s4_v386.py` / `run_v386_t2.sh` / `probe_v386.py` / `readings_v386.json` / `RESULTS_v386.md`）：
+  用户 2026-12-24 00:00「#1 选 T2」⇒ pool112（112 题，seed 20261223 切 val 56 / test 56；与 pool45 重叠 45 题=val23/test22、新题 67）× k=4 采集 8 pass（A1 B1 A2 B2 A3 B3 A4 B4）全 rc=0 / GREEN / sig `bdb89f92c7d543de` / 112/112 / errors 0 / truncated 0；合 44637s（12.399h）vs 报价 12.08h（+0.32h = +2.65%）、墙钟 45319s。
+  G0'✅ G1'✅（15/15、审计 0 mismatch、复跑一致）；strict 终载体（2 规则 / cx 6 / sha `1308b935…`）val .739628571、test .723719643、gap +.015908929（G3✅）；相对恒打回基线 B1（val .735052679 / test .724463839）test **Δ −.000744196（0↑/1↓/55=、p=1.0）⇒ G2❌**；vs B0 +.063712054（24↑/6↓/26=、p=.0007155 仅参照）；z 1 接受但终载体退化为恒打回（default 2 / rules []、Δ 0）；kill 未触发。S1 Δ +.004017857（2↑/2↓/52=、p=.6875）；S3 test56 ANOVA d/g/Δ；S4（补算，不进主判）：pool45 22 题 .376、非 pool45 34 题 .949 ⇒ 混池均值由组成主导。
+  判决：本次扩样本未见 test 增益（未检出错）；Phase 1 保持停；不改旧读数/判决；预算单项超 0.32h 如实记。P0 探针 33/33。
+  补记录（无 LLM）：主体 `36398e0` → run **51516375759** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v386_delivery.json`；不改读数/判决。
 
 ### 19.5 截至 V385 补记录 `2640647` 的位置（2026-12-24；V386 收尾时复核）
 

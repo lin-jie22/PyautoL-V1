@@ -1,0 +1,170 @@
+{
+  "round": "V386",
+  "section": "§455",
+  "kind": "execution round (#1 T2, real LLM k=4)",
+  "llm": "8 pass × 112 tasks (qwen2.5:7b, T=0.8)",
+  "budget_h_quote": 12.08,
+  "budget_h_passsum": 12.3992,
+  "budget_h_wall": 12.5886,
+  "elapsed_s": {
+    "passes": [
+      4813,
+      7458,
+      5417,
+      6430,
+      4478,
+      5493,
+      4168,
+      6380
+    ],
+    "sum": 44637,
+    "wall": 45319
+  },
+  "suite_split": {
+    "suite_sha16": "de0c23961ef3f52c",
+    "split_sha16": "a59196309ec5a697",
+    "val_n": 56,
+    "test_n": 56,
+    "in_pool45": {
+      "val": 23,
+      "test": 22
+    },
+    "fresh": {
+      "val": 33,
+      "test": 34
+    }
+  },
+  "G0_ok": true,
+  "checks": {
+    "G0_data_anchor": true,
+    "G1_mechanism": true,
+    "G2_policy_gain_vs_always_reject": false,
+    "G3_gap_le_0.05": true
+  },
+  "all_checks": false,
+  "kill": {
+    "K2_strict_gap_gt_05_and_test_not_significant": false,
+    "K3_z_accepted_0_and_strict_gap_gt_05": false,
+    "strict_gap": 0.015908929,
+    "z_accepted": 1
+  },
+  "strict": {
+    "accepted": 4,
+    "val": 0.739628571,
+    "test": 0.723719643,
+    "gap": 0.015908929,
+    "carrier_sha": "1308b9357cb21cce73d666da69c25928035954a046d96a5b4de15f4e836efd1c",
+    "complexity": 6,
+    "vs_B1": {
+      "delta": -0.000744196,
+      "delta_raw": -0.0007441964285714289,
+      "sd": 0.005569056,
+      "mde80": 0.002083303,
+      "up": 0,
+      "down": 1,
+      "tie": 55,
+      "sign_test_one_sided_p": 1.0,
+      "sign_test_one_sided_p_raw": 1.0
+    },
+    "vs_B0": {
+      "delta": 0.063712054,
+      "delta_raw": 0.06371205357142858,
+      "sd": 0.179069978,
+      "mde80": 0.066987493,
+      "up": 24,
+      "down": 6,
+      "tie": 26,
+      "sign_test_one_sided_p": 0.000715453,
+      "sign_test_one_sided_p_raw": 0.000715453177690506
+    }
+  },
+  "z": {
+    "accepted": 1,
+    "carrier_sha": "dca53b6145bb7d8cbb1440abeeeb5e8179359a08b36ff9ddace99205bbdcc634",
+    "complexity": 0,
+    "val": 0.735052679,
+    "test": 0.724463839
+  },
+  "B1": {
+    "carrier_sha": "41a08aa3709476a0edfe07aa7707c4707a4c3856669b24f0e634471f06ee1edf",
+    "val": 0.735052679,
+    "test": 0.724463839,
+    "complexity": 2,
+    "validate_ok": true
+  },
+  "S1": {
+    "ok": true,
+    "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+    "complexity": 14,
+    "test": 0.728481696,
+    "vs_B1": {
+      "delta": 0.004017857,
+      "delta_raw": 0.0040178571428571425,
+      "sd": 0.050357039,
+      "mde80": 0.018837841,
+      "up": 2,
+      "down": 2,
+      "tie": 52,
+      "sign_test_one_sided_p": 0.6875,
+      "sign_test_one_sided_p_raw": 0.6875
+    }
+  },
+  "S4": {
+    "in_pool45": {
+      "n": 22,
+      "delta": -0.001894318,
+      "up": 0,
+      "down": 1,
+      "tie": 21,
+      "p": 1.0
+    },
+    "not_in_pool45": {
+      "n": 34,
+      "delta": 0.0,
+      "up": 0,
+      "down": 0,
+      "tie": 34
+    }
+  },
+  "p0": {
+    "passed": 33,
+    "total": 33,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "36398e0",
+    "run": 51516375759,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 43 decl 0 drift, 3c 414 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l142_s455/RESULTS_v386.md",
+    "bench/evidence/l142_s455/readings_v386.json",
+    "bench/evidence/l142_s455/s4_v386.py",
+    "bench/evidence/l142_s455/s4_v386.json",
+    "bench/evidence/l142_s455/readings_v386_probe.json",
+    "bench/evidence/l142_s455/PREREG_v386.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "24927d8d8f543caa",
+    "README.md": "f21109b6867870a4",
+    "ASSESSMENT.md": "0a5f2b8a6a5a5e0d",
+    "docs/VERDICTS.md": "2f00d567e80d44ed",
+    "bench/evidence/l142_s455/RESULTS_v386.md": "11b8d57a904226c3",
+    "bench/evidence/l142_s455/readings_v386.json": "05f7d0cb8ccc047d",
+    "bench/evidence/l142_s455/s4_v386.py": "dbdb0a1e5ccd4294",
+    "bench/evidence/l142_s455/s4_v386.json": "897029136010be67",
+    "bench/evidence/l142_s455/readings_v386_probe.json": "e3c27095e123b7a0",
+    "bench/evidence/l142_s455/PREREG_v386.md": "24af32acb592b518"
+  },
+  "note": "V386 补记录：填 CI 51516375759（36398e0 三档绿）+ README 最近核验→V386 + 交付读数；不改读数/判决；mw/* 零改动；冻结 8 文件未动；预算 pass 合计 44637s（超报价 0.32h 如实记）。"
+}

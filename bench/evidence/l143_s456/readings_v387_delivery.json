@@ -1,0 +1,134 @@
+{
+  "round": "V387",
+  "section": "§456",
+  "kind": "0-budget preregistration + theta-B v0 prototype (synthetic env, zero LLM, zero mw/*)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "elapsed_s": 14.839,
+  "anchor_v369": {
+    "accepted": true,
+    "all_ok": true,
+    "carrier_sha": true,
+    "expected": {
+      "accepted": 12,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "val": 0.736572
+    },
+    "lineage_sha256": true,
+    "val": true
+  },
+  "primary": {
+    "seed": 20261222,
+    "fast": {
+      "accepted": 12,
+      "val": 0.736572,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162"
+    },
+    "slow": {
+      "accepted": true,
+      "val_init": 0.736572,
+      "val_final": 0.815918,
+      "record": {
+        "accepted": true,
+        "cand": "a0b1c4f1e6af6617",
+        "carrier": "4b85e09e6c6571fc",
+        "delta": 0.079345703,
+        "fit_n": 309,
+        "op": "ridge",
+        "parent": "ab0035c6d4a92abd",
+        "s": 1,
+        "se": 0.005058588,
+        "val": 0.815918,
+        "z": 15.685345
+      },
+      "theta_final_sha": "a0b1c4f1e6af6617285f1795a3dc304578b4acd091c4e57e5537bc6f58bf53d3"
+    },
+    "test": {
+      "baseline": 0.4404296875,
+      "fast_final_zero_theta": 0.7197265625,
+      "post_slow": 0.7861328125,
+      "post_slow_minus_baseline": 0.345703125,
+      "post_slow_minus_fast_zero_theta": 0.06640625
+    }
+  },
+  "secondary": {
+    "seed": 20261245,
+    "fast": {
+      "accepted": 8,
+      "val": 0.70166
+    },
+    "slow": {
+      "accepted": true,
+      "val_init": 0.70166,
+      "val_final": 0.732178,
+      "record": {
+        "accepted": true,
+        "cand": "30dbbef0da732e77",
+        "carrier": "e46f7a219319e7e4",
+        "delta": 0.030517578,
+        "fit_n": 287,
+        "op": "ridge",
+        "parent": "ab0035c6d4a92abd",
+        "s": 1,
+        "se": 0.003807691,
+        "val": 0.732178,
+        "z": 8.01472
+      }
+    },
+    "test": {
+      "baseline": 0.4404296875,
+      "fast_final_zero_theta": 0.66845703125,
+      "post_slow": 0.70361328125,
+      "post_slow_minus_baseline": 0.26318359375,
+      "post_slow_minus_fast_zero_theta": 0.03515625
+    }
+  },
+  "p0": {
+    "passed": 38,
+    "total": 38,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "8c9e7f4",
+    "run": 51574483534,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 43 decl 0 drift, 3c 415 rounds, withdraw 396/396)",
+  "limitations": [
+    "val4096 used twice (carrier gate + theta gate) => optimistic; prototype only",
+    "synthetic env n=2048 not same source as real-record 45 tasks; no extrapolation"
+  ],
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l143_s456/PREREG_v387.md",
+    "bench/evidence/l143_s456/theta_v1.py",
+    "bench/evidence/l143_s456/slowloop_v387.py",
+    "bench/evidence/l143_s456/probe_v387.py",
+    "bench/evidence/l143_s456/readings_v387.json",
+    "bench/evidence/l143_s456/readings_v387_probe.json",
+    "bench/evidence/l143_s456/RESULTS_v387.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "0e8f21b2f42bbd26",
+    "README.md": "eca370e24ee2f120",
+    "ASSESSMENT.md": "8140368fe3049bb1",
+    "docs/VERDICTS.md": "38d4f0e999658167",
+    "bench/evidence/l143_s456/PREREG_v387.md": "d0e0a10941e3db5b",
+    "bench/evidence/l143_s456/theta_v1.py": "0e5d8f91ed87030a",
+    "bench/evidence/l143_s456/slowloop_v387.py": "971f5aab611f2de0",
+    "bench/evidence/l143_s456/probe_v387.py": "8b94601dd8aba596",
+    "bench/evidence/l143_s456/readings_v387.json": "08bfd42ee017dfd0",
+    "bench/evidence/l143_s456/readings_v387_probe.json": "04123430a22a75bb",
+    "bench/evidence/l143_s456/RESULTS_v387.md": "aab9df2b2d4ef9df"
+  },
+  "note": "V387 补记录：填 CI 51574483534（8c9e7f4 三档全绿）+ README 最近核验→V387 + 交付读数；不改读数/判决；mw/* 零改动；冻结 8 文件未动；预算 0h。"
+}

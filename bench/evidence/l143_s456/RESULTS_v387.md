@@ -65,4 +65,5 @@
 - DESIGN §456；README V387 行（CI 填于提交后）；ASSESSMENT §19.5 锚→V386 补记录 `dbab3b2`、§19 滚动→V387、§19.4 加 V387；`docs/VERDICTS.md` 415 轮；`readings_v387_delivery.json`。
 - `mw/*` 零改动；冻结 8 文件零改动；预算 0h；不改旧读数/判决。
 
-- **CI**：（填于提交后）
+- **CI**：`8c9e7f4` → run **51574483534**（py3.11/3.12/3.13 三档全绿）。
+- 补记录（无 LLM）：填 CI；README 最近核验→V387；交付读数 `readings_v387_delivery.json`；不改读数/判决。

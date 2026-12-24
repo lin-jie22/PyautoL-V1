@@ -1,0 +1,157 @@
+{
+  "round": "V388",
+  "section": "§457",
+  "kind": "0-budget preregistration + v0 prototypes for B-backlog #4/#5/#6 (offline + synthetic env, zero LLM, zero mw/*)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "elapsed_s": 36.84,
+  "boundary": {
+    "passed": 41,
+    "total": 41,
+    "all_ok": true,
+    "live_frozen8_match": true
+  },
+  "f6": {
+    "anchor_ok": true,
+    "lineage_equal": true,
+    "replay_determinism": true,
+    "accepted": 12,
+    "val": 0.736572,
+    "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+    "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+    "target_transfer": {
+      "base_acc": 0.44043,
+      "cand_acc": 0.719727,
+      "delta": 0.279297,
+      "n": 2048,
+      "no_efficacy_claimed": true
+    },
+    "falsification": {
+      "cand": {
+        "S1": {
+          "base_acc": 0.02994,
+          "cand_acc": 0.908683,
+          "delta": 0.878743,
+          "n_sub": 668,
+          "rejected": false,
+          "subset": "S1"
+        },
+        "S2": {
+          "base_acc": 0.026432,
+          "cand_acc": 0.192364,
+          "delta": 0.165932,
+          "n_sub": 681,
+          "rejected": false,
+          "subset": "S2"
+        }
+      },
+      "neg_baseline": {
+        "S1": {
+          "base_acc": 0.02994,
+          "cand_acc": 0.02994,
+          "delta": 0.0,
+          "n_sub": 668,
+          "rejected": true,
+          "subset": "S1"
+        },
+        "S2": {
+          "base_acc": 0.026432,
+          "cand_acc": 0.026432,
+          "delta": 0.0,
+          "n_sub": 681,
+          "rejected": true,
+          "subset": "S2"
+        }
+      },
+      "neg_control_rejected_all": true
+    },
+    "archived_regression": {
+      "cand_passed": false,
+      "rows": [
+        {
+          "acc_cand": 0.938767,
+          "acc_hist": 1.0,
+          "n_set": 2368,
+          "sha16": "1a7dc627294a130a",
+          "t": 48
+        },
+        {
+          "acc_cand": 0.975539,
+          "acc_hist": 1.0,
+          "n_set": 3107,
+          "sha16": "d5310c39498a8b3b",
+          "t": 488
+        },
+        {
+          "acc_cand": 1.0,
+          "acc_hist": 1.0,
+          "n_set": 3400,
+          "sha16": "4b85e09e6c6571fc",
+          "t": 1508
+        }
+      ],
+      "neg_control_rejected": true,
+      "self_control_ok": true
+    },
+    "timing_s": {
+      "replay": 12.059,
+      "replay_rerun": 12.74,
+      "run_evolution_v1": 11.973
+    },
+    "no_efficacy_claimed": true
+  },
+  "taxonomy": {
+    "replay_passed": 9,
+    "replay_total": 9,
+    "negatives_all_raised": true,
+    "sensitivity_ok": true,
+    "double_layer_ok": true
+  },
+  "p0": {
+    "passed": 43,
+    "total": 43,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "3a216e8",
+    "run": 51579561790,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 44 decl 0 drift, 3c 416 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l144_s457/PREREG_v388.md",
+    "bench/evidence/l144_s457/boundary_v1.py",
+    "bench/evidence/l144_s457/f6_probe_v0.py",
+    "bench/evidence/l144_s457/failure_taxonomy_v0.py",
+    "bench/evidence/l144_s457/run_v388.py",
+    "bench/evidence/l144_s457/probe_v388.py",
+    "bench/evidence/l144_s457/readings_v388.json",
+    "bench/evidence/l144_s457/readings_v388_probe.json",
+    "bench/evidence/l144_s457/RESULTS_v388.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "77a98ddae9033755",
+    "README.md": "e237f1e373abe3d9",
+    "ASSESSMENT.md": "d9d7e20cbe7371ef",
+    "docs/VERDICTS.md": "15a077c23615e7d4",
+    "bench/evidence/l144_s457/PREREG_v388.md": "85a98ac0b834db96",
+    "bench/evidence/l144_s457/boundary_v1.py": "2890ece212478878",
+    "bench/evidence/l144_s457/f6_probe_v0.py": "a0d277d3b3057d4d",
+    "bench/evidence/l144_s457/failure_taxonomy_v0.py": "c54e63b2be02aad3",
+    "bench/evidence/l144_s457/run_v388.py": "8fd115860d52aca9",
+    "bench/evidence/l144_s457/probe_v388.py": "a9d14d7436dd73f4",
+    "bench/evidence/l144_s457/readings_v388.json": "598b540547337c51",
+    "bench/evidence/l144_s457/readings_v388_probe.json": "1fa664f2199a8294",
+    "bench/evidence/l144_s457/RESULTS_v388.md": "1ba8eee5fe6102b1"
+  },
+  "note": "V388 补记录：填 CI 51579561790（3a216e8 三档全绿）+ README 最近核验→V388 + 交付读数；不改读数/判决；mw/* 与 bench/carrier_proto 零改动、冻结 8 文件未动；预算 0h；#4/#5/#6 未实施、F6 真实记录执行仍卡 D5.3 前置 #1。"
+}

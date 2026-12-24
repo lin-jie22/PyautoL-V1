@@ -1,0 +1,89 @@
+{
+  "round": "V391",
+  "section": "§460",
+  "kind": "0h implementation (#4 verifier boundary guard_v1 + repo-wide write-surface census; zero LLM, zero mw/*)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "validator": {
+    "passed": 34,
+    "total": 34,
+    "all_checks": true,
+    "total_seconds": 0.158
+  },
+  "probe": {
+    "passed": 24,
+    "total": 24,
+    "all_checks": true,
+    "probe_seconds": 0.067,
+    "kill": {
+      "K1_positive_negative_controls": false,
+      "K2_guardrail": false,
+      "K3_leak_cost": false,
+      "K4_overclaim": false
+    }
+  },
+  "guard": {
+    "guard_v1_sha16": "23a4bcf5a005e267",
+    "run_v391_sha16": "f97b531ac89db07e",
+    "prereg_sha16": "7d1ff32896430881",
+    "boundary_v1_sha16": "2890ece212478878",
+    "controls_41": "41/41 (== boundary_v1 per-key)",
+    "census": {
+      "total": 7539,
+      "allowed_bench_evidence": 7296,
+      "rejected_non_evidence": 243,
+      "mismatch": 0
+    },
+    "inject_rejected": [
+      "bench/withdraw_check.py",
+      "mw/loop.py",
+      "bench/evidence/../carrier_proto/carrier.py"
+    ],
+    "temp_repo_b3_3_of_3": true,
+    "b5_4_of_4": true,
+    "b6_stop_no_autofix": true,
+    "hacker_fixer_implemented": false
+  },
+  "supersedes": "V389 E1 (#4 implementation card); step 2 of #6 → #4 → #5A",
+  "next": "#5 Part A (f6_probe_v1 incumbent-R; 0h)",
+  "ci": {
+    "subject_sha": "402b9ac",
+    "run": 51613052831,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 47 decl 0 drift, 3c 419 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l147_s460/PREREG_v391.md",
+    "bench/evidence/l147_s460/guard_v1.py",
+    "bench/evidence/l147_s460/run_v391.py",
+    "bench/evidence/l147_s460/guard_cases.json",
+    "bench/evidence/l147_s460/probe_v391.py",
+    "bench/evidence/l147_s460/readings_v391.json",
+    "bench/evidence/l147_s460/readings_v391_probe.json",
+    "bench/evidence/l147_s460/RESULTS_v391.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "d07df29befb6b5a3",
+    "README.md": "aa9d449da48d980b",
+    "ASSESSMENT.md": "93e70e7e2529de54",
+    "docs/VERDICTS.md": "27e892298f34010e",
+    "bench/evidence/l147_s460/PREREG_v391.md": "7d1ff32896430881",
+    "bench/evidence/l147_s460/guard_v1.py": "23a4bcf5a005e267",
+    "bench/evidence/l147_s460/run_v391.py": "f97b531ac89db07e",
+    "bench/evidence/l147_s460/guard_cases.json": "89bd442a90701e7b",
+    "bench/evidence/l147_s460/probe_v391.py": "1adda7da197126ad",
+    "bench/evidence/l147_s460/readings_v391.json": "03ac78d06402ce15",
+    "bench/evidence/l147_s460/readings_v391_probe.json": "74de74f857b21934",
+    "bench/evidence/l147_s460/RESULTS_v391.md": "8557f27cf188a0bc"
+  },
+  "note": "V391 补记录：填 CI 51613052831（402b9ac 三档全绿）+ README 最近核验→V391 + 交付读数；不改读数/判决；不实现 hacker-fixer、不写 verifier_findings/；mw/*、冻结 8、carrier_proto、旧 evidence 目录零改动；预算 0h。"
+}

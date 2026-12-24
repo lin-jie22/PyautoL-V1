@@ -5318,7 +5318,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 
 - **V391**：#4 verifier 边界实施（`bench/evidence/l147_s460/`：`PREREG_v391.md`（23:12 跑前落盘）/ `guard_v1.py` / `run_v391.py` → `readings_v391.json` + `guard_cases.json` / `probe_v391.py` / `readings_v391_probe.json` / `RESULTS_v391.md`）：
   用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 第 2 步 #4（0h、零 LLM、零 `mw/*`）：`guard_v1.py` 冻结 B1~B6（与 `boundary_v1.py` 41 例逐键相等）+ 聚合入口 `check_batch`（violations ⇒ STOP、`auto_fix=False`、输入非法 `INPUT` violation）；真仓 `git ls-files` 普查 7539 = `bench/evidence/` 7296 允 + 243 拒（mismatch 0）；V388 `l144_s457` 10/10 allowed；注入 3 条越界 3/3 拒 + STOP；临时仓 B3 换代 3/3；B5 4/4；B6 正负控 + fail-closed；⛔ 不实现 hacker-fixer；校验 **34/34 `all_checks=true`**（≈0.16s）；不改旧读数/判决（Phase 1 仍停）。
-  P0 探针 `readings_v391_probe.json` **24/24**；门禁 rc=0（419 轮）；补记录（无 LLM）：主体 （填于补记录） → run **（填于补记录）** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v391_delivery.json`。
+  P0 探针 `readings_v391_probe.json` **24/24**；门禁 rc=0（419 轮）；补记录（无 LLM）：主体 `402b9ac` → run **51613052831** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v391_delivery.json`。
 
 ### 19.5 截至 V390 补记录 `7d7348f` 的位置（2026-12-24；V391 收尾时复核）
 

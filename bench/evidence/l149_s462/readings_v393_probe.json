@@ -1,0 +1,150 @@
+{
+  "round": "V393",
+  "section": "§462",
+  "passed": 27,
+  "total": 27,
+  "all_checks": true,
+  "kill": {
+    "K1_anchor_or_controls": "not_triggered",
+    "K2_guardrails": "not_triggered",
+    "K3_leak_llm_dep_time": "not_triggered",
+    "K4_trial_redline": "not_triggered (P1 not met / P2 not drawn explicit; no efficacy/MDE/CI; no verdicts changed)"
+  },
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "readings_all_checks",
+      "ok": true,
+      "detail": "34/34 1.056s"
+    },
+    {
+      "name": "readings_zero_llm_zero_budget",
+      "ok": true,
+      "detail": "0/0.0"
+    },
+    {
+      "name": "readings_under_60s",
+      "ok": true,
+      "detail": "1.056s"
+    },
+    {
+      "name": "anchor_reproduced",
+      "ok": true,
+      "detail": "accepted=accepted=12 val=val=0.501319"
+    },
+    {
+      "name": "adapter_counts",
+      "ok": true,
+      "detail": "val={'n': 100, 'y0': 64, 'y1': 36, 'ties': 51} test={'n': 80, 'y0': 50, 'y1': 30, 'ties': 31}"
+    },
+    {
+      "name": "tt_numbers",
+      "ok": true,
+      "detail": "80/0.375/0.625/-0.25"
+    },
+    {
+      "name": "fals_numbers",
+      "ok": true,
+      "detail": "S1=-0.04 S2=-0.3"
+    },
+    {
+      "name": "incumbent_r_numbers",
+      "ok": true,
+      "detail": "[(1, 36, 0.972222), (1540, 42, 0.952381), (1852, 44, 1.0)]"
+    },
+    {
+      "name": "stepwise_numbers",
+      "ok": true,
+      "detail": "passed=3/12"
+    },
+    {
+      "name": "sealed_test_order",
+      "ok": true,
+      "detail": "build_idx=16 tt_idx=17"
+    },
+    {
+      "name": "static_one_test_access",
+      "ok": true,
+      "detail": "occurrences=1"
+    },
+    {
+      "name": "results_exists",
+      "ok": true,
+      "detail": "RESULTS ok (W1..W10)"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§462 subsections 5/5"
+    },
+    {
+      "name": "design_discipline_870_874",
+      "ok": true,
+      "detail": "870..874"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1668"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V393 bullet"
+    },
+    {
+      "name": "assessment_anchor_v392",
+      "ok": true,
+      "detail": "anchor 79f3302"
+    },
+    {
+      "name": "assessment_roll_v393",
+      "ok": true,
+      "detail": "roll refs"
+    },
+    {
+      "name": "assessment_title_date",
+      "ok": true,
+      "detail": "date"
+    },
+    {
+      "name": "verdicts_421",
+      "ok": true,
+      "detail": "421"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "引与 DESIGN 一致（421 轮（✗ 25 / ✓ 54 / · 342））"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v0.py': True, 'f6_probe_v1.py': True, 'readings_v388.json': True, 'readings_v373.json': True, 'lineage_v373_strict.jsonl': True}"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    }
+  ]
+}

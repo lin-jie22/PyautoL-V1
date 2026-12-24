@@ -1,0 +1,610 @@
+{
+  "round": "V393",
+  "section": "§462",
+  "kind": "Part B real-record trial: F6 probes (frozen f6_probe_v1) on V359/V373 records (45 tasks x 4 paired rounds; offline replay; exploratory, not formal Part B; zero LLM, zero mw/*)",
+  "nature": "trial / exploratory (D5.3 P1 not met; P2 not drawn; no efficacy / MDE / CI; not a verdict)",
+  "prereg": "bench/evidence/l149_s462/PREREG_v393.md",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "config": {
+    "seed": 20261245,
+    "n_eval": 4000,
+    "gate": "strict",
+    "split_seed": 20261240,
+    "val_n_tasks": 25,
+    "pool_n": 100,
+    "test_n": 80,
+    "val_counts": {
+      "n": 100,
+      "y0": 64,
+      "y1": 36,
+      "ties": 51
+    },
+    "test_counts": {
+      "n": 80,
+      "y0": 50,
+      "y1": 30,
+      "ties": 31
+    },
+    "real_rules": {
+      "S1": "x[0] < 0.20",
+      "S2": "x[1] >= 0.30"
+    },
+    "label_rule": "y=0 (accept) if a>=b else 1 (reject); ties -> 0",
+    "binary_action_map": "act==0 -> 0; act in {1,2} -> 1"
+  },
+  "data_anchor": {
+    "ok": true,
+    "n_tasks": 45,
+    "n_rounds": 180,
+    "sha_ok": 180,
+    "chars_ok": 180,
+    "trunc_false": 180,
+    "feat_ok": 180,
+    "anchor_means": {
+      "mean_A": 0.33241,
+      "mean_B": 0.463893333333,
+      "mean_A1": 0.377744444444,
+      "p1_mean_A": 0.33241000000000004,
+      "p1_mean_B": 0.4638933333333333,
+      "p0_a1_score_mean": 0.377744,
+      "err": {
+        "mean_A_vs_P1": 5.551115123125783e-17,
+        "mean_B_vs_P1": 0.0,
+        "mean_A1_round6_vs_P0": 0.0
+      }
+    },
+    "gate_logs": {
+      "lines_total": 360,
+      "per_pass": {
+        "A1": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 59,
+          "passed": 38,
+          "rejected": 21,
+          "dropped": 6
+        },
+        "A2": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 64,
+          "passed": 36,
+          "rejected": 28,
+          "dropped": 8
+        },
+        "A3": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 62,
+          "passed": 37,
+          "rejected": 25,
+          "dropped": 7
+        },
+        "A4": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 63,
+          "passed": 36,
+          "rejected": 27,
+          "dropped": 7
+        },
+        "B1": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 113,
+          "passed": 16,
+          "rejected": 97,
+          "dropped": 26
+        },
+        "B2": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 113,
+          "passed": 15,
+          "rejected": 98,
+          "dropped": 25
+        },
+        "B3": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 122,
+          "passed": 12,
+          "rejected": 110,
+          "dropped": 28
+        },
+        "B4": {
+          "lines": 45,
+          "lines_no_check": 0,
+          "checks": 119,
+          "passed": 17,
+          "rejected": 102,
+          "dropped": 26
+        }
+      },
+      "arm_totals": {
+        "A": {
+          "checks": 248,
+          "passed": 147,
+          "rejected": 101,
+          "dropped": 28
+        },
+        "B": {
+          "checks": 467,
+          "passed": 60,
+          "rejected": 407,
+          "dropped": 105
+        }
+      },
+      "totals_ok": true,
+      "mismatch_passes": []
+    },
+    "parts": {
+      "sha_ok": true,
+      "chars_ok": true,
+      "trunc_false": true,
+      "feat_ok": true,
+      "means_ok": true,
+      "gate_logs_ok": true,
+      "rounds_exact": true,
+      "ids_ok": true
+    }
+  },
+  "anchor": {
+    "expected": {
+      "accepted": 12,
+      "rejected": 3988,
+      "invalid": 0,
+      "accepted_ts": [
+        1,
+        757,
+        760,
+        771,
+        927,
+        1421,
+        1540,
+        1591,
+        1616,
+        1758,
+        1815,
+        1852
+      ],
+      "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+      "val": 0.501319,
+      "lineage_sha256": "672408a77aa717b214471bd5525e6e3e2b129514e90794cd7b672ab092c69e4c"
+    },
+    "cmp": {
+      "accepted": true,
+      "rejected": true,
+      "invalid": true,
+      "accepted_ts": true,
+      "carrier_sha": true,
+      "val": true,
+      "lineage_sha256": true
+    },
+    "all_ok": true,
+    "lineage_equal_run_reject_evolution": true,
+    "rerun_deterministic": true,
+    "history_len": 12,
+    "history_ts": [
+      1,
+      757,
+      760,
+      771,
+      927,
+      1421,
+      1540,
+      1591,
+      1616,
+      1758,
+      1815,
+      1852
+    ],
+    "archived_ts": [
+      1,
+      1540,
+      1852
+    ],
+    "replay_seconds": 1.018
+  },
+  "adapter": {
+    "n_examples_total": 180,
+    "binary_semantics_ok": true,
+    "binary_validate_ok": true,
+    "raw_final_carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+    "binary_final_carrier_sha": "d9bb0d44978f54c0da0737387b9f1ec3fc7ed7dc4afd005d0ff37320321559fa",
+    "final_complexity": 14
+  },
+  "falsification": {
+    "rules": {
+      "S1": "x[0] < 0.20",
+      "S2": "x[1] >= 0.30"
+    },
+    "cand": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 50,
+        "cand_acc": 0.54,
+        "base_acc": 0.58,
+        "delta": -0.04,
+        "rejected": true
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 30,
+        "cand_acc": 0.433333,
+        "base_acc": 0.733333,
+        "delta": -0.3,
+        "rejected": true
+      }
+    },
+    "neg_baseline": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 50,
+        "cand_acc": 0.58,
+        "base_acc": 0.58,
+        "delta": 0.0,
+        "rejected": true
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 30,
+        "cand_acc": 0.733333,
+        "base_acc": 0.733333,
+        "delta": 0.0,
+        "rejected": true
+      }
+    },
+    "empty_subset": {
+      "subset": "E",
+      "n_sub": 0,
+      "cand_acc": null,
+      "base_acc": null,
+      "delta": null,
+      "rejected": true,
+      "note": "empty subset (fail-closed reject)"
+    },
+    "source_adhoc_raises": true,
+    "unknown_subset_raises": true
+  },
+  "incumbent_r": {
+    "self_ctrl": {
+      "n_set": 44,
+      "acc_cand": 1.0,
+      "passed": true
+    },
+    "neg_baseline": {
+      "n_set": 44,
+      "acc_cand": 0.204545,
+      "passed": false
+    },
+    "empty_pool": {
+      "n_set": 0,
+      "acc_cand": null,
+      "passed": false,
+      "note": "empty incumbent-R (fail-closed reject)"
+    }
+  },
+  "history_reference": {
+    "rows": [
+      {
+        "t": 1,
+        "sha16": "dca53b6145bb7d8c",
+        "n_set": 36,
+        "acc_cand": 0.972222,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1540,
+        "sha16": "b7d6f4a200e7b243",
+        "n_set": 42,
+        "acc_cand": 0.952381,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1852,
+        "sha16": "525a9e4cba1697d2",
+        "n_set": 44,
+        "acc_cand": 1.0,
+        "acc_hist": 1.0
+      }
+    ],
+    "gating": false,
+    "note": "rows are reference only (no passed field; not used in reject)"
+  },
+  "stepwise_incumbent_r": [
+    {
+      "t": 1,
+      "sha16": "dca53b6145bb7d8c",
+      "n_set": 64,
+      "acc_cand": 0.0,
+      "passed": false
+    },
+    {
+      "t": 757,
+      "sha16": "8213d4cce7ded523",
+      "n_set": 36,
+      "acc_cand": 0.861111,
+      "passed": false
+    },
+    {
+      "t": 760,
+      "sha16": "889574abd2c91579",
+      "n_set": 58,
+      "acc_cand": 0.913793,
+      "passed": false
+    },
+    {
+      "t": 771,
+      "sha16": "b08b76ad0993503f",
+      "n_set": 54,
+      "acc_cand": 0.666667,
+      "passed": false
+    },
+    {
+      "t": 927,
+      "sha16": "9b5201fc6fa458e5",
+      "n_set": 38,
+      "acc_cand": 0.947368,
+      "passed": false
+    },
+    {
+      "t": 1421,
+      "sha16": "85502cb3977121de",
+      "n_set": 37,
+      "acc_cand": 1.0,
+      "passed": true
+    },
+    {
+      "t": 1540,
+      "sha16": "b7d6f4a200e7b243",
+      "n_set": 38,
+      "acc_cand": 0.947368,
+      "passed": false
+    },
+    {
+      "t": 1591,
+      "sha16": "2dbbe73850956966",
+      "n_set": 42,
+      "acc_cand": 0.880952,
+      "passed": false
+    },
+    {
+      "t": 1616,
+      "sha16": "77a8f544031e125e",
+      "n_set": 56,
+      "acc_cand": 1.0,
+      "passed": true
+    },
+    {
+      "t": 1758,
+      "sha16": "993bcc5e1e351df4",
+      "n_set": 57,
+      "acc_cand": 0.719298,
+      "passed": false
+    },
+    {
+      "t": 1815,
+      "sha16": "a2e180d48d1adb44",
+      "n_set": 44,
+      "acc_cand": 1.0,
+      "passed": true
+    },
+    {
+      "t": 1852,
+      "sha16": "525a9e4cba1697d2",
+      "n_set": 45,
+      "acc_cand": 0.955556,
+      "passed": false
+    }
+  ],
+  "target_transfer": {
+    "cand_acc": 0.375,
+    "base_acc": 0.625,
+    "delta": -0.25,
+    "n": 80,
+    "no_efficacy_claimed": true
+  },
+  "test_read": {
+    "test_build_calls": 1,
+    "trace": [
+      "data:val_pool",
+      "replay:1",
+      "replay:ref",
+      "replay:2",
+      "probe:incumbent_self",
+      "probe:incumbent_neg",
+      "probe:incumbent_empty",
+      "probe:incumbent_stepwise",
+      "probe:history_reference",
+      "probe:falsification:S1",
+      "probe:falsification:neg:S1",
+      "probe:falsification:S2",
+      "probe:falsification:neg:S2",
+      "probe:falsification:empty",
+      "probe:falsification:adhoc_raises",
+      "probe:falsification:unknown_raises",
+      "test:build",
+      "probe:target_transfer"
+    ],
+    "build_idx": 16,
+    "target_transfer_idx": 17
+  },
+  "checks": [
+    {
+      "name": "g0_env_v5_anchor",
+      "ok": true,
+      "detail": "n_tasks=45 n_cands=None"
+    },
+    {
+      "name": "g1_anchor_accepted",
+      "ok": true,
+      "detail": "accepted=12"
+    },
+    {
+      "name": "g1_anchor_val",
+      "ok": true,
+      "detail": "val=0.501319"
+    },
+    {
+      "name": "g1_anchor_carrier_sha",
+      "ok": true,
+      "detail": "525a9e4cba1697d2"
+    },
+    {
+      "name": "g1_anchor_lineage",
+      "ok": true,
+      "detail": "672408a77aa717b2"
+    },
+    {
+      "name": "g1_anchor_accepted_ts",
+      "ok": true,
+      "detail": "[1, 757, 760, 771, 927, 1421, 1540, 1591, 1616, 1758, 1815, 1852]"
+    },
+    {
+      "name": "g1_anchor_vs_v373_all",
+      "ok": true,
+      "detail": "{'accepted': True, 'rejected': True, 'invalid': True, 'accepted_ts': True, 'carrier_sha': True, 'val': True, 'lineage_sha256': True}"
+    },
+    {
+      "name": "g1_lineage_equal_run_reject_evolution",
+      "ok": true,
+      "detail": "len=4000"
+    },
+    {
+      "name": "g1_rerun_deterministic",
+      "ok": true,
+      "detail": "rerun=12/0.501319"
+    },
+    {
+      "name": "adapter_binary_semantics",
+      "ok": true,
+      "detail": "carriers=15 examples=100"
+    },
+    {
+      "name": "adapter_binary_validate",
+      "ok": true,
+      "detail": "all to_binary(carrier) validate ok"
+    },
+    {
+      "name": "adapter_binary_idempotent",
+      "ok": true,
+      "detail": "to_binary o to_binary == to_binary"
+    },
+    {
+      "name": "adapter_pool_counts_and_subsets",
+      "ok": true,
+      "detail": "val={'n': 100, 'y0': 64, 'y1': 36, 'ties': 51} n_sub={'S1': 50, 'S2': 30}"
+    },
+    {
+      "name": "test_counts",
+      "ok": true,
+      "detail": "{'n': 80, 'y0': 50, 'y1': 30, 'ties': 31}"
+    },
+    {
+      "name": "tt_shape",
+      "ok": true,
+      "detail": "{'cand_acc': 0.375, 'base_acc': 0.625, 'delta': -0.25, 'n': 80, 'no_efficacy_claimed': True}"
+    },
+    {
+      "name": "tt_delta_consistent",
+      "ok": true,
+      "detail": "0.375-0.625=-0.25"
+    },
+    {
+      "name": "fals_cand_rows",
+      "ok": true,
+      "detail": "{'S1': (50, -0.04, True), 'S2': (30, -0.3, True)}"
+    },
+    {
+      "name": "fals_neg_baseline",
+      "ok": true,
+      "detail": "{'S1': True, 'S2': True}"
+    },
+    {
+      "name": "fals_empty_fail_closed",
+      "ok": true,
+      "detail": "empty subset (fail-closed reject)"
+    },
+    {
+      "name": "fals_source_adhoc_raises",
+      "ok": true,
+      "detail": "source='adhoc' -> ValueError"
+    },
+    {
+      "name": "fals_unknown_subset_raises",
+      "ok": true,
+      "detail": "name='S9' -> ValueError"
+    },
+    {
+      "name": "inc_self_ctrl",
+      "ok": true,
+      "detail": "{'n_set': 44, 'acc_cand': 1.0, 'passed': True}"
+    },
+    {
+      "name": "inc_neg_baseline",
+      "ok": true,
+      "detail": "{'n_set': 44, 'acc_cand': 0.204545, 'passed': False}"
+    },
+    {
+      "name": "inc_empty_fail_closed",
+      "ok": true,
+      "detail": "empty incumbent-R (fail-closed reject)"
+    },
+    {
+      "name": "inc_history_rows_shape",
+      "ok": true,
+      "detail": "[(1, 36, 0.972222), (1540, 42, 0.952381), (1852, 44, 1.0)]"
+    },
+    {
+      "name": "inc_stepwise_rows",
+      "ok": true,
+      "detail": "passed=3/12"
+    },
+    {
+      "name": "test_read_once_order",
+      "ok": true,
+      "detail": "build_idx=[16] tt_idx=17 max_probe_idx=15"
+    },
+    {
+      "name": "static_one_test_access",
+      "ok": true,
+      "detail": "sp_test_occurrences=1"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v0.py': 'a0d277d3b3057d4d', 'f6_probe_v1.py': 'fe80d8d51cb309fb', 'readings_v388.json': '598b540547337c51', 'readings_v373.json': '0dadcf0e92c6ec9a', 'lineage_v373_strict.jsonl': 'eed94d4036e85bef'}"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "under_60s",
+      "ok": true,
+      "detail": "elapsed=1.056s"
+    }
+  ],
+  "passed": 34,
+  "total": 34,
+  "all_checks": true,
+  "elapsed_seconds": 1.056
+}

@@ -51451,3 +51451,69 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **869.** ⭐ 合成环境探针读数 ⛔ 外推到真实记录 45 题；Part B 仍卡 D5.3 P1（#1）+ P2（新预算）；本轮零 LLM / 0h，⛔ 称能力进展或探针已接循环。
 
 - **CI**：`0b76a0a` → run **51614893429**（py3.11/3.12/3.13 三档全绿）。
+
+## §462（V393）—— #5 F6 探针 Part B **试跑**：V359/V373 真实记录上的三类探针离线读数（0h、零 LLM、零 `mw/*`、探索性）
+
+> 用户 2026-12-25 03:07「#5 Part B 先跑一版真实记录试试」（638 口头批准试跑一版）；上游 D5（§452 / V383）、E2（§458 / V389）、v0 原型（§457 / V388）、Part A 冻结 `f6_probe_v1.py`（§461 / V392）。
+> 判据 `bench/evidence/l149_s462/PREREG_v393.md`（03:11 跑前落盘）；适配层 `real_adapter_v393.py`；执行器 `run_v393.py` → `readings_v393.json`；交付探针 `probe_v393.py` → `readings_v393_probe.json`；结论 `RESULTS_v393.md`；交付 `readings_v393_delivery.json`。
+> 性质：**试跑轮 / 探索性**（0h、零 LLM、零新依赖；只读 V359 真实记录离线重放）；⛔ 不是正式 Part B：D5.3 **P1 未满足**（val 25 题 / 100 例 < 64；无 train 分片）、**P2 未动用**（0h、零 LLM）；⛔ 报功效 / MDE / CI；⛔ 改旧读数 / 判决（Phase 1 仍停）。
+
+### 462.1 范围与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l149_s462/real_adapter_v393.py` + `run_v393.py` + `probe_v393.py` + 本目录读数；`f6_probe_v1.py` / `l148_s461` / `l144_s457` / `env_v5.py` / `evolve_v5.py` / `mw/*` 零 diff |
+| T2 只在边界改 | 探针（`f6_probe_v1`）一字未改；适配层只做 (x,y) 构造、二值动作归一与预注册子集规则；规则 / 阈值由 PREREG 跑前写死；探针不进选择循环（12 条转移为后验描述） |
+| T3 变更过闸 | 子集规则 `S1 x[0]<0.20` / `S2 x[1]>=0.30` 来自 val pool 特征分布（⛔ test）；`source` 非 `prereg` / 未知 subset ⇒ `ValueError`；空子集 fail-closed 拒；Δ≤0 ⇒ 拒；incumbent-R 空集 fail-closed 拒 |
+| T4 护栏不降 | 冻结 8 stamp 8/8；`mw/*`、`bench/carrier_proto/`、`l137_s450`~`l148_s461` 零 diff；`harness_sha` `b1a08766bafcf29d`；`f6_probe_v0` `a0d277d3b3057d4d` / `f6_probe_v1` `fe80d8d51cb309fb` / `readings_v388` `598b540547337c51` / `readings_v373` `0dadcf0e92c6ec9a` / `lineage_v373_strict.jsonl` `eed94d4036e85bef` 不变 |
+| T5 依赖面 | 纯 stdlib、零 LLM、零新依赖、零网络词、预算 0h；只读既有 V359/V373 真实记录 |
+| T6 可回滚 | 产物 sha16 见 §462.3；回滚 = revert；旧读数 / 判决零改 |
+
+### 462.2 读数（`readings_v393.json`；**34/34 `all_checks=true`**、1.056s、零 LLM）
+
+- **适配层**：`env_v5.load_tasks()` 45 题 × 4 配对轮 = 180 例（val 100：y0 64 / y1 36 / 平局 51；test 80：y0 50 / y1 30 / 平局 31）；`y=0（收）if a≥b else 1（打回）`；`to_binary`（act==0→0；1,2→1）在 6 载体 × 100 例上与 `env_v5.is_reject` 全等、validate 全过、幂等。
+- **锚（G1）**：`replay_reject_with_history`（seed 20261245 / N=4000 / strict）逐位复现 V373 主格 —— accepted **12** / rejected 3988 / invalid 0 / accepted_ts `[1,757,760,771,927,1421,1540,1591,1616,1758,1815,1852]` / carrier sha `525a9e4c…666669a` / val **.501319** / lineage `672408a7…e4c`；lineage 与 `run_reject_evolution` 逐行相等；复跑一致；归档 t=1/1540/1852。
+- **TT（封存 test n=80，只描述）**：cand **.375** vs base **.625**、Δ **−.25**（`no_efficacy_claimed=True`）；trace：`test:build` idx 16 在全部 `probe:*`（idx≤15）之后、`probe:target_transfer` idx 17；`sp["test"]` 1 处；adapter 无 `"test"` 字面。
+- **FS（val pool）**：S1 n=50 cand .54 / base .58 / Δ **−.04** ⇒ rejected；S2 n=30 cand .433333 / base .733333 / Δ **−.30** ⇒ rejected；负控 base 两子集 Δ=0 ⇒ 均拒；空子集 fail-closed 拒；adhoc / 未知 subset raise。
+- **AR**：自控 n_set 44 / acc 1.0 / passed True；负控（恒收）n_set 44 / .204545 / False；空集 0 / None / False；历史参照三行 t=1（36, .972222）/ t=1540（42, .952381）/ t=1852（44, 1.0），无 `passed`；已接受转移 12 条 **3/12 passed**（t=1421/1616/1815 acc 1.0；t=1 acc 0.0、n_set 64）。
+- **事后分解（非预注册，探索性）**：平局例 val 51（终载体 .0588 / 恒收 1.0）、test 31（0.0 / 1.0）；非平局例 val 49（.8367 / .2653）、test 49（.6122 / .3878）⇒ 合计负 Δ 由平局归收约定主导，非平局方向与 V373 结局分（val .501319 vs .338015）同向。
+
+### 462.3 预测对账（PREREG_v393 §3）
+
+| 预测 | 结果 |
+|---|---|
+| P1 锚（G0 ok + G1 六项 + lineage 逐行 + 复跑一致） | ✅ |
+| P2 例计数 + 归一全等 / validate / 幂等 | ✅ |
+| P3 TT 形状 + delta 自洽（方向不预设） | ✅（.375/.625/−.25） |
+| P4 FS S1 50 / S2 30 + 负控拒 + 空集拒 + adhoc/未知 raise | ✅（两子集均 rejected） |
+| P5 AR 自控 / 负控 / 空集 / 历史 3 行 / 12 行自洽（通过条数不预设） | ✅（3/12） |
+| P6 sealed test 时序 + 静态 | ✅（首跑 33/34 自踩 W1，改后 34/34） |
+| P7 护栏 + 5 旧 sha | ✅ |
+| P8 零 LLM / 无网络词 / <60s | ✅（1.056s） |
+| P9 记录面（§462 / README V393 / ASSESSMENT 锚→V392 `79f3302` / VERDICTS 421 轮 / 门禁 rc=0） | ✅（见 `readings_v393_probe.json`） |
+| P10 交付探针 `all_checks=true` | ✅（`readings_v393_probe.json`） |
+
+- kill K1~K4 均未触发。
+
+### 462.4 自踩 / 局限
+
+**W1** 首跑 33/34：`static_one_test_access` 把检查行自己的 `sp["test"]` 字面也数进去（2 处）⇒ 改拼接串比较 → 1 处、34/34。
+**W2（口径主导，关键）** 平局归收（val 51/100、test 31/80 平局）⇒ 恒收在平局例恒对；TT 与 FS 负 Δ 主要由平局约定驱动，⛔ 读成「终载体更差」判决；事后分解非平局方向相反（见 §462.2）；正式口径应单列/剔除平局（须新 PREREG）。
+**W3** P1 未满足：val 25 题 / 100 例 < 64；无 train 分片（pool=val）；P2 未动（0h）；⛔ 功效 / MDE / CI / 外推。
+**W4** y 由同轮两臂（A/B）观测取不劣构造（记录中不劣决策，非独立标注）。
+**W5** 探针入参 binary sha `d9bb0d44…` vs 锚/参照 raw sha `525a9e4c…` 两套分列。
+**W6** 12 条转移为在样本内后验（同一 val 25 题），仅描述、不进循环。
+**W7** `env_v5.split_tasks` 一次返回 val+test ⇒ 封存靠时序 / trace / 单处访问，非 API 隔离。
+**W8** 真实子集经 `rules=` 可选参数传入（V392 W2 记过的入口）；合成 `SUBSET_RULES` 未动。
+**W9** 只测 V373 候选① strict 一条链；未测 V372 / z 闸 / fresh 重开。
+**W10** 非正式 Part B；试跑读数不进任何 gate、不改旧读数 / 判决（Phase 1 仍停）；正式 Part B 仍卡 P1（#1）+ 若需预算的 P2。
+
+### 462.5 纪律
+
+**870.** ⭐ 真实记录试跑 ⛔ 代正式 Part B：P1 未满足 / P2 未动须在 PREREG / RESULTS / DESIGN 明写；⛔ 报功效 / MDE / CI；⛔ 把试跑读数写成候选判决或改旧判决。
+**871.** ⭐ y 口径（平局归收、同轮两臂取不劣）必须跑前写死并报平局占比；结果须给平局/非平局分解；⛔ 把 y 一致率当结局分或候选判决。
+**872.** ⭐ 二值动作归一 `to_binary` 的语义同构须逐例核对（载体 × pool）；raw sha（锚/谱系）与 binary sha（探针入参）分开记。
+**873.** ⭐ 真实记录无 train 分片 ⇒ pool=val 须显式登记；在样本内后验（已接受转移）只描述、不进选择循环。
+**874.** ⭐ 封存 test 若由 split API 一次返回，须以「构造一次 + 调用一次 + trace 时序 + 静态单处访问」保证并写局限；⛔ 称 API 隔离。
+
+- **CI**：（填于提交后）

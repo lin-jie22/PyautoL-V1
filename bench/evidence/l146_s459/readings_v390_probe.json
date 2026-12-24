@@ -1,0 +1,141 @@
+{
+  "round": "V390",
+  "section": "§459",
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "readings_all_checks",
+      "ok": true,
+      "detail": "39/39 0.073s"
+    },
+    {
+      "name": "readings_zero_llm_zero_budget",
+      "ok": true,
+      "detail": "0/0.0"
+    },
+    {
+      "name": "readings_under_60s",
+      "ok": true,
+      "detail": "0.073s"
+    },
+    {
+      "name": "ledger_md_exists",
+      "ok": true,
+      "detail": "docs/FAILURE_LEDGER_2026-12.md"
+    },
+    {
+      "name": "ledger_md_rows_58",
+      "ok": true,
+      "detail": "rows=58"
+    },
+    {
+      "name": "ledger_header_decl",
+      "ok": true,
+      "detail": "header"
+    },
+    {
+      "name": "ledger_appendices",
+      "ok": true,
+      "detail": "A/B/C"
+    },
+    {
+      "name": "ledger_b_new_round_rule",
+      "ok": true,
+      "detail": "附录 B"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§459 subsections 6/6"
+    },
+    {
+      "name": "design_discipline_855_859",
+      "ok": true,
+      "detail": "855..859"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1291"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V390 bullet"
+    },
+    {
+      "name": "assessment_anchor_v389",
+      "ok": true,
+      "detail": "anchor faf87fb"
+    },
+    {
+      "name": "assessment_roll_v390",
+      "ok": true,
+      "detail": "roll refs"
+    },
+    {
+      "name": "verdicts_418",
+      "ok": true,
+      "detail": "418"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（418 轮（✗ 25 / ✓ 54 / · 339））"
+    },
+    {
+      "name": "results_exists",
+      "ok": true,
+      "detail": "RESULTS ok"
+    },
+    {
+      "name": "v0_sha_unchanged",
+      "ok": true,
+      "detail": "c54e63b2be02aad3"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_hacker_fixer_or_other_impl",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "probe_under_10s",
+      "ok": true,
+      "detail": "0.062s"
+    },
+    {
+      "name": "kill_none_triggered",
+      "ok": true,
+      "detail": "{\"K1_positive_negative_controls\": false, \"K2_guardrail\": false, \"K3_leak_cost\": false, \"K4_ledger_as_reading\": false}"
+    }
+  ],
+  "passed": 25,
+  "total": 25,
+  "all_checks": true,
+  "kill": {
+    "K1_positive_negative_controls": false,
+    "K2_guardrail": false,
+    "K3_leak_cost": false,
+    "K4_ledger_as_reading": false
+  },
+  "probe_seconds": 0.062
+}

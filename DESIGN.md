@@ -51238,3 +51238,80 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **854.** ⭐ 派生产物（分类台账）须页眉声明派生、非读数、不改既有标签/计数；⛔ 把重分类当新计数、⛔ 洗判决。
 
 - **CI**：`353706f` → run **51592900184**（py3.11/3.12/3.13 三档全绿）。
+
+## §459（V390）—— #6 失败分类实施：`failure_taxonomy_v1` 冻结 + 只读派生台账 `docs/FAILURE_LEDGER_2026-12.md`（0h、零 LLM、零 `mw/*`）
+
+> 用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 三步第 1 步（#6）；上游 V389 E3（§458）、D6（§452 / V383）、v0 原型（§457 / V388）。
+> 判据 `bench/evidence/l146_s459/PREREG_v390.md`（22:53 跑前落盘）；分类器 `failure_taxonomy_v1.py`；条目 `entries_v390.json`（人工标注 58 条）；生成器 `build_ledger_v390.py`；校验 `validate_v390.py` → `readings_v390.json`；探针 `probe_v390.py` → `readings_v390_probe.json`；结论 `RESULTS_v390.md`；交付 `readings_v390_delivery.json`。
+> 性质：**0h 实施轮**（θ 结构 T1~T6）：只新增 `bench/evidence/l146_s459/` 与 `docs/FAILURE_LEDGER_2026-12.md`（+ 记录面）；分类器只读派生、不参与判决；零 LLM、零 `mw/*`、零新依赖；不改旧读数 / 判决（Phase 1 仍停）。
+
+### 459.1 产物与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l146_s459/failure_taxonomy_v1.py` + 目录内产物 + `docs/FAILURE_LEDGER_2026-12.md`；不进冻结 8 文件、不改 `l144_s457`（v0 原样）/ `mw/*` / `bench/carrier_proto/` |
+| T2 只在边界改 | 规则 / 枚举只由人审提交改；分类器只读派生、不参与判决；不写既有 RESULTS / 计数 |
+| T3 变更过闸 | 缺字段 / 类型错 / 枚举越界 / 非 bool / 空三问 / `ni` 非预期内 / 重复或非连续 id ⇒ `ValueError`（fail-closed）；`classify` 与 v0 逐位同（9 条 + double 逐条相等，负控 3/3 双方 raise） |
+| T4 护栏不降 | `failure_taxonomy_v0.py` sha256 == `c54e63b2…`（零改）；`l137_s450`~`l144_s457` 零 diff；契约 871/0、锚层 100/0、撤回态 396/396、冻结 8 stamp 8/8、`mw/*` 零 diff、`harness_sha` 仍 `b1a08766bafcf29d` |
+| T5 依赖面 | 纯 stdlib（`failure_taxonomy_v1.py` 只 import `__future__` / `typing`）、零 LLM、零新依赖、零网络、预算 0h |
+| T6 可回滚 | 台账 / 读数记 sha16（`failure_taxonomy_v1` `4856ebbb1305c8db`、`failure_ledger_v1.json` `00aad4b3b6c07c48`、`FAILURE_LEDGER_2026-12.md` `f172e4b4036ed0aa`… 见 §459.3）；回滚 = revert 该提交；台账只增不改 |
+
+`failure_taxonomy_v1.py`：`REQUIRED_KEYS` / `OBJECTS` / `LABELS` / `classify` / `_validate` 与 v0 逐字同规则；新增 `LEDGER_FIELDS`（13 列：`id, round, section, ref, evidence, existing_label, q1_failure_point, q2_fix_keeps, q3_primary, reviewed_object, expected_rejection, primary, failure_class`）、`ENTRY_KEYS`（12 键）、`ledger_row`（先校验 entry 三问/枚举，再 `classify` 得 `failure_class`）、`build_rows`（id 须 1..N 连续唯一）、`summary`（派生表自身条数，非读数）。
+
+### 459.2 只读派生台账（58 条；纳入规则 R1~R4）
+
+| 规则 | 范围 | 条数 |
+|---|---|---|
+| R1 | V381~V388 RESULTS「自踩 / 局限与自踩」节逐条 `Wn` | 53（V381 7 / V382 5 / V383 6 / V384 4 / V385 8 / V386 9 / V387 7 / V388 7） |
+| R2 | 结果性负判：V385 `a=0` 停；V386 `G2'❌` | 2 |
+| R3 | 代表性预期内拒绝：V381 负控/越界拒；V388 分类负控/敏感性/双层正控 | 2 |
+| R4 | V381 自检 T6 首跑（字面量口径错，改后 63/63；D6.3 #1） | 1 |
+
+- 合计 **58 条**；按轮 V381 9 · V382 5 · V383 6 · V384 4 · V385 9 · V386 10 · V387 7 · V388 8；按类 **process_failure 15 · content_failure 2 · not_a_failure 41 · double_layer 0**（与 PREREG 预注册全等）。
+- 「无失败事件」条目（局限 / 声明 / 读数告诫类 W）标 `not_a_failure`（expected_rejection=True，① 写明「非事件、不计失败」）；事件型踩坑（发生过并修 / 登记）标 `process_failure`；负判（`a=0` 停 / `G2'❌`）标 `content_failure`。
+- D6.3 的 9 条中 V380 及以前 6 条不重列入（原样保留在 D6.3）；既有 RESULTS 标签 / 计数零改动（`git diff` 证明）。
+- 台账页眉自证：**派生表** · **非读数** · **不改既有标签 / 计数** · 生成器 · 数据源 sha16 · 纳入规则 · 红线；附录 A 按轮条数、附录 B 新轮规范（只对新轮，未出现不填）、附录 C 复算命令。
+- 新轮规范：此后 RESULTS 若出现失败 / 自踩 / 撤回 / 预期内拒绝，增一行「归类：process_failure | content_failure | double_layer | not_a_failure（三问：① 失败点 ② 修装置后原判决是否仍成立 ③ 主因标签）」；未出现不填；⛔ 改旧轮。
+
+### 459.3 读数（`readings_v390.json`）
+
+- `validate_v390.py` → **39/39 `all_checks=true`**，`total_seconds` ≈0.1s（实测 0.07~0.10s），`llm_calls=0`、`budget_h=0.0`；K1~K4 未触发。
+- 覆盖：P1 v0 sha256 不变 / 旧 evidence 零 diff / `mw/*` 零 diff / `carrier_proto` 零 diff / 冻结 8 live 8/8 / `harness_sha` `b1a08766bafcf29d`；P2 9 条回放 9/9 + double + 逐条相等 + 3 负控双方 raise；P3 58 条 + 类 / 轮计数 == 预注册 + 归类==`classify` + 三问非空 58/58 + id 1..58 + 13 列；P4 负控 5/5 raise（缺字段 / 枚举越界 / 非 bool / 空三问 / `ni` 非预期内）+ 敏感性 #8 device→object 翻 `content_failure` + 双层正控 1/1；P5 页眉声明 + 58 行 + 归类=json + 重跑逐字节同（md + json）+ sha；P6 既有 RESULTS 零 diff + `mw/*.py` 未接 `failure_taxonomy`；P7 零网络词 + v1 只 import `__future__`/`typing` + `<60s`。
+- sha16：`failure_taxonomy_v1.py` `4856ebbb1305c8db` · `entries_v390.json` 见 `readings_v390.json` · `failure_ledger_v1.json` `00aad4b3b6c07c48` · `docs/FAILURE_LEDGER_2026-12.md` `f172e4b4036ed0aa`。
+
+### 459.4 预测对账（PREREG_v390 §4）
+
+| 预测 | 结果 |
+|---|---|
+| P1 v0 零改 + 护栏 8/8 + 旧目录零 diff | ✅ |
+| P2 规则同 v0（9/9 + double + 3 负控 + 逐条相等） | ✅ |
+| P3 台账 58 = 预注册（轮 9/5/6/4/9/10/7/8；类 15/2/41/0） | ✅ |
+| P4 负控 5/5 raise + 敏感性翻转 + 双层正控 | ✅ |
+| P5 台账 md 一致 + 重跑逐字节同 | ✅ |
+| P6 零 LLM / 0h / `<60s` | ✅（≈0.1s（实测 0.07~0.10s）） |
+| P7 校验器 `all_checks=true` | ✅ **39/39** |
+| P8 记录面齐 + 门禁 rc=0 + VERDICTS 418 轮 | ✅（见 §459.6） |
+| P9 探针 `all_checks=true` | ✅（`readings_v390_probe.json`） |
+
+- kill K1~K4 均未触发。
+
+### 459.5 自踩 / 局限
+
+**W1** 台账表体初版未放「条目（原始登记）」列 —— 只有模板化的三问 ⇒ 看不出原登记内容；补列后重生成（md sha16 由 `9f858e75…` → `f172e4b4…`；非读数，仅台账版式；校验 P5 重跑逐字节同）。
+**W2** 「无失败事件」的 W 条目的 ① 三问是模板句（`Wn 属设计内局限/声明/读数告诫`），已在该行「条目（原始登记）」列保留原文；① 非手写逐条 —— 如实记。
+**W3** 分类是**人工标注**（reviewed_object / expected_rejection / primary 由人按 D6.1 判断，`failure_class` 再由规则算）⇒ 规则可复算，但标注本身非独立验证（同 V388 W7）；⛔ 当独立真值。
+**W4** 范围仅 V381~V388；V389（设计定稿轮）无失败条目未纳入；V380 及以前的 D6.3 残留不重列入（避免双计）。
+**W5** 台账的「按轮 / 按类条数」是派生表自身条数，**非能力读数**；⛔ 写进能力进展 / ⛔ 当新计数；本轮零新读数。
+**W6** `p5_shas_recorded` 只核 json sha 在页眉、未核 md 自身 sha（防循环：md 哈希不能写进 md）；md sha 记在 readings / RESULTS。
+**W7** README V390 行先写「3b 0 漂移」，`check_counts` 实测 **46 处 0 漂移** 后回填；门禁处数按实读。
+**W8** 探针首跑 24/25：`ledger_b_new_round_rule` 查 `failure_class` 字样，而台账附录 B 初稿只写「归类：」⇒ 附录 B 补 `failure_class` 字样并重生成（md sha16 `c430042e…` → `f172e4b4…`；json / taxonomy sha 不变）；补跑 25/25。
+
+### 459.6 纪律
+
+**855.** ⭐ 派生台账页眉必须自证「派生表 / 非读数 / 不改既有标签 · 计数」+ 生成器 · 数据源 sha16；条数 == PREREG 预注册（多一条少一条都红）。
+**856.** ⭐ 分类器（判据层）与派生表生成器分离：`classify` 同 v0 逐位（对拍 v0 9 条 + double + 3 负控）；改规则 / 枚举只由人审提交，须 PREREG + 负控。
+**857.** ⭐ 局限 / 声明 / 读数告诫类 W 条目是「无失败事件」⇒ `not_a_failure`（① 写明非事件、不计失败）；事件型踩坑才是 `process_failure`；⛔ 把局限当失败，⛔ 把失败洗成局限。
+**858.** ⭐ 派生表可复算：重跑生成器须逐字节同（md + json）；表体归类列由 `classify` 算出，⛔ 手填；台账只增不改（回滚 = revert）。
+**859.** ⭐ 只对「新轮」可选增补 `failure_class`（RESULTS 失败行）；⛔ 回改既有 RESULTS 的标签 / 计数 / 判决；新轮未出现失败不填。
+
+- **CI**：（填于提交后）

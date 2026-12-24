@@ -1,0 +1,267 @@
+{
+  "round": "V390",
+  "section": "§459",
+  "kind": "0-budget implementation (#6 failure taxonomy v1 frozen + read-only derived ledger; zero LLM, zero mw/*)",
+  "config": {
+    "llm_calls": 0,
+    "budget_h": 0.0,
+    "prereg_entries": 58,
+    "prereg_by_class": {
+      "process_failure": 15,
+      "content_failure": 2,
+      "not_a_failure": 41,
+      "double_layer": 0
+    },
+    "prereg_by_round": {
+      "V381": 9,
+      "V382": 5,
+      "V383": 6,
+      "V384": 4,
+      "V385": 9,
+      "V386": 10,
+      "V387": 7,
+      "V388": 8
+    }
+  },
+  "checks": [
+    {
+      "name": "p1_v0_sha_unchanged",
+      "ok": true,
+      "detail": "c54e63b2be02aad3"
+    },
+    {
+      "name": "p1_old_evidence_zero_diff",
+      "ok": true,
+      "detail": "old_changed=[]"
+    },
+    {
+      "name": "p1_mw_zero_diff",
+      "ok": true,
+      "detail": "mw_changed=[]"
+    },
+    {
+      "name": "p1_carrier_proto_zero_diff",
+      "ok": true,
+      "detail": "cp_changed=[]"
+    },
+    {
+      "name": "p1_frozen8_live_match",
+      "ok": true,
+      "detail": "match=8/8"
+    },
+    {
+      "name": "p1_harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "p1_harness_sha_text",
+      "ok": true,
+      "detail": "mw/loop.py"
+    },
+    {
+      "name": "p2_samples_9_replay",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "name": "p2_double_equal",
+      "ok": true,
+      "detail": "double_layer"
+    },
+    {
+      "name": "p2_direct_equal_all",
+      "ok": true,
+      "detail": "n=10"
+    },
+    {
+      "name": "p2_negatives_raise_both",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "p3_entries_n_58",
+      "ok": true,
+      "detail": "n=58"
+    },
+    {
+      "name": "p3_by_class_pre",
+      "ok": true,
+      "detail": "{\"process_failure\": 15, \"content_failure\": 2, \"not_a_failure\": 41, \"double_layer\": 0}"
+    },
+    {
+      "name": "p3_by_round_pre",
+      "ok": true,
+      "detail": "{\"V381\": 9, \"V382\": 5, \"V383\": 6, \"V384\": 4, \"V385\": 9, \"V386\": 10, \"V387\": 7, \"V388\": 8}"
+    },
+    {
+      "name": "p3_class_matches_rule",
+      "ok": true,
+      "detail": "58/58"
+    },
+    {
+      "name": "p3_three_questions_nonempty",
+      "ok": true,
+      "detail": "58/58"
+    },
+    {
+      "name": "p3_ids_contiguous",
+      "ok": true,
+      "detail": "1..58"
+    },
+    {
+      "name": "p3_fields_exact",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "p3_ledger_json_on_disk",
+      "ok": true,
+      "detail": "n=58"
+    },
+    {
+      "name": "p4_base_is_process",
+      "ok": true,
+      "detail": "V381"
+    },
+    {
+      "name": "p4_neg_missing_field",
+      "ok": true,
+      "detail": "entry 缺字段: ['q3_primary']"
+    },
+    {
+      "name": "p4_neg_bad_object_enum",
+      "ok": true,
+      "detail": "reviewed_object 越界: 'unknown'"
+    },
+    {
+      "name": "p4_neg_non_bool_flag",
+      "ok": true,
+      "detail": "expected_rejection 须为 bool"
+    },
+    {
+      "name": "p4_neg_empty_question",
+      "ok": true,
+      "detail": "q1_failure_point 须为非空 str"
+    },
+    {
+      "name": "p4_neg_ni_non_expected",
+      "ok": true,
+      "detail": "ni 且非预期内拒绝：无法归类"
+    },
+    {
+      "name": "p4_sensitivity_flip",
+      "ok": true,
+      "detail": "content_failure"
+    },
+    {
+      "name": "p4_double_layer_positive",
+      "ok": true,
+      "detail": "double_layer"
+    },
+    {
+      "name": "p5_md_header_decl",
+      "ok": true,
+      "detail": "header"
+    },
+    {
+      "name": "p5_md_rows_58",
+      "ok": true,
+      "detail": "rows=58"
+    },
+    {
+      "name": "p5_md_class_matches_json",
+      "ok": true,
+      "detail": "n=58"
+    },
+    {
+      "name": "p5_rebuild_md_identical",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "p5_rebuild_json_identical",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "name": "p5_shas_recorded",
+      "ok": true,
+      "detail": "json16=00aad4b3b6c07c48"
+    },
+    {
+      "name": "p6_no_old_tag_changes",
+      "ok": true,
+      "detail": "changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/VERDICTS.md']"
+    },
+    {
+      "name": "p6_old_results_zero_diff",
+      "ok": true,
+      "detail": "diff=''"
+    },
+    {
+      "name": "p6_mw_not_wired_to_taxonomy",
+      "ok": true,
+      "detail": "mw/*.py"
+    },
+    {
+      "name": "p7_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "p7_v1_stdlib_only",
+      "ok": true,
+      "detail": "imports=['__future__', 'typing']"
+    },
+    {
+      "name": "p7_under_60s",
+      "ok": true,
+      "detail": "total_seconds=0.073"
+    }
+  ],
+  "passed": 39,
+  "total": 39,
+  "all_checks": true,
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "total_seconds": 0.073,
+  "summary": {
+    "n": 58,
+    "by_class": {
+      "process_failure": 15,
+      "content_failure": 2,
+      "not_a_failure": 41,
+      "double_layer": 0
+    },
+    "by_round": {
+      "V381": 9,
+      "V382": 5,
+      "V383": 6,
+      "V384": 4,
+      "V385": 9,
+      "V386": 10,
+      "V387": 7,
+      "V388": 8
+    }
+  },
+  "shas": {
+    "failure_taxonomy_v1_sha16": "4856ebbb1305c8db",
+    "entries_v390_sha16": "42e5bc6132ad3b30",
+    "failure_ledger_v1_json_sha16": "00aad4b3b6c07c48",
+    "FAILURE_LEDGER_2026-12_md_sha16": "f172e4b4036ed0aa",
+    "failure_taxonomy_v0_sha256": "c54e63b2be02aad30a652b8f03f84b9c34717a044a0c76074a285fcd5f52a9cd",
+    "build_ledger_v390_sha16": "1e8c7c2e9ffac4ce"
+  },
+  "frozen8": {
+    "bench/carrier_proto/carrier.py": "9773cc226f4177ab",
+    "bench/carrier_proto/env.py": "9c511bd06e1da2a1",
+    "bench/carrier_proto/env_v1.py": "4005741b9b45faa9",
+    "bench/carrier_proto/evolve.py": "8e1af06e0451c67a",
+    "bench/carrier_proto/evolve_v1.py": "3ba8d7f2e2f42d1f",
+    "bench/carrier_proto/gate.py": "a62e4efdb1021c3e",
+    "bench/carrier_proto/mutate.py": "68daec34988f688b",
+    "bench/carrier_proto/run_v369.py": "44b7765c518ab884"
+  },
+  "harness_sha": "b1a08766bafcf29d"
+}

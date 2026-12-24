@@ -51050,3 +51050,61 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **839.** ⭐ 报告须写明闸接受了什么：z 闸唯一接受的候选退化为恒打回（default 2、零规则、cx 0）⇒ ⛔ 把 `accepted≥1` 读成「策略有发现」。
 
 - **CI**：`36398e0` → run **51516375759**（py3.11/3.12/3.13 三档全绿）。
+
+## §456（V387）—— A 档 #3 θ 慢环：0 预算预注册 + θ-B v0 原型（合成环境，纯 stdlib、零 LLM）
+
+> 用户 2026-12-24 19:11「继续补」。上游 `docs/DESIGN_BACKLOG_2026-12.md` D3（θ-B 边界 T1~T6）；`bench/evidence/l140_s453/PREREG_v384.md` §3（#3 0h 设计）。
+> 判据 `bench/evidence/l143_s456/PREREG_v387.md`（跑前落盘 19:13）；装置 `theta_v1.py` + `slowloop_v387.py`；探针 `probe_v387.py` → `readings_v387_probe.json`；结论 `RESULTS_v387.md`。
+> 性质：**0 预算预注册 + θ-B v0 原型（合成环境；非能力进展轮）**；零 LLM、零 `mw/*`、零新依赖；不改旧读数/判决（Phase 1 仍停）；⛔ 不声称「已做到慢环固化 / L4」。
+
+### 456.1 范围
+
+| 项 | 内容 |
+|---|---|
+| θ 表示（T1） | `{"v":1,"w":3×4,"b":3}`（15 浮点 ≤24；6 位小数、\|v\|≤5、finite、非 bool；`validate_theta` 严格拒、不钳制） |
+| 预测语义 | 载体规则按序首命中优先；无命中 ⇒ θ 打分 argmax（并列最小动作号）→ 取代 `default`；`zero_theta` + carrier(default 0) 逐样例 == `carrier.predict` |
+| 慢环（T2/T3/T6） | 快环 `run_evolution_v1(4000, seed, train, val4096, gate="z", Z_CRIT)` 结束后一步：train 未命中区（fit_n）闭式岭回归 λ=1.0（高斯消元）→ 同一 val4096 上配对差 `accept_z` 过才换 → 谱系 11 键无 test、带 sha 可回滚 |
+| 环境 | 合成 `env`（train 512 / val4096 / test 2048，V369 锚同源）；主格 seed 20261222（对 V369）、次要 seed 20261245（只描述） |
+| 成本 | LLM **0h**、0 次；全程 14.839s；`mw/*`、冻结 8 文件、`carrier_proto/` 零改动 |
+
+### 456.2 读数（`readings_v387.json`；14.839s）
+
+- **快环锚逐位复现 V369 val4096_z**：accepted 12、carrier sha `4b85e09e6c6571fc…`、val .736572、lineage sha `9fba9d7856f4f82a…`、complexity 6。
+- **慢环（主格）**：`op=ridge`、`fit_n=309`、parent `ab0035c6d4a92abd` → cand `a0b1c4f1e6af6617`；val .736572 → **.815918**（Δ +.079345703、SE .005058588、z 15.685345）⇒ accepted=True。
+- **test（决策后读一次，n=2048）**：baseline .4404296875｜快环载体原样 .7197265625｜慢环后 **.7861328125**（vs 快 +.06640625、vs baseline +.345703125）；val−test gap +.029785。
+- **次要格 seed 20261245**：快环 accepted 8、val .701660；慢环 `fit_n=287`、val .701660 → **.732178**（Δ +.030517578、SE .003807691、z 8.01472）accepted=True；test .66845703125 → **.70361328125**（+ .03515625）。两 seed 方向一致（只描述）。
+- 局限：**val4096 被用两次**（快环选载体 + 慢环选 θ，T3 要求同一冻结验证集）⇒ 偏乐观，只作原型存在性证据；⛔ 泛化证据、⛔ 外推真实记录 45 题（W4/W6）。
+- 探针 P0：`probe_v387.py` → `readings_v387_probe.json` **38/38 `all_checks=true`**（键集口径按集合；初版按 tuple 序假红，W7）。
+
+### 456.3 预测对账（PREREG_v387 §3）
+
+| 预测 | 结果 |
+|---|---|
+| P1 锚复现 | ✅ 4 项逐位 |
+| P2 装置正控 + 10 负控 | ✅ 1 过 / 10 拒 |
+| P3 zero_theta 一致 | ✅ 6656/6656（主格载体）+ 6656/6656（baseline） |
+| P4 确定性 + 键集 + 审计 | ✅ 复跑一致、11 键恰等、0 mismatch |
+| P5 无 test 读入路径 | ✅（功能路径：无 `make_split`；唯一 `make_split("test")` 在决策后；谱系/θ 无 `"test"` 键；probe P3 预注册复核多读一次，见 W3） |
+| P6 护栏 | ✅ 冻结 8 sha16 8/8、`mw/*` / `carrier_proto` 零 diff、`harness_sha` `b1a08766bafcf29d` |
+| P7 快环不被改 | ✅ carrier / lineage sha 逐位同 V369 |
+| kill K1~K3 | 未触发 |
+
+### 456.4 自踩 / 局限
+
+**W1** `slow_step` 初版 `__import__` 取 sha + 未用变量 ⇒ 清理（无读数影响）。
+**W2** P5 初稿写「源码无 test 字样」不可行 ⇒ 改功能路径检查（PREREG P5 已写）。
+**W3** P3 的 probe 复核会再读 test（与 runner 收尾读分开；预注册决策后校验，不用于选择）。
+**W4** val4096 双重使用（快环选载体 + 慢环选 θ）⇒ 偏乐观。
+**W5** θ 只覆盖规则未命中区（fit_n 309/512、287/512）；fit 在 train、闸在 val、test 决策后读一次 ⇒ 对 θ 无 test 泄漏。
+**W6** 合成环境与真实记录不同源；⛔ 说成「慢环固化真实能力」。
+**W7** 探针键集检查按 tuple 序（谱系 `sort_keys=True` 落盘）⇒ 首跑 37/38 假红；改键集合相等后 38/38（口径=集合）。
+
+### 456.5 纪律
+
+**840.** ⭐ θ 层原型只放证据目录新文件（`theta_v1.py`）；只算装置原型，⛔ 写成「已实现慢环固化 / L4 / 能力进展」；真实记录 × θ 实施须另批新预算（638）。
+**841.** ⭐ 「θ 取代 default」语义写死并带等价检查：`zero_theta` + carrier(default 0) 逐样例 == `carrier.predict`（6656/6656）。
+**842.** ⭐ 慢环拟合只用 train 未命中区、闸只用同一冻结 val（z* 不变）、test 决策后读一次；⛔ 用 val 拟合 θ。
+**843.** ⭐ 慢环谱系键集无 test 且 fail-closed：`fit_empty/fit_invalid` 也落行、`accepted` 才换 θ、带 parent→cand sha 可回滚。
+**844.** ⭐ 同一 val 被两道闸先后使用（载体 + θ）须明记为局限（偏乐观），⛔ 当泛化证据、⛔ 外推不同源环境（合成 n=2048 vs 真实记录 n=20）。
+
+- **CI**：（填于提交后）

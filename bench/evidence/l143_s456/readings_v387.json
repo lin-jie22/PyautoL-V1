@@ -1,0 +1,227 @@
+{
+  "anchor_v369": {
+    "accepted": true,
+    "all_ok": true,
+    "carrier_sha": true,
+    "expected": {
+      "accepted": 12,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "val": 0.736572
+    },
+    "lineage_sha256": true,
+    "val": true
+  },
+  "baseline_scores": {
+    "test": 0.44043,
+    "train": 0.46875,
+    "val": 0.463623
+  },
+  "cells": {
+    "primary": {
+      "fast": {
+        "accepted": 12,
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">=",
+                  3,
+                  0.29
+                ],
+                [
+                  ">",
+                  1,
+                  0.71
+                ]
+              ]
+            },
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  0,
+                  0.63
+                ],
+                [
+                  "<=",
+                  1,
+                  0.47
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+        "complexity": 6,
+        "invalid": 0,
+        "lineage_keys_all_exact": true,
+        "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+        "rejected": 3988,
+        "seconds": 7.338,
+        "val": 0.736572,
+        "validate_ok": true
+      },
+      "scores": {
+        "test": {
+          "baseline": 0.4404296875,
+          "fast_final_zero_theta": 0.7197265625,
+          "post_slow": 0.7861328125,
+          "post_slow_minus_baseline": 0.345703125,
+          "post_slow_minus_fast_zero_theta": 0.06640625
+        },
+        "train": 0.806641,
+        "val": 0.81591796875
+      },
+      "seed": 20261222,
+      "slow": {
+        "accepted": true,
+        "lineage_file": "theta_lineage_v387_primary.jsonl",
+        "record": {
+          "accepted": true,
+          "cand": "a0b1c4f1e6af6617",
+          "carrier": "4b85e09e6c6571fc",
+          "delta": 0.079345703,
+          "fit_n": 309,
+          "op": "ridge",
+          "parent": "ab0035c6d4a92abd",
+          "s": 1,
+          "se": 0.005058588,
+          "val": 0.815918,
+          "z": 15.685345
+        },
+        "record_back_ok": true,
+        "replay_ok": true,
+        "seconds": 0.014,
+        "theta_candidate_sha16": "a0b1c4f1e6af6617",
+        "theta_final_sha": "a0b1c4f1e6af6617285f1795a3dc304578b4acd091c4e57e5537bc6f58bf53d3",
+        "theta_init_sha": "ab0035c6d4a92abd0524f81bd76a949f14ee3b383d1940cc4deeffbf0d6d1eed",
+        "val_final": 0.815918,
+        "val_init": 0.736572
+      },
+      "test_n": 2048
+    },
+    "secondary": {
+      "fast": {
+        "accepted": 8,
+        "carrier": {
+          "default": 0,
+          "rules": [
+            {
+              "act": 1,
+              "lits": [
+                [
+                  ">=",
+                  3,
+                  0.35
+                ],
+                [
+                  ">=",
+                  1,
+                  0.68
+                ]
+              ]
+            },
+            {
+              "act": 2,
+              "lits": [
+                [
+                  ">",
+                  2,
+                  0.55
+                ],
+                [
+                  ">",
+                  0,
+                  0.29
+                ]
+              ]
+            }
+          ],
+          "v": 1
+        },
+        "carrier_sha": "e46f7a219319e7e4cb9a3b23194d75086c6bb6c35617b47a6f0a6b802217ad01",
+        "complexity": 6,
+        "invalid": 0,
+        "lineage_keys_all_exact": true,
+        "lineage_sha256": "a9aa4370daea1d643441effbb300f05e0d09471d1c049013b67b2cf164b7dce2",
+        "rejected": 3992,
+        "seconds": 7.389,
+        "val": 0.70166,
+        "validate_ok": true
+      },
+      "scores": {
+        "test": {
+          "baseline": 0.4404296875,
+          "fast_final_zero_theta": 0.66845703125,
+          "post_slow": 0.70361328125,
+          "post_slow_minus_baseline": 0.26318359375,
+          "post_slow_minus_fast_zero_theta": 0.03515625
+        },
+        "train": 0.728516,
+        "val": 0.732177734375
+      },
+      "seed": 20261245,
+      "slow": {
+        "accepted": true,
+        "lineage_file": "theta_lineage_v387_secondary.jsonl",
+        "record": {
+          "accepted": true,
+          "cand": "30dbbef0da732e77",
+          "carrier": "e46f7a219319e7e4",
+          "delta": 0.030517578,
+          "fit_n": 287,
+          "op": "ridge",
+          "parent": "ab0035c6d4a92abd",
+          "s": 1,
+          "se": 0.003807691,
+          "val": 0.732178,
+          "z": 8.01472
+        },
+        "record_back_ok": true,
+        "replay_ok": true,
+        "seconds": 0.014,
+        "theta_candidate_sha16": "30dbbef0da732e77",
+        "theta_final_sha": "30dbbef0da732e775b4250ee4354533ac1be30fd659d0bda73ffb869fc51abea",
+        "theta_init_sha": "ab0035c6d4a92abd0524f81bd76a949f14ee3b383d1940cc4deeffbf0d6d1eed",
+        "val_final": 0.732178,
+        "val_init": 0.70166
+      },
+      "test_n": 2048
+    }
+  },
+  "config": {
+    "n_eval": 4000,
+    "ridge_lambda": 1.0,
+    "seeds": {
+      "primary": 20261222,
+      "secondary": 20261245
+    },
+    "slow_lineage_keys": [
+      "s",
+      "op",
+      "carrier",
+      "parent",
+      "cand",
+      "fit_n",
+      "val",
+      "delta",
+      "se",
+      "z",
+      "accepted"
+    ],
+    "test_n": 2048,
+    "train_n": 512,
+    "val_n": 4096,
+    "z_crit": 4.214799669993037
+  },
+  "kind": "0-budget preregistration + θ-B v0 prototype (synthetic env, zero LLM, zero mw/*)",
+  "round": "V387",
+  "section": "§456",
+  "total_seconds": 14.839
+}

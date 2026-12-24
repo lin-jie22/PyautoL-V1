@@ -5322,7 +5322,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 
 - **V392**：#5 F6 探针 Part A 实施（`bench/evidence/l148_s461/`：`PREREG_v392.md`（23:21 跑前落盘）/ `f6_probe_v1.py` / `run_v392.py` → `readings_v392.json` / `probe_v392.py` / `readings_v392_probe.json` / `RESULTS_v392.md`）：
   用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 第 3 步 #5 Part A（0h、零 LLM、零 `mw/*`）：`f6_probe_v1.py` 冻结三类口径 —— `target_transfer` 同 v0；`falsification_decision` 要求 `source=="prereg"`（非 prereg / 未知 subset ⇒ `ValueError`；空子集 / Δ≤0 ⇒ 拒）；**新硬判据 `incumbent_regression_decision`（incumbent-R 零退化）** 取代 v0「全部历史 R_h 严格 acc==1.0」（`R_inc ⊆ train∪val`、⛔ test、`acc_cand==1.0` 才 passed、空集 fail-closed 拒）；`history_reference_rows` 历史三行只参照（无 `passed` 字段）；合成环境重放锚逐位复现 V388（accepted 12 / val .736572 / sha `4b85e09e…` / lineage `9fba9d78…`、lineage 与 `run_evolution_v1` 逐行相等、复跑确定性）；incumbent-R 自控 1.0 过 / baseline .583235 拒 / 空集拒；历史参照 `.938767/.975539/1.0` 同 v388；falsification S1 Δ +.878743 / S2 Δ +.165932 不拒（负控 Δ=0 拒）；target-transfer .719727/.44043/+.279297（n=2048）；`make_split("test")` 仅 1 次且时序在全部探针调用之后；校验 **36/36 `all_checks=true`**（21.647s）；不改旧读数/判决（Phase 1 仍停；Part B 仍卡 D5.3 P1 + P2）。
-  P0 探针 `readings_v392_probe.json` **27/27**；门禁 rc=0（420 轮）；补记录（无 LLM）：主体 `（填于补记录）` → run **（填于补记录）** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v392_delivery.json`。
+  P0 探针 `readings_v392_probe.json` **27/27**；门禁 rc=0（420 轮）；补记录（无 LLM）：主体 `0b76a0a` → run **51614893429** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v392_delivery.json`。
 
 ### 19.5 截至 V391 补记录 `8917e04` 的位置（2026-12-24；V392 收尾时复核）
 

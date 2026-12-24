@@ -1,0 +1,110 @@
+{
+  "round": "V392",
+  "section": "§461",
+  "kind": "0h implementation (#5 F6 probe Part A: f6_probe_v1 incumbent-R; synthetic env only; zero LLM, zero mw/*)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "validator": {
+    "passed": 36,
+    "total": 36,
+    "all_checks": true,
+    "total_seconds": 21.647
+  },
+  "probe": {
+    "passed": 27,
+    "total": 27,
+    "all_checks": true,
+    "probe_seconds": 0.073,
+    "kill": {
+      "K1_positive_negative_controls": false,
+      "K2_guardrail": false,
+      "K3_leak_cost": false,
+      "K4_overclaim": false
+    }
+  },
+  "probe_v1": {
+    "f6_probe_v1_sha16": "fe80d8d51cb309fb",
+    "run_v392_sha16": "1234328c808c7dd7",
+    "prereg_sha16": "526cd8103e103c39",
+    "v0_sha16": "a0d277d3b3057d4d",
+    "f6_probe_v0_unchanged": true,
+    "anchor": {
+      "accepted": 12,
+      "val": 0.736572,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083"
+    },
+    "incumbent_r": {
+      "self_ctrl": {
+        "n_set": 3400,
+        "acc_cand": 1.0,
+        "passed": true
+      },
+      "neg_baseline": {
+        "n_set": 3400,
+        "acc_cand": 0.583235,
+        "passed": false
+      },
+      "empty_pool": {
+        "n_set": 0,
+        "acc_cand": null,
+        "passed": false,
+        "note": "empty incumbent-R (fail-closed reject)"
+      }
+    },
+    "history_reference_gating": false,
+    "falsification": {
+      "S1": 0.878743,
+      "S2": 0.165932
+    },
+    "target_transfer": {
+      "cand_acc": 0.719727,
+      "base_acc": 0.44043,
+      "delta": 0.279297,
+      "n": 2048,
+      "no_efficacy_claimed": true
+    },
+    "make_split_test_calls": 1,
+    "real_record_45_untouched": true
+  },
+  "supersedes": "V389 E2 (#5 Part A implementation card); step 3 of #6 → #4 → #5A",
+  "next": "#5 Part B blocked on D5.3 P1 (#1 val>=64 / new task set) + P2 (new budget); no 0h work queued",
+  "ci": {
+    "subject_sha": "0b76a0a",
+    "run": 51614893429,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 48 decl 0 drift, 3c 420 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l148_s461/PREREG_v392.md",
+    "bench/evidence/l148_s461/f6_probe_v1.py",
+    "bench/evidence/l148_s461/run_v392.py",
+    "bench/evidence/l148_s461/probe_v392.py",
+    "bench/evidence/l148_s461/readings_v392.json",
+    "bench/evidence/l148_s461/readings_v392_probe.json",
+    "bench/evidence/l148_s461/RESULTS_v392.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "c429857f7208ae8c",
+    "README.md": "166b0543e32c3b2a",
+    "ASSESSMENT.md": "cada9beff9283354",
+    "docs/VERDICTS.md": "50535110a62871aa",
+    "bench/evidence/l148_s461/PREREG_v392.md": "526cd8103e103c39",
+    "bench/evidence/l148_s461/f6_probe_v1.py": "fe80d8d51cb309fb",
+    "bench/evidence/l148_s461/run_v392.py": "1234328c808c7dd7",
+    "bench/evidence/l148_s461/probe_v392.py": "2e9ac829e05c8c2d",
+    "bench/evidence/l148_s461/readings_v392.json": "1aa62f691869b49b",
+    "bench/evidence/l148_s461/readings_v392_probe.json": "4416fc316876c48a",
+    "bench/evidence/l148_s461/RESULTS_v392.md": "4b51ab683517db96"
+  },
+  "note": "V392 补记录：填 CI 51614893429（0b76a0a 三档全绿）+ README 最近核验→V392 + 交付读数；不改读数/判决；合成环境探针、不触真实记录 45 题；Part B 仍卡 D5.3 P1 + P2；mw/*、冻结 8、carrier_proto、l137~l147 零改动；预算 0h。"
+}

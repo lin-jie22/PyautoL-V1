@@ -1,0 +1,190 @@
+{
+  "round": "V393",
+  "section": "§462",
+  "kind": "Part B trial (#5 F6 probes on V359/V373 real records; exploratory; not formal Part B; zero LLM, zero mw/*, 0h)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "gate_status": {
+    "D5.3_P1": "not_met (val 25 tasks / 100 examples < 64; no train slice)",
+    "D5.3_P2": "not_drawn (0h, zero LLM; no budget used)",
+    "formal_part_b": "still blocked on P1 (#1) + P2 if budget needed",
+    "verdicts_changed": false,
+    "efficacy_claimed": false
+  },
+  "validator": {
+    "passed": 34,
+    "total": 34,
+    "all_checks": true,
+    "elapsed_seconds": 1.056
+  },
+  "probe": {
+    "passed": 27,
+    "total": 27,
+    "all_checks": true,
+    "kill": {
+      "K1_anchor_or_controls": "not_triggered",
+      "K2_guardrails": "not_triggered",
+      "K3_leak_llm_dep_time": "not_triggered",
+      "K4_trial_redline": "not_triggered (P1 not met / P2 not drawn explicit; no efficacy/MDE/CI; no verdicts changed)"
+    }
+  },
+  "trial_readings": {
+    "examples": {
+      "total": 180,
+      "val": {
+        "n": 100,
+        "y0": 64,
+        "y1": 36,
+        "ties": 51
+      },
+      "test": {
+        "n": 80,
+        "y0": 50,
+        "y1": 30,
+        "ties": 31
+      }
+    },
+    "anchor": {
+      "accepted": 12,
+      "val": 0.501319,
+      "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+      "lineage_sha256": "672408a77aa717b2"
+    },
+    "raw_final_carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+    "binary_final_carrier_sha": "d9bb0d44978f54c0da0737387b9f1ec3fc7ed7dc4afd005d0ff37320321559fa",
+    "target_transfer": {
+      "cand_acc": 0.375,
+      "base_acc": 0.625,
+      "delta": -0.25,
+      "n": 80,
+      "no_efficacy_claimed": true
+    },
+    "falsification": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 50,
+        "cand_acc": 0.54,
+        "base_acc": 0.58,
+        "delta": -0.04,
+        "rejected": true
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 30,
+        "cand_acc": 0.433333,
+        "base_acc": 0.733333,
+        "delta": -0.3,
+        "rejected": true
+      }
+    },
+    "incumbent_r": {
+      "self_ctrl": {
+        "n_set": 44,
+        "acc_cand": 1.0,
+        "passed": true
+      },
+      "neg_baseline": {
+        "n_set": 44,
+        "acc_cand": 0.204545,
+        "passed": false
+      },
+      "empty_pool": {
+        "n_set": 0,
+        "acc_cand": null,
+        "passed": false,
+        "note": "empty incumbent-R (fail-closed reject)"
+      }
+    },
+    "history_reference_rows": [
+      {
+        "t": 1,
+        "sha16": "dca53b6145bb7d8c",
+        "n_set": 36,
+        "acc_cand": 0.972222,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1540,
+        "sha16": "b7d6f4a200e7b243",
+        "n_set": 42,
+        "acc_cand": 0.952381,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1852,
+        "sha16": "525a9e4cba1697d2",
+        "n_set": 44,
+        "acc_cand": 1.0,
+        "acc_hist": 1.0
+      }
+    ],
+    "stepwise_passed": 3,
+    "stepwise_total": 12,
+    "posthoc_tie_decomposition_labeled_nonprereg": {
+      "val": {
+        "ties": 51,
+        "tie_final": 0.0588,
+        "tie_base": 1.0,
+        "nontie": 49,
+        "nontie_final": 0.8367,
+        "nontie_base": 0.2653
+      },
+      "test": {
+        "ties": 31,
+        "tie_final": 0.0,
+        "tie_base": 1.0,
+        "nontie": 49,
+        "nontie_final": 0.6122,
+        "nontie_base": 0.3878
+      }
+    }
+  },
+  "sha256_trial": {
+    "f6_probe_v1_sha16": "fe80d8d51cb309fb",
+    "real_adapter_v393_sha16": "4b9865c5aa3342e0",
+    "run_v393_sha16": "a0dfbedc81083684",
+    "probe_v393_sha16": "fd8c2f9c7587bd46",
+    "prereg_sha16": "b5db73362e237acf",
+    "results_sha16": "b1a12a11bb08a24f"
+  },
+  "supersedes": "V392 Part A frozen f6_probe_v1 (synthetic anchor); this is the first real-record trial of Part B",
+  "next": "no 0h work queued; formal Part B still blocked on D5.3 P1 (#1 val>=64 / new task set) + P2 if budget needed; user 638 decision required",
+  "ci": {
+    "subject_sha": "5c11887",
+    "run": 51651584390,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 49 declarations 0 drift, 3c 421 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l149_s462/PREREG_v393.md",
+    "bench/evidence/l149_s462/real_adapter_v393.py",
+    "bench/evidence/l149_s462/run_v393.py",
+    "bench/evidence/l149_s462/probe_v393.py",
+    "bench/evidence/l149_s462/readings_v393.json",
+    "bench/evidence/l149_s462/readings_v393_probe.json",
+    "bench/evidence/l149_s462/RESULTS_v393.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "d8c6583ec8e47070",
+    "README.md": "bf08771f090f9aed",
+    "ASSESSMENT.md": "da74ae0fc288e1a5",
+    "docs/VERDICTS.md": "286284a88efd2332",
+    "bench/evidence/l149_s462/PREREG_v393.md": "b5db73362e237acf",
+    "bench/evidence/l149_s462/real_adapter_v393.py": "4b9865c5aa3342e0",
+    "bench/evidence/l149_s462/run_v393.py": "a0dfbedc81083684",
+    "bench/evidence/l149_s462/probe_v393.py": "fd8c2f9c7587bd46",
+    "bench/evidence/l149_s462/readings_v393.json": "5125b1c873435283",
+    "bench/evidence/l149_s462/readings_v393_probe.json": "4e079c22118f0e6b",
+    "bench/evidence/l149_s462/RESULTS_v393.md": "b1a12a11bb08a24f"
+  },
+  "note": "V393 补记录：填 CI 51651584390（5c11887 三档全绿）+ README 最近核验→V393 + 交付读数；不改读数/判决；试跑为探索性、非正式 Part B（P1 未满足、P2 未动）；mw/*、冻结 8、carrier_proto、l137~l148 零改动；预算 0h。"
+}

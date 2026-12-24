@@ -101,4 +101,5 @@
 - DESIGN §462（纪律 870~874）；README V393 行（CI 填于提交后）；ASSESSMENT §19.5 锚→V392 补记录 `79f3302`、§19 滚动→V393、§19.4 加 V393、§19.5 当期态 HEAD→`79f3302`；`docs/VERDICTS.md` 421 轮；`readings_v393_delivery.json`。
 - 不改旧读数/判决；⛔ 不称 Part B 已完成 / D5.3 已满足 / F6 已接入循环 / 候选通过或未通过；⛔ 报功效。
 
-- **CI**：（填于提交后）
+- **CI**：`5c11887` → run **51651584390**（py3.11/3.12/3.13 三档全绿）。
+- 补记录（无 LLM）：填 CI；README 最近核验→V393；交付读数 `readings_v393_delivery.json`；不改读数/判决。

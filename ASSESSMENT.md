@@ -5326,7 +5326,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 
 - **V393**：#5 F6 探针 Part B **试跑**（V359/V373 真实记录；`bench/evidence/l149_s462/`：`PREREG_v393.md`（03:11 跑前落盘）/ `real_adapter_v393.py` / `run_v393.py` → `readings_v393.json` / `probe_v393.py` / `readings_v393_probe.json` / `RESULTS_v393.md`）：
   用户 2026-12-25 03:07「#5 Part B 先跑一版真实记录试试」（638 口头批准试跑一版）⇒ **试跑轮 / 探索性**（0h、零 LLM、零 `mw/*`；**非正式 Part B**：D5.3 P1 未满足 —— val 25 题 / 100 例 < 64、无 train 分片；P2 未动 —— 0h 零 LLM；⛔ 报功效/MDE/CI；不改旧读数/判决，Phase 1 仍停）：冻结 `f6_probe_v1` 一字未改；适配层 `real_adapter_v393`：例 = (题, 轮) 的 (x,y)，x = env_v5 4 维特征、y = 0（收）if a≥b else 1（打回）（平局归收；val 100：y0 64/y1 36/平 51；test 80：y0 50/y1 30/平 31）、`to_binary`（act 0→0、1/2→1）与 `env_v5.is_reject` 6 载体 × 100 例全等；pool = val 100 例、封存 test 80 例只构造/读一次（trace idx 16→17）；重放锚逐位复现 V373 strict（accepted 12 / val .501319 / sha `525a9e4c…` / lineage `672408a7…`）；**试跑读数（非判决）**：TT n=80 cand .375 vs 恒收 .625（Δ −.25，只描述）；FS S1 n=50 Δ −.04 rejected / S2 n=30 Δ −.30 rejected（负控 Δ=0 拒、空集 fail-closed、adhoc/未知 raise）；incumbent-R 自控 n_set 44 acc 1.0 passed / 恒收负控 .204545 拒 / 空集拒 / 历史参照三行 `.972222/.952381/1.0` 无 `passed` / 12 条已接受转移 3/12 passed；校验 **34/34 `all_checks=true`**（1.056s）。**口径主导**：平局归收 ⇒ 负 Δ ⛔ 读成「终载体更差」（事后分解非平局 val .8367/test .6122 vs 恒收 .2653/.3878，方向同 V373 结局分）；其余自踩/局限 W1~W10 见 RESULTS。
-  P0 探针 `readings_v393_probe.json` **27/27**；门禁 rc=0（421 轮）；补记录（无 LLM）：主体 `（填于补记录）` → run **（填于补记录）** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v393_delivery.json`。
+  P0 探针 `readings_v393_probe.json` **27/27**；门禁 rc=0（421 轮）；补记录（无 LLM）：主体 `5c11887` → run **51651584390** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v393_delivery.json`。
 
 ### 19.5 截至 V392 补记录 `79f3302` 的位置（2026-12-25；V393 收尾时复核）
 

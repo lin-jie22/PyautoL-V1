@@ -5314,7 +5314,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 
 - **V390**：#6 失败分类实施（`bench/evidence/l146_s459/`：`PREREG_v390.md`（22:53 跑前落盘）/ `failure_taxonomy_v1.py` / `entries_v390.json`（58 条）/ `build_ledger_v390.py` / `validate_v390.py` / `probe_v390.py` / `readings_v390*.json` / `RESULTS_v390.md`；新 `docs/FAILURE_LEDGER_2026-12.md`）：
   用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 第 1 步 #6（0h、零 LLM、零 `mw/*`、零新依赖）：`failure_taxonomy_v1.classify` 同 v0 逐位（9/9 + double + 3 负控）；只读派生台账按 R1~R4 纳入 V381~V388 共 58 条（process_failure 15 / content_failure 2 / not_a_failure 41 / double_layer 0；按轮 9/5/6/4/9/10/7/8）；页眉自证派生表·非读数·不改既有标签/计数；校验 **39/39 `all_checks=true`**（≈0.1s（实测 0.07~0.10s））；不改旧读数/判决（Phase 1 仍停），D6.3 不重列入。
-  P0 探针 `readings_v390_probe.json` **25/25**；门禁 rc=0（418 轮）；补记录（无 LLM）：主体 （填于补记录） → run **（填于补记录）** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v390_delivery.json`。
+  P0 探针 `readings_v390_probe.json` **25/25**；门禁 rc=0（418 轮）；补记录（无 LLM）：主体 `afee0d9` → run **51610739465** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v390_delivery.json`。
 
 ### 19.5 截至 V389 补记录 `faf87fb` 的位置（2026-12-24；V390 收尾时复核）
 

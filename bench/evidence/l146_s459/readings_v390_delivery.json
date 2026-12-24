@@ -1,0 +1,104 @@
+{
+  "round": "V390",
+  "section": "§459",
+  "kind": "0h implementation (#6 failure taxonomy v1 frozen + read-only derived ledger; zero LLM, zero mw/*)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "validator": {
+    "passed": 39,
+    "total": 39,
+    "all_checks": true,
+    "total_seconds": 0.073
+  },
+  "probe": {
+    "passed": 25,
+    "total": 25,
+    "all_checks": true,
+    "probe_seconds": 0.062,
+    "kill": {
+      "K1_positive_negative_controls": false,
+      "K2_guardrail": false,
+      "K3_leak_cost": false,
+      "K4_ledger_as_reading": false
+    }
+  },
+  "ledger": {
+    "n": 58,
+    "by_class": {
+      "process_failure": 15,
+      "content_failure": 2,
+      "not_a_failure": 41,
+      "double_layer": 0
+    },
+    "by_round": {
+      "V381": 9,
+      "V382": 5,
+      "V383": 6,
+      "V384": 4,
+      "V385": 9,
+      "V386": 10,
+      "V387": 7,
+      "V388": 8
+    },
+    "entries": "bench/evidence/l146_s459/entries_v390.json",
+    "rows": "bench/evidence/l146_s459/failure_ledger_v1.json",
+    "md": "docs/FAILURE_LEDGER_2026-12.md",
+    "shas16": {
+      "failure_taxonomy_v1_sha16": "4856ebbb1305c8db",
+      "entries_v390_sha16": "42e5bc6132ad3b30",
+      "failure_ledger_v1_json_sha16": "00aad4b3b6c07c48",
+      "FAILURE_LEDGER_2026-12_md_sha16": "f172e4b4036ed0aa",
+      "failure_taxonomy_v0_sha256": "c54e63b2be02aad30a652b8f03f84b9c34717a044a0c76074a285fcd5f52a9cd",
+      "build_ledger_v390_sha16": "1e8c7c2e9ffac4ce"
+    },
+    "note": "derived ledger (read-only replay); NOT a reading; no existing RESULTS label/count/verdict changed"
+  },
+  "supersedes": "V389 E3 (#6 implementation card); step 1 of #6 → #4 → #5A",
+  "next": "#4 implementation (guard_v1 + write-surface census; 0h)",
+  "ci": {
+    "subject_sha": "afee0d9",
+    "run": 51610739465,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 46 decl 0 drift, 3c 418 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "docs/FAILURE_LEDGER_2026-12.md",
+    "bench/evidence/l146_s459/PREREG_v390.md",
+    "bench/evidence/l146_s459/failure_taxonomy_v1.py",
+    "bench/evidence/l146_s459/entries_v390.json",
+    "bench/evidence/l146_s459/build_ledger_v390.py",
+    "bench/evidence/l146_s459/failure_ledger_v1.json",
+    "bench/evidence/l146_s459/validate_v390.py",
+    "bench/evidence/l146_s459/probe_v390.py",
+    "bench/evidence/l146_s459/readings_v390.json",
+    "bench/evidence/l146_s459/readings_v390_probe.json",
+    "bench/evidence/l146_s459/RESULTS_v390.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "d7982727729757fe",
+    "README.md": "cc2e5f006750cb3e",
+    "ASSESSMENT.md": "b9e2f8ce34434e23",
+    "docs/VERDICTS.md": "735b778439028a1d",
+    "docs/FAILURE_LEDGER_2026-12.md": "f172e4b4036ed0aa",
+    "bench/evidence/l146_s459/PREREG_v390.md": "c68d1e7761b078c5",
+    "bench/evidence/l146_s459/failure_taxonomy_v1.py": "4856ebbb1305c8db",
+    "bench/evidence/l146_s459/entries_v390.json": "42e5bc6132ad3b30",
+    "bench/evidence/l146_s459/build_ledger_v390.py": "1e8c7c2e9ffac4ce",
+    "bench/evidence/l146_s459/failure_ledger_v1.json": "00aad4b3b6c07c48",
+    "bench/evidence/l146_s459/validate_v390.py": "20e474bed318561e",
+    "bench/evidence/l146_s459/probe_v390.py": "d7c2ea847b225cd1",
+    "bench/evidence/l146_s459/readings_v390.json": "6ba6edf2bb214319",
+    "bench/evidence/l146_s459/readings_v390_probe.json": "d2907b30bed6f9ff",
+    "bench/evidence/l146_s459/RESULTS_v390.md": "4f2289da51e00698"
+  },
+  "note": "V390 补记录：填 CI 51610739465（afee0d9 三档全绿）+ README 最近核验→V390 + 交付读数；不改读数/判决；台账为派生表非读数；mw/*、冻结 8、carrier_proto、旧 evidence 目录零改动；预算 0h。"
+}

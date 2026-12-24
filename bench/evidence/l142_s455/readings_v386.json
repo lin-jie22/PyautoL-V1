@@ -1,0 +1,335 @@
+{
+  "round": "V386-T2-analyzer",
+  "protocol": "PREREG_v384 §1.2 + PREREG_v386 §3",
+  "G0_ok": true,
+  "G0": {
+    "per_pass": {
+      "A1": {
+        "ok": true,
+        "score_mean": 0.599854,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "A2": {
+        "ok": true,
+        "score_mean": 0.636957,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "A3": {
+        "ok": true,
+        "score_mean": 0.598867,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "A4": {
+        "ok": true,
+        "score_mean": 0.626847,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "B1": {
+        "ok": true,
+        "score_mean": 0.758651,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "B2": {
+        "ok": true,
+        "score_mean": 0.741504,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "B3": {
+        "ok": true,
+        "score_mean": 0.699653,
+        "caliber_sig": "bdb89f92c7d543de"
+      },
+      "B4": {
+        "ok": true,
+        "score_mean": 0.719225,
+        "caliber_sig": "bdb89f92c7d543de"
+      }
+    },
+    "aggregate": {
+      "sig_same": true,
+      "sig_expected": true,
+      "sig_set": [
+        "bdb89f92c7d543de"
+      ],
+      "passes_all_ok": true,
+      "features_ok": true,
+      "split_ok": true,
+      "split_matches_ref": true
+    }
+  },
+  "counts": {
+    "n_eval": 4000,
+    "evo_seed": 20261245,
+    "split_seed": 20261223,
+    "val_n": 56,
+    "test_n": 56,
+    "z_crit": 4.214799669993037,
+    "feature_names": [
+      "task_sim",
+      "len_norm",
+      "kw_norm",
+      "def_norm"
+    ]
+  },
+  "baselines": {
+    "B1_always_reject": {
+      "carrier_sha": "41a08aa3709476a0edfe07aa7707c4707a4c3856669b24f0e634471f06ee1edf",
+      "val": 0.735052679,
+      "test": 0.724463839,
+      "complexity": 2,
+      "validate_ok": true
+    },
+    "B0_always_accept": {
+      "carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23"
+    }
+  },
+  "cells": {
+    "strict": {
+      "gate": "strict",
+      "seed": 20261245,
+      "val_n": 56,
+      "accepted": 4,
+      "rejected": 3996,
+      "invalid": 0,
+      "accepted_ts": [
+        1,
+        555,
+        2120,
+        3912
+      ],
+      "lineage_sha256": "8f69b10baf41e9ca6deb8c0e37dd74c9a4c30e01400bdba90b98d63b4053b7f2",
+      "lineage_n": 4000,
+      "lineage_sha_roundtrip_ok": true,
+      "lineage_keys_all_exact": true,
+      "lineage_has_test_key": false,
+      "counts_sum_ok": true,
+      "audit": {
+        "gate_mismatch": 0,
+        "n_valid": 4000,
+        "n_delta0": 1555,
+        "min_abs_delta": 0.0
+      },
+      "final": {
+        "carrier": {
+          "v": 1,
+          "default": 2,
+          "rules": [
+            {
+              "lits": [
+                [
+                  "<",
+                  1,
+                  0.04
+                ]
+              ],
+              "act": 0
+            },
+            {
+              "lits": [
+                [
+                  ">",
+                  0,
+                  0.16
+                ],
+                [
+                  "<",
+                  2,
+                  0.2
+                ],
+                [
+                  ">=",
+                  2,
+                  0.13
+                ]
+              ],
+              "act": 0
+            }
+          ]
+        },
+        "carrier_sha": "1308b9357cb21cce73d666da69c25928035954a046d96a5b4de15f4e836efd1c",
+        "complexity": 6,
+        "validate_ok": true,
+        "validate_why": "",
+        "val": 0.739628571,
+        "val_matches_returned": true,
+        "test": 0.723719643,
+        "gap_val_minus_test": 0.015908929,
+        "vs_B0": {
+          "delta": 0.063712054,
+          "delta_raw": 0.06371205357142858,
+          "sd": 0.179069978,
+          "mde80": 0.066987493,
+          "up": 24,
+          "down": 6,
+          "tie": 26,
+          "sign_test_one_sided_p": 0.000715453,
+          "sign_test_one_sided_p_raw": 0.000715453177690506
+        },
+        "vs_B1": {
+          "delta": -0.000744196,
+          "delta_raw": -0.0007441964285714289,
+          "sd": 0.005569056,
+          "mde80": 0.002083303,
+          "up": 0,
+          "down": 1,
+          "tie": 55,
+          "sign_test_one_sided_p": 1.0,
+          "sign_test_one_sided_p_raw": 1.0
+        }
+      }
+    },
+    "z": {
+      "gate": "z",
+      "seed": 20261245,
+      "val_n": 56,
+      "accepted": 1,
+      "rejected": 3999,
+      "invalid": 0,
+      "accepted_ts": [
+        1
+      ],
+      "lineage_sha256": "11090e882b7dd87011d30bce25218cc9a7c4d063e8bee7426f46033bcb1ad5a2",
+      "lineage_n": 4000,
+      "lineage_sha_roundtrip_ok": true,
+      "lineage_keys_all_exact": true,
+      "lineage_has_test_key": false,
+      "counts_sum_ok": true,
+      "audit": {
+        "gate_mismatch": 0,
+        "n_valid": 4000,
+        "n_se0": 2490,
+        "min_abs_margin_se_gt_0": 0.002870356389
+      },
+      "final": {
+        "carrier": {
+          "v": 1,
+          "default": 2,
+          "rules": []
+        },
+        "carrier_sha": "dca53b6145bb7d8cbb1440abeeeb5e8179359a08b36ff9ddace99205bbdcc634",
+        "complexity": 0,
+        "validate_ok": true,
+        "validate_why": "",
+        "val": 0.735052679,
+        "val_matches_returned": true,
+        "test": 0.724463839,
+        "gap_val_minus_test": 0.010588839,
+        "vs_B0": {
+          "delta": 0.06445625,
+          "delta_raw": 0.06445625,
+          "sd": 0.178886888,
+          "mde80": 0.066919002,
+          "up": 25,
+          "down": 6,
+          "tie": 25,
+          "sign_test_one_sided_p": 0.000438955,
+          "sign_test_one_sided_p_raw": 0.0004389551468193531
+        },
+        "vs_B1": {
+          "delta": 0.0,
+          "delta_raw": 0.0,
+          "sd": 0.0,
+          "mde80": 0.0,
+          "up": 0,
+          "down": 0,
+          "tie": 56,
+          "sign_test_one_sided_p": 1.0,
+          "sign_test_one_sided_p_raw": 1.0
+        }
+      }
+    }
+  },
+  "main_replay": {
+    "ok": true,
+    "lineage_sha_equal": true,
+    "carrier_sha_equal": true,
+    "val_equal": true,
+    "accepted_equal": true
+  },
+  "checks": {
+    "G0_data_anchor": true,
+    "G1_mechanism": true,
+    "G2_policy_gain_vs_always_reject": false,
+    "G3_gap_le_0.05": true
+  },
+  "g1_parts": {
+    "strict_invalid_0": true,
+    "z_invalid_0": true,
+    "strict_counts_sum_ok": true,
+    "z_counts_sum_ok": true,
+    "lineage_4000_both": true,
+    "keys_exact_both": true,
+    "no_test_key_both": true,
+    "sig_no_test": true,
+    "replay_ok": true,
+    "strict_audit_0": true,
+    "z_audit_0": true,
+    "z_min_margin_gt_0": true,
+    "final_validate_both": true,
+    "final_complexity_le_40": true,
+    "roundtrip_both": true
+  },
+  "all_checks": false,
+  "kill": {
+    "K2_strict_gap_gt_05_and_test_not_significant": false,
+    "K3_z_accepted_0_and_strict_gap_gt_05": false,
+    "strict_gap": 0.015908929,
+    "z_accepted": 1
+  },
+  "S1_frozen_v373_on_fresh": {
+    "ok": true,
+    "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+    "complexity": 14,
+    "test": 0.728481696,
+    "vs_B1": {
+      "delta": 0.004017857,
+      "delta_raw": 0.0040178571428571425,
+      "sd": 0.050357039,
+      "mde80": 0.018837841,
+      "up": 2,
+      "down": 2,
+      "tie": 52,
+      "sign_test_one_sided_p": 0.6875,
+      "sign_test_one_sided_p_raw": 0.6875
+    }
+  },
+  "S3_anova_fresh_test20": {
+    "d": {
+      "n": 56,
+      "k": 4,
+      "mean": 0.06445625,
+      "msw": 0.113733713,
+      "msb": 0.128002074,
+      "tau2_raw": 0.00356709,
+      "tau2": 0.00356709,
+      "sig2": 0.113733713,
+      "sd4_obs": 0.178886888,
+      "mde80": 0.066919002
+    },
+    "g": {
+      "n": 56,
+      "k": 4,
+      "mean": 0.055928571,
+      "msw": 0.020258829,
+      "msb": 0.065768952,
+      "tau2_raw": 0.011377531,
+      "tau2": 0.011377531,
+      "sig2": 0.020258829,
+      "sd4_obs": 0.12822729,
+      "mde80": 0.047967978
+    },
+    "delta": {
+      "n": 56,
+      "k": 4,
+      "mean": -0.000744196,
+      "msw": 0.000124058,
+      "msb": 0.000124058,
+      "tau2_raw": -0.0,
+      "tau2": 0.0,
+      "sig2": 0.000124058,
+      "sd4_obs": 0.005569056,
+      "mde80": 0.002083303
+    }
+  },
+  "S2_note": "out of scope of this analyzer (PREREG_v377 §1); run separately in execution round"
+}

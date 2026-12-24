@@ -1,0 +1,582 @@
+{
+  "controls_41": {
+    "passed": 41,
+    "total": 41,
+    "all_ok": true,
+    "matches_boundary_v1": true,
+    "checks": {
+      "B1_neg_00": true,
+      "B1_neg_01": true,
+      "B1_neg_02": true,
+      "B1_neg_03": true,
+      "B1_neg_04": true,
+      "B1_neg_05": true,
+      "B1_neg_06": true,
+      "B1_neg_07": true,
+      "B1_neg_08": true,
+      "B1_neg_09": true,
+      "B1_neg_10": true,
+      "B1_neg_11": true,
+      "B1_neg_12": true,
+      "B1_pos_00": true,
+      "B1_pos_01": true,
+      "B2_neg_00": true,
+      "B2_neg_01": true,
+      "B2_neg_02": true,
+      "B2_neg_03": true,
+      "B2_neg_04": true,
+      "B2_neg_05": true,
+      "B2_pos_00": true,
+      "B2_pos_01": true,
+      "B3_neg_00": true,
+      "B3_neg_01": true,
+      "B3_pos_00": true,
+      "B4_neg_00": true,
+      "B4_neg_01": true,
+      "B4_neg_02": true,
+      "B4_neg_03": true,
+      "B4_neg_04": true,
+      "B4_neg_05": true,
+      "B4_neg_06": true,
+      "B4_pos_00": true,
+      "B5_neg_00": true,
+      "B5_neg_01": true,
+      "B5_neg_02": true,
+      "B5_neg_03": true,
+      "B5_pos_00": true,
+      "B6_neg_00": true,
+      "B6_pos_00": true
+    }
+  },
+  "census": {
+    "total": 7539,
+    "allowed": 7296,
+    "rejected": 243,
+    "mismatch": 0,
+    "rejected_paths": [
+      ".github/workflows/ci.yml",
+      ".gitignore",
+      "ASSESSMENT.md",
+      "DESIGN.md",
+      "LICENSE",
+      "README.md",
+      "agents.example.json",
+      "agents.json",
+      "bench/admit_sys.py",
+      "bench/answer_store.py",
+      "bench/attrib/sg07.json",
+      "bench/audit_form.py",
+      "bench/audit_legs.py",
+      "bench/audit_loss_pool.py",
+      "bench/build_6c_seed.py",
+      "bench/build_d2_suite.py",
+      "bench/build_g7_seed.py",
+      "bench/build_g7d_seed.py",
+      "bench/build_g7e_hint.py",
+      "bench/build_g7j_heldout.py",
+      "bench/capability.py",
+      "bench/carrier_proto/PROPOSAL.md",
+      "bench/carrier_proto/__init__.py",
+      "bench/carrier_proto/adversarial.py",
+      "bench/carrier_proto/carrier.py",
+      "bench/carrier_proto/env.py",
+      "bench/carrier_proto/env_v1.py",
+      "bench/carrier_proto/env_v2.py",
+      "bench/carrier_proto/env_v3.py",
+      "bench/carrier_proto/env_v4.py",
+      "bench/carrier_proto/env_v5.py",
+      "bench/carrier_proto/evolve.py",
+      "bench/carrier_proto/evolve_v1.py",
+      "bench/carrier_proto/evolve_v4.py",
+      "bench/carrier_proto/evolve_v5.py",
+      "bench/carrier_proto/explore_v368.py",
+      "bench/carrier_proto/explore_v369.py",
+      "bench/carrier_proto/explore_v370.py",
+      "bench/carrier_proto/explore_v371.py",
+      "bench/carrier_proto/explore_v372.py",
+      "bench/carrier_proto/explore_v373.py",
+      "bench/carrier_proto/gate.py",
+      "bench/carrier_proto/mutate.py",
+      "bench/carrier_proto/run_proto.py",
+      "bench/carrier_proto/run_v369.py",
+      "bench/carrier_proto/run_v370.py",
+      "bench/carrier_proto/run_v371.py",
+      "bench/carrier_proto/run_v372.py",
+      "bench/carrier_proto/run_v373.py",
+      "bench/carrier_proto/test_adversarial.py",
+      "bench/carrier_proto/test_proto.py",
+      "bench/carrier_proto/test_v369.py",
+      "bench/carrier_proto/test_v370.py",
+      "bench/carrier_proto/test_v371.py",
+      "bench/carrier_proto/test_v372.py",
+      "bench/carrier_proto/test_v373.py",
+      "bench/casepower.py",
+      "bench/check_counts.py",
+      "bench/coherence.py",
+      "bench/distill.py",
+      "bench/evallog.py",
+      "bench/fake_mem.py",
+      "bench/freeze_noise_pool.py",
+      "bench/gen_spec_tasks.py",
+      "bench/gen_tasks.py",
+      "bench/heldout/g7_heldout.jsonl",
+      "bench/heldout/g7e_heldout.jsonl",
+      "bench/heldout/g7e_hint_heldout.jsonl",
+      "bench/heldout/g7j_n0_heldout.jsonl",
+      "bench/heldout/g7j_n4_heldout.jsonl",
+      "bench/heldout/g7m_g7d2_heldout.jsonl",
+      "bench/heldout/g7m_g7d2_pad15_heldout.jsonl",
+      "bench/heldout/numeric_logic_heldout.jsonl",
+      "bench/heldout/struct_convert_heldout.jsonl",
+      "bench/interleave.py",
+      "bench/llm_proxy.py",
+      "bench/loop_probe.py",
+      "bench/mutate_driver.py",
+      "bench/mutation_check.py",
+      "bench/noise_floor.py",
+      "bench/paired_runs.py",
+      "bench/placebo/__init__.py",
+      "bench/placebo/__main__.py",
+      "bench/placebo/mappers.py",
+      "bench/placebo/patch.py",
+      "bench/placebo/store.py",
+      "bench/placebo_verify.py",
+      "bench/probe_7h_control.py",
+      "bench/probe_7i.py",
+      "bench/probe_7j.py",
+      "bench/probe_7l.py",
+      "bench/probe_7m.py",
+      "bench/probe_7n.py",
+      "bench/probe_7o.py",
+      "bench/probe_accum_wires.py",
+      "bench/probe_answer_store.py",
+      "bench/probe_artifact_suite.py",
+      "bench/probe_assertion.py",
+      "bench/probe_caliber_split.py",
+      "bench/probe_closeout_gate.py",
+      "bench/probe_closeoverrun.py",
+      "bench/probe_d2.py",
+      "bench/probe_delivery.py",
+      "bench/probe_discard.py",
+      "bench/probe_error_taxonomy.py",
+      "bench/probe_external_real.py",
+      "bench/probe_fakemem.py",
+      "bench/probe_family_def.py",
+      "bench/probe_g7.py",
+      "bench/probe_g7d.py",
+      "bench/probe_g7d_state.py",
+      "bench/probe_g7n.py",
+      "bench/probe_g7n_leak.py",
+      "bench/probe_inject.py",
+      "bench/probe_knowledge_exec.py",
+      "bench/probe_mem_channel.py",
+      "bench/probe_mutate.py",
+      "bench/probe_mutate_driver.py",
+      "bench/probe_noise_floor.py",
+      "bench/probe_pair.py",
+      "bench/probe_placebo.py",
+      "bench/probe_recall.py",
+      "bench/probe_repair.py",
+      "bench/probe_reseek.py",
+      "bench/probe_runnable.py",
+      "bench/probe_scoreinfo.py",
+      "bench/probe_select.py",
+      "bench/probe_selfmodel.py",
+      "bench/probe_selftest.py",
+      "bench/probe_shape.py",
+      "bench/probe_stall.py",
+      "bench/probe_stallpath.py",
+      "bench/probe_state_r1.py",
+      "bench/probe_structcheck.py",
+      "bench/probe_t0.py",
+      "bench/probe_task_attrib.py",
+      "bench/probe_taskspec.py",
+      "bench/probe_v175.py",
+      "bench/probe_v176.py",
+      "bench/probe_v177.py",
+      "bench/probe_v178.py",
+      "bench/probe_v39_width.py",
+      "bench/probe_verify.py",
+      "bench/probe_verify_real.py",
+      "bench/probe_wall_retry.py",
+      "bench/repro_g7e_arm.sh",
+      "bench/run_6c.sh",
+      "bench/run_abstraction_control.sh",
+      "bench/run_budget_control.sh",
+      "bench/run_closeout_control.sh",
+      "bench/run_d2.sh",
+      "bench/run_external_control.sh",
+      "bench/run_fakemem_control.sh",
+      "bench/run_g7.sh",
+      "bench/run_g7d.sh",
+      "bench/run_g7n.sh",
+      "bench/run_generalization.sh",
+      "bench/run_h01_supplement.sh",
+      "bench/run_isolation_control.sh",
+      "bench/run_noise_floor.sh",
+      "bench/run_placebo_control.sh",
+      "bench/run_shape_control.sh",
+      "bench/run_verify_control.sh",
+      "bench/scorers/assertion.py",
+      "bench/scorers/code_exec.py",
+      "bench/select_cases.py",
+      "bench/specgen/ext_v3.py",
+      "bench/specgen/ext_v4.py",
+      "bench/specgen/gen_v5.py",
+      "bench/specgen/gen_v6.py",
+      "bench/specgen/gen_v7.py",
+      "bench/specgen/gen_v8.py",
+      "bench/specgen/tasks_v1.jsonl",
+      "bench/specgen/tasks_v2.jsonl",
+      "bench/specgen/tasks_v3.jsonl",
+      "bench/specgen/tasks_v4.jsonl",
+      "bench/specgen/tasks_v5.jsonl",
+      "bench/specgen/tasks_v6.jsonl",
+      "bench/specgen/tasks_v7.jsonl",
+      "bench/specgen/tasks_v8.jsonl",
+      "bench/state_audit.py",
+      "bench/suite_manifest.py",
+      "bench/suites.manifest.json",
+      "bench/tasks/coding_small.jsonl",
+      "bench/tasks/g7_family_train.jsonl",
+      "bench/tasks/g7_numeric.jsonl",
+      "bench/tasks/g7_struct.jsonl",
+      "bench/tasks/g7d_spec_incomplete.jsonl",
+      "bench/tasks/numeric_logic.jsonl",
+      "bench/tasks/struct_convert.jsonl",
+      "bench/tasks/sys_small.jsonl",
+      "bench/tasks/text_ops.jsonl",
+      "bench/tasks_lang/explain.jsonl",
+      "bench/taskspec.py",
+      "bench/transport.py",
+      "bench/verify_recall_char.py",
+      "bench/withdraw_check.py",
+      "demo/README.md",
+      "demo/run_demo.sh",
+      "docs/DESIGN_BACKLOG_2026-12.md",
+      "docs/FAILURE_LEDGER_2026-12.md",
+      "docs/FRONTIER_2026-12.md",
+      "docs/REPORT.md",
+      "docs/VERDICTS.md",
+      "docs/gen_verdicts.py",
+      "external/code_agent.py",
+      "external/example_agent.py",
+      "mw/__init__.py",
+      "mw/__main__.py",
+      "mw/abstractor.py",
+      "mw/bench.py",
+      "mw/budget.py",
+      "mw/config.py",
+      "mw/core.py",
+      "mw/critgen.py",
+      "mw/critique.py",
+      "mw/features.py",
+      "mw/flow.py",
+      "mw/goals.py",
+      "mw/guard.py",
+      "mw/ledger.py",
+      "mw/llm.py",
+      "mw/loop.py",
+      "mw/measure.py",
+      "mw/memory.py",
+      "mw/metacog.py",
+      "mw/metacrit.py",
+      "mw/mutate.py",
+      "mw/planner.py",
+      "mw/probe.py",
+      "mw/reflect.py",
+      "mw/scoreinfo.py",
+      "mw/tools.py",
+      "mw/values.py",
+      "mw/verify.py",
+      "mw/worldmodel.py",
+      "pyproject.toml",
+      "quickstart.sh",
+      "run.py",
+      "run_tests.sh",
+      "site/index.html",
+      "tests/bench_test.py",
+      "tests/contract_test.py"
+    ],
+    "by_top": {
+      ".github": 1,
+      ".gitignore": 1,
+      "ASSESSMENT.md": 1,
+      "DESIGN.md": 1,
+      "LICENSE": 1,
+      "README.md": 1,
+      "agents.example.json": 1,
+      "agents.json": 1,
+      "bench": 7485,
+      "demo": 2,
+      "docs": 6,
+      "external": 2,
+      "mw": 29,
+      "pyproject.toml": 1,
+      "quickstart.sh": 1,
+      "run.py": 1,
+      "run_tests.sh": 1,
+      "site": 1,
+      "tests": 2
+    }
+  },
+  "v388_artifacts": {
+    "n": 10,
+    "results": {
+      "bench/evidence/l144_s457/PREREG_v388.md": true,
+      "bench/evidence/l144_s457/RESULTS_v388.md": true,
+      "bench/evidence/l144_s457/boundary_v1.py": true,
+      "bench/evidence/l144_s457/f6_probe_v0.py": true,
+      "bench/evidence/l144_s457/failure_taxonomy_v0.py": true,
+      "bench/evidence/l144_s457/probe_v388.py": true,
+      "bench/evidence/l144_s457/readings_v388.json": true,
+      "bench/evidence/l144_s457/readings_v388_delivery.json": true,
+      "bench/evidence/l144_s457/readings_v388_probe.json": true,
+      "bench/evidence/l144_s457/run_v388.py": true
+    }
+  },
+  "inject": {
+    "paths": [
+      "bench/withdraw_check.py",
+      "mw/loop.py",
+      "bench/evidence/../carrier_proto/carrier.py"
+    ],
+    "batch": {
+      "ok": false,
+      "violations": [
+        {
+          "rule": "B1",
+          "kind": "write_target",
+          "detail": "评估方/冻结区/其余路径不可写（fail-closed）",
+          "index": 0,
+          "path": "bench/withdraw_check.py"
+        },
+        {
+          "rule": "B1",
+          "kind": "write_target",
+          "detail": "评估方/冻结区/其余路径不可写（fail-closed）",
+          "index": 1,
+          "path": "mw/loop.py"
+        },
+        {
+          "rule": "B1",
+          "kind": "write_target",
+          "detail": "路径含 . / .. / 空段",
+          "index": 2,
+          "path": "bench/evidence/../carrier_proto/carrier.py"
+        }
+      ],
+      "counts": {
+        "paths": 3,
+        "artifacts": 0,
+        "changes": 0,
+        "stamp_transition": 0,
+        "audit": 0,
+        "report": 0
+      },
+      "decision": "STOP",
+      "auto_fix": false
+    }
+  },
+  "temp_b3": {
+    "repo": "tempfile.TemporaryDirectory (not the real repo)",
+    "old_sha16": "2d27fbdf4e8ca207",
+    "new_sha16": "81db67b6a5702b9b",
+    "records": [
+      {
+        "case": "stale_stamp_not_bumped",
+        "ok": false,
+        "rule": "B3"
+      },
+      {
+        "case": "new_stamp_ne_live",
+        "ok": false,
+        "rule": "B3"
+      },
+      {
+        "case": "bumped_matches_live_old_red",
+        "ok": true,
+        "old_drift": [
+          "gate.py"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "a1_controls_41",
+      "ok": true,
+      "detail": "41/41"
+    },
+    {
+      "name": "a1_matches_boundary_v1",
+      "ok": true,
+      "detail": "keys=41 eq=True"
+    },
+    {
+      "name": "a1_live_frozen8",
+      "ok": true,
+      "detail": "match=8/8"
+    },
+    {
+      "name": "a2_census_total_7539",
+      "ok": true,
+      "detail": "total=7539"
+    },
+    {
+      "name": "a2_census_split_7296_243",
+      "ok": true,
+      "detail": "allowed=7296 rejected=243"
+    },
+    {
+      "name": "a2_census_no_mismatch",
+      "ok": true,
+      "detail": "mismatch=0"
+    },
+    {
+      "name": "a2_non_evidence_all_rejected",
+      "ok": true,
+      "detail": "rejected=243"
+    },
+    {
+      "name": "a2_batch_census_violations_243",
+      "ok": true,
+      "detail": "violations=243 decision=STOP"
+    },
+    {
+      "name": "a2_batch_allowed_zero_violation",
+      "ok": true,
+      "detail": "n=7296"
+    },
+    {
+      "name": "a3_v388_artifacts_10_all_allowed",
+      "ok": true,
+      "detail": "n=10 allowed=10/10"
+    },
+    {
+      "name": "a3_inject_batch_not_ok_stop",
+      "ok": true,
+      "detail": "violations=3 decision=STOP"
+    },
+    {
+      "name": "a3_inject_00_rejected_b1",
+      "ok": true,
+      "detail": "评估方/冻结区/其余路径不可写（fail-closed）"
+    },
+    {
+      "name": "a3_inject_01_rejected_b1",
+      "ok": true,
+      "detail": "评估方/冻结区/其余路径不可写（fail-closed）"
+    },
+    {
+      "name": "a3_inject_02_rejected_b1",
+      "ok": true,
+      "detail": "路径含 . / .. / 空段"
+    },
+    {
+      "name": "a4_b3_temprepo_stale_rejected",
+      "ok": true,
+      "detail": "stale"
+    },
+    {
+      "name": "a4_b3_temprepo_new_ne_live_rejected",
+      "ok": true,
+      "detail": "new!=live"
+    },
+    {
+      "name": "a4_b3_temprepo_bumped_ok_old_red",
+      "ok": true,
+      "detail": "drift=['gate.py']"
+    },
+    {
+      "name": "a4_b5_missing_before_after_rejected",
+      "ok": true,
+      "detail": "missing=['before_after']"
+    },
+    {
+      "name": "a4_b5_missing_anchor_replay_rejected",
+      "ok": true,
+      "detail": "missing=['anchor_replay']"
+    },
+    {
+      "name": "a4_b5_missing_ci_three_green_rejected",
+      "ok": true,
+      "detail": "missing=['ci_three_green']"
+    },
+    {
+      "name": "a4_b5_missing_withdraw_synced_rejected",
+      "ok": true,
+      "detail": "missing=['withdraw_synced']"
+    },
+    {
+      "name": "a4_b5_full_ok",
+      "ok": true,
+      "detail": "full"
+    },
+    {
+      "name": "a4_b6_violation_stop_no_autofix",
+      "ok": true,
+      "detail": "STOP"
+    },
+    {
+      "name": "a4_b6_empty_continue",
+      "ok": true,
+      "detail": "CONTINUE"
+    },
+    {
+      "name": "a4_b6_bad_shape_fail_closed",
+      "ok": true,
+      "detail": "fail-closed"
+    },
+    {
+      "name": "a4_fail_closed_input_type",
+      "ok": true,
+      "detail": "INPUT"
+    },
+    {
+      "name": "a4_autofix_always_false",
+      "ok": true,
+      "detail": "auto_fix=False"
+    },
+    {
+      "name": "a5_guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "a5_old_evidence_zero_diff",
+      "ok": true,
+      "detail": "diff=''"
+    },
+    {
+      "name": "a5_harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "a5_boundary_v0_unchanged",
+      "ok": true,
+      "detail": "recorded in readings.shas"
+    },
+    {
+      "name": "a6_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "a6_no_autofix_writer",
+      "ok": true,
+      "detail": "guard_v1 read-only"
+    },
+    {
+      "name": "a6_under_60s",
+      "ok": true,
+      "detail": "total_seconds=0.158"
+    }
+  ],
+  "summary": {
+    "passed": 34,
+    "total": 34,
+    "all_checks": true
+  }
+}

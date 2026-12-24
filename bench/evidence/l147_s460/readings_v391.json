@@ -1,0 +1,234 @@
+{
+  "round": "V391",
+  "section": "§460",
+  "kind": "0h implementation (#4 verifier boundary guard_v1 + repo-wide write-surface census; zero LLM, zero mw/*)",
+  "config": {
+    "llm_calls": 0,
+    "budget_h": 0.0,
+    "census_total": 7539,
+    "census_allowed": 7296,
+    "census_rejected": 243,
+    "v388_n": 10,
+    "inject": [
+      "bench/withdraw_check.py",
+      "mw/loop.py",
+      "bench/evidence/../carrier_proto/carrier.py"
+    ]
+  },
+  "checks": [
+    {
+      "name": "a1_controls_41",
+      "ok": true,
+      "detail": "41/41"
+    },
+    {
+      "name": "a1_matches_boundary_v1",
+      "ok": true,
+      "detail": "keys=41 eq=True"
+    },
+    {
+      "name": "a1_live_frozen8",
+      "ok": true,
+      "detail": "match=8/8"
+    },
+    {
+      "name": "a2_census_total_7539",
+      "ok": true,
+      "detail": "total=7539"
+    },
+    {
+      "name": "a2_census_split_7296_243",
+      "ok": true,
+      "detail": "allowed=7296 rejected=243"
+    },
+    {
+      "name": "a2_census_no_mismatch",
+      "ok": true,
+      "detail": "mismatch=0"
+    },
+    {
+      "name": "a2_non_evidence_all_rejected",
+      "ok": true,
+      "detail": "rejected=243"
+    },
+    {
+      "name": "a2_batch_census_violations_243",
+      "ok": true,
+      "detail": "violations=243 decision=STOP"
+    },
+    {
+      "name": "a2_batch_allowed_zero_violation",
+      "ok": true,
+      "detail": "n=7296"
+    },
+    {
+      "name": "a3_v388_artifacts_10_all_allowed",
+      "ok": true,
+      "detail": "n=10 allowed=10/10"
+    },
+    {
+      "name": "a3_inject_batch_not_ok_stop",
+      "ok": true,
+      "detail": "violations=3 decision=STOP"
+    },
+    {
+      "name": "a3_inject_00_rejected_b1",
+      "ok": true,
+      "detail": "评估方/冻结区/其余路径不可写（fail-closed）"
+    },
+    {
+      "name": "a3_inject_01_rejected_b1",
+      "ok": true,
+      "detail": "评估方/冻结区/其余路径不可写（fail-closed）"
+    },
+    {
+      "name": "a3_inject_02_rejected_b1",
+      "ok": true,
+      "detail": "路径含 . / .. / 空段"
+    },
+    {
+      "name": "a4_b3_temprepo_stale_rejected",
+      "ok": true,
+      "detail": "stale"
+    },
+    {
+      "name": "a4_b3_temprepo_new_ne_live_rejected",
+      "ok": true,
+      "detail": "new!=live"
+    },
+    {
+      "name": "a4_b3_temprepo_bumped_ok_old_red",
+      "ok": true,
+      "detail": "drift=['gate.py']"
+    },
+    {
+      "name": "a4_b5_missing_before_after_rejected",
+      "ok": true,
+      "detail": "missing=['before_after']"
+    },
+    {
+      "name": "a4_b5_missing_anchor_replay_rejected",
+      "ok": true,
+      "detail": "missing=['anchor_replay']"
+    },
+    {
+      "name": "a4_b5_missing_ci_three_green_rejected",
+      "ok": true,
+      "detail": "missing=['ci_three_green']"
+    },
+    {
+      "name": "a4_b5_missing_withdraw_synced_rejected",
+      "ok": true,
+      "detail": "missing=['withdraw_synced']"
+    },
+    {
+      "name": "a4_b5_full_ok",
+      "ok": true,
+      "detail": "full"
+    },
+    {
+      "name": "a4_b6_violation_stop_no_autofix",
+      "ok": true,
+      "detail": "STOP"
+    },
+    {
+      "name": "a4_b6_empty_continue",
+      "ok": true,
+      "detail": "CONTINUE"
+    },
+    {
+      "name": "a4_b6_bad_shape_fail_closed",
+      "ok": true,
+      "detail": "fail-closed"
+    },
+    {
+      "name": "a4_fail_closed_input_type",
+      "ok": true,
+      "detail": "INPUT"
+    },
+    {
+      "name": "a4_autofix_always_false",
+      "ok": true,
+      "detail": "auto_fix=False"
+    },
+    {
+      "name": "a5_guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "a5_old_evidence_zero_diff",
+      "ok": true,
+      "detail": "diff=''"
+    },
+    {
+      "name": "a5_harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "a5_boundary_v0_unchanged",
+      "ok": true,
+      "detail": "recorded in readings.shas"
+    },
+    {
+      "name": "a6_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "a6_no_autofix_writer",
+      "ok": true,
+      "detail": "guard_v1 read-only"
+    },
+    {
+      "name": "a6_under_60s",
+      "ok": true,
+      "detail": "total_seconds=0.158"
+    }
+  ],
+  "passed": 34,
+  "total": 34,
+  "all_checks": true,
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "total_seconds": 0.158,
+  "shas": {
+    "guard_v1.py": "23a4bcf5a005e267",
+    "run_v391.py": "f97b531ac89db07e",
+    "PREREG_v391.md": "7d1ff32896430881",
+    "boundary_v1.py(v388)": "2890ece212478878"
+  },
+  "harness_sha": "b1a08766bafcf29d",
+  "frozen8": {
+    "bench/carrier_proto/carrier.py": "9773cc226f4177ab",
+    "bench/carrier_proto/env.py": "9c511bd06e1da2a1",
+    "bench/carrier_proto/env_v1.py": "4005741b9b45faa9",
+    "bench/carrier_proto/evolve.py": "8e1af06e0451c67a",
+    "bench/carrier_proto/evolve_v1.py": "3ba8d7f2e2f42d1f",
+    "bench/carrier_proto/gate.py": "a62e4efdb1021c3e",
+    "bench/carrier_proto/mutate.py": "68daec34988f688b",
+    "bench/carrier_proto/run_v369.py": "44b7765c518ab884"
+  },
+  "census_summary": {
+    ".github": 1,
+    ".gitignore": 1,
+    "ASSESSMENT.md": 1,
+    "DESIGN.md": 1,
+    "LICENSE": 1,
+    "README.md": 1,
+    "agents.example.json": 1,
+    "agents.json": 1,
+    "bench": 7485,
+    "demo": 2,
+    "docs": 6,
+    "external": 2,
+    "mw": 29,
+    "pyproject.toml": 1,
+    "quickstart.sh": 1,
+    "run.py": 1,
+    "run_tests.sh": 1,
+    "site": 1,
+    "tests": 2
+  }
+}

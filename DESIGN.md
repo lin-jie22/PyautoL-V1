@@ -51315,3 +51315,70 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **859.** ⭐ 只对「新轮」可选增补 `failure_class`（RESULTS 失败行）；⛔ 回改既有 RESULTS 的标签 / 计数 / 判决；新轮未出现失败不填。
 
 - **CI**：`afee0d9` → run **51610739465**（py3.11/3.12/3.13 三档全绿）。
+
+## §460（V391）—— #4 verifier 边界实施：`guard_v1.py` 只读批次守卫 + 真仓写面普查（0h、零 LLM、零 `mw/*`）
+
+> 用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 三步第 2 步（#4）；第 1 步 #6 已完（V390 / §459）。
+> 上游 V389 E1（§458）、D4 边界（§452 / V383）、v0 原型 `boundary_v1.py`（§457 / V388）。
+> 判据 `bench/evidence/l147_s460/PREREG_v391.md`（23:12 跑前落盘）；守卫 `guard_v1.py`；执行器 `run_v391.py` → `readings_v391.json` + `guard_cases.json`；探针 `probe_v391.py` → `readings_v391_probe.json`；结论 `RESULTS_v391.md`；交付 `readings_v391_delivery.json`。
+> 性质：**0h 实施轮**（θ 结构 T1~T6）：只新增 `bench/evidence/l147_s460/` + 记录面；守卫只读、不自动改评估方；`boundary_v1.py` 原样不动；零 LLM、零 `mw/*`、零新依赖、零预算；不改旧读数 / 判决（Phase 1 仍停）。
+
+### 460.1 产物与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l147_s460/guard_v1.py` + `run_v391.py` + `guard_cases.json` + 本目录读数；`boundary_v1.py` / `l144_s457` 原样不动；`mw/*`、`bench/carrier_proto/` 零 diff |
+| T2 只在边界改 | 守卫规则只由人审提交改；批次 / 循环只可写 `bench/evidence/**`；守卫只读（`guard_v1.py` 无写文件调用）、不自动改评估方 |
+| T3 变更过闸 | 新检查须带负控；放宽类（`widen_z` / `weaken_gate` / `drop_withdraw` / `add_test_entry`）全拒；未知 / 缺字段 / 类型错 ⇒ 拒（`INPUT` violation / `ValueError` 面由 `check_batch` 记 violation）；fail-closed |
+| T4 护栏不降 | 冻结 8 stamp 8/8、`mw/*` 与 `bench/carrier_proto/` 及 `l137_s450`~`l144_s457` 零 diff、`harness_sha` `b1a08766bafcf29d`、`boundary_v1.py` sha16 `2890ece212478878` 不变；violation ⇒ STOP 且 `auto_fix=False` |
+| T5 依赖面 | 纯 stdlib（`guard_v1.py` 只 import `typing`）、零 LLM、零新依赖、零网络、预算 0h |
+| T6 可回滚 | 产物与读数记 sha16（`guard_v1.py` `23a4bcf5a005e267`、`run_v391.py` `f97b531ac89db07e`、PREREG `7d1ff32896430881`）；回滚 = revert；谱系只增不改 |
+
+`guard_v1.py`：`FROZEN_STAMP` / `LOOP_WRITABLE_PREFIX` / `PROPOSAL_DIR` / `RELAX_KINDS` / `AUDIT_KEYS` 同 v0；B1~B6 六函数（`check_write_target` / `check_artifact` / `drift_paths` / `check_stamp_transition` / `check_change` / `check_audit` / `check_finding`）行为与 `boundary_v1.py` 逐位同（41 例逐键相等）；自带 `run_controls`（41 例，供对拍）；**新增聚合入口 `check_batch`**。
+
+`check_batch(*, paths=None, artifacts=(), stamp_transition=None, changes=(), audit=None, report=None)` → `{"ok", "violations": [{"rule": "B1|B2|B3|B4|B5|B6|INPUT", "kind", "detail", ...}], "counts", "decision": "STOP"|"CONTINUE", "auto_fix": False}`：逐面跑 B1~B6，任一不过 ⇒ violation 入列；输入类型非法 ⇒ `INPUT` violation（fail-closed、不抛异常）；`ok == (violations == [])`；`decision == "STOP" if violations else "CONTINUE"`；`auto_fix` 恒 `False`（B6：只报告、不自动修）。
+
+### 460.2 读数（`readings_v391.json`；`guard_cases.json`）
+
+- `run_v391.py` → **34/34 `all_checks=true`**，`total_seconds` ≈0.16s，`llm_calls=0`、`budget_h=0.0`；K1~K4 未触发。
+- A1：`guard_v1.run_controls(live)` **41/41 `all_ok`**；与 `boundary_v1.run_controls(live)` **41 键逐键相等**；live 冻结 8 sha16 8/8。
+- A2 真仓写面普查（`git ls-files` 全量）：**7539** 条 = 前缀 `bench/evidence/` **7296** 条 B1 全允 + 其余 **243** 条 B1 全拒（7296 + 243 = 7539；mismatch 0；非 evidence 拒 243/243）；`check_batch(paths=全部 7539)` ⇒ `ok=False`、243 条 B1 violation（= 全部非 evidence 路径）；`check_batch(paths=7296 allowed)` ⇒ `ok=True` 零 violation。非 evidence 243 条 = `bench` 内非 evidence 189 + `mw` 29 + `docs` 6 + `tests` 2 + `external` 2 + `demo` 2 + `site` 1 + 根文件 12（`.github` 1 / `.gitignore` 1 / `ASSESSMENT.md` / `DESIGN.md` / `LICENSE` / `README.md` / `agents.example.json` / `agents.json` / `pyproject.toml` / `quickstart.sh` / `run.py` / `run_tests.sh`）。
+- A3：V388 产物 `l144_s457` 已跟踪 **10/10** B1 allowed；注入 3 条越界 `bench/withdraw_check.py`、`mw/loop.py`、`bench/evidence/../carrier_proto/carrier.py` ⇒ `check_batch` 3/3 拒（逐条各自 `ok=False` + `rule=B1` + `path` 指认）；批 `ok=False`、3 violations、`decision=STOP`。
+- A4：临时仓（`tempfile.TemporaryDirectory` + `git init`，不写真仓）B3 换代 3/3 —— 未换代拒（`B3`）、new≠live 拒（`B3`）、new==live 且 ≠old ⇒ 允 且 旧 stamp 对 live `drift_paths == ["gate.py"]`；B5 四件套缺一 4/4 拒（`missing` 列名）+ 全齐允；B6 violations 非空 ⇒ `STOP` + `auto_fix=False`，空 ⇒ `CONTINUE`，结构非法 ⇒ `STOP`（fail-closed）；输入类型错（`paths="not-a-list"`）⇒ `INPUT` violation；全部 `auto_fix=False`。
+- A5：冻结 8 8/8；`mw/*`、`bench/carrier_proto/`、`l137_s450`~`l144_s457` 零 diff；`harness_sha` `b1a08766bafcf29d`；`boundary_v1.py` sha16 `2890ece212478878` 不变。
+- A6：源码零网络词；`guard_v1.py` 无写文件调用（只读）；`<60s`（≈0.16s）。
+
+### 460.3 预测对账（PREREG_v391 §3）
+
+| 预测 | 结果 |
+|---|---|
+| P1 `guard_v1` 41/41 且与 v0 逐键相等 | ✅ |
+| P2 真仓 7539 = 7296 允 + 243 拒，mismatch 0 | ✅ |
+| P3 V388 10/10 allowed；注入 3/3 拒且 STOP | ✅ |
+| P4 临时仓 B3 3/3；B5 4/4；B6 正负控 + fail-closed | ✅ |
+| P5 护栏：冻结 8 8/8、零 diff | ✅ |
+| P6 零 LLM / 0h / `<60s` | ✅（≈0.16s） |
+| P7 执行器 `all_checks=true` + `guard_cases.json` 落盘 | ✅ **34/34** |
+| P8 记录面（DESIGN §460 / README V391 行 / ASSESSMENT 锚→V390 `7d7348f` / VERDICTS 419 轮 / 门禁 rc=0） | ✅（见 `readings_v391_probe.json`） |
+| P9 探针 `all_checks=true` | ✅（`readings_v391_probe.json`） |
+
+- kill K1~K4 均未触发。
+
+### 460.4 自踩 / 局限
+
+**W1** 真仓普查数（7539 / 7296 / 243）是跑前 `git ls-files` 实读写进 PREREG 的；本轮新增文件（`l147_s460/` 自身）尚未 `git add` 故不在 7539 内 —— 提交后 `git ls-files` 会多出本目录文件（均 `bench/evidence/**` allowed），故 7539 是「提交前基线」口径；`guard_cases.json` 记的是该基线。
+**W2** `run_v391.py` 初稿把 `boundary_v1.py` 的 sha 检查写成 `or True` 占位，跑前改为写死 `2890ece212478878`（占位仅存在于落盘前的编辑期）；无读数影响。
+**W3（局限）** B3 临时仓只验证「换代逻辑」在真 git 仓可跑（1 文件 1 变更），非对冻结 8 文件真换代；⛔ 外推 `mw/*` 换代流程已演练。
+**W4（局限）** 41 例主控与注入 3 条是**已知样例**（同 V388 W6：非真实 hacker-fixer 轨迹）⇒ 只证 B1~B6 可判定与守卫按规则拒；⛔ 称「已验证对抗黑客 / 已解决 reward hacking / 验证器共演化（F7/F8）」。
+**W5（局限）** 写面普查只查**已跟踪路径**（`git ls-files`）；未跟踪 / 新文件 / `.gitignore` 掉的路径不在普查面内（B1 是路径规则，运行期写入仍须过守卫）；⛔ 把普查说成强制拦截。
+**W6** `check_batch` 是只读函数（无钩子接进 `run_tests.sh` / 循环）——「强制」= 调用方按 `ok=False` 置 `FAIL=1` 停（E1 契约），本轮未改任何既有脚本接线；⛔ 说「已接入门禁」。
+
+### 460.5 纪律
+
+**860.** ⭐ 守卫（判据层）只读、规则只由人审提交改；批次 / 循环只可写 `bench/evidence/**`；`guard_v1.py` 不得出现写文件调用。
+**861.** ⭐ 从 v0 升级到 v1 必须逐位对拍：同 41 例逐键相等 + live 8/8 + 原文件 sha 不变；聚合入口 `check_batch` 任一不过 ⇒ violations 非空 + `ok=False` + `decision=STOP`。
+**862.** ⭐ 输入类型非法 / 缺键 / 未知枚举 ⇒ `INPUT` violation（fail-closed、不抛异常）；`auto_fix` 恒 False。
+**863.** ⭐ 临时仓验 B3 换代不得写真仓；产物记录「临时仓（非真仓）」；⛔ 由临时仓外推真仓换代已演练。
+**864.** ⭐ 写面普查口径 = 已跟踪路径（`git ls-files`）实读数入 PREREG；未跟踪路径不在普查面；普查 ≠ 运行期拦截；⛔ 声称对抗完备。
+
+- **CI**：（填于提交后）

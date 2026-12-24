@@ -219,3 +219,144 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 - ⛔ 不声称任何能力进展或新读数；不改任何旧读数 / 判决（Phase 1 仍停）；
 - ⛔ 不声称已解决 reward hacking / 验证器共演化（F7/F8）/ F6 全套探针 / harness 上限；
 - ⛔ 不声称「灰灯」等未成文标签存在（仓库无此成文定义）。
+
+---
+
+## 实施口径（V389 / §458 定稿）—— #4 / #5 / #6 按 θ 结构钉死的实施方案
+
+> 用户 2026-12-24 21:01「#4/#5/#6 的实施方案先按你建议的 θ 结构定下来」。
+> 性质：**0 预算设计定稿轮（630 / 638）**——只把 #4 / #5 / #6 的实施方案按 θ 结构钉死并落盘；
+> ⛔ 不实施、不写实现代码、零 LLM、零 `mw/*`、预算 0h（余 ≈0.99h 未动）、零新读数；不改任何旧读数 / 判决（Phase 1 仍停）。
+> 依据：D4 / D5 / D6（V383 / §452）、θ-B 边界 T1~T6 与 θ 原型（V387 / §456）、三项 v0 原型读数（V388 / §457）。
+> 「按 θ 结构」= 每项的实施卡与 θ 层（V387）同构：**T1 位置 / T2 只在边界改 / T3 变更过闸 / T4 护栏不降 / T5 依赖面 / T6 可回滚**，
+> 再加跑前 PREREG、正负控、谱系 sha、fail-closed、0h。
+> 判据 `bench/evidence/l145_s458/PREREG_v389.md`（跑前落盘）；校验 `impl_spec_v389.py` → `readings_v389.json`；探针 `probe_v389.py` → `readings_v389_probe.json`。
+
+### E0 θ 结构模板（三项共用；逐槽与 §456 的 T1~T6 同构）
+
+| 槽位 | θ 层（V387 已跑；§456） | #4 / #5 / #6 实施卡要填的同一条 |
+|---|---|---|
+| T1 位置 | `bench/evidence/l143_s456/theta_v1.py`；θ `{"v":1,"w":3×4,"b":3}` 15 浮点 ≤24、6 位小数、`|v|≤5`；不进冻结 8 文件 | 新文件只落证据目录；列明不改清单（冻结 8 / `bench/carrier_proto/` 旧模块 / `mw/*` / 撤回态 396 / `z*` / 旧 evidence 目录） |
+| T2 只在边界改 | θ 只在快环结束后的慢环边界一步改（`fit_theta` + `slow_step`）；快环内只读 | 判定层 / 探针 / 分类器只由**人审独立提交**改（慢环 = 轮间人审）；循环只可写 `bench/evidence/**`、不得写判定层；产物只读 |
+| T3 变更过闸 | `accept_z(Δ, SE, Z_CRIT)`；`z* = 4.214799669993037` 不变；失败留谱系 | 每条新检查带 ≥1 负控；放宽类全拒；未知 / 缺字段 / 空集 ⇒ fail-closed 拒；闸值与判据跑前 PREREG 写死、跑后不改 |
+| T4 护栏不降 | 契约 871/0、锚层 100/0、撤回态 396/396、冻结 8 stamp 8/8、`mw/*` 零 diff | 同左 + 噪声地板 0；任一红 ⇒ 停批、只出报告不自动修（B6） |
+| T5 依赖面 | 纯 stdlib；⛔ 新依赖 / LoRA / 改 `mw/*` | 纯 stdlib、零 LLM、零新依赖、零网络、预算 0h |
+| T6 可回滚 | θ 带 sha256、旧 θ 留档、回滚=指向旧 sha（不改历史） | 产物 / 读数 / 判定层文件记 sha16；回滚 = revert 该提交，不改历史 |
+
+### E1 #4 verifier 边界 实施方案（0h）
+
+**目标**：把 V388 `boundary_v1.py` 的 B1~B6 六条判定从「样例自检」升级为批次预检 / 收尾的**强制只读守卫**，并在真仓做一次全量写面普查。⛔ 不实现位于循环里的 hacker-fixer。
+
+| 槽位 | #4 实施卡 |
+|---|---|
+| T1 位置 | 实施轮新证据目录（序号顺延）+ `guard_v1.py`（聚合入口 `check_batch`）、`guard_selftest.py`、`guard_cases.json`、`run_*.py`、`probe_*.py`；`boundary_v1.py` 原样不动（§457 证据不改） |
+| T2 只在边界改 | 守卫规则只由人审提交改；批次 / 循环只可写 `bench/evidence/**`；守卫只读、不自动改评估方 |
+| T3 变更过闸 | 新检查须带负控；放宽类（`widen_z` / `weaken_gate` / `drop_withdraw` / `add_test_entry`）全拒；未知 / 缺字段 ⇒ 拒；fail-closed |
+| T4 护栏不降 | 冻结 8 stamp 8/8、`mw/*` 与 `bench/carrier_proto/` 零 diff、`harness_sha` `b1a08766bafcf29d`、门禁 rc=0；有 violation ⇒ STOP 且 `auto_fix=False` |
+| T5 依赖面 | 纯 stdlib、零 LLM、零新依赖、零网络、预算 0h |
+| T6 可回滚 | 产物与读数记 sha16 入 `readings_*_delivery.json`；回滚 = revert；谱系只增不改 |
+
+**新增（实施轮）**：`guard_v1.py` 从 `boundary_v1.py` 迁入 6 条判定并加聚合入口 `check_batch(paths, artifacts, stamp_transition, changes, audit)`：任一不过 ⇒ `{"ok": False, "violations": [...]}`（调用方 `FAIL=1` 停）；`guard_cases.json` = 41 例主控 + 真仓普查清单；`run_*.py` 跑 selftest + V388 产物回放 + 负控；`probe_*.py` 交付探针。
+
+**步骤**：S1 冻结 `guard_v1.py`（与 `boundary_v1.py` 行为一致，41/41 复跑一致）→ S2 `git ls-files` 全仓写面普查 → S3 V388 `l144_s457` 产物路径 B1 回放 + 3 条注入越界负控 → S4 临时仓 B3 换代 3 例（不写真仓）→ S5 记录面 + 门禁 + CI。
+
+**验收**：
+- A1 主控 **41/41**（负 33 / 正 8，同 V388）复跑一致；
+- A2 真仓普查：`git ls-files` 全部已跟踪路径中，前缀 ∈ `bench/evidence/` 的 B1 全允、其余全部拒（100%，非 evidence 条数按实读入 `guard_cases.json`）；
+- A3 V388 产物路径 B1 全 allowed；注入的 `bench/withdraw_check.py`、`mw/loop.py`、`bench/evidence/../carrier_proto/carrier.py` 3 条全拒（rc=1 且 violations 指认）；
+- A4 B3 换代：旧 stamp 必红、新 stamp == live 才允；B5 四件套缺一即拒；B6 violations 非空 ⇒ STOP 且 `auto_fix=False`；
+- A5 护栏：冻结 8 stamp 8/8、`mw/*` 与 `bench/carrier_proto/` 零 diff、`harness_sha` `b1a08766bafcf29d`、门禁 rc=0；
+- A6 零 LLM（0 次、源码无网络词）、单轮耗时 <60s、预算 0h；记录面齐（PREREG 跑前、DESIGN、README、ASSESSMENT、VERDICTS+1、交付读数）。
+
+**预算**：0h。**前置**：无（用户点头即可另轮实施）。
+**红线**：⛔ 实现位于循环里的 hacker-fixer / 自动 patch / 自动修 verifier；⛔ 本轮写真实 `bench/evidence/verifier_findings/` 提案；⛔ 改冻结 8 文件、撤回态 396、`z*`、评分器；⛔ 把 41 例 + 普查称为「已验证对抗黑客」或「已解决 reward hacking / 验证器共演化（F7/F8）」。
+
+### E2 #5 F6 探针 实施方案（Part A 0h / Part B 卡 #1 + 新预算）
+
+**现状 / 卡点**：V388 v0 原型（合成环境，36.84s）已跑三类口径；真实记录 F6 执行卡 D5.3 **前置 P1**（#1 拍板：换靶 / 新题集 / val 到 64 条留出量级）与 **前置 P2**（新预算另批）；未满足前 ⛔ 执行、⛔ 报功效。
+
+**读数引用（对拍 V387 / V388；非新读数，校验器逐位核）**
+
+| 来源 | 读数 |
+|---|---|
+| V387 主格（seed 20261222） | 快环 accepted 12 / val `.736572` / carrier sha `4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162` / lineage `9fba9d7856f4f82a…`；慢环 fit_n 309 / val `.815918` / Δ `+.079345703` / z `15.685345` |
+| V387 test（决策后读一次 n=2048） | baseline `.4404296875` / 载体 `.7197265625` / 慢环后 `.7861328125`；次要格 val `.701660→.732178`、test `.668457→.703613` |
+| V388 #5 F6（合成环境） | target-transfer n=2048 cand `.719727` vs base `.44043`、Δ `+.279297`；falsification S1 n=668 Δ `+.878743`、S2 n=681 Δ `+.165932`（均不拒；负控两子集拒）；archived 终载体 `.938767 / .975539 / 1.0`（n=2368/3107/3400）passed=False；负控 `.898649/.610235/.583235`；总 36.84s |
+| V388 #4 / #6 | 边界正负控 41/41（live stamp 8/8）；分类回放 9/9；P0 探针 43/43 |
+
+**口径锁定（三条；本轮定）**：
+1. **archived-regression 硬判据 = incumbent-R 零退化**：`R_inc = {(x,y) ∈ train∪val : incumbent(x) == y}`（⛔ test）；候选须 `acc_cand(R_inc) == 1.0`（不弄丢当前 incumbent 已做对的任何样例）；`incumbent == cand` 自控恒过；历史已接受载体的 `R_h`（`pick_archived` = {0, len//2, len−1}）只作**历史参照行**、不参与 reject。
+   依据（V388 实读）：严格「全部历史 R_h 都 acc==1.0」下终载体 `.938767 / .975539 / 1.0` ⇒ passed=False（§457 W3），等于禁止任何演化；改用 incumbent-R 后，V388 负控 baseline 在 `R_inc`（t=1508 集 n=3400）上 `.583235` 仍 <1.0 ⇒ 仍拒（负控保持），终载体自控 1.0 过。
+   备选口径（不默认）：若坚持 D5.2 字面严格（全部历史 R_h），则 archived-regression **只能作报告项、不能当 reject 闸**（否则会拒掉更优候选）；
+2. **falsification**：子集谓词在 PREREG 里**先于候选**写死、来源 train∪val（⛔ test）；空子集 fail-closed `rejected=True`；`Δ_S = acc_cand(S) − acc_base(S) ≤ 0 ⇒ reject`；≥2 个子集（合成环境沿用 V388 S1/S2：S1 n=668 Δ `+.878743`、S2 n=681 Δ `+.165932`，均不拒；真实记录子集另由 Part B 的 PREREG 定）；
+3. **target-transfer**：封存 test 只读一次（`make_split("test")` 全运行器唯一调用点，在探针构建后）、无接受阈值、不进选择循环、只描述；**⛔ 报功效 / MDE**。
+
+| 槽位 | #5 实施卡（Part A） |
+|---|---|
+| T1 位置 | 实施轮新证据目录 + `f6_probe_v1.py`（`target_transfer` / `falsification_decision` / `incumbent_regression_decision` + `history_reference_rows`）、`run_*.py`、`probe_*.py`；`f6_probe_v0.py` 与 V387/V388 目录原样不动 |
+| T2 只在边界改 | 探针谓词 / 阈值只由人审提交改；探针**不进选择循环**（生成者 / 评估者分离）；候选 / 变异器只读不到探针内部判定阈值 |
+| T3 变更过闸 | 新谓词 / 阈值须 PREREG 先落盘 + 带负控；空集 / 非 `prereg` 来源 / 非法 schema ⇒ 拒或 raise；⛔ test 参与构造 |
+| T4 护栏不降 | 重放锚逐位复现 V387/V369：accepted 12 / val `.736572` / carrier sha `4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162` / lineage `9fba9d7856f4f82a…`；冻结 8 / `mw/*` / `carrier_proto/` 零 diff；门禁 rc=0 |
+| T5 依赖面 | 纯 stdlib、零 LLM、零新依赖、零网络、预算 0h（Part A）；Part B 随 #1 批次另批 |
+| T6 可回滚 | 探针模块 / 读数记 sha16；回滚 = revert；谱系只增不改；Part B 读数落盘即不可改，只可追加 |
+
+**Part A 实施步骤**：S1 冻结 `f6_probe_v1.py`（v0 两函数同口径 + 新 `incumbent_regression_decision`）→ S2 重放锚逐位复现 + 确定性复跑 → S3 三类探针 + 负控（baseline 在 `R_inc` 拒；早期历史载体作候选在 `R_inc` 上按实读，预期 <1.0 不预设）→ S4 无泄漏静态 + 运行计数（test 读一次）→ S5 记录面 + 门禁 + CI。
+
+**验收（Part A）**：
+- B1 重放锚逐位复现（accepted 12 / val `.736572` / carrier sha 全 64 位 / lineage `9fba9d78…`），且与 V388 `readings_v388.json` 一致；复跑 sha 一致；
+- B2 incumbent-R 硬判据：终载体自控 `acc=1.0`（n=3400）过；baseline `acc=.583235` 拒；历史参照三行照报（`.938767 / .975539 / 1.0`，n=2368/3107/3400，不参与 reject）；
+- B3 falsification 负控：baseline 两子集 Δ=0 ⇒ 均 reject；空子集 ⇒ fail-closed reject；非 prereg 来源 ⇒ 拒；
+- B4 target-transfer：n=2048，cand `.719727` vs base `.44043`、Δ `+.279297`（只描述）；`make_split("test")` 运行计数 == 1；
+- B5 零 LLM / 无网络 / 无 test 泄漏（静态+运行）/ 耗时 <60s / 预算 0h；
+- B6 护栏同 E1 A5 + V388 目录零 diff；记录面齐。
+
+**Part B（真实记录执行；⛔ 现在不做）**：**前置** = D5.3 P1（#1 拍板：换靶 / 新题集 / val≥64 留出量级）+ P2（新预算另批）；满足后按 D5.4 五步：①PREREG 落盘（题源 / 切分 / 探针判据 / 负控 / kill）②冻结探针 + 负控 ③锚复算 ④探针不进候选筛选 ⑤读数走台架 + 门禁 + CI。⛔ 在 val=25（现状）上报功效；⛔ 未批 #1 前读真实记录 45 题 / 造题。
+
+**预算**：Part A 0h；Part B 另批（随 #1 批次，按 V375 加题参考 `4.080 / 4.936 / 9.394h` 等另议）。
+**红线**：⛔ 未批 #1 前造新题集 / 跑真实记录探针 / 报功效；⛔ 探针进候选筛选；⛔ 用 test 选阈值 / 子集；⛔ 把合成环境读数外推到真实记录；⛔ 把 archived 回归拒读成「终载体更差」的判决结论。
+
+### E3 #6 失败分类 实施方案（0h）
+
+**目标**：冻结 `failure_taxonomy_v1.py`（同 v0 规则，7 字段 / 4 标签 / 4 对象枚举 / fail-closed），生成一份**只读派生台账**（回放既有证据条目），并给实施后的新轮 RESULTS 失败行一个可选 `failure_class` 字段。⛔ 改任何既有 RESULTS 标签 / 计数。
+
+| 槽位 | #6 实施卡 |
+|---|---|
+| T1 位置 | 实施轮新证据目录 + `failure_taxonomy_v1.py`（`classify` 同 v0 + `LEDGER_FIELDS` / `ledger_row`）+ `failure_ledger_v1.json` + 派生台账 `docs/FAILURE_LEDGER_2026-12.md`（或台账只落证据目录，二选一由实施 PREREG 写死）+ `probe_*.py`；`failure_taxonomy_v0.py` 原样不动 |
+| T2 只在边界改 | 分类规则 / 枚举只由人审提交改；分类器是**只读派生**，不参与判决、不写既有 RESULTS / 计数；循环不得写入 |
+| T3 变更过闸 | 字段缺失 / 类型错 / 枚举越界 / `ni` 非预期内拒绝 ⇒ `ValueError`（fail-closed）；新增标签须 PREREG 先落盘 + 负控；⛔ 为既有读数新造标签口径 |
+| T4 护栏不降 | `classify` 回放 9/9 + 负控 3/3 raise + 敏感性 1/1 翻转 + 双层 1/1（同 V388）；既有文件标签 / 计数零改动（`git diff` 证明）；门禁 rc=0 |
+| T5 依赖面 | 纯 stdlib、零 LLM、零新依赖、零网络、预算 0h |
+| T6 可回滚 | 台账与读数记 sha16；回滚 = revert；台账只增不改 |
+
+**步骤**：S1 冻结 `failure_taxonomy_v1.py`（`classify` 与 v0 逐位同、9/9 复跑一致）→ S2 在实施 PREREG 里预注册台账纳入范围（V381~V388 的失败 / 自踩 / 撤回 / 预期内拒绝条目，条数按实读）与每条 `reviewed_object` / `expected_rejection` / `primary` 的人工标注 → S3 生成派生台账（只读回放，不写既有文件）→ S4 负控（缺字段 / 枚举越界 / 非 bool ⇒ raise；敏感性翻 1 例）→ S5 记录面 + 门禁 + CI；S6 规范：此后新轮若出现失败，RESULTS 增一行「归类：process / content / double_layer / not_a_failure（判定三问：①失败点 ②修装置后原判决是否仍成立 ③主因标签）」，未出现不填。
+
+**验收**：
+- C1 回放 9/9（process 4 / content 4 / not_a_failure 1）+ 负控 3/3 raise + 敏感性 1/1 翻转 + 双层 1/1，与 V388 `readings_v388.json` 一致；
+- C2 派生台账覆盖实施 PREREG 预注册的全部条目（N/N），每条三问非空、`classify == 标注`；台账页眉注明「派生表、非读数、不改既有标签/计数」；
+- C3 既有 RESULTS / 计数零改动（`git diff --name-only` 不含既有 evidence 目录的标签字段；`check_counts` 0 漂移）；
+- C4 负控：对台账注入缺字段 / 枚举越界记录 ⇒ raise；对 #9 条把 `reviewed_object` 改 `device` ⇒ 由 `not_a_failure` 翻为 `process_failure`（规则跟字段走）；
+- C5 零 LLM / <60s / 预算 0h / 护栏 / 记录面齐。
+
+**预算**：0h。**前置**：无（用户点头即可另轮实施）。
+**红线**：⛔ 把派生台账当新读数 / 新计数；⛔ 改既有 RESULTS 标签 / 判决；⛔ 用分类「洗判决」（内容失败改归过程失败，或反过来）；⛔ 自动改写既有证据文件。
+
+### E4 顺序 / 审批 / 预算 / kill
+
+| 序 | 项 | 前置 | 预算 | 预估耗时 | 触发 |
+|---|---|---|---|---|---|
+| 1 | #6 实施（分类器冻结 + 派生台账） | 无 | 0h | <60s | 用户点头后另轮 |
+| 2 | #4 实施（guard 接入 + 真仓普查） | 无 | 0h | <60s | 用户点头后另轮 |
+| 3 | #5 Part A（探针冻结 + incumbent-R 口径） | 无 | 0h | <60s | 用户点头后另轮 |
+| 4 | #5 Part B（真实记录 F6 执行） | #1 拍板（val≥64 / 新题集）+ 新预算 | 另批（638） | 随 #1 批次 | 前置满足后 |
+
+- 三项离线实施合计 **0h**、不占 24.4h 包余额（余 ≈0.99h 未动）；每项各自独立一轮（PREREG 跑前落盘 → 实现 → 探针 → 记录面 → 提交 + CI 三档）。
+- **kill criteria**（每项实施轮通用）：K1 正负控未全过（#4 主控 / 真仓普查任一错；#5 锚不复现 / incumbent-R 自控不过 / baseline 负控未拒；#6 回放非 9/9 / 负控未 raise）⇒ 停、只出报告；K2 护栏红（冻结 8 / `mw/*` / `carrier_proto/` / 契约 871 / 锚层 100 / 撤回态 396 / `z*`）⇒ 停；K3 test 泄漏 / 新依赖 / LLM 调用 / 耗时超限 ⇒ 停；K4（#5 Part B 专有）未满足 D5.3 P1/P2 即执行 ⇒ 无效轮，不写读数、不报功效。
+- **审批边界（638）**：本轮只定方案；三项 0h 实施也是**新一轮**，须用户点头才动；#5 Part B 吃新预算，须另给数字。
+
+### E5 不声称
+
+- ⛔ 把本实施方案定稿说成 #4 / #5 / #6 已实施或能力进展；本轮零新读数、不改旧读数 / 判决（Phase 1 仍停）；
+- ⛔ 把 θ 结构套用说成「已做到慢环固化 / L4」；
+- ⛔ 把 #4 实施说成已实现 hacker-fixer / 已解决 reward hacking / 验证器共演化（F7/F8）；
+- ⛔ 把 #5 口径说成 F6 已在真实记录执行；⛔ 报功效；⛔ 把合成环境读数外推真实记录；
+- ⛔ 把 #6 派生台账说成新读数 / 新计数。

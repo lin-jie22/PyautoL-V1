@@ -1,0 +1,155 @@
+{
+  "round": "V389",
+  "section": "§458",
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "readings_all_checks",
+      "ok": true,
+      "detail": "40/40 0.14s"
+    },
+    {
+      "name": "readings_zero_llm_zero_budget",
+      "ok": true,
+      "detail": "0/0.0"
+    },
+    {
+      "name": "readings_under_10s",
+      "ok": true,
+      "detail": "0.14s"
+    },
+    {
+      "name": "backlog_section_order",
+      "ok": true,
+      "detail": "idx=[11203, 12092, 14173, 18066, 19911, 20727]"
+    },
+    {
+      "name": "backlog_e0_slots",
+      "ok": true,
+      "detail": "E0 6/6"
+    },
+    {
+      "name": "backlog_e1_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "backlog_e2_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "backlog_e3_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "backlog_e2_part_ab",
+      "ok": true,
+      "detail": "A/B + incumbent-R + 前置"
+    },
+    {
+      "name": "backlog_e4",
+      "ok": true,
+      "detail": "order + K1~K4"
+    },
+    {
+      "name": "backlog_originals_kept",
+      "ok": true,
+      "detail": "D4~D6 + §7/§8"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§458 subsections 6/6"
+    },
+    {
+      "name": "design_discipline_850_854",
+      "ok": true,
+      "detail": "850..854"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1167"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V389 bullet"
+    },
+    {
+      "name": "assessment_anchor_v388",
+      "ok": true,
+      "detail": "anchor 5dec105"
+    },
+    {
+      "name": "assessment_roll_v389",
+      "ok": true,
+      "detail": "roll refs"
+    },
+    {
+      "name": "verdicts_417",
+      "ok": true,
+      "detail": "417"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（417 轮（✗ 25 / ✓ 54 / · 338））"
+    },
+    {
+      "name": "results_exists",
+      "ok": true,
+      "detail": "RESULTS ok"
+    },
+    {
+      "name": "no_impl_files",
+      "ok": true,
+      "detail": "found=[]"
+    },
+    {
+      "name": "no_findings_dir",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "probe_under_10s",
+      "ok": true,
+      "detail": "0.173s"
+    },
+    {
+      "name": "kill_none_triggered",
+      "ok": true,
+      "detail": "{\"K1_positive_negative_controls\": false, \"K2_guardrail\": false, \"K3_leak_cost\": false}"
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "all_checks": true,
+  "kill": {
+    "K1_positive_negative_controls": false,
+    "K2_guardrail": false,
+    "K3_leak_cost": false
+  },
+  "probe_seconds": 0.173
+}

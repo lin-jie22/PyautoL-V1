@@ -1,0 +1,273 @@
+{
+  "round": "V389",
+  "section": "§458",
+  "kind": "0-budget implementation-plan lock (#4/#5/#6 by θ structure; no implementation)",
+  "config": {
+    "llm_calls": 0,
+    "budget_h": 0.0,
+    "impl_files_expected_absent": [
+      "guard_v1.py",
+      "f6_probe_v1.py",
+      "failure_taxonomy_v1.py",
+      "FAILURE_LEDGER_2026-12.md"
+    ]
+  },
+  "checks": [
+    {
+      "name": "p1_section_title",
+      "ok": true,
+      "detail": "## 实施口径（V389 / §458 定稿）"
+    },
+    {
+      "name": "p1_e0_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "p1_e1_t_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "p1_e1_acceptance",
+      "ok": true,
+      "detail": "验收"
+    },
+    {
+      "name": "p1_e1_redline",
+      "ok": true,
+      "detail": "红线"
+    },
+    {
+      "name": "p1_e1_budget",
+      "ok": true,
+      "detail": "预算"
+    },
+    {
+      "name": "p1_e2_t_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "p1_e2_acceptance",
+      "ok": true,
+      "detail": "验收"
+    },
+    {
+      "name": "p1_e2_redline",
+      "ok": true,
+      "detail": "红线"
+    },
+    {
+      "name": "p1_e2_budget",
+      "ok": true,
+      "detail": "预算"
+    },
+    {
+      "name": "p1_e3_t_slots",
+      "ok": true,
+      "detail": "slots=6/6"
+    },
+    {
+      "name": "p1_e3_acceptance",
+      "ok": true,
+      "detail": "验收"
+    },
+    {
+      "name": "p1_e3_redline",
+      "ok": true,
+      "detail": "红线"
+    },
+    {
+      "name": "p1_e3_budget",
+      "ok": true,
+      "detail": "预算"
+    },
+    {
+      "name": "p1_e2_precond",
+      "ok": true,
+      "detail": "Part A/B + 前置"
+    },
+    {
+      "name": "p1_e4_order",
+      "ok": true,
+      "detail": "order 1..4"
+    },
+    {
+      "name": "p1_e4_kill",
+      "ok": true,
+      "detail": "K1..K4"
+    },
+    {
+      "name": "p1_e4_approval",
+      "ok": true,
+      "detail": "审批边界"
+    },
+    {
+      "name": "p1_e5_no_claim",
+      "ok": true,
+      "detail": "E5"
+    },
+    {
+      "name": "p1_backlog_original_preserved",
+      "ok": true,
+      "detail": "D4~D6 原文仍在"
+    },
+    {
+      "name": "p2_v387_anchor",
+      "ok": true,
+      "detail": "accepted=12 val=0.736572"
+    },
+    {
+      "name": "p2_v387_slow",
+      "ok": true,
+      "detail": "val_final=0.815918 delta=0.079345703 z=15.685345 fit_n=309"
+    },
+    {
+      "name": "p2_v387_test",
+      "ok": true,
+      "detail": "test=0.4404296875/0.7197265625/0.7861328125"
+    },
+    {
+      "name": "p2_v388_boundary",
+      "ok": true,
+      "detail": "41/41"
+    },
+    {
+      "name": "p2_v388_archived",
+      "ok": true,
+      "detail": "cand=[0.938767, 0.975539, 1.0] neg=[0.898649, 0.610235, 0.583235]"
+    },
+    {
+      "name": "p2_v388_falsification",
+      "ok": true,
+      "detail": "S1/S2 + neg"
+    },
+    {
+      "name": "p2_v388_target_transfer",
+      "ok": true,
+      "detail": "tt n=2048 d=0.279297"
+    },
+    {
+      "name": "p2_v388_taxonomy",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "name": "p2_v388_cost",
+      "ok": true,
+      "detail": "36.84s"
+    },
+    {
+      "name": "p2_doc_numbers_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "p3_theta_consts",
+      "ok": true,
+      "detail": "n_params=15/24 dec=6 absmax=5.0"
+    },
+    {
+      "name": "p3_slow_lineage",
+      "ok": true,
+      "detail": "keys=11"
+    },
+    {
+      "name": "p3_z_crit",
+      "ok": true,
+      "detail": "Z_CRIT=4.214799669993037"
+    },
+    {
+      "name": "p3_frozen8_live_match",
+      "ok": true,
+      "detail": "match=8/8"
+    },
+    {
+      "name": "p3_harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "p4_no_impl_files",
+      "ok": true,
+      "detail": "found=[]"
+    },
+    {
+      "name": "p4_no_findings_dir",
+      "ok": true,
+      "detail": "verifier_findings absent"
+    },
+    {
+      "name": "p4_guard_dirs_clean",
+      "ok": true,
+      "detail": "porcelain_lines=0"
+    },
+    {
+      "name": "p5_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "p5_under_10s",
+      "ok": true,
+      "detail": "total_seconds=0.140"
+    }
+  ],
+  "passed": 40,
+  "total": 40,
+  "all_checks": true,
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "total_seconds": 0.14,
+  "quoted": {
+    "v387": {
+      "accepted": 12,
+      "val": 0.736572,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "slow_val": 0.815918,
+      "slow_delta": 0.079345703,
+      "slow_z": 15.685345,
+      "test_baseline": 0.4404296875,
+      "test_fast": 0.7197265625,
+      "test_slow": 0.7861328125
+    },
+    "v388": {
+      "boundary": "41/41",
+      "archived_cand": [
+        0.938767,
+        0.975539,
+        1.0
+      ],
+      "archived_neg": [
+        0.898649,
+        0.610235,
+        0.583235
+      ],
+      "falsification": {
+        "S1": 0.878743,
+        "S2": 0.165932
+      },
+      "target_transfer_delta": 0.279297,
+      "taxonomy": "9/9",
+      "total_seconds": 36.84
+    },
+    "frozen8": {
+      "bench/carrier_proto/carrier.py": "9773cc226f4177ab",
+      "bench/carrier_proto/env.py": "9c511bd06e1da2a1",
+      "bench/carrier_proto/env_v1.py": "4005741b9b45faa9",
+      "bench/carrier_proto/evolve.py": "8e1af06e0451c67a",
+      "bench/carrier_proto/evolve_v1.py": "3ba8d7f2e2f42d1f",
+      "bench/carrier_proto/gate.py": "a62e4efdb1021c3e",
+      "bench/carrier_proto/mutate.py": "68daec34988f688b",
+      "bench/carrier_proto/run_v369.py": "44b7765c518ab884"
+    }
+  },
+  "design_decisions": {
+    "4": "边界 B1~B6 升级为只读批次守卫 guard_v1 + 真仓写面普查 + V388 产物回放 + 3 注入越界负控；不实现 hacker-fixer；0h",
+    "5A": "f6_probe_v1：archived-regression 硬判据 = incumbent-R 零退化（R_inc ⊆ train∪val，⛔ test），历史 R_h 仅参照；0h",
+    "5B": "真实记录 F6 执行卡 D5.3 P1（#1：val≥64/新题集）+ P2（新预算）；未满足 ⛔ 报功效",
+    "6": "failure_taxonomy_v1 冻结 + 只读派生台账 + 新轮失败行可选 failure_class；0h"
+  }
+}

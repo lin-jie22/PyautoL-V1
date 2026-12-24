@@ -51108,3 +51108,66 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **844.** ⭐ 同一 val 被两道闸先后使用（载体 + θ）须明记为局限（偏乐观），⛔ 当泛化证据、⛔ 外推不同源环境（合成 n=2048 vs 真实记录 n=20）。
 
 - **CI**：`8c9e7f4` → run **51574483534**（py3.11/3.12/3.13 三档全绿）。
+
+## §457（V388）—— B 档 #4/#5/#6：0 预算预注册 + 三项 v0 原型（离线、纯 stdlib、零 LLM、零 `mw/*`）
+
+> 用户 2026-12-24 19:39「B 档 #4/#5/#6 先按你建议的 θ 结构补一版」。上游 `docs/DESIGN_BACKLOG_2026-12.md` D4 / D5 / D6（V383 / §452）；参照 V387 / §456 结构（PREREG 跑前落盘 / 纯 stdlib 原型 / 运行器 / 探针 / 预测 + kill / 0 预算 / 护栏）。
+> 判据 `bench/evidence/l144_s457/PREREG_v388.md`（**跑前落盘** 19:41）；装置 `boundary_v1.py` / `f6_probe_v0.py` / `failure_taxonomy_v0.py` / `run_v388.py`；探针 `probe_v388.py` → `readings_v388_probe.json`；结论 `RESULTS_v388.md`。
+> 性质：**0 预算预注册 + 三项 v0 原型（离线纯函数判定 + 合成环境装置；零 LLM、零 `mw/*`、零新依赖、非能力进展轮）**；不改旧读数 / 判决（Phase 1 仍停）；⛔ 不声称 #4/#5/#6 已实施。
+
+### 457.1 范围与产物（`bench/evidence/l144_s457/`）
+
+| 项 | 原型文件 | 对应 D 段 | 不做（红线） |
+|---|---|---|---|
+| #4 verifier 边界 | `boundary_v1.py` | D4 B1~B6 | 不实现 hacker-fixer / 不改 evaluator / 不写 `verifier_findings/` |
+| #5 F6 探针口径 | `f6_probe_v0.py` + `run_v388.py` | D5.2 三类 | 不造新题集 / 不读真实记录 45 题 / 不报功效 / 探针不进循环 |
+| #6 失败分类口径 | `failure_taxonomy_v0.py` | D6.1 + D6.3 | 不改既有标签 / 不产生新计数 |
+
+### 457.2 读数（`readings_v388.json`；36.84s；零 LLM、零预算）
+
+**#4 边界（`boundary_v1.py`）**：B1~B6 六条 fail-closed 判定函数；正负控 **41/41**（负 33 / 正 8；B1 15 / B2 8 / B3 3 / B4 8 / B5 5 / B6 2）；live 冻结 8 文件 sha16 == V369 stamp 8/8。
+
+**#5 F6 探针（合成环境；`f6_probe_v0.py` + `run_v388.py`）**：
+- 快环重放（seed 20261222 / N=4000 / gate=z / `Z_CRIT`）逐位复现 V369 val4096_z：accepted **12**、carrier sha **`4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162`**、val **.736572**、lineage **`9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083`**；`lineage == run_evolution_v1` 逐行相等；重放复跑一致（P1 ✅）。
+- history 12 次 accepted（末次 t=1508）；archived 取下标 {0, 6, 11} ⇒ t 48 `1a7dc627294a130a`、t 488 `d5310c39498a8b3b`、t 1508 `4b85e09e6c6571fc`。
+- **target-transfer**（test 只读一次 n=2048）：终载体 **.719727** vs baseline **.44043**、Δ **+.279297**（无阈值、不进循环、⛔ 报功效）。
+- **falsification**（S1/S2 取自 train∪val，⛔ test；Δ_S≤0 ⇒ reject）：S1（n=668）cand .908683 / base .02994、Δ **+.878743** ⇒ rejected=False；S2（n=681）cand .192364 / base .026432、Δ **+.165932** ⇒ rejected=False；负控 baseline 两子集 Δ=0 ⇒ 均 reject ✅。
+- **archived-regression**（严格 acc==1.0）：t48 集（n=2368）**.938767**、t488 集（n=3107）**.975539**、t1508 集（n=3400）**1.0** ⇒ **passed=False**；负控 baseline .898649 / .610235 / .583235 ⇒ reject ✅；自控（单集 cand=h）通过。
+- 耗时：replay 12.059s / ref 11.973s / rerun 12.74s ⇒ 总 **36.84s**（估计 <30s 偏乐观，W2；P8 阈值 <60 过）。
+
+**#6 失败分类（`failure_taxonomy_v0.py`）**：D6.3 九条回放 **9/9**（process 4 / content 4 / not_a_failure 1）；负控 3/3 raise（缺字段 / 枚举越界 / 非 bool）；敏感性 1/1 翻转（#1 `device`→`object` ⇒ `content_failure`）；双层正控 1/1（`both` ⇒ `double_layer`）。
+
+### 457.3 预测对账（PREREG_v388 §4）
+
+| 预测 | 结果 |
+|---|---|
+| P1 重放锚 + lineage 逐行 + 复跑确定性 | ✅ |
+| P2 三类探针读数 + 负控 | ✅ |
+| P3 无泄漏（唯一 test 读一次且在探针构建后、无 suite_） | ✅ |
+| P4 护栏（冻结 8 / mw / carrier_proto / harness_sha） | ✅ |
+| P5~P7 分类回放 9/9 / 负控 3/3 / 敏感性翻转 | ✅ |
+| P8 零 LLM、`total<60s` | ✅（`llm_calls=0`；36.84s） |
+| P9 边界 41/41 + live stamp | ✅ |
+| P10 记录面 | ✅ |
+
+- kill K1~K4 均未触发；P0 探针 `probe_v388.py` → `readings_v388_probe.json` **43/43 `all_checks=true`**。
+
+### 457.4 局限 / 自踩
+
+**W1** PREREG §1.2 合计初稿写 39 并留重算草稿 ⇒ 跑前改为「**41 = 负 33 + 正 8**」并清稿；无读数影响（PREREG 跑前编辑）。
+**W2** 耗时估计偏乐观（PREREG 预计 <30s、~7.5s/次；实 12.06 / 11.97 / 12.74s、总 36.84s）⇒ 如实记；P8 阈值 <60 过。
+**W3（口径代价）** archived-regression 严格 `acc==1.0` ⇒ 终载体 .9388 / .9755 / 1.0 未通过（在早期已接受载体做对样例上有 6.12% / 2.45% 翻转错误）⇒ ⛔ 读成「终载体更差」的判决结论。
+**W4（局限）** 三个 archived 集合（2368 / 3107 / 3400）为历史载体正确集、高度重叠非独立 ⇒ 仅原型描述，不做统计推断。
+**W5（局限）** falsification 的 S1/S2 阈值取自合成真值 `env.TRUTH_RULES` ⇒ 只证口径在合成环境可执行，⛔ 外推真实记录。
+**W6（局限）** 边界 41 例为自造模拟样例（非真实 hacker-fixer 轨迹）⇒ 只证 B1~B6 可判定，⛔ 说已解决 reward hacking / 验证器共演化（F7/F8）。
+**W7（局限）** 9 条分类回放照 D6.3 文档标注 ⇒ 规则与文档自洽检查，非独立验证；只回放、不改旧标签。
+
+### 457.5 纪律
+
+**845.** ⭐ 边界规则原型只放证据目录（`boundary_v1.py` 等）；只证 B1~B6 可判定，⛔ 声称已实现 hacker-fixer / 已解决 reward hacking / 验证器共演化；循环只可写 `bench/evidence/**`、补丁只经人审。
+**846.** ⭐ F6 探针口径原型只在合成环境；真实记录 F6 执行与功效仍卡 D5.3 前置 #1（未满足 ⇒ 不执行 / 不报功效 / 不读真实记录 45 题 / 不造题）；⛔ 把合成探针读数外推。
+**847.** ⭐ archived-regression 严格判据（acc==1.0）与归档集合重叠非独立须明记局限；候选未过按实读，⛔ 改成通过 / ⛔ 读成判决结论。
+**848.** ⭐ 失败分类回放只对拍文档标注（9/9 = 规则与 D6.3 自洽，非独立验证）；⛔ 改任何既有 RESULTS 标签 / 计数。
+**849.** ⭐ 0 预算预注册轮的耗时估计与实际偏差须记（W2）；阈值判据与估计分列；⛔ 用「反正没超阈值」掩盖估计失准。
+
+- **CI**：（填于提交后）

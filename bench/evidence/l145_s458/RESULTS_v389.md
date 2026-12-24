@@ -58,5 +58,5 @@
 - 记录面：DESIGN §458（纪律 850~854）；README V389 行；ASSESSMENT §19.5 锚→V388 补记录 `5dec105`、滚动与 §19.4 加 V389；`docs/VERDICTS.md` 417 轮；`readings_v389_delivery.json`。
 - 不改旧读数/判决；⛔ 不声称 #4/#5/#6 已实施、不声称能力进展。
 
-- **CI**：（填于提交后）
+- **CI**：`353706f` → run **51592900184**（py3.11/3.12/3.13 三档全绿）。
 - 补记录（无 LLM）：填 CI；README 最近核验→V389；交付读数 `readings_v389_delivery.json`；不改读数/判决。

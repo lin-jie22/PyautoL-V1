@@ -1,0 +1,74 @@
+{
+  "round": "V389",
+  "section": "§458",
+  "kind": "0-budget implementation-plan lock (#4/#5/#6 by θ structure; no implementation)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "validator": {
+    "passed": 40,
+    "total": 40,
+    "all_checks": true,
+    "total_seconds": 0.14
+  },
+  "probe": {
+    "passed": 28,
+    "total": 28,
+    "all_checks": true,
+    "probe_seconds": 0.173,
+    "kill": {
+      "K1_positive_negative_controls": false,
+      "K2_guardrail": false,
+      "K3_leak_cost": false
+    }
+  },
+  "decisions": {
+    "4": "边界 B1~B6 升级为只读批次守卫 guard_v1 + 真仓写面普查 + V388 产物回放 + 3 注入越界负控；不实现 hacker-fixer；0h",
+    "5A": "f6_probe_v1：archived-regression 硬判据 = incumbent-R 零退化（R_inc ⊆ train∪val，⛔ test），历史 R_h 仅参照；0h",
+    "5B": "真实记录 F6 执行卡 D5.3 P1（#1：val≥64/新题集）+ P2（新预算）；未满足 ⛔ 报功效",
+    "6": "failure_taxonomy_v1 冻结 + 只读派生台账 + 新轮失败行可选 failure_class；0h"
+  },
+  "order": [
+    "#6 implement (0h)",
+    "#4 implement (0h)",
+    "#5 Part A (0h)",
+    "#5 Part B (blocked on #1 + new budget)"
+  ],
+  "ci": {
+    "subject_sha": "353706f",
+    "run": 51592900184,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 45 decl 0 drift, 3c 417 rounds, withdraw 396/396)",
+  "files": [
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l145_s458/PREREG_v389.md",
+    "bench/evidence/l145_s458/impl_spec_v389.py",
+    "bench/evidence/l145_s458/probe_v389.py",
+    "bench/evidence/l145_s458/readings_v389.json",
+    "bench/evidence/l145_s458/readings_v389_probe.json",
+    "bench/evidence/l145_s458/RESULTS_v389.md"
+  ],
+  "sha16": {
+    "docs/DESIGN_BACKLOG_2026-12.md": "ee2cf106c10624b9",
+    "DESIGN.md": "95dc296afe89c5bb",
+    "README.md": "52cfc2df3c8bf87d",
+    "ASSESSMENT.md": "b9de069064dd3a3c",
+    "docs/VERDICTS.md": "175326d2b442a965",
+    "bench/evidence/l145_s458/PREREG_v389.md": "710c8df23e7dd0a2",
+    "bench/evidence/l145_s458/impl_spec_v389.py": "24b771abd88d1133",
+    "bench/evidence/l145_s458/probe_v389.py": "25b70e73b0c358a7",
+    "bench/evidence/l145_s458/readings_v389.json": "1b26414e8e48380c",
+    "bench/evidence/l145_s458/readings_v389_probe.json": "a9eb56c051873bb7",
+    "bench/evidence/l145_s458/RESULTS_v389.md": "cb744eeea3fdd0df"
+  },
+  "note": "V389 补记录：填 CI 51592900184（353706f 三档全绿）+ README 最近核验→V389 + 交付读数；不改读数/判决；不实施；mw/*、冻结 8、carrier_proto、旧 evidence 目录零改动；预算 0h。"
+}

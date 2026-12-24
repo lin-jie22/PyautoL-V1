@@ -5310,7 +5310,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 - **V389**：0 预算设计定稿：#4/#5/#6 实施方案按 θ 结构钉死（`bench/evidence/l145_s458/`：`PREREG_v389.md`（跑前落盘 21:07）/ `impl_spec_v389.py` / `probe_v389.py` / `readings_v389.json` / `readings_v389_probe.json` / `RESULTS_v389.md`；`docs/DESIGN_BACKLOG_2026-12.md` 新增「实施口径（V389 / §458 定稿）」E0~E5）：
   用户 2026-12-24 21:01「#4/#5/#6 的实施方案先按你建议的 θ 结构定下来」⇒ 每项实施卡与 θ-B（§456）同构（T1 位置 / T2 只在边界改 / T3 变更过闸 / T4 护栏不降 / T5 依赖面 / T6 可回滚 + 跑前 PREREG + 负控 + 谱系 sha + fail-closed）；
   三个定下的决定：#4 边界 B1~B6 → 只读批次守卫 `guard_v1` + `git ls-files` 全仓写面普查 + V388 产物回放 + 3 注入越界负控（⛔ 不实现 hacker-fixer）；#5 Part A `f6_probe_v1` 锁 archived-regression 硬判据 = incumbent-R 零退化（`R_inc ⊆ train∪val`、⛔ test；历史 `R_h` 只作参照行；依据 V388 严格口径终载体 .9388/.9755/1.0 必拒）、Part B 仍卡 D5.3 P1（#1：val≥64/新题集）+ P2（新预算）；#6 `failure_taxonomy_v1` 冻结 + 只读派生台账 + 新轮失败行可选 `failure_class`。
-  预算三项离线实施均 0h（余 ≈0.99h 未动）、顺序 #6 → #4 → #5A → #5B（卡 #1）；校验器 **40/40 `all_checks=true`**（≈0.15s）；P0 探针 `readings_v389_probe.json` **28/28**；门禁 rc=0（417 轮）；补记录（无 LLM）：主体 `待填` → run **待填** 三档全绿；交付读数 `readings_v389_delivery.json`。
+  预算三项离线实施均 0h（余 ≈0.99h 未动）、顺序 #6 → #4 → #5A → #5B（卡 #1）；校验器 **40/40 `all_checks=true`**（≈0.15s）；P0 探针 `readings_v389_probe.json` **28/28**；门禁 rc=0（417 轮）；补记录（无 LLM）：主体 `353706f` → run **51592900184** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v389_delivery.json`。
 
 ### 19.5 截至 V388 补记录 `5dec105` 的位置（2026-12-24；V389 收尾时复核）
 

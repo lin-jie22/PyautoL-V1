@@ -1,0 +1,375 @@
+{
+  "round": "V392",
+  "section": "§461",
+  "kind": "0h implementation (#5 F6 probe Part A: f6_probe_v1 incumbent-R; synthetic env only; zero LLM, zero mw/*)",
+  "config": {
+    "seed": 20261222,
+    "n_eval": 4000,
+    "val_n": 4096,
+    "z_crit": 4.214799669993037,
+    "val_ext_size": 4096,
+    "llm_calls": 0,
+    "budget_h": 0.0,
+    "real_record_45_untouched": true
+  },
+  "anchor": {
+    "accepted": 12,
+    "val": 0.736572,
+    "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+    "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+    "lineage_len": 4000,
+    "lineage_equal_run_evolution_v1": true,
+    "rerun_deterministic": true
+  },
+  "incumbent_r": {
+    "self_ctrl": {
+      "n_set": 3400,
+      "acc_cand": 1.0,
+      "passed": true
+    },
+    "neg_baseline": {
+      "n_set": 3400,
+      "acc_cand": 0.583235,
+      "passed": false
+    },
+    "empty_pool": {
+      "n_set": 0,
+      "acc_cand": null,
+      "passed": false,
+      "note": "empty incumbent-R (fail-closed reject)"
+    }
+  },
+  "history_reference": {
+    "cand": [
+      {
+        "t": 48,
+        "sha16": "1a7dc627294a130a",
+        "n_set": 2368,
+        "acc_cand": 0.938767,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 488,
+        "sha16": "d5310c39498a8b3b",
+        "n_set": 3107,
+        "acc_cand": 0.975539,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1508,
+        "sha16": "4b85e09e6c6571fc",
+        "n_set": 3400,
+        "acc_cand": 1.0,
+        "acc_hist": 1.0
+      }
+    ],
+    "neg_baseline": [
+      {
+        "t": 48,
+        "sha16": "1a7dc627294a130a",
+        "n_set": 2368,
+        "acc_cand": 0.898649,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 488,
+        "sha16": "d5310c39498a8b3b",
+        "n_set": 3107,
+        "acc_cand": 0.610235,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1508,
+        "sha16": "4b85e09e6c6571fc",
+        "n_set": 3400,
+        "acc_cand": 0.583235,
+        "acc_hist": 1.0
+      }
+    ],
+    "gating": false
+  },
+  "falsification": {
+    "cand": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 668,
+        "cand_acc": 0.908683,
+        "base_acc": 0.02994,
+        "delta": 0.878743,
+        "rejected": false
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 681,
+        "cand_acc": 0.192364,
+        "base_acc": 0.026432,
+        "delta": 0.165932,
+        "rejected": false
+      }
+    },
+    "neg_baseline": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 668,
+        "cand_acc": 0.02994,
+        "base_acc": 0.02994,
+        "delta": 0.0,
+        "rejected": true
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 681,
+        "cand_acc": 0.026432,
+        "base_acc": 0.026432,
+        "delta": 0.0,
+        "rejected": true
+      }
+    },
+    "empty_subset": {
+      "subset": "S_empty",
+      "n_sub": 0,
+      "cand_acc": null,
+      "base_acc": null,
+      "delta": null,
+      "rejected": true,
+      "note": "empty subset (fail-closed reject)"
+    }
+  },
+  "target_transfer": {
+    "cand_acc": 0.719727,
+    "base_acc": 0.44043,
+    "delta": 0.279297,
+    "n": 2048,
+    "no_efficacy_claimed": true
+  },
+  "test_read": {
+    "make_split_test_calls": 1,
+    "trace": [
+      "make_split:train",
+      "data:val",
+      "replay:1",
+      "run_evolution_v1:ref",
+      "replay:2",
+      "probe:incumbent_self",
+      "probe:incumbent_neg",
+      "probe:incumbent_empty",
+      "probe:history_cand",
+      "probe:history_neg",
+      "probe:falsification_cand",
+      "probe:falsification_neg",
+      "probe:falsification_empty",
+      "make_split:test",
+      "test:read",
+      "probe:target_transfer"
+    ]
+  },
+  "timing_s": {
+    "replay": 7.125,
+    "replay_rerun": 7.26,
+    "total": 21.647
+  },
+  "checks": [
+    {
+      "name": "b1_anchor_accepted_12",
+      "ok": true,
+      "detail": "accepted=12"
+    },
+    {
+      "name": "b1_anchor_val",
+      "ok": true,
+      "detail": "val=0.736572"
+    },
+    {
+      "name": "b1_anchor_carrier_sha",
+      "ok": true,
+      "detail": "4b85e09e6c6571fc"
+    },
+    {
+      "name": "b1_anchor_lineage_sha",
+      "ok": true,
+      "detail": "9fba9d7856f4f82a"
+    },
+    {
+      "name": "b1_anchor_vs_v388_all",
+      "ok": true,
+      "detail": "{'accepted': True, 'val': True, 'carrier_sha': True, 'lineage_sha256': True}"
+    },
+    {
+      "name": "b1_lineage_equal_run_evolution_v1",
+      "ok": true,
+      "detail": "len=4000"
+    },
+    {
+      "name": "b1_rerun_deterministic",
+      "ok": true,
+      "detail": "rerun=12/0.736572"
+    },
+    {
+      "name": "b1_v0_untouched",
+      "ok": true,
+      "detail": "a0d277d3b3057d4d"
+    },
+    {
+      "name": "b1_pick_archived_matches_v0",
+      "ok": true,
+      "detail": "len=3"
+    },
+    {
+      "name": "b1_subset_rules_same_keys",
+      "ok": true,
+      "detail": "('S1', 'S2')"
+    },
+    {
+      "name": "b2_incumbent_self_ctrl_pass",
+      "ok": true,
+      "detail": "n=3400 acc=1.0 passed=True"
+    },
+    {
+      "name": "b2_incumbent_baseline_neg_rejected",
+      "ok": true,
+      "detail": "n=3400 acc=0.583235 passed=False"
+    },
+    {
+      "name": "b2_incumbent_empty_fail_closed",
+      "ok": true,
+      "detail": "empty incumbent-R (fail-closed reject)"
+    },
+    {
+      "name": "b2_history_ref_cand_rows",
+      "ok": true,
+      "detail": "[(0.938767, 2368, 48), (0.975539, 3107, 488), (1.0, 3400, 1508)]"
+    },
+    {
+      "name": "b2_history_ref_neg_rows",
+      "ok": true,
+      "detail": "[(0.898649, 2368, 48), (0.610235, 3107, 488), (0.583235, 3400, 1508)]"
+    },
+    {
+      "name": "b2_history_ref_matches_v388",
+      "ok": true,
+      "detail": "rows == v388"
+    },
+    {
+      "name": "b2_history_ref_not_gating",
+      "ok": true,
+      "detail": "reference rows carry no passed gate"
+    },
+    {
+      "name": "b3_falsification_cand_not_rejected",
+      "ok": true,
+      "detail": "S1=0.878743 S2=0.165932"
+    },
+    {
+      "name": "b3_falsification_cand_numbers",
+      "ok": true,
+      "detail": "668/0.878743 681/0.165932"
+    },
+    {
+      "name": "b3_falsification_neg_baseline_rejected",
+      "ok": true,
+      "detail": "Δ=0 => reject"
+    },
+    {
+      "name": "b3_falsification_empty_subset_rejected",
+      "ok": true,
+      "detail": "empty subset (fail-closed reject)"
+    },
+    {
+      "name": "b3_source_adhoc_raises",
+      "ok": true,
+      "detail": "非 prereg 来源: 'adhoc'（须为 'prereg'）"
+    },
+    {
+      "name": "b3_unknown_name_raises",
+      "ok": true,
+      "detail": "未知 subset: 'S9'"
+    },
+    {
+      "name": "b3_falsification_matches_v388",
+      "ok": true,
+      "detail": "== v388"
+    },
+    {
+      "name": "b4_test_calls_once",
+      "ok": true,
+      "detail": "make_split('test') calls=1"
+    },
+    {
+      "name": "b4_test_read_after_probes",
+      "ok": true,
+      "detail": "test_idx=13 trace_len=16"
+    },
+    {
+      "name": "b4_target_transfer_numbers",
+      "ok": true,
+      "detail": "n=2048 cand=0.719727 base=0.44043 delta=0.279297"
+    },
+    {
+      "name": "b4_target_transfer_no_efficacy",
+      "ok": true,
+      "detail": "no_efficacy_claimed"
+    },
+    {
+      "name": "b4_v1_static_no_test_call",
+      "ok": true,
+      "detail": "no make_split in f6_probe_v1.py"
+    },
+    {
+      "name": "b4_v1_pure_functions",
+      "ok": true,
+      "detail": "no IO"
+    },
+    {
+      "name": "b5_frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "match=8/8"
+    },
+    {
+      "name": "b5_guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "b5_harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "b5_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "b5_v0_sha_unchanged",
+      "ok": true,
+      "detail": "v0 + readings_v388"
+    },
+    {
+      "name": "b5_under_60s",
+      "ok": true,
+      "detail": "total_seconds=21.647"
+    }
+  ],
+  "passed": 36,
+  "total": 36,
+  "all_checks": true,
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "total_seconds": 21.647,
+  "shas": {
+    "f6_probe_v1.py": "fe80d8d51cb309fb",
+    "run_v392.py": "1234328c808c7dd7",
+    "PREREG_v392.md": "526cd8103e103c39"
+  },
+  "harness_sha": "b1a08766bafcf29d",
+  "frozen8": {
+    "bench/carrier_proto/carrier.py": "9773cc226f4177ab",
+    "bench/carrier_proto/env.py": "9c511bd06e1da2a1",
+    "bench/carrier_proto/env_v1.py": "4005741b9b45faa9",
+    "bench/carrier_proto/evolve.py": "8e1af06e0451c67a",
+    "bench/carrier_proto/evolve_v1.py": "3ba8d7f2e2f42d1f",
+    "bench/carrier_proto/gate.py": "a62e4efdb1021c3e",
+    "bench/carrier_proto/mutate.py": "68daec34988f688b",
+    "bench/carrier_proto/run_v369.py": "44b7765c518ab884"
+  }
+}

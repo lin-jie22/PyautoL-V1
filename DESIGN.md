@@ -51382,3 +51382,72 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **864.** ⭐ 写面普查口径 = 已跟踪路径（`git ls-files`）实读数入 PREREG；未跟踪路径不在普查面；普查 ≠ 运行期拦截；⛔ 声称对抗完备。
 
 - **CI**：`402b9ac` → run **51613052831**（py3.11/3.12/3.13 三档全绿）。
+
+## §461（V392）—— #5 F6 探针 Part A 实施：`f6_probe_v1.py` 冻结（incumbent-R 零退化）+ 合成环境重放锚（0h、零 LLM、零 `mw/*`）
+
+> 用户 2026-12-24 22:50「可以，按 #6 → #4 → #5A 顺序启动」⇒ 三步第 3 步（#5 Part A）；第 1 步 #6 已完（V390 / §459）、第 2 步 #4 已完（V391 / §460）。
+> 上游 V389 E2（§458）、D5 口径（§452 / V383）、v0 原型 `f6_probe_v0.py`（§457 / V388）。
+> 判据 `bench/evidence/l148_s461/PREREG_v392.md`（23:21 跑前落盘）；探针 `f6_probe_v1.py`；执行器 `run_v392.py` → `readings_v392.json`；探针 `probe_v392.py` → `readings_v392_probe.json`；结论 `RESULTS_v392.md`；交付 `readings_v392_delivery.json`。
+> 性质：**0h 实施轮**（θ 结构 T1~T6）：只新增 `bench/evidence/l148_s461/` + 记录面；合成环境（V369 同源 env），不触真实记录 45 题；零 LLM、零 `mw/*`、零新依赖、零预算；`f6_probe_v0.py` / V387 / V388 目录原样不动；不改旧读数 / 判决（Phase 1 仍停；#5 Part B 仍卡 D5.3 P1 + P2）。
+
+### 461.1 产物与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l148_s461/f6_probe_v1.py` + `run_v392.py` + `probe_v392.py` + 本目录读数；`f6_probe_v0.py` / `l144_s457` / `l143_s456` 原样不动；`mw/*`、`bench/carrier_proto/` 零 diff |
+| T2 只在边界改 | 探针规则只由人审提交改；探针纯函数、只接收数据（无 IO、无 random 状态、不进选择循环）；`falsification_decision` 的 `source` 必须 `"prereg"` |
+| T3 变更过闸 | 非 prereg 来源 / 未知 subset ⇒ `ValueError`；空子集 / Δ≤0 ⇒ reject；incumbent 空集 ⇒ fail-closed 拒；负控逐项不过即 kill |
+| T4 护栏不降 | 冻结 8 stamp 8/8、`mw/*` 与 `bench/carrier_proto/` 及 `l137_s450`~`l144_s457` 零 diff、`harness_sha` `b1a08766bafcf29d`、`f6_probe_v0.py` sha16 `a0d277d3b3057d4d` 与 `readings_v388.json` sha16 `598b540547337c51` 不变 |
+| T5 依赖面 | 纯 stdlib、零 LLM、零新依赖、零网络词、零真实记录、预算 0h |
+| T6 可回滚 | 产物与读数记 sha16（`f6_probe_v1.py` `fe80d8d51cb309fb`、`run_v392.py` `1234328c808c7dd7`、PREREG `526cd8103e103c39`）；回滚 = revert；谱系只增不改 |
+
+`f6_probe_v1.py` 契约（函数级，写死）：
+- `target_transfer(cand, base, test)`：同 v0 口径（`cand_acc` / `base_acc` / `delta` / `n` / `no_efficacy_claimed=True`）；封存 test 只读一次、无接受阈值、不进选择循环。
+- `falsification_decision(cand, base, pool, name, *, source="prereg", rules=None)`：`source != "prereg"` ⇒ `ValueError`；`name` 不在规则表 ⇒ `ValueError`；子集 ∅ ⇒ `rejected=True`（fail-closed）；`Δ_S = acc_cand(S) − acc_base(S) <= 0` ⇒ `rejected=True`；`SUBSET_RULES`（S1 `x[0]>=.62 and x[1]<.38`；S2 `x[2]>=.66 and x[3]<.44`）同 v0。`rules` 为可选负控参数（默认 `None` ⇒ `SUBSET_RULES`）。
+- `incumbent_regression_decision(cand, incumbent, pool)`（**新硬判据**，取代 v0「全部历史 R_h 严格 acc==1.0」）：`R_inc = {(x,y) ∈ pool : predict(incumbent, x) == y}`（`pool = train ∪ val = 3400`，⛔ test）；`acc_cand(R_inc) == 1.0` ⇒ `passed=True`；`n_set == 0` ⇒ `passed=False`（`note="empty incumbent-R (fail-closed reject)"`）。
+- `history_reference_rows(cand, history, pool)`：对 `pick_archived(history)`（{0, len//2, len−1}）的历史已接受载体算 `acc_cand(R_h)` 三行（`t` / `sha16` / `n_set` / `acc_cand` / `acc_hist=1.0`），**只作参照、无 `passed` 字段、不参与 reject**。
+- 自带 `replay_with_history` / `pick_archived`（同 v0 逐位镜像，仅 runner 用）；⛔ 不读真实记录 45 题。
+
+### 461.2 读数（`readings_v392.json`）
+
+- `run_v392.py` → **36/36 `all_checks=true`**，`total_seconds` = 21.647s（replay 7.125s / rerun 7.260s），`llm_calls=0`、`budget_h=0.0`；K1~K4 未触发。
+- B1 重放锚：`accepted=12`、`val=.736572`、`carrier_sha=4b85e09e6c6571fc…`、`lineage_sha256=9fba9d7856f4f82a…`（lineage 4000 行）；与 `readings_v388.json` `f6` 逐位同；与 `run_evolution_v1` lineage 逐行相等；第二次 replay 四项全同（确定性）；`f6_probe_v0.py` sha 不变；`pick_archived` 3 行与 `SUBSET_RULES` 键同 v0。
+- B2 incumbent-R：自控 n=3400 / `acc_cand=1.0` / `passed=True`；负控（cand=baseline）n=3400 / `.583235` / `passed=False`；空集 n_set=0 / `passed=False`；历史参照三行 cand `[.938767/2368/t48, .975539/3107/t488, 1.0/3400/t1508]`、负控 `[.898649, .610235, .583235]` 与 v388 `archived_regression` 行逐位同；行内无 `passed`。
+- B3 falsification：cand `S1` n=668 Δ`+.878743` / `S2` n=681 Δ`+.165932` 均不拒；负控 baseline 两子集 Δ=0 均拒；空子集拒；`source="adhoc"` / `name="S9"` 均 `ValueError`；与 v388 逐位同。
+- B4 target-transfer：`n=2048`、cand `.719727`、base `.44043`、Δ`+.279297`、`no_efficacy_claimed=True`（同 v388）；`make_split("test")` 运行计数 == 1；trace 16 步，`make_split:test` idx=13，全部 `probe:*` 构建在 idx ≤ 12；`f6_probe_v1.py` 源码无 `make_split` 字面、无 `open(` / `write_text`。
+- B5 护栏：冻结 8 live 8/8；守卫目录零 diff；`harness_sha` `b1a08766bafcf29d`；零网络词；v0 + `readings_v388.json` sha 不变；21.647s < 60s。
+
+### 461.3 预测对账（PREREG_v392 §3）
+
+| 预测 | 结果 |
+|---|---|
+| P1 锚逐位复现 + 与 V388 逐位同 + 确定性 | ✅ |
+| P2 incumbent-R：自控 1.0 过 / baseline .583235 拒 / 三行参照 / 空集 fail-closed | ✅ |
+| P3 falsification 正负控 + 空集 + 非 prereg raise | ✅ |
+| P4 target-transfer .719727/.44043/+.279297 + test 调用 1 次 + 时序 | ✅ |
+| P5 护栏 8/8 + 零 diff + 零 LLM + `<60s` | ✅（21.6s） |
+| P6 执行器 `all_checks=true`、`readings_v392.json` 落盘 | ✅ **36/36** |
+| P7 记录面（DESIGN §461 / README V392 行 / ASSESSMENT 锚→V391 `8917e04` / VERDICTS 420 轮 / 门禁 rc=0） | ✅（见 `readings_v392_probe.json`） |
+| P8 探针 `all_checks=true` | ✅（`readings_v392_probe.json`） |
+
+- kill K1~K4 均未触发。
+
+### 461.4 自踩 / 局限
+
+**W1** 首跑 **35/36**：`b4_v1_static_no_test_call` 假红 —— `f6_probe_v1.py` docstring 写了「不调用 make_split」，静态检查按 PREREG 字面「查 `make_split` 不在源码」命中注释；修法 = docstring 改「不调用任何切分函数」（纯注释、零行为改动），重跑 36/36；落盘 sha `fe80d8d51cb309fb` 为修正后版本。
+**W2（局限）** `falsification_decision` 的 `rules` 可选参数（默认 `None` ⇒ `SUBSET_RULES`）为负控留了传入自定义规则的入口；生产调用以写死规则为准，但参数面可由调用方传入自定义规则 ⇒ 由「纯函数、不进循环、只由人审改」约束；⛔ 称参数面不可绕过。
+**W3（局限）** incumbent-R 只在合成环境终载体上验证（自控 / baseline 负控 / 空集 / 历史三行）；未在真实记录 45 题（D5.3 P1 未批）、未在多轮候选演进里在线跑（探针不进循环）；⛔ 把合成环境读数外推到真实记录。
+**W4（局限）** `history_reference_rows` 的 `acc_hist` 写死 `1.0`（R_h 定义即历史载体做对的样例，构造上为 1.0）——是口径标注而非独立测量；行内无判决字段 ⇒ ⛔ 读成判决。
+**W5（局限）** v1 与 v0 的「逐位同」覆盖 `f6` 段（锚 + archived rows + falsification + target-transfer）；`pick_archived` / `SUBSET_RULES` 为辅助等价检查，非全模块逐行镜像（v1 已换 judgment 口径）。
+**W6（局限）** 本轮为 Part A（冻结 v1 + 合成环境自控）；Part B（真实记录 F6 执行）仍卡 D5.3 P1（#1：val≥64 / 新题集）+ P2（新预算）；本轮零真实记录、零 45 题读数、零功效 / MDE。
+**W7（局限）** 21.6s 中约 14.4s 为两次 replay + 7.2s 为一次 `run_evolution_v1` 参照；`PROBE_V1_ALLOW_EXTERNAL=false` 语义只以「纯函数 / 无 IO / 零网络词」表达，无真实外部调用拦截器（同 v0 口径）。
+
+### 461.5 纪律
+
+**865.** ⭐ 探针纯函数、无 IO、不进选择循环；封存 test 只允许 1 次 `make_split("test")` 且时序在全部探针构建之后；静态查源码无 `make_split` 字面。
+**866.** ⭐ archived-regression 硬判据 = incumbent-R 零退化（`R_inc ⊆ pool = train∪val`、⛔ test；`acc_cand == 1.0` 才 `passed=True`；空集 fail-closed 拒）；历史 `R_h` 三行只作参照、无 `passed` 字段、不参与 reject。
+**867.** ⭐ falsification 决议来源必须 `"prereg"`（非 prereg / 未知 subset ⇒ `ValueError`）；空子集 fail-closed 拒；Δ≤0 ⇒ 拒。
+**868.** ⭐ v1 与 v0 升级的对拍以读数逐位相等为准（锚 / 历史参照 / falsification / target-transfer 与 `readings_v388.json` 同），且 v0 原文件 sha16 不变。
+**869.** ⭐ 合成环境探针读数 ⛔ 外推到真实记录 45 题；Part B 仍卡 D5.3 P1（#1）+ P2（新预算）；本轮零 LLM / 0h，⛔ 称能力进展或探针已接循环。
+
+- **CI**：（填于提交后）

@@ -1,0 +1,165 @@
+{
+  "round": "V396",
+  "section": "§465",
+  "passed": 30,
+  "total": 30,
+  "all_checks": true,
+  "kill": {
+    "K1_dedup_or_calibration": "not_triggered",
+    "K2_guardrails": "not_triggered",
+    "K3_llm_dep_network_time": "not_triggered",
+    "K4_redline": "not_triggered (no collection run; no efficacy claimed; no verdict change; P2 quoted-only)"
+  },
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "readings_all_checks",
+      "ok": true,
+      "detail": "36/36 2.214s"
+    },
+    {
+      "name": "readings_zero_llm_zero_budget",
+      "ok": true,
+      "detail": "0/0.0"
+    },
+    {
+      "name": "readings_under_60s",
+      "ok": true,
+      "detail": "2.214s"
+    },
+    {
+      "name": "gate_status_p1_met_p2_quoted",
+      "ok": true,
+      "detail": "P1 met(task-set) / P2 quoted-only / no verdict change / no efficacy"
+    },
+    {
+      "name": "readings_new16_16",
+      "ok": true,
+      "detail": "n=16 tests=85"
+    },
+    {
+      "name": "readings_pool128",
+      "ok": true,
+      "detail": "pool112/pool128 sha ok"
+    },
+    {
+      "name": "readings_split_64_64",
+      "ok": true,
+      "detail": "val64/test64 new16 6/10"
+    },
+    {
+      "name": "readings_calibration",
+      "ok": true,
+      "detail": "ok/margin/middle_n=128; three_arms=128; recheck=48"
+    },
+    {
+      "name": "readings_new16_arms",
+      "ok": true,
+      "detail": "16/16 oracle=1 partial in (0,1) null=0"
+    },
+    {
+      "name": "readings_budget_quote",
+      "ok": true,
+      "detail": "interval 13.81..14.17 suggest 14.5 spent 0.0"
+    },
+    {
+      "name": "results_exists",
+      "ok": true,
+      "detail": "RESULTS ok (W1..W6)"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§465 subsections 5/5"
+    },
+    {
+      "name": "design_discipline_883_886",
+      "ok": true,
+      "detail": "883..886"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1615"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V396 bullet"
+    },
+    {
+      "name": "assessment_anchor_v395",
+      "ok": true,
+      "detail": "anchor 03fcbac"
+    },
+    {
+      "name": "assessment_roll_v396",
+      "ok": true,
+      "detail": "roll refs"
+    },
+    {
+      "name": "assessment_title_date",
+      "ok": true,
+      "detail": "date"
+    },
+    {
+      "name": "assessment_v396_in_bullet_list",
+      "ok": true,
+      "detail": "budget line"
+    },
+    {
+      "name": "verdicts_424",
+      "ok": true,
+      "detail": "424"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "引与 DESIGN 一致（424 轮（✗ 25 / ✓ 54 / · 345））"
+    },
+    {
+      "name": "backlog_status_v396",
+      "ok": true,
+      "detail": "D5.3 status note"
+    },
+    {
+      "name": "files_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v1.py': True, 'readings_v395.json': True, 'PREREG_v395.md': True, 'RESULTS_v395.md': True}"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "calib_artifact_local_present",
+      "ok": true,
+      "detail": "/Users/linshaojie/v396_calib128/bench/runs.jsonl"
+    }
+  ]
+}

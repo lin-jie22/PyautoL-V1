@@ -51665,3 +51665,65 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 **882.** ⭐ 诊断轮 ⛔ 裁定口径或改判决（待 638）；对已开 test 的 LOO 只作后验审计；PREREG 检查若因实现舍入过严须记 W 并写容差。
 
 - **CI**：`6680244` → run **51783055598**（py3.11/3.12/3.13 三档全绿）。
+
+---
+
+## §465（V396）—— D5.3 前置 P1（新题集预注册 + 16 新题 + 三臂标定 + 池切分 val64/test64）+ P2（预算报价；0h）
+
+> 用户 2026-12-25 20:22「P1 和 P2 先做，预算先留 0h」⇒ 按 638 口径做 0h 前置轮：P1 任务集侧补齐；P2 只报价待批。
+> 上游：D5.3 硬前置（§452 / V383）、T3 口径（§453 / V384）、T2 已执行（§455 / V386）、V395 诊断（§464）。
+> 判据 `bench/evidence/l152_s465/PREREG_v396.md`（20:3x 跑前落盘）；实现 `new_tasks_v396.py` / `prep_v396.py` / `run_v396_calib.sh`；执行器 `run_v396.py` → `readings_v396.json`；交付探针 `probe_v396.py` → `readings_v396_probe.json`；结论 `RESULTS_v396.md`；交付 `readings_v396_delivery.json`。
+> 性质：**0h 前置轮（pre-registration / build / calibration）**——零 LLM、零 `mw/*`、零新依赖、预算 **0h**（余 ≈0.99h 与新批 13.03h 均未动）；⛔ 跑采集；⛔ 报能力/功效；⛔ 改旧读数/判决（Phase 1 仍停）；⛔ 裁定平局口径。
+> **离可测更近了吗？是（进了一步），未可测**：P1 任务集侧满足（val 64 / test 64）；P2 仅报价（待 638）；无新读数、无 LLM 采集。
+
+### 465.1 产物与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l152_s465/`: `new_tasks_v396.py`（16 新题定义）、`prep_v396.py`、`suite_new16_v396.jsonl`、`suite_pool128.jsonl`、`split_v396.json`、`prep_v396_summary.json`、`run_v396_calib.sh`、`run_v396.py`、`probe_v396.py`、读数；旧 `suite_pool112.jsonl` / `l137_s450`~`l151_s464` / `mw/*` / `bench/carrier_proto/` 零 diff |
+| T2 只在边界改 | 只新增新题集与池/切分/标定脚本；冻结 8、旧 112 题、探针 `f6_probe_v1`、旧读数零改；标定产物落仓外 `~/v396_calib128` |
+| T3 变更过闸 | 三臂判据（oracle=1.0 / 0<partial<1 / null=0.0）跑前写死；calibration ok/margin 1.0/middle_n 128；独立复算 48/48；去重规范化重合 0；切分 seed 20261223 写死 |
+| T4 护栏不降 | 冻结 8 stamp 8/8；`mw/*`、`bench/carrier_proto/`、`l137_s450`~`l151_s464` 零 diff；`harness_sha` `b1a08766bafcf29d`；`f6_probe_v1` `fe80d8d51cb309fb` / `readings_v395` `f81e68a75a2305d4` / `PREREG_v395` `33fec0f485c52afd` / `RESULTS_v395` `4fbe06c6b32333b1` 全不变 |
+| T5 依赖面 | 纯 stdlib、零 LLM、零网络词（py 源码）、零新依赖、预算 0h |
+| T6 可回滚 | 产物 sha16：`PREREG_v396.md` `ee0d38c937a1c976` / `new_tasks_v396.py` `26278f206f60368e` / `prep_v396.py` `30ed5554dcac6e70` / `suite_new16_v396.jsonl` `e94bd443b297178f` / `suite_pool128.jsonl` `522b3a0ef5511628` / `split_v396.json` `8922450ae55199fd` / `run_v396.py` `b190733f6a769406` / `readings_v396.json` `6c55ce3cc3254f79` / `RESULTS_v396.md` `22e22f68bc5482af` / `probe_v396.py` `7fafd03155370776`；回滚 = revert；谱系只增不改 |
+
+### 465.2 读数（`readings_v396.json`；**36/36 `all_checks=true`**、2.214s、零 LLM）
+
+- **P1 新题**：16 条（`n01_is_palindrome_perm`…`n16_digital_root`）、tests 共 85 条断言、meta 齐；规范化去重 prompt/tests 与旧 112 重合 0 / 内部 0；`suite_pool128.jsonl` 前 112 行逐字节 == `suite_pool112.jsonl`（sha16 `de0c23961ef3f52c`）、128 唯一 id（sha16 `522b3a0ef5511628`）。
+- **P2 切分**：seed 20261223 重洗牌 → val **64** / test **64** 互斥并 128（`split_v396.json` sha16 `8922450ae55199fd`）；新题分布 val **6**（n01/n03/n06/n07/n10/n15）/ test **10**（n02/n04/n05/n08/n09/n11/n12/n13/n14/n16）；旧 pool45 题 val 30 / test 15。
+- **P3 三臂标定**（`~/v396_calib128`，`--solver oracle --no-external --no-ledger --temperature 0`，rc=0、GREEN、attempted=recorded=128、errors=[]）：calibration `ok=true / margin=1.0 / middle_n=128`；per_task 128/128 `score==1.0`；逐题三臂 128/128 满足 `oracle=1.0 / 0<partial<1 / null=0.0`（新 16 题 partial：.6667/.6667/.6/.4/.2/.8333/.5/.8/.6/.8333/.4/.6/.8/.8/.6/.4）；独立复算 48/48 一致；零 LLM（`外部能力=关`、`规划器 调用=0`、solver=oracle）；墙钟 65.84s（report elapsed 20.336s）。
+- **P4 P2 报价（0h，待批）**：口径 A `t_old = 17472/360 = 48.5333s` → 128×8×t = 49698.13s = **13.8050h**（报价 13.81h）；口径 B `t_new = 44637/896 = 49.8181s` → 51013.71s = **14.1705h**（14.17h）；区间 **[13.81h, 14.17h]**、建议额 **14.5h**（+2.33% buffer over T_B）；造题+标定 0h；旧余 0.99h 未动；状态 `quoted_only_awaiting_638`。
+
+### 465.3 预测对账（PREREG_v396 §4）
+
+| 预测 | 结果 |
+|---|---|
+| P0 边界/护栏（冻结 8 8/8、旧目录零 diff、`harness_sha`、旧 sha16） | ✅ |
+| P1 新题结构与去重（16 条/tests≥5/重合 0/pool128 前缀逐字节同） | ✅（9 项） |
+| P2 切分（64/64、互斥并 128、seed 重算一致、新题 6-10、split sha16） | ✅（5 项） |
+| P3 三臂标定（GREEN/计数 128/calibration/per_task/三臂 128/新题 16/独立 48/零 LLM） | ✅（8 项） |
+| P4 预算报价（t/T 复算、区间+建议额+buffer、旧余未动） | ✅（6 项；T_A 13.8050h 见 W1） |
+| P5 成本/静态（0h、llm_calls=0、py 零网络词） | ✅（2 项） |
+| P6 探针 `probe_v396.py` → `readings_v396_probe.json` | ✅（见交付读数） |
+| P7 交付（CI 三档绿后才写 delivery） | ✅（见 465.5） |
+
+- kill K1~K4 均未触发。
+
+### 465.4 自踩 / 局限
+
+**W1** PREREG §3.1 写 `T_A(128)=49697.1s=13.8047h` 笔误，实算 49698.13s=13.8050h（round 2 = 13.81 与 V384 一致）；PREREG 不回改，以 readings 实算为准；零影响。
+**W2** PREREG §2 写「源码无网络词」：`run_v396_calib.sh` 沿 V337 env 配置含 endpoint 字面（非调用）；静态检查只扫 3 个 py 源码（0 hits），零 LLM 由 P3 实读支撑（solver=oracle、外部能力=关、规划器调用=0）。
+**W3** 题源单一：16 新题为助手手工构造纯函数短题（零 LLM，但非独立第三方题源）；风格同族；分布 val 6 / test 10 非均等；T3 切分为 128 题重洗牌（非 V386 56/56 延续）。
+**W4** P1 只到任务集侧：未跑采集、无新读数；可测还需 P2 批额 + 跑 T3（128 题×k=4×8 pass）+ F6 平局口径拍板（不影响采集，影响探针口径）。
+**W5** 三臂标定证明「判分器有分辨力」（好/中/坏有序），⛔ 当题目难度/区分度/模型通过率/功效读数。
+**W6** 标定 run 墙钟 65.84s（report elapsed 20.336s 不含 calibration 阶段）；标定产物在仓外；不占预算。
+
+### 465.5 纪律
+
+**883.** ⭐ P1 样本量前置须「预注册 + 造题 + 三臂标定 + 固定 seed 题级切分」四件套齐才算满足；缺一不算。
+**884.** ⭐ 新增题须与旧池 prompt/tests 规范化重合 0、原池逐字节不动；新题三臂须逐题 oracle=1.0 / 0<partial<1 / null=0.0 且独立复算一致（三臂 ≠ 难度/功效）。
+**885.** ⭐ 预算报价须给复算公式 + 两口径区间（旧单价 + 最新实测单价）+ 建议额 buffer；待批时状态只写「报价待批」，⛔ 写成已批。
+**886.** ⭐ 前置满足 ≠ 可测：0h 准备轮只补齐前置，⛔ 报能力/功效；采集未跑前 ⛔ 称「正式 Part B 已启动」。
+
+- 交付探针 `probe_v396.py` → `readings_v396_probe.json` **30/30 `all_checks=true`**；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 52 处 0 漂移、3c 424 轮、3d 396/396）；`gen_verdicts --check` rc=0（424 轮）。
+- **CI**：（补记录时填）

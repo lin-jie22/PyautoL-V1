@@ -1,0 +1,321 @@
+{
+  "round": "V395",
+  "section": "§464",
+  "kind": "diagnostic/maintenance: tie census (floor/ceiling/mid) + task-LOO/round-LOO fragility for both tie protocols; V394 wording erratum; zero LLM, zero mw/*, 0h",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "gate_status": {
+    "D5.3_P1": "not_met (non-tie val 49 examples / 25 tasks < 64; no train slice)",
+    "D5.3_P2": "not_drawn (0h, zero LLM)",
+    "formal_part_b": "still blocked on P1 (#1) + P2 if budget needed + tie protocol decision by 638",
+    "verdicts_changed": false,
+    "protocol_adjudicated": false,
+    "efficacy_claimed": false,
+    "closer_to_measurable": false
+  },
+  "validator": {
+    "passed": 48,
+    "total": 48,
+    "all_checks": true,
+    "elapsed_seconds": 0.75
+  },
+  "probe": {
+    "passed": 39,
+    "total": 39,
+    "all_checks": true,
+    "kill": {
+      "K1_anchor_or_repro": "not_triggered",
+      "K2_guardrails": "not_triggered",
+      "K3_llm_dep_writes_time": "not_triggered",
+      "K4_diagnostic_redline": "not_triggered (no protocol adjudicated; no verdicts changed; P1 not met / P2 not drawn explicit)"
+    }
+  },
+  "erratum_v394": {
+    "target": [
+      "bench/evidence/l150_s463/PREREG_v394.md",
+      "bench/evidence/l150_s463/RESULTS_v394.md"
+    ],
+    "claim_as_written": "ties recorded as only 0.0 / 1.0",
+    "actual": "ties take 12 distinct values: floor (0,0) 44, ceiling (1,1) 12, mid 26 (val floor 29 / ceiling 8 / mid 14; test 15 / 4 / 12)",
+    "impact": "none on V394 counts (82 ties = val 51 + test 31) or readings; tie definition is exact a == b",
+    "remedy": "old files unchanged; erratum recorded here, in DESIGN §464 and README V395 row"
+  },
+  "tie_census": {
+    "ties": 82,
+    "val": 51,
+    "test": 31,
+    "floor": 44,
+    "ceiling": 12,
+    "mid": 26,
+    "val_strata": {
+      "floor": 29,
+      "ceiling": 8,
+      "mid": 14
+    },
+    "test_strata": {
+      "floor": 15,
+      "ceiling": 4,
+      "mid": 12
+    },
+    "by_round": [
+      23,
+      22,
+      20,
+      17
+    ],
+    "per_task_tie_hist": {
+      "0": 10,
+      "1": 11,
+      "2": 10,
+      "3": 5,
+      "4": 9
+    },
+    "distinct_tie_values": 12
+  },
+  "tie_slice_accounting": {
+    "val": {
+      "n_all": 100,
+      "n_nontie": 49,
+      "n_tie": 51,
+      "delta_all": -0.2,
+      "delta_nontie": 0.571429,
+      "delta_tie": -0.941176,
+      "cand_acc_tie": 0.058824,
+      "base_acc_tie": 1.0,
+      "cand_reject_rate_tie": 0.941176,
+      "identity_ok": true
+    },
+    "test": {
+      "n_all": 80,
+      "n_nontie": 49,
+      "n_tie": 31,
+      "delta_all": -0.25,
+      "delta_nontie": 0.22449,
+      "delta_tie": -1.0,
+      "cand_acc_tie": 0.0,
+      "base_acc_tie": 1.0,
+      "cand_reject_rate_tie": 1.0,
+      "identity_ok": true
+    }
+  },
+  "loo_summary": {
+    "tt": {
+      "v1": {
+        "folds": 20,
+        "full": -0.25,
+        "min": -0.315789,
+        "max": -0.210526,
+        "mean": -0.25,
+        "sign_flips": 0,
+        "zeros": 0
+      },
+      "v2": {
+        "folds": 20,
+        "full": 0.22449,
+        "min": 0.155556,
+        "max": 0.288889,
+        "mean": 0.22443,
+        "sign_flips": 0,
+        "zeros": 0
+      }
+    },
+    "fs": {
+      "v1": {
+        "S1": {
+          "folds": 25,
+          "full": -0.04,
+          "min": -0.130435,
+          "max": 0.043478,
+          "mean": -0.039925,
+          "sign_flips": 4,
+          "rejected_true_folds": 21,
+          "rejected_flips_vs_full": 4,
+          "n_sub_range": [
+            46,
+            50
+          ]
+        },
+        "S2": {
+          "folds": 25,
+          "full": -0.3,
+          "min": -0.444444,
+          "max": -0.192308,
+          "mean": -0.299243,
+          "sign_flips": 0,
+          "rejected_true_folds": 25,
+          "rejected_flips_vs_full": 0,
+          "n_sub_range": [
+            26,
+            30
+          ]
+        }
+      },
+      "v2": {
+        "S1": {
+          "folds": 25,
+          "full": 0.451613,
+          "min": 0.37037,
+          "max": 0.551724,
+          "mean": 0.451196,
+          "sign_flips": 0,
+          "rejected_true_folds": 0,
+          "rejected_flips_vs_full": 0,
+          "n_sub_range": [
+            27,
+            31
+          ]
+        },
+        "S2": {
+          "folds": 25,
+          "full": 0.636364,
+          "min": 0.5,
+          "max": 0.7,
+          "mean": 0.635637,
+          "sign_flips": 0,
+          "rejected_true_folds": 0,
+          "rejected_flips_vs_full": 0,
+          "n_sub_range": [
+            8,
+            11
+          ]
+        }
+      }
+    },
+    "ar": {
+      "v1": {
+        "self_passed_folds": 25,
+        "self_acc_range": [
+          1.0,
+          1.0
+        ],
+        "self_n_set_range": [
+          40,
+          44
+        ],
+        "neg_acc_mean": 0.204464,
+        "neg_passed_folds": 0,
+        "step_passed_range": [
+          3,
+          4
+        ],
+        "step_passed_mean": 3.04,
+        "step_passed_hist": {
+          "3": 24,
+          "4": 1
+        },
+        "step_passed_equal_full_folds": 24
+      },
+      "v2": {
+        "self_passed_folds": 25,
+        "self_acc_range": [
+          1.0,
+          1.0
+        ],
+        "self_n_set_range": [
+          37,
+          41
+        ],
+        "neg_acc_mean": 0.146346,
+        "neg_passed_folds": 0,
+        "step_passed_range": [
+          6,
+          7
+        ],
+        "step_passed_mean": 6.08,
+        "step_passed_hist": {
+          "6": 23,
+          "7": 2
+        },
+        "step_passed_equal_full_folds": 23
+      }
+    },
+    "round_loo": {
+      "v1": {
+        "tt": {
+          "folds": 4,
+          "full": -0.25,
+          "min": -0.283333,
+          "max": -0.166667,
+          "sign_flips": 0
+        },
+        "fs": {
+          "S1": {
+            "min": -0.108108,
+            "max": 0.026316,
+            "sign_flips": 1,
+            "rejected_flips_vs_full": 1
+          },
+          "S2": {
+            "min": -0.333333,
+            "max": -0.238095,
+            "sign_flips": 0,
+            "rejected_flips_vs_full": 0
+          }
+        }
+      },
+      "v2": {
+        "tt": {
+          "folds": 4,
+          "full": 0.22449,
+          "min": 0.102564,
+          "max": 0.282051,
+          "sign_flips": 0
+        },
+        "fs": {
+          "S1": {
+            "min": 0.347826,
+            "max": 0.541667,
+            "sign_flips": 0,
+            "rejected_flips_vs_full": 0
+          },
+          "S2": {
+            "min": 0.555556,
+            "max": 0.75,
+            "sign_flips": 0,
+            "rejected_flips_vs_full": 0
+          }
+        }
+      }
+    }
+  },
+  "supersedes": "V394 wording 'ties recorded as only 0.0/1.0' (erratum only; V394 counts/readings unchanged); no protocol adjudicated",
+  "next": "formal Part B blocked on D5.3 P1 (#1 val>=64 / new task set) + P2 (new budget) + tie protocol decision (638); no 0h work queued",
+  "ci": {
+    "subject_sha": "6680244",
+    "run": 51783055598,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 51 declarations 0 drift, 3c 423 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l151_s464/PREREG_v395.md",
+    "bench/evidence/l151_s464/forensics_v395.py",
+    "bench/evidence/l151_s464/run_v395.py",
+    "bench/evidence/l151_s464/probe_v395.py",
+    "bench/evidence/l151_s464/readings_v395.json",
+    "bench/evidence/l151_s464/readings_v395_probe.json",
+    "bench/evidence/l151_s464/RESULTS_v395.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "33be9e55c3e4e797",
+    "README.md": "3667650198bf3039",
+    "ASSESSMENT.md": "4348d73e7aade680",
+    "docs/VERDICTS.md": "2c8f0685af602e11",
+    "bench/evidence/l151_s464/PREREG_v395.md": "33fec0f485c52afd",
+    "bench/evidence/l151_s464/forensics_v395.py": "fd081ad06271b8a0",
+    "bench/evidence/l151_s464/run_v395.py": "75ff34f69c355b4a",
+    "bench/evidence/l151_s464/probe_v395.py": "aa44032bfff537ef",
+    "bench/evidence/l151_s464/readings_v395.json": "f81e68a75a2305d4",
+    "bench/evidence/l151_s464/readings_v395_probe.json": "32e2d2116291f386",
+    "bench/evidence/l151_s464/RESULTS_v395.md": "4fbe06c6b32333b1"
+  },
+  "note": "V395 补记录：填 CI 51783055598（6680244 三档全绿）+ README 最近核验→V395 + 交付读数；诊断轮不改读数/判决；不裁定口径；旧 V393/V394 文件与冻结 8、mw/*、carrier_proto 零改动；预算 0h。"
+}

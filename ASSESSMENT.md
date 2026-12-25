@@ -5338,7 +5338,7 @@ N*(.0298)=538~968（12.0~21.5×，13.5~23.9h）⇒ **45 题库存判不了 .03~.
 
 - **V396**：D5.3 前置 P1（新题集预注册 + 16 新题 + 三臂标定 + pool128 切分 val64/test64）+ P2（预算报价，0h 待批）（`bench/evidence/l152_s465/`：`PREREG_v396.md`（20:3x 跑前落盘）/ `new_tasks_v396.py` / `prep_v396.py` / `suite_new16_v396.jsonl` / `suite_pool128.jsonl` / `split_v396.json` / `run_v396_calib.sh` / `run_v396.py` → `readings_v396.json` / `probe_v396.py` / `readings_v396_probe.json` / `RESULTS_v396.md`）：
   用户 2026-12-25 20:22「P1 和 P2 先做，预算先留 0h」⇒ 0h、零 LLM、零 `mw/*` 前置轮（⛔ 跑采集；⛔ 报功效；不改旧读数/判决；Phase 1 仍停）：**P1 任务集侧满足**——16 新题（`n01_is_palindrome_perm`…`n16_digital_root`；85 条 assert 断言；prompt/tests 与旧 112 规范化重合 0）、合并 `pool128`（前 112 行逐字节 == pool112；sha16 `522b3a0ef5511628`）、重洗牌切分 val **64** / test **64**（seed 20261223；新题 val 6 / test 10）、0-LLM 三臂标定（`~/v396_calib128`：GREEN、attempted=recorded=128、errors=[]、calibration `ok=true/margin=1.0/middle_n=128`、per_task 128/128=1.0、逐题三臂 128/128 满足 oracle=1.0 / 0<partial<1 / null=0.0、独立复算 48/48 一致）；**P2 报价（0h 待批）**：区间 [13.81h, 14.17h]（T_A 13.8050h / T_B 14.1705h）、建议 14.5h（+2.33% buffer）、造题标定 0h、旧余 0.99h 未动。校验 **36/36 `all_checks=true`**（2.214s）。
-  P0 探针 `readings_v396_probe.json` **PENDING/PENDING**；门禁 rc=0（424 轮）；补记录（无 LLM）：主体 `PENDING` → run **PENDING** 三档全绿；交付读数 `readings_v396_delivery.json`。
+  P0 探针 `readings_v396_probe.json` **30/30**；门禁 rc=0（424 轮）；补记录（无 LLM）：主体 `8826689` → run **51786310078** 三档全绿（py3.11/3.12/3.13）；交付读数 `readings_v396_delivery.json`。
 
 ### 19.5 截至 V395 补记录 `03fcbac` 的位置（2026-12-25；V396 收尾时复核）
 

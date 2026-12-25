@@ -1,0 +1,151 @@
+{
+  "round": "V396",
+  "section": "§465",
+  "kind": "0h pre-registration/build/calibration: D5.3 P1 task-set side met (16 new tasks, pool128, val64/test64, three-arm calibration); D5.3 P2 budget quote only; zero LLM, zero mw/*, 0h",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "gate_status": {
+    "D5.3_P1": "met (task-set side): new task-set pre-registration + 16 new tasks + pool128 + val 64 / test 64 split + oracle/partial/null calibration all pass; 0 LLM, 0h",
+    "D5.3_P2": "quoted only: T3 k=4 budget interval [13.81, 14.17]h (recomputed [13.8050, 14.1705]h), suggest 14.5h; awaiting 638; 0h spent",
+    "formal_part_b": "still blocked on D5.3 P2 approval (+ tie protocol decision by 638); no LLM run",
+    "verdicts_changed": false,
+    "protocol_adjudicated": false,
+    "efficacy_claimed": false,
+    "closer_to_measurable": "step closer: P1 task-set side met at 0h; no new readings, no LLM collection"
+  },
+  "validator": {
+    "passed": 36,
+    "total": 36,
+    "all_checks": true,
+    "elapsed_seconds": 2.214
+  },
+  "probe": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true,
+    "kill": {
+      "K1_dedup_or_calibration": "not_triggered",
+      "K2_guardrails": "not_triggered",
+      "K3_llm_dep_network_time": "not_triggered",
+      "K4_redline": "not_triggered (no collection run; no efficacy claimed; no verdict change; P2 quoted-only)"
+    }
+  },
+  "p1": {
+    "new_tasks": 16,
+    "tests_total": 85,
+    "new16_sha16": "e94bd443b297178f",
+    "pool112_sha16": "de0c23961ef3f52c",
+    "pool128_sha16": "522b3a0ef5511628",
+    "split_sha16": "8922450ae55199fd",
+    "val_n": 64,
+    "test_n": 64,
+    "new16_in_val_n": 6,
+    "new16_in_test_n": 10,
+    "new16_in_val": [
+      "n01_is_palindrome_perm",
+      "n03_window_sums",
+      "n06_second_largest",
+      "n07_caesar_shift",
+      "n10_is_valid_ipv4",
+      "n15_count_islands"
+    ],
+    "new16_in_test": [
+      "n02_chunk_list",
+      "n04_initials",
+      "n05_transpose",
+      "n08_is_anagram",
+      "n09_flatten_deep",
+      "n11_zip_longest_pairs",
+      "n12_max_subarray_sum",
+      "n13_first_unique",
+      "n14_rotate_right",
+      "n16_digital_root"
+    ]
+  },
+  "calibration": {
+    "dir": "/Users/linshaojie/v396_calib128",
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "errors": [],
+    "calibration": {
+      "evidence_id": "a5a18f51630bc386",
+      "margin": 1.0,
+      "middle_n": 128,
+      "ok": true
+    },
+    "per_task_scores_mean": 1.0,
+    "three_arms_parsed_n": 128,
+    "independent_recheck_arms": 48,
+    "independent_recheck_mismatch": [],
+    "zero_llm": true
+  },
+  "p2_budget": {
+    "quoted_interval_h": [
+      13.81,
+      14.17
+    ],
+    "recomputed_T_A_h": 13.805,
+    "recomputed_T_B_h": 14.1705,
+    "t_old_s_per_task_pass": 48.533333,
+    "t_new_s_per_task_pass": 49.81808,
+    "suggest_h": 14.5,
+    "buffer_pct_over_T_B": 2.33,
+    "create_cost_h": 0.0,
+    "old_package_remaining_h": 0.99,
+    "status": "quoted_only_awaiting_638",
+    "spent_h": 0.0
+  },
+  "ci": {
+    "subject_sha": "8826689",
+    "run": 51786310078,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 52 declarations 0 drift, 3c 424 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "bench/evidence/l152_s465/PREREG_v396.md",
+    "bench/evidence/l152_s465/new_tasks_v396.py",
+    "bench/evidence/l152_s465/prep_v396.py",
+    "bench/evidence/l152_s465/suite_new16_v396.jsonl",
+    "bench/evidence/l152_s465/suite_pool128.jsonl",
+    "bench/evidence/l152_s465/split_v396.json",
+    "bench/evidence/l152_s465/prep_v396_summary.json",
+    "bench/evidence/l152_s465/run_v396_calib.sh",
+    "bench/evidence/l152_s465/run_v396.py",
+    "bench/evidence/l152_s465/readings_v396.json",
+    "bench/evidence/l152_s465/probe_v396.py",
+    "bench/evidence/l152_s465/readings_v396_probe.json",
+    "bench/evidence/l152_s465/RESULTS_v396.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "c532ddd2ff12504b",
+    "README.md": "cbb3a8ed5cca2ed9",
+    "ASSESSMENT.md": "3cd9d904110dbc65",
+    "docs/VERDICTS.md": "e16822c311049c15",
+    "docs/DESIGN_BACKLOG_2026-12.md": "c3e80298d5165330",
+    "bench/evidence/l152_s465/PREREG_v396.md": "ee0d38c937a1c976",
+    "bench/evidence/l152_s465/new_tasks_v396.py": "26278f206f60368e",
+    "bench/evidence/l152_s465/prep_v396.py": "30ed5554dcac6e70",
+    "bench/evidence/l152_s465/suite_new16_v396.jsonl": "e94bd443b297178f",
+    "bench/evidence/l152_s465/suite_pool128.jsonl": "522b3a0ef5511628",
+    "bench/evidence/l152_s465/split_v396.json": "8922450ae55199fd",
+    "bench/evidence/l152_s465/prep_v396_summary.json": "ad4e1d378622f516",
+    "bench/evidence/l152_s465/run_v396_calib.sh": "08db977da21bc04d",
+    "bench/evidence/l152_s465/run_v396.py": "b190733f6a769406",
+    "bench/evidence/l152_s465/readings_v396.json": "6c55ce3cc3254f79",
+    "bench/evidence/l152_s465/probe_v396.py": "7fafd03155370776",
+    "bench/evidence/l152_s465/readings_v396_probe.json": "4df55af8ce3a1a80",
+    "bench/evidence/l152_s465/RESULTS_v396.md": "22e22f68bc5482af"
+  },
+  "note": "V396 补记录：填 CI 51786310078（8826689 三档全绿）+ README 最近核验→V396 + 交付读数；0h 前置轮；P1 任务集侧满足、P2 仅报价待批；未跑采集、不改旧读数/判决、不改平局口径；冻结 8/mw/*/carrier_proto/旧目录零改。"
+}

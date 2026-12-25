@@ -1,0 +1,210 @@
+{
+  "round": "V395",
+  "section": "§464",
+  "passed": 39,
+  "total": 39,
+  "all_checks": true,
+  "kill": {
+    "K1_anchor_or_repro": "not_triggered",
+    "K2_guardrails": "not_triggered",
+    "K3_llm_dep_writes_time": "not_triggered",
+    "K4_diagnostic_redline": "not_triggered (no protocol adjudicated; no verdicts changed; P1 not met / P2 not drawn explicit)"
+  },
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "readings_all_checks",
+      "ok": true,
+      "detail": "48/48 0.75s"
+    },
+    {
+      "name": "readings_zero_llm_zero_budget",
+      "ok": true,
+      "detail": "0/0.0"
+    },
+    {
+      "name": "readings_under_60s",
+      "ok": true,
+      "detail": "0.75s"
+    },
+    {
+      "name": "readings_nature_no_verdict",
+      "ok": true,
+      "detail": "nature ok"
+    },
+    {
+      "name": "erratum_recorded",
+      "ok": true,
+      "detail": "erratum ok"
+    },
+    {
+      "name": "census_ties_split",
+      "ok": true,
+      "detail": "ties=82 51/31"
+    },
+    {
+      "name": "census_strata",
+      "ok": true,
+      "detail": "44/12/26 val 29/8/14 test 15/4/12 actual=44/12/26"
+    },
+    {
+      "name": "census_multi_valued",
+      "ok": true,
+      "detail": "distinct=12"
+    },
+    {
+      "name": "census_by_round_and_task",
+      "ok": true,
+      "detail": "by_round=[23, 22, 20, 17] hist={'0': 10, '1': 11, '2': 10, '3': 5, '4': 9}"
+    },
+    {
+      "name": "tie_slice_identity",
+      "ok": true,
+      "detail": "test=-20.0 val=-20.0"
+    },
+    {
+      "name": "tie_slice_cand_behavior",
+      "ok": true,
+      "detail": "cand_tie test=0.0 val=0.058824"
+    },
+    {
+      "name": "full_repro_v1",
+      "ok": true,
+      "detail": "{'tt': True, 'fs': True, 'ar_self': True, 'ar_neg': True, 'hist': True, 'stepwise': True}"
+    },
+    {
+      "name": "full_repro_v2",
+      "ok": true,
+      "detail": "{'tt': True, 'fs': True, 'ar_self': True, 'ar_neg': True, 'hist': True, 'stepwise': True}"
+    },
+    {
+      "name": "loo_tt_counts",
+      "ok": true,
+      "detail": "v1 flips=0 v2 flips=0"
+    },
+    {
+      "name": "loo_tt_ranges",
+      "ok": true,
+      "detail": "v1=[-0.315789,-0.210526] v2=[0.155556,0.288889]"
+    },
+    {
+      "name": "loo_fs_v1_S1",
+      "ok": true,
+      "detail": "S1 v1 flips=4 rej_true=21"
+    },
+    {
+      "name": "loo_fs_v1_S2",
+      "ok": true,
+      "detail": "S2 v1 0 flips / 25 rejected"
+    },
+    {
+      "name": "loo_fs_v2_stable",
+      "ok": true,
+      "detail": "S1=[0.37037,0.551724] S2=[0.5,0.7]"
+    },
+    {
+      "name": "loo_fs_no_empty_folds",
+      "ok": true,
+      "detail": "all four 0 empty folds"
+    },
+    {
+      "name": "loo_ar_self",
+      "ok": true,
+      "detail": "self 25/25"
+    },
+    {
+      "name": "loo_ar_neg_step",
+      "ok": true,
+      "detail": "v1 step={'3': 24, '4': 1} v2 step={'6': 23, '7': 2}"
+    },
+    {
+      "name": "loo_round",
+      "ok": true,
+      "detail": "v1 S1 flips=1"
+    },
+    {
+      "name": "delta_tolerance_check_ok",
+      "ok": true,
+      "detail": "delta consistency within 1.5e-6"
+    },
+    {
+      "name": "results_exists",
+      "ok": true,
+      "detail": "RESULTS ok (W1..W12)"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§464 subsections 5/5"
+    },
+    {
+      "name": "design_discipline_879_882",
+      "ok": true,
+      "detail": "879..882"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1615"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V395 bullet"
+    },
+    {
+      "name": "assessment_anchor_v394",
+      "ok": true,
+      "detail": "anchor ae7ecd2"
+    },
+    {
+      "name": "assessment_roll_v395",
+      "ok": true,
+      "detail": "roll refs"
+    },
+    {
+      "name": "assessment_title_date",
+      "ok": true,
+      "detail": "date"
+    },
+    {
+      "name": "verdicts_423",
+      "ok": true,
+      "detail": "423"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "引与 DESIGN 一致（423 轮（✗ 25 / ✓ 54 / · 344））"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v0.py': True, 'f6_probe_v1.py': True, 'readings_v388.json': True, 'readings_v373.json': True, 'lineage_v373_strict.jsonl': True, 'readings_v393.json': True, 'readings_v394.json': True}"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    }
+  ]
+}

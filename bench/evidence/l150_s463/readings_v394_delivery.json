@@ -1,0 +1,185 @@
+{
+  "round": "V394",
+  "section": "§463",
+  "kind": "Part B trial, protocol v2 (ties excluded): #5 F6 probes on V359/V373 real records along the same V373 strict chain (exploratory; not formal Part B; zero LLM, zero mw/*, 0h)",
+  "llm_calls": 0,
+  "budget_h": 0.0,
+  "gate_status": {
+    "D5.3_P1": "not_met (tie-excluded val 49 examples / 25 tasks < 64; no train slice)",
+    "D5.3_P2": "not_drawn (0h, zero LLM; no budget used)",
+    "formal_part_b": "still blocked on P1 (#1) + P2 if budget needed",
+    "verdicts_changed": false,
+    "efficacy_claimed": false
+  },
+  "validator": {
+    "passed": 35,
+    "total": 35,
+    "all_checks": true,
+    "elapsed_seconds": 1.05
+  },
+  "probe": {
+    "passed": 27,
+    "total": 27,
+    "all_checks": true,
+    "kill": {
+      "K1_anchor_or_controls": "not_triggered",
+      "K2_guardrails": "not_triggered",
+      "K3_leak_llm_dep_time": "not_triggered",
+      "K4_trial_redline": "not_triggered (P1 not met / P2 not drawn explicit; no efficacy/MDE/CI; no verdicts changed)"
+    }
+  },
+  "trial_readings": {
+    "protocol": "v2 ties excluded (a == b dropped); prior protocol V393 (ties -> accept) unchanged, cited as reference only",
+    "examples": {
+      "raw_total": 180,
+      "ties_excluded_total": 82,
+      "used_total": 98,
+      "val": {
+        "n": 49,
+        "y0": 13,
+        "y1": 36,
+        "ties": 51
+      },
+      "val_raw_n": 100,
+      "test": {
+        "n": 49,
+        "y0": 19,
+        "y1": 30,
+        "ties": 31
+      },
+      "test_raw_n": 80
+    },
+    "anchor": {
+      "accepted": 12,
+      "val": 0.501319,
+      "carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+      "lineage_sha256": "672408a77aa717b214471bd5525e6e3e2b129514e90794cd7b672ab092c69e4c",
+      "lineage_equal_run_reject_evolution": true,
+      "rerun_deterministic": true
+    },
+    "raw_final_carrier_sha": "525a9e4cba1697d2746a931d53f60c046a6d8c14e3947fbae694de920666669a",
+    "binary_final_carrier_sha": "d9bb0d44978f54c0da0737387b9f1ec3fc7ed7dc4afd005d0ff37320321559fa",
+    "target_transfer": {
+      "cand_acc": 0.612245,
+      "base_acc": 0.387755,
+      "delta": 0.22449,
+      "n": 49,
+      "no_efficacy_claimed": true
+    },
+    "falsification": {
+      "S1": {
+        "subset": "S1",
+        "n_sub": 31,
+        "cand_acc": 0.774194,
+        "base_acc": 0.322581,
+        "delta": 0.451613,
+        "rejected": false
+      },
+      "S2": {
+        "subset": "S2",
+        "n_sub": 11,
+        "cand_acc": 0.909091,
+        "base_acc": 0.272727,
+        "delta": 0.636364,
+        "rejected": false
+      }
+    },
+    "incumbent_r": {
+      "self_ctrl": {
+        "n_set": 41,
+        "acc_cand": 1.0,
+        "passed": true
+      },
+      "neg_baseline": {
+        "n_set": 41,
+        "acc_cand": 0.146341,
+        "passed": false
+      },
+      "empty_pool": {
+        "n_set": 0,
+        "acc_cand": null,
+        "passed": false,
+        "note": "empty incumbent-R (fail-closed reject)"
+      }
+    },
+    "history_reference_rows": [
+      {
+        "t": 1,
+        "sha16": "dca53b6145bb7d8c",
+        "n_set": 36,
+        "acc_cand": 0.972222,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1540,
+        "sha16": "b7d6f4a200e7b243",
+        "n_set": 38,
+        "acc_cand": 1.0,
+        "acc_hist": 1.0
+      },
+      {
+        "t": 1852,
+        "sha16": "525a9e4cba1697d2",
+        "n_set": 41,
+        "acc_cand": 1.0,
+        "acc_hist": 1.0
+      }
+    ],
+    "stepwise_passed": 6,
+    "stepwise_total": 12,
+    "sealed_test_build_idx": 16,
+    "sealed_test_target_transfer_idx": 17,
+    "non_blind_disclosure": "V393 RESULTS §2.4 post-hoc tie decomposition already observed the non-tie TT direction; new readings here are FS / AR / stepwise on the tie-excluded pool"
+  },
+  "sha256_trial": {
+    "f6_probe_v1_sha16": "fe80d8d51cb309fb",
+    "f6_probe_v0_sha16": "a0d277d3b3057d4d",
+    "readings_v373_sha16": "0dadcf0e92c6ec9a",
+    "readings_v393_sha16": "5125b1c873435283",
+    "real_adapter_v394_sha16": "87fe096d0a5490be",
+    "run_v394_sha16": "7db60b9bcbc6b6b2",
+    "probe_v394_sha16": "9f1fadb2f7beb611",
+    "prereg_sha16": "534b0c566266f39b",
+    "results_sha16": "2a0dc05070362d29"
+  },
+  "supersedes": "V393 trial (tie -> accept protocol) for the tie-excluded analysis only; V393 readings preserved byte-identical",
+  "next": "no 0h work queued; formal Part B still blocked on D5.3 P1 (#1 val>=64 / new task set) + P2 (new budget); user 638 decision required",
+  "ci": {
+    "subject_sha": "31199a0",
+    "run": 51780476807,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 50 declarations 0 drift, 3c 422 rounds, withdraw 396/396)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l150_s463/PREREG_v394.md",
+    "bench/evidence/l150_s463/real_adapter_v394.py",
+    "bench/evidence/l150_s463/run_v394.py",
+    "bench/evidence/l150_s463/probe_v394.py",
+    "bench/evidence/l150_s463/readings_v394.json",
+    "bench/evidence/l150_s463/readings_v394_probe.json",
+    "bench/evidence/l150_s463/RESULTS_v394.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "0cba02b01042baf8",
+    "README.md": "28272d25b7f8797d",
+    "ASSESSMENT.md": "d3a25391e476c057",
+    "docs/VERDICTS.md": "a62e716353b1d821",
+    "bench/evidence/l150_s463/PREREG_v394.md": "534b0c566266f39b",
+    "bench/evidence/l150_s463/real_adapter_v394.py": "87fe096d0a5490be",
+    "bench/evidence/l150_s463/run_v394.py": "7db60b9bcbc6b6b2",
+    "bench/evidence/l150_s463/probe_v394.py": "9f1fadb2f7beb611",
+    "bench/evidence/l150_s463/readings_v394.json": "9b79a6a3bfc0da32",
+    "bench/evidence/l150_s463/readings_v394_probe.json": "2e5d409b7ec567e0",
+    "bench/evidence/l150_s463/RESULTS_v394.md": "2a0dc05070362d29"
+  },
+  "note": "V394 补记录：填 CI 51780476807（31199a0 三档全绿）+ README 最近核验→V394 + 交付读数；不改读数/判决；口径 v2 试跑为探索性、非正式 Part B（P1 未满足、P2 未动）；旧 V393 读数与 mw/*、冻结 8、carrier_proto、l137~l149 零改动；预算 0h。"
+}

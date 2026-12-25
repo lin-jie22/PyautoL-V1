@@ -94,4 +94,5 @@
 ## 5. 提交与交付
 
 - 探针 `probe_v394.py` → `readings_v394_probe.json`；交付读数 `readings_v394_delivery.json`；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b **50 处** 0 漂移、3c **422 轮**、撤回态 396/396）。
-- **CI**：（填于提交后）
+- **CI**：`31199a0` → run **51780476807**（py3.11/3.12/3.13 三档全绿）。
+- 补记录（无 LLM）：填 CI；README 最近核验→V394；交付读数 `readings_v394_delivery.json`；不改读数/判决。

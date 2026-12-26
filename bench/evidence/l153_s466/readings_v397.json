@@ -1,0 +1,412 @@
+{
+ "round": "V397",
+ "section": "§466",
+ "kind": "A-tier #1 T3 execution (pool128 x k=4): aborted after 3/8 passes; only A1 valid; B1/A2 RED; G0' fail-closed; G1'~G3' not evaluated; no fresh verdict",
+ "prereg": "bench/evidence/l153_s466/PREREG_v397.md",
+ "llm_round": true,
+ "gate_status": {
+  "G0_data_anchor": "FAIL (fail-closed): only 3/8 passes present; A1 ok; B1 rc=1 (1 task no answer); A2 rc=1 (4 tasks no answer); A3/A4/B2/B3/B4 missing",
+  "G1_evolution": "not evaluated (G0' failed)",
+  "G2_vs_B1": "not evaluated (G0' failed)",
+  "G3_gap": "not evaluated (G0' failed)",
+  "all_checks": false,
+  "fresh_verdict": "none (void/incomplete round)",
+  "phase1": "still stopped (unchanged)",
+  "verdicts_changed": false,
+  "efficacy_claimed": false,
+  "closer_to_measurable": "no: spent 5.0075h effective, 0 new readings; T3 void -> needs 638 decision"
+ },
+ "verdicts": {
+  "G0": false,
+  "G1": null,
+  "G2": null,
+  "G3": null,
+  "all_checks": false
+ },
+ "checks": [
+  {
+   "name": "P0_prereg_before_first_rc",
+   "ok": true,
+   "detail": "prereg_mtime<rc_A1_mtime=True"
+  },
+  {
+   "name": "P0_frozen8_stamp_8_of_8",
+   "ok": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "name": "P0_guard_dirs_clean_vs_head",
+   "ok": true,
+   "detail": "lines=0"
+  },
+  {
+   "name": "P0_harness_sha",
+   "ok": true,
+   "detail": "harness_sha=b1a08766bafcf29d"
+  },
+  {
+   "name": "P0_old_sha16_unchanged",
+   "ok": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "name": "P1_suite128_sha16_n128",
+   "ok": true,
+   "detail": "sha16=522b3a0ef5511628 n=128"
+  },
+  {
+   "name": "P1_split_sha16_64_64_recompute",
+   "ok": true,
+   "detail": "val=64 test=64 seed=20261223"
+  },
+  {
+   "name": "P2_passes_present_3_missing_5",
+   "ok": true,
+   "detail": "present=('A1', 'B1', 'A2') missing=('B2', 'A3', 'B3', 'A4', 'B4')"
+  },
+  {
+   "name": "P2_rc_A1_0_B1_1_A2_1",
+   "ok": true,
+   "detail": "rcs={'A1': 0, 'B1': 1, 'A2': 1}"
+  },
+  {
+   "name": "P2_A1_green_128_128",
+   "ok": true,
+   "detail": "verdict GREEN; attempted/recorded=128/128; mean=0.681147; sig=956e8e19e8b35f04"
+  },
+  {
+   "name": "P2_B1_red_128_127_1_skipped",
+   "ok": true,
+   "detail": "RED; 128/127/1; errors=['[r1] t05_top_k: solver 未产出答案'] den128=0.723434 den127=0.729131"
+  },
+  {
+   "name": "P2_A2_red_128_124_4_skipped",
+   "ok": true,
+   "detail": "RED; 128/124/4; errors=['[r1] sg08: solver 未产出答案', '[r1] sg09: solver 未产出答案', '[r1] sg10: solver 未产出答案', '[r1] n01_is_palindrome_perm: solver 未产出答案'] den128=0.636997"
+  },
+  {
+   "name": "P2_holdout_armA_off_A1_A2",
+   "ok": true,
+   "detail": "A1/A2 armed=0 asked=0 suite=''"
+  },
+  {
+   "name": "P2_holdout_armB_on_B1_128",
+   "ok": true,
+   "detail": "armed=128 asked=132 hits=128x1 missed_nonempty=[]"
+  },
+  {
+   "name": "P2_B1_cascade_evidence",
+   "ok": true,
+   "detail": "t05_top_k 22:20:30→22:21:34: 3× run_shell 被 guard 拦 → cascade EMPTY"
+  },
+  {
+   "name": "P2_A2_errno61_evidence",
+   "ok": true,
+   "detail": "4× Errno 61 at 13:08:23–25; recovered 13:09:16"
+  },
+  {
+   "name": "P2_A1_no_errno61_no_cascade",
+   "ok": true,
+   "detail": "A1 clean"
+  },
+  {
+   "name": "P2_elapsed_sum_3_passes",
+   "ok": true,
+   "detail": "elapsed_sum=[4207, 6625, 47396] sum=58228"
+  },
+  {
+   "name": "P2_A2_sleep_gap_40201",
+   "ok": true,
+   "detail": "max_gap=40201s 01:46:52->12:56:53"
+  },
+  {
+   "name": "P2_timeline_lost_A2_line_W",
+   "ok": true,
+   "detail": "timeline 缺 A2 行（tee 断管 SIGPIPE；rc/elapsed 仍在）"
+  },
+  {
+   "name": "P2_wallcap_truncated",
+   "ok": true,
+   "detail": "wall=58228s >= WALL_CAP 57600s (+628s); stopped after pass index 3 < 8"
+  },
+  {
+   "name": "P3_analyzer_rc3_fail_closed",
+   "ok": true,
+   "detail": "rc=3 out_written=False"
+  },
+  {
+   "name": "P3_g0_rerun_matches_saved_json",
+   "ok": true,
+   "detail": "equal=True"
+  },
+  {
+   "name": "P3_G0_ok_false_A1_only_ok",
+   "ok": true,
+   "detail": "A1 ok; B1 failed=['rc0', 'recorded_n', 'errors_empty', 'skipped_0', 'per_task_n_ids']; A2 failed n=5"
+  },
+  {
+   "name": "P3_G0_aggregate",
+   "ok": true,
+   "detail": "sig_same=False set=['',sig]; passes_all_ok=False; split_ok=True"
+  },
+  {
+   "name": "P3_G0_parse_errors_missing_files",
+   "ok": true,
+   "detail": "parse_errors n=12 (A3/A4/B2/B3/B4 files missing; A2 recovered)"
+  },
+  {
+   "name": "P3_g0_fail_err_file",
+   "ok": true,
+   "detail": "g0_fail_v397.err exact"
+  },
+  {
+   "name": "P3_G1_G2_G3_not_evaluated",
+   "ok": true,
+   "detail": "G0' 不过 ⇒ G1'/G2'/G3' 未评；⛔ 记作未复现/无差异"
+  },
+  {
+   "name": "P4_budget_effective_and_wall",
+   "ok": true,
+   "detail": "wall=58228s (16.174h) > cap 57600s > approved 52200s; sleep=40201s (pmset 40097s); effective=18027s (5.0075h)"
+  },
+  {
+   "name": "P4_budget_not_exceeded_effective_vs_approved",
+   "ok": true,
+   "detail": "effective 18027s < approved 52200s; remaining effective 9.4925h"
+  },
+  {
+   "name": "P4_static_no_net_words_py",
+   "ok": true,
+   "detail": "hits=[] (shell env endpoint excluded)"
+  }
+ ],
+ "validator_passed": 31,
+ "validator_total": 31,
+ "validator_all_checks": true,
+ "elapsed_seconds": 0.073,
+ "passes": {
+  "ran": [
+   "A1",
+   "B1",
+   "A2"
+  ],
+  "missing": [
+   "B2",
+   "A3",
+   "B3",
+   "A4",
+   "B4"
+  ],
+  "rc": {
+   "A1": 0,
+   "B1": 1,
+   "A2": 1
+  },
+  "A1": {
+   "verdict": "GREEN",
+   "attempted": 128,
+   "recorded": 128,
+   "skipped": 0,
+   "errors": [],
+   "mean_den128": 0.681147,
+   "caliber_sig": "956e8e19e8b35f04",
+   "wall_s": 4207,
+   "holdout": "off (armed=0)"
+  },
+  "B1": {
+   "verdict": "RED",
+   "attempted": 128,
+   "recorded": 127,
+   "skipped": 1,
+   "errors": [
+    "[r1] t05_top_k: solver 未产出答案"
+   ],
+   "mean_den128": 0.723434,
+   "mean_den127": 0.729131,
+   "caliber_sig": "956e8e19e8b35f04",
+   "wall_s": 6625,
+   "holdout": "on (armed=128 asked=132 hits=128x1 missed_nonempty=[])"
+  },
+  "A2": {
+   "verdict": "RED",
+   "attempted": 128,
+   "recorded": 124,
+   "skipped": 4,
+   "errors": [
+    "[r1] sg08: solver 未产出答案",
+    "[r1] sg09: solver 未产出答案",
+    "[r1] sg10: solver 未产出答案",
+    "[r1] n01_is_palindrome_perm: solver 未产出答案"
+   ],
+   "mean_den128": 0.636997,
+   "caliber_sig": "956e8e19e8b35f04",
+   "wall_s": 47396,
+   "holdout": "off (armed=0)"
+  }
+ },
+ "collection": {
+  "wall_s": 58228,
+  "wall_h": 16.1744,
+  "wall_cap_s": 57600,
+  "wall_over_cap_s": 628,
+  "sleep_max_gap_s": 40201,
+  "sleep_max_gap_span": "01:46:52->12:56:53",
+  "pmset_low_power_sleep_s": 40097,
+  "effective_s": 18027,
+  "effective_h": 5.0075,
+  "truncated_at_pass_index": 3,
+  "passes_completed_at_truncation": [
+   "A1",
+   "B1",
+   "A2"
+  ],
+  "timeline_lost_A2_line": true,
+  "resumed_files_from_rundir": [
+   "runs_A2.jsonl",
+   "ansrs_A2.jsonl"
+  ]
+ },
+ "budget": {
+  "approved_wall_s": 52200,
+  "approved_h": 14.5,
+  "spent_effective_s": 18027,
+  "spent_effective_h": 5.0075,
+  "spent_wall_s": 58228,
+  "spent_wall_h": 16.1744,
+  "remaining_effective_h": 9.4925,
+  "old_package_remaining_h": 0.99,
+  "new_budget_requested": false
+ },
+ "g0": {
+  "ok": false,
+  "per_pass": {
+   "A1": {
+    "ok": true,
+    "failed": []
+   },
+   "A2": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "per_task_n_ids"
+    ]
+   },
+   "A3": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "runs_lines_1",
+     "run_id_nonempty",
+     "verdict_not_pending",
+     "attempted_n",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "failed_scorer_0",
+     "external_calls_0",
+     "per_task_n_ids",
+     "holdout_is_dict",
+     "ansrs_readable"
+    ]
+   },
+   "A4": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "runs_lines_1",
+     "run_id_nonempty",
+     "verdict_not_pending",
+     "attempted_n",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "failed_scorer_0",
+     "external_calls_0",
+     "per_task_n_ids",
+     "holdout_is_dict",
+     "ansrs_readable"
+    ]
+   },
+   "B1": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "per_task_n_ids"
+    ]
+   },
+   "B2": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "runs_lines_1",
+     "run_id_nonempty",
+     "verdict_not_pending",
+     "attempted_n",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "failed_scorer_0",
+     "external_calls_0",
+     "per_task_n_ids",
+     "holdout_is_dict"
+    ]
+   },
+   "B3": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "runs_lines_1",
+     "run_id_nonempty",
+     "verdict_not_pending",
+     "attempted_n",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "failed_scorer_0",
+     "external_calls_0",
+     "per_task_n_ids",
+     "holdout_is_dict"
+    ]
+   },
+   "B4": {
+    "ok": false,
+    "failed": [
+     "rc0",
+     "runs_lines_1",
+     "run_id_nonempty",
+     "verdict_not_pending",
+     "attempted_n",
+     "recorded_n",
+     "errors_empty",
+     "skipped_0",
+     "failed_scorer_0",
+     "external_calls_0",
+     "per_task_n_ids",
+     "holdout_is_dict"
+    ]
+   }
+  },
+  "aggregate": {
+   "sig_same": false,
+   "sig_expected": false,
+   "sig_set": [
+    "",
+    "956e8e19e8b35f04"
+   ],
+   "passes_all_ok": false,
+   "features_ok": false,
+   "split_ok": true,
+   "split_matches_ref": true
+  },
+  "fatal": null,
+  "parse_errors_n": 12
+ },
+ "g0_fail_json_sha16": "6e9f037555ccf601",
+ "secondary": "none (S1/S3/S4 require G0'); S4 composition note carried by PREREG §1"
+}

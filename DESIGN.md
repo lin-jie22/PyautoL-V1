@@ -51727,3 +51727,68 @@ V382 已把前沿缺口按 638 整理为待办表（`docs/FRONTIER_2026-12.md` �
 
 - 交付探针 `probe_v396.py` → `readings_v396_probe.json` **30/30 `all_checks=true`**；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 52 处 0 漂移、3c 424 轮、3d 396/396）；`gen_verdicts --check` rc=0（424 轮）。
 - **CI**：`8826689` → run **51786310078**（py3.11/3.12/3.13 三档全绿）。
+
+## §466（V397）—— A 档 #1 T3 执行轮（pool128 × k=4）：3/8 pass 后截断；仅 A1 有效；G0' fail-closed、G1'~G3' 未评（无效轮）
+
+> 用户 2026-12-25 21:02「P2 按建议 14.5 小时，平局口径归收 v1」⇒ 登记两条 638 决议（PREREG §0）并按 14.5h 启动 T3；
+> 用户 2026-12-26 13:13「跑完 T3 直接出 G0'~G3' 和提交」⇒ 采集已于 13:18 截断收尾，出 G0' 判定 + 提交。
+> 上游：D5.3 硬前置（§452 / V383）、T3 口径（§453 / V384）、P1 任务集侧（§465 / V396）、T2 已执行（§455 / V386）。
+> 判据 `bench/evidence/l153_s466/PREREG_v397.md`（21:04 跑前落盘）；采集 `run_v397_t3.sh`（21:06 起）；分析 `analyze_t3_v397.py`；校验 `run_v397.py` → `readings_v397.json`；失败取证 `g0_fail_v397.json`/`.err`；探针 `probe_v397.py` → `readings_v397_probe.json`；结论 `RESULTS_v397.md`；交付 `readings_v397_delivery.json`。
+> 性质：**执行轮（失败收尾 / 无效轮）**——真实采集消耗预算（有效 5.0075h）；G0' 不过 ⇒ 无 fresh 判决；⛔ 记「未复现/无差异」；⛔ 能力进展轮；旧读数/判决零改（Phase 1 仍停）。
+> **离可测更近了吗？没有**：消耗 5.0075h 有效、0 新读数，T3 无效；下一步须 638 拍板。
+
+### 466.1 产物与 T1~T6
+
+| 槽位 | 落地 |
+|---|---|
+| T1 位置 | `bench/evidence/l153_s466/`: `PREREG_v397.md`、`prep_v397.py`、`preflight_v397.py`/`.json`、`analyze_t3_v397.py`、`run_v397_t3.sh`、`calibration_v397_legacy.json`、`suite_pool128.jsonl`、`split_v397.json`、`prep_v397_summary.json`、`run_A1|B1|A2.log`、`rc_A1|B1|A2.txt`、`runs_A1|B1|A2.jsonl`、`ansrs_A1|B1|A2.jsonl`、`holdout_A1|B1|A2.json`、`elapsed_sum.txt`、`timeline.txt`、`g0_fail_v397.json`/`.err`、`run_v397.py`、`readings_v397.json`、`RESULTS_v397.md` |
+| T2 只在边界改 | 只新增本目录采集/分析产物；冻结 8、`mw/*`、`bench/carrier_proto/`、`l137_s450`~`l152_s465`（含 V396 产物）零 diff；采集产物落仓外 `~/v397_t3_pool128T08` |
+| T3 变更过闸 | 跑前 PREREG 写死：8 pass rc=0 / 128-128 / G0'~G3' / `WALL_CAP=57600s` 截断 / K1~K4；legacy 校准 8 数逐位复现 V373（accepted 12 / val .501319 / Δ −.0116075 / gap .042244 / sha `525a9e4c…` / lineage `672408a7…`）＋负控 3/3 |
+| T4 护栏不降 | 冻结 8 stamp 8/8；`harness_sha` `b1a08766bafcf29d`；旧 sha 不变（`f6_probe_v1` `fe80d8d51cb309fb`、PREREG_v396 `ee0d38c937a1c976`、readings_v396 `6c55ce3cc3254f79`、RESULTS_v396 `22e22f68bc5482af`、readings_v395 `f81e68a75a2305d4`）；preflight **28/28** |
+| T5 依赖面 | 纯 stdlib、零新依赖、零 `mw/*`；采集器 20 条 export 语句逐字同 V386（`preflight exports_identical n=20`）；预算 14.5h 批（墙钟 16.174h / 有效 5.0075h） |
+| T6 可回滚 | 产物 sha16：`PREREG_v397.md` `c22a861e5e131b3a` / `suite_pool128.jsonl` `522b3a0ef5511628` / `split_v397.json` `8922450ae55199fd` / `analyze_t3_v397.py` `790d9735b261092a` / `run_v397_t3.sh` `b7e68e9b94319741` / `run_v397.py` `fe8c577a64a4101a` / `readings_v397.json` `54011f44b3ee0bd9` / `g0_fail_v397.json` `6e9f037555ccf601` / `g0_fail_v397.err` `7d7505d06849b71c` / `runs_A1` `b0010c272d131fcc` / `runs_B1` `7f893be3d460efb1` / `runs_A2` `82f3c86cdc809067` / `ansrs_A1` `917f529f1cc772c8` / `ansrs_B1` `2a4a8eb93837b332` / `ansrs_A2` `30d2627db852747c` / `holdout_A1` `3f143942addf2547` / `holdout_A2` `3f143942addf2547` / `holdout_B1` `6675227defcb7802` / `timeline.txt` `aaccb468b1c18e63` / `elapsed_sum.txt` `669ebfbf73b58eec` |
+
+### 466.2 读数（`readings_v397.json`；校验器 **31/31 `validator_all_checks=true`**、0.073s；**判决层 `verdicts.all_checks=false`**）
+
+- **采集 3/8 pass**（`elapsed_sum` = 4207 / 6625 / 47396，合计 **58228s = 16.174h**；休眠日志空白 40201s（pmset 40097s）⇒ **有效 18027s = 5.0075h**；有效余量 **9.4925h**）：
+  - **A1** rc=0 GREEN：attempted/recorded/skipped 128/128/0、errors `[]`、mean .681147（分母 128）、sig `956e8e19e8b35f04`、holdout off（armed=0 asked=0）。
+  - **B1** rc=1 RED：128/127/1、errors `['[r1] t05_top_k: solver 未产出答案']`、mean .723434（分母 128；已记 127 条 .729131）；holdout on（armed=128 / asked=132 / hits 128×1 / missed 去空 `[]`）。
+  - **A2** rc=1 RED：128/124/4、errors `sg08/sg09/sg10/n01_is_palindrome_perm`、mean .636997（分母 128）；holdout off。
+  - **B2/A3/B3/A4/B4 未起**（`WALL_CAP`：58228 ≥ 57600，超 +628s；截断在 pass 3 之后）。
+- **三处独立故障取证**：① 低电量休眠（`pmset`：01:47:41 `Low Power Sleep` 电池 1% → 12:55:58 Hibernate 唤醒，40097s；日志断层 40201s 01:46:52→12:56:53）；② A2 13:08:23–25 4 题 `Errno 61 Connection refused`（13:09:16 恢复；`传输层 抖动重试=5 重试后仍失败=4`）；③ B1 `t05_top_k` 22:20:30→22:21:34 三轮候选全选 `run_shell` → `[guard:tool_misuse] shell 未开启` ×3 → `[guard:cascade]` → `■ cascade 验收=EMPTY`（guard_blocked=5）。
+- **G0' fail-closed**（`g0_fail_v397.json`，rc=3、不写 out；重跑逐字节同）：per_pass A1 ok=true；B1/A2 各 5 项失败（`rc0/recorded_n/errors_empty/skipped_0/per_task_n_ids`）；A3/A4 13 项、B2/B3/B4 12 项（缺件）；aggregate `sig_same=false`（sig_set `["", "956e8e19e8b35f04"]`）、`passes_all_ok=false`、`features_ok=false`、`split_ok=true`、`split_matches_ref=true`、`fatal=null`；parse_errors 12。
+- ⇒ **G1'/G2'/G3' 未评；S1/S3/S4 未评；无 fresh 读数；本轮无效**（⛔ 记「未复现/无差异」）。
+
+### 466.3 预测对账（PREREG_v397 §6）
+
+| 预测 | 内容 | 结果 |
+|---|---|---|
+| P1 | 8 pass 全 rc=0、不截断、128/128 | ❌ 3 pass；B1/A2 rc=1；58228≥57600 截断 |
+| P2 | G0' 过 | ❌ A1 单独 ok；B1/A2 各 5 项；5 pass 缺 |
+| P3 | G1' 过 | — 未评 |
+| P4 | 判决不预设 | — 未评 |
+| P5 | 总耗时 ∈ [35000, 57600]s | ❌ 墙钟 58228 出界；有效 18027 低于下界 |
+
+kill：K1 未触发（题池/去重/校准全过：preflight 28/28、legacy 校准 8 数逐位复现 + 负控 3/3）；K2/K3 以 G2'/G3' 未评为前提 ⇒ 不适用；K4 未触发（冻结 8 8/8、旧 sha 不变）。
+
+### 466.4 自踩 / 局限
+
+**W1** 预注册非盲。
+**W2** 电源：`caffeinate -i` 只防 idle sleep，不防低电量休眠（电池 1% ⇒ 11.14h）。
+**W3** `tee` 断管：timeline 丢 A2 行与 WALL_CAP/ROUNDS_DONE 行；`cp runs_A2/ansrs_A2` 同因未落 ⇒ 从 RUNDIR 原样补回（sha 可溯）。
+**W4** A2 RED = 环境故障（4 题 `Errno 61`）；⛔ 拿 124 条均值当读数。
+**W5** B1 RED = 模型行为（3× `run_shell` → cascade）；非环境、非协议。
+**W6** 墙钟 58228 ≥ 57600 截断（+628s）；⛔ 续跑未起 pass。
+**W7** ⛔ 用 3 pass（1 完整 A1 + 半有效 A2 + 坏 B1）出任何判决；⛔ 记「未复现/无差异」。
+**W8** 无效轮：Phase 1 保持停、旧读数/判决零改；「离可测更近了吗」= 没有（消耗 5.0075h 有效、0 新读数）。
+**W9** 630 自认：执行轮（失败收尾），非能力进展轮。
+
+### 466.5 纪律
+
+**887.** ⭐ 采集轮两类失败必须分列：`skipped_no_answer>0 ⇒ rc=1 该 pass 不可用`；**环境**（`Errno 61` 拒连 → A2）与**模型**（`t05_top_k` 3× `run_shell` → cascade → B1）分记，⛔ 混成「模型失败」或「环境问题」。
+**888.** ⭐ 墙钟预算含休眠：批额 / 墙钟 / 有效三数分列（休眠 = 日志最大断层，pmset 佐证）；`WALL_CAP` 按预注册截断（58228≥57600 停在 pass 3；按已完成 pass 报），⛔ 以「有效未超批额」为由续跑，⛔ 拿墙钟超批额当能力结论。
+**889.** ⭐ 采集装置红线：`caffeinate -i` 不防低电量休眠（须接 AC + 电池守护）；时间线/复制改 `>>` 追加 + 失败显式记账（BSD `tee` stdout 断管先死、`cp` 静默丢）；缺件必须能从 RUNDIR 原样补回并登记 sha，⛔ 静默补/⛔ 当原始落盘。
+**890.** ⭐ 无效轮只算账不出判决：G0' 不过 ⇒ G1'~G3' 未评、`verdicts.all_checks=false`（校验器全过只是「账平」）；⛔ 写「未复现/无差异」；⛔ 称能力进展；「离可测更近了吗」= 没有；下一步（整轮重开 12.04h / 补跑 10.87h 均超余 9.4925h）须 638 拍板。
+
+- 校验器 `run_v397.py` **31/31 `validator_all_checks=true`**（0.073s）；交付探针 `probe_v397.py` → `readings_v397_probe.json` **33/33**；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 52 处 0 漂移、3c 425 轮、3d 396/396）；`gen_verdicts --check` rc=0（425 轮）。
+- **CI**：（补记录时填）

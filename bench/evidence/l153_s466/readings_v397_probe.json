@@ -1,0 +1,180 @@
+{
+  "round": "V397",
+  "section": "§466",
+  "passed": 33,
+  "total": 33,
+  "all_checks": true,
+  "kill": {
+    "K1_task_set_or_calibration": "not_triggered (preflight 28/28; legacy calibration 8-number exact; negative controls 3/3)",
+    "K2_guardrails": "not_triggered (frozen8 8/8; mw/* zero diff; harness_sha b1a08766bafcf29d)",
+    "K3_llm_dep_or_time": "not_triggered (no new dependency; wall cap enforced by prereg: truncated at 3/8)",
+    "K4_redline": "not_triggered (void round: G0' fail-closed; G1'~G3' not evaluated; no fresh verdict; no efficacy claimed; verdicts unchanged)"
+  },
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "validator_31_of_31",
+      "ok": true,
+      "detail": "31/31 0.073s"
+    },
+    {
+      "name": "verdicts_g0_false_g1g2g3_none_allchecks_false",
+      "ok": true,
+      "detail": "G0=false G1/G2/G3=null all_checks=false"
+    },
+    {
+      "name": "gate_status_void_round",
+      "ok": true,
+      "detail": "G0' fail -> G1'~G3' not evaluated; no verdict change; no efficacy"
+    },
+    {
+      "name": "llm_round_true",
+      "ok": true,
+      "detail": "collection round"
+    },
+    {
+      "name": "collection_wall_cap_truncated",
+      "ok": true,
+      "detail": "wall 58228 >= cap 57600 (+628) truncated at 3"
+    },
+    {
+      "name": "collection_sleep_and_effective",
+      "ok": true,
+      "detail": "sleep 40201 / pmset 40097 / effective 18027s = 5.0075h"
+    },
+    {
+      "name": "budget_approved_and_remaining",
+      "ok": true,
+      "detail": "approved 14.5h; effective 5.0075h; remaining 9.4925h; old 0.99h"
+    },
+    {
+      "name": "passes_ran_vs_missing",
+      "ok": true,
+      "detail": "ran 3 / missing 5; rcs A1=0 B1=1 A2=1"
+    },
+    {
+      "name": "pass_A1_green",
+      "ok": true,
+      "detail": "128/128 mean .681147 sig 956e8e19e8b35f04"
+    },
+    {
+      "name": "pass_B1_red_cascade",
+      "ok": true,
+      "detail": "127/128; t05_top_k cascade"
+    },
+    {
+      "name": "pass_A2_red_errno61",
+      "ok": true,
+      "detail": "124/128; 4 Errno 61 tasks"
+    },
+    {
+      "name": "g0_fail_closed",
+      "ok": true,
+      "detail": "G0' ok=false; A1 ok; B1/A2 fail; parse_errors 12"
+    },
+    {
+      "name": "g0_fail_json_sha16_recorded",
+      "ok": true,
+      "detail": "sha16=6e9f037555ccf601"
+    },
+    {
+      "name": "results_keywords",
+      "ok": true,
+      "detail": "RESULTS keywords + W1..W9"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§466 subsections 5/5"
+    },
+    {
+      "name": "design_discipline_887_890",
+      "ok": true,
+      "detail": "887..890"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1139"
+    },
+    {
+      "name": "readme_hist_last_row_is_v397",
+      "ok": true,
+      "detail": "history table last row V397"
+    },
+    {
+      "name": "readme_recent_ci_consistent",
+      "ok": true,
+      "detail": "recent ci line present (V396 pre / V397 post)"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V397 bullet"
+    },
+    {
+      "name": "assessment_anchor_v396",
+      "ok": true,
+      "detail": "anchor 80576af / date 2026-12-26"
+    },
+    {
+      "name": "assessment_roll_v397",
+      "ok": true,
+      "detail": "5 roll refs -> V397"
+    },
+    {
+      "name": "assessment_budget_line",
+      "ok": true,
+      "detail": "budget line"
+    },
+    {
+      "name": "verdicts_425",
+      "ok": true,
+      "detail": "425 rounds"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "引与 DESIGN 一致（425 轮（✗ 25 / ✓ 55 / · 345））"
+    },
+    {
+      "name": "backlog_status_v397",
+      "ok": true,
+      "detail": "D5.3 status note"
+    },
+    {
+      "name": "files_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "old_shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v1.py': True, 'readings_v395.json': True, 'PREREG_v396.md': True, 'readings_v396.json': True, 'RESULTS_v396.md': True}"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    }
+  ]
+}

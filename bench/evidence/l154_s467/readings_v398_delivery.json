@@ -1,0 +1,449 @@
+{
+  "round": "V398",
+  "section": "§467",
+  "kind": "A-tier #1 T3 redo (7 missing passes B1/A2/B2/A3/B3/A4/B4; reuses V397 A1; 8-pass merged): G0'✓ G1'✓ G2'✗ G3'✓ ⇒ all_checks'=false; fresh sample not reproduced (Phase 1 stays stopped)",
+  "llm_round": true,
+  "gate_status": {
+    "G0_data_anchor": "PASS (8/8 passes ok; sig 956e8e19e8b35f04; features_ok; split_matches_ref)",
+    "G1_evolution": "PASS (15/15); strict accepted 5 / z accepted 0",
+    "G2_vs_B1": "FAIL: strict Δ +0.000651172 (1↑/0↓/63=; one-sided exact sign p=0.5) >0 but p≥.05",
+    "G3_gap": "PASS: val .721421875 − test .790863672 = −0.069441797 ≤ .05",
+    "all_checks": false,
+    "fresh_verdict": "fresh sample not reproduced (G2' failed; Phase 1 stays stopped)",
+    "phase1": "still stopped (unchanged)",
+    "verdicts_changed": false,
+    "efficacy_claimed": false,
+    "closer_to_measurable": "yes with qualification: T3 merged 8 passes gave fresh readings (pool128 val64/test64), but G2' failed ⇒ no test gain over always-reject; Phase 1 stays stopped; needs 638 decision"
+  },
+  "verdicts": {
+    "G0": true,
+    "G1": true,
+    "G2": false,
+    "G3": true,
+    "all_checks": false
+  },
+  "validator": {
+    "passed": 40,
+    "total": 40,
+    "all_checks": true,
+    "elapsed_seconds": 0.091
+  },
+  "probe": {
+    "passed": 36,
+    "total": 36,
+    "all_checks": true,
+    "kill": {
+      "K1_task_set_or_calibration": "not_triggered (preflight 37/37; carried inputs 7/7 exact; legacy calibration exact)",
+      "K2_strict_gap_gt_05_and_test_not_significant": "not_triggered (strict gap −0.069441797 not > .05)",
+      "K3_z_accepted_0_and_strict_gap_gt_05": "not_triggered (z accepted 0 but gap <= .05)",
+      "K4_guardrails": "not_triggered (frozen8 8/8; mw/* zero diff; harness_sha b1a08766bafcf29d)"
+    }
+  },
+  "collection": {
+    "wall_s": 43878,
+    "wall_h": 12.1883,
+    "batch_s": 39132,
+    "batch_h": 10.87,
+    "over_batch_s": 4746,
+    "over_batch_h": 1.3183,
+    "wall_cap_s": 45760,
+    "truncated": false,
+    "power_guard_lines": 742,
+    "power_guard_all_ac": true,
+    "timeline_lines": 9,
+    "copy_check_ok": "14/14",
+    "gaps": {
+      "B1": {
+        "max_gap_s": 138,
+        "span": "18:12:50->18:15:08",
+        "n_ts": 2052
+      },
+      "A2": {
+        "max_gap_s": 178,
+        "span": "19:13:40->19:16:38",
+        "n_ts": 1260
+      },
+      "B2": {
+        "max_gap_s": 76,
+        "span": "21:16:39->21:17:55",
+        "n_ts": 2068
+      },
+      "A3": {
+        "max_gap_s": 64,
+        "span": "22:23:45->22:24:49",
+        "n_ts": 1275
+      },
+      "B3": {
+        "max_gap_s": 57,
+        "span": "23:57:14->23:58:11",
+        "n_ts": 1976
+      },
+      "A4": {
+        "max_gap_s": 56,
+        "span": "02:00:24->02:01:20",
+        "n_ts": 1204
+      },
+      "B4": {
+        "max_gap_s": 124,
+        "span": "03:43:22->03:45:26",
+        "n_ts": 2011
+      }
+    },
+    "gaps_over_120s": [
+      "A2",
+      "B1",
+      "B4"
+    ]
+  },
+  "budget": {
+    "batch_s": 39132,
+    "batch_h": 10.87,
+    "spent_s": 43878,
+    "spent_h": 12.1883,
+    "over_batch_s": 4746,
+    "over_batch_h": 1.3183,
+    "v397_remaining_s": 34173,
+    "new_piece_s": 4959,
+    "old_pkg_remaining_s": 3564,
+    "shortfall_after_old_pkg_s": 1182,
+    "shortfall_after_old_pkg_h": 0.3283,
+    "awaiting_638_ratification": true,
+    "note": "batch 10.87h = V397 remaining 9.4925h + new 1.3775h; actual 12.1883h over +1.3183h; old pkg 0.99h covers 0.99h, still short 0.3283h pending 638 ratification"
+  },
+  "passes": {
+    "reused": "A1",
+    "ran": [
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4"
+    ],
+    "rc": {
+      "A1": 0,
+      "B1": 0,
+      "A2": 0,
+      "B2": 0,
+      "A3": 0,
+      "B3": 0,
+      "A4": 0,
+      "B4": 0
+    },
+    "all": {
+      "A1": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.681147,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "B1": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.76033,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "A2": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.641675,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "B2": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.763257,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "A3": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.683411,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "B3": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.76542,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "A4": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.634127,
+        "caliber_sig": "956e8e19e8b35f04"
+      },
+      "B4": {
+        "verdict": "GREEN",
+        "attempted": 128,
+        "recorded": 128,
+        "skipped": 0,
+        "errors": [],
+        "mean_den128": 0.728272,
+        "caliber_sig": "956e8e19e8b35f04"
+      }
+    }
+  },
+  "analysis": {
+    "strict": {
+      "accepted": 5,
+      "val": 0.721421875,
+      "test": 0.790863672,
+      "gap": -0.069441797,
+      "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+      "complexity": 8,
+      "vs_B1": {
+        "delta": 0.000651172,
+        "delta_raw": 0.0006511718750000003,
+        "sd": 0.005209375,
+        "mde80": 0.001822891,
+        "up": 1,
+        "down": 0,
+        "tie": 63,
+        "sign_test_one_sided_p": 0.5,
+        "sign_test_one_sided_p_raw": 0.5
+      }
+    },
+    "z": {
+      "accepted": 0,
+      "val": 0.631148047,
+      "test": 0.689032031
+    },
+    "S1": {
+      "test": 0.780851562,
+      "vs_B1": {
+        "delta": -0.009360937,
+        "delta_raw": -0.0093609375,
+        "sd": 0.038201024,
+        "mde80": 0.013367493,
+        "up": 0,
+        "down": 6,
+        "tie": 58,
+        "sign_test_one_sided_p": 1.0,
+        "sign_test_one_sided_p_raw": 1.0
+      }
+    },
+    "S3": {
+      "d": 0.101180469,
+      "g": 0.023366016,
+      "delta": 0.000651172,
+      "mde80": {
+        "d": 0.061867117,
+        "g": 0.021213625,
+        "delta": 0.001822891
+      }
+    },
+    "S4": {
+      "pool45": {
+        "n": 15,
+        "strict_delta": 0.002778333,
+        "strict_up_down_tie": [
+          1,
+          0,
+          14
+        ]
+      },
+      "all39_only": {
+        "n": 22,
+        "strict_delta": 0.0,
+        "strict_up_down_tie": [
+          0,
+          0,
+          22
+        ]
+      },
+      "pool73_only": {
+        "n": 17,
+        "strict_delta": 0.0,
+        "strict_up_down_tie": [
+          0,
+          0,
+          17
+        ]
+      },
+      "new16": {
+        "n": 10,
+        "strict_delta": 0.0,
+        "strict_up_down_tie": [
+          0,
+          0,
+          10
+        ]
+      }
+    },
+    "kill": {
+      "K2_strict_gap_gt_05_and_test_not_significant": false,
+      "K3_z_accepted_0_and_strict_gap_gt_05": false,
+      "strict_gap": -0.069441797,
+      "z_accepted": 0
+    }
+  },
+  "ci": {
+    "subject_sha": "b506b81",
+    "run": 52007762702,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 post-commit: contract 871/0, anchor 100/0, 3b 54 declarations 0 drift, 3c 426 rounds, withdraw 396/396; pre-commit rc=1 only on cross-day 19.5 date",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "bench/evidence/l154_s467/A1_v397_run.log",
+    "bench/evidence/l154_s467/PREREG_v398.md",
+    "bench/evidence/l154_s467/RESULTS_v398.md",
+    "bench/evidence/l154_s467/ansrs_A1.jsonl",
+    "bench/evidence/l154_s467/ansrs_A2.jsonl",
+    "bench/evidence/l154_s467/ansrs_A3.jsonl",
+    "bench/evidence/l154_s467/ansrs_A4.jsonl",
+    "bench/evidence/l154_s467/ansrs_B1.jsonl",
+    "bench/evidence/l154_s467/ansrs_B2.jsonl",
+    "bench/evidence/l154_s467/ansrs_B3.jsonl",
+    "bench/evidence/l154_s467/ansrs_B4.jsonl",
+    "bench/evidence/l154_s467/calibration_v398_legacy.json",
+    "bench/evidence/l154_s467/console_v398.log",
+    "bench/evidence/l154_s467/copy_check.txt",
+    "bench/evidence/l154_s467/elapsed_sum.txt",
+    "bench/evidence/l154_s467/holdout_A1.json",
+    "bench/evidence/l154_s467/holdout_A2.json",
+    "bench/evidence/l154_s467/holdout_A3.json",
+    "bench/evidence/l154_s467/holdout_A4.json",
+    "bench/evidence/l154_s467/holdout_B1.json",
+    "bench/evidence/l154_s467/holdout_B2.json",
+    "bench/evidence/l154_s467/holdout_B3.json",
+    "bench/evidence/l154_s467/holdout_B4.json",
+    "bench/evidence/l154_s467/inputs_carried.json",
+    "bench/evidence/l154_s467/power_guard.log",
+    "bench/evidence/l154_s467/preflight_v398.json",
+    "bench/evidence/l154_s467/preflight_v398.py",
+    "bench/evidence/l154_s467/prep_v398.py",
+    "bench/evidence/l154_s467/probe_v398.py",
+    "bench/evidence/l154_s467/rc_A1.txt",
+    "bench/evidence/l154_s467/rc_A2.txt",
+    "bench/evidence/l154_s467/rc_A3.txt",
+    "bench/evidence/l154_s467/rc_A4.txt",
+    "bench/evidence/l154_s467/rc_B1.txt",
+    "bench/evidence/l154_s467/rc_B2.txt",
+    "bench/evidence/l154_s467/rc_B3.txt",
+    "bench/evidence/l154_s467/rc_B4.txt",
+    "bench/evidence/l154_s467/readings_v398.json",
+    "bench/evidence/l154_s467/readings_v398_probe.json",
+    "bench/evidence/l154_s467/run_A2.log",
+    "bench/evidence/l154_s467/run_A3.log",
+    "bench/evidence/l154_s467/run_A4.log",
+    "bench/evidence/l154_s467/run_B1.log",
+    "bench/evidence/l154_s467/run_B2.log",
+    "bench/evidence/l154_s467/run_B3.log",
+    "bench/evidence/l154_s467/run_B4.log",
+    "bench/evidence/l154_s467/run_v398.py",
+    "bench/evidence/l154_s467/run_v398_t3_redo.sh",
+    "bench/evidence/l154_s467/runs_A1.jsonl",
+    "bench/evidence/l154_s467/runs_A2.jsonl",
+    "bench/evidence/l154_s467/runs_A3.jsonl",
+    "bench/evidence/l154_s467/runs_A4.jsonl",
+    "bench/evidence/l154_s467/runs_B1.jsonl",
+    "bench/evidence/l154_s467/runs_B2.jsonl",
+    "bench/evidence/l154_s467/runs_B3.jsonl",
+    "bench/evidence/l154_s467/runs_B4.jsonl",
+    "bench/evidence/l154_s467/split_v397.json",
+    "bench/evidence/l154_s467/suite_pool128.jsonl",
+    "bench/evidence/l154_s467/timeline.txt",
+    "bench/evidence/l154_s467/validation_v398.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "20f5eb0668b5f9fb",
+    "README.md": "19b66705c3e96578",
+    "ASSESSMENT.md": "b6284124eca32811",
+    "docs/VERDICTS.md": "409b370adc27a08d",
+    "docs/DESIGN_BACKLOG_2026-12.md": "4fabfd2cfbce8d75",
+    "bench/evidence/l154_s467/A1_v397_run.log": "20401d569a4beff0",
+    "bench/evidence/l154_s467/PREREG_v398.md": "b9f73c4ad8e587f2",
+    "bench/evidence/l154_s467/RESULTS_v398.md": "a9ef8a88003edf05",
+    "bench/evidence/l154_s467/ansrs_A1.jsonl": "917f529f1cc772c8",
+    "bench/evidence/l154_s467/ansrs_A2.jsonl": "083b4972cb35377e",
+    "bench/evidence/l154_s467/ansrs_A3.jsonl": "178610d7eed0c7c5",
+    "bench/evidence/l154_s467/ansrs_A4.jsonl": "b7ab0bb262e5e073",
+    "bench/evidence/l154_s467/ansrs_B1.jsonl": "2d2bd225f3b28a08",
+    "bench/evidence/l154_s467/ansrs_B2.jsonl": "b2207840c26b1b33",
+    "bench/evidence/l154_s467/ansrs_B3.jsonl": "9dd20880305fbaee",
+    "bench/evidence/l154_s467/ansrs_B4.jsonl": "e6487415c4d865fc",
+    "bench/evidence/l154_s467/calibration_v398_legacy.json": "b931a83a7eef46fe",
+    "bench/evidence/l154_s467/console_v398.log": "27d696256d86150c",
+    "bench/evidence/l154_s467/copy_check.txt": "a9ab344dcad44568",
+    "bench/evidence/l154_s467/elapsed_sum.txt": "1510daff02b7b4d2",
+    "bench/evidence/l154_s467/holdout_A1.json": "3f143942addf2547",
+    "bench/evidence/l154_s467/holdout_A2.json": "3f143942addf2547",
+    "bench/evidence/l154_s467/holdout_A3.json": "3f143942addf2547",
+    "bench/evidence/l154_s467/holdout_A4.json": "3f143942addf2547",
+    "bench/evidence/l154_s467/holdout_B1.json": "af1b5757474d5714",
+    "bench/evidence/l154_s467/holdout_B2.json": "af1b5757474d5714",
+    "bench/evidence/l154_s467/holdout_B3.json": "af1b5757474d5714",
+    "bench/evidence/l154_s467/holdout_B4.json": "af1b5757474d5714",
+    "bench/evidence/l154_s467/inputs_carried.json": "0e1a5f4b54652b4d",
+    "bench/evidence/l154_s467/power_guard.log": "0a8789fa956e48bc",
+    "bench/evidence/l154_s467/preflight_v398.json": "9bb147400e800cca",
+    "bench/evidence/l154_s467/preflight_v398.py": "1b1a42bea17a49a5",
+    "bench/evidence/l154_s467/prep_v398.py": "c8bbe1ee1b059181",
+    "bench/evidence/l154_s467/probe_v398.py": "d795efb916a65411",
+    "bench/evidence/l154_s467/rc_A1.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_A2.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_A3.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_A4.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_B1.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_B2.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_B3.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/rc_B4.txt": "9a271f2a916b0b6e",
+    "bench/evidence/l154_s467/readings_v398.json": "1810b54d651d163c",
+    "bench/evidence/l154_s467/readings_v398_probe.json": "0ed39eb9dbdaa19d",
+    "bench/evidence/l154_s467/run_A2.log": "35e34426ad18fe47",
+    "bench/evidence/l154_s467/run_A3.log": "6a2dd26d32b173ae",
+    "bench/evidence/l154_s467/run_A4.log": "4b5a6ebcef572796",
+    "bench/evidence/l154_s467/run_B1.log": "22fae666b287b2cb",
+    "bench/evidence/l154_s467/run_B2.log": "6957549852d3a4ce",
+    "bench/evidence/l154_s467/run_B3.log": "b8fe350e5767973a",
+    "bench/evidence/l154_s467/run_B4.log": "5b326532f71c2422",
+    "bench/evidence/l154_s467/run_v398.py": "e44fb564014ff225",
+    "bench/evidence/l154_s467/run_v398_t3_redo.sh": "0e6d99cd31b2f27a",
+    "bench/evidence/l154_s467/runs_A1.jsonl": "b0010c272d131fcc",
+    "bench/evidence/l154_s467/runs_A2.jsonl": "8d5e2a25bfa06b5f",
+    "bench/evidence/l154_s467/runs_A3.jsonl": "f0adc11efdd1b327",
+    "bench/evidence/l154_s467/runs_A4.jsonl": "4671805534b6108f",
+    "bench/evidence/l154_s467/runs_B1.jsonl": "ece27b2ff3f55c42",
+    "bench/evidence/l154_s467/runs_B2.jsonl": "8a94bce6602ae7ae",
+    "bench/evidence/l154_s467/runs_B3.jsonl": "b1da88872432cb0e",
+    "bench/evidence/l154_s467/runs_B4.jsonl": "af586582431bfa4b",
+    "bench/evidence/l154_s467/split_v397.json": "8922450ae55199fd",
+    "bench/evidence/l154_s467/suite_pool128.jsonl": "522b3a0ef5511628",
+    "bench/evidence/l154_s467/timeline.txt": "57f6cca5614e0608",
+    "bench/evidence/l154_s467/validation_v398.json": "6a40d0d02c7b6163"
+  },
+  "note": "V398 ci filled (b506b81 -> run 52007762702; 3 jobs success) + delivery; see RESULTS_v398.md and validation_v398.json"
+}

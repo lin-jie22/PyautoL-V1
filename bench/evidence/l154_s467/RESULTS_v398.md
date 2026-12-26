@@ -98,4 +98,5 @@
 - 新增 `bench/evidence/l154_s467/`：`PREREG_v398.md`、`prep_v398.py` → `inputs_carried.json`、`preflight_v398.py` → `preflight_v398.json`（37/37）、`calibration_v398_legacy.json`、`run_v398_t3_redo.sh`、采集产物（`run_{tag}.log` / `runs_{tag}.jsonl` / `ansrs_{tag}.jsonl` / `holdout_{tag}.json` / `rc_{tag}.txt` ×7；携带 A1 五件 + `A1_v397_run.log`）、`elapsed_sum.txt`、`timeline.txt`、`copy_check.txt`、`power_guard.log`、`console_v398.log`、`readings_v398.json`、`run_v398.py` → `validation_v398.json`（40/40）、`probe_v398.py` → `readings_v398_probe.json`、`RESULTS_v398.md`、`readings_v398_delivery.json`。
 - 文档：DESIGN §467 + 纪律 891~894；README V398 行 + 最近核验；ASSESSMENT §19 滚动 / §19.4 / §19.5 锚（V397 补记录 `0b5ea35`）；`docs/VERDICTS.md` 426 轮；`docs/DESIGN_BACKLOG_2026-12.md` D5.3。
 - 门禁：`./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 54 处 0 漂移、3c 426 轮、3d 396/396）；校验器 **40/40**、探针 **36/36**。
-- **CI**：主体 `PENDING` → run **PENDING**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v398_delivery.json`。
+- **CI**：主体 `b506b81` → run **52007762702**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v398_delivery.json`。
+- **跨日门禁自踩（W10）**：主体提交前本地 `./run_tests.sh` rc=1，**唯一红点**是 `§19.5 标题日期 2026-12-27 ≠ HEAD 提交日 2026-12-26`；提交 `b506b81`（%cs=2026-12-27）后同树重跑 `./run_tests.sh` rc=0（全部通过）；跨日只影响提交前那一次读数，不改核对器、不改日期口径。

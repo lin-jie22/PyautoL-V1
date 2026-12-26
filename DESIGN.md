@@ -51793,3 +51793,91 @@ kill：K1 未触发（题池/去重/校准全过：preflight 28/28、legacy 校�
 - 校验器 `run_v397.py` **31/31 `validator_all_checks=true`**（0.073s）；交付探针 `probe_v397.py` → `readings_v397_probe.json` **33/33**；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 53 处 0 漂移、3c 425 轮、3d 396/396）；`gen_verdicts --check` rc=0（425 轮）。
 - 跨日门禁注（W10）：主体提交前本地门禁 rc=1 仅因 §19.5 日期（2026-12-26）≠ 旧 HEAD 提交日（2026-12-25）；提交 `5332936`（%cs=2026-12-26）后同树重跑 `./run_tests.sh` rc=0；CI 按新提交日核三档全绿。
 - **CI**：`5332936` → run **51904139154**（py3.11/3.12/3.13 三档全绿）。
+
+---
+
+## §467（V398）—— A 档 #1 T3 补跑轮（pool128 × k=4，补 7 pass + 复用 V397 A1 = 8 pass）：G0'✅ G1'✅ G2'❌ G3'✅ ⇒ fresh 样本未复现（Phase 1 保持停）
+
+> 判据 `bench/evidence/l154_s467/PREREG_v398.md`（2026-12-26 16:26 跑前落盘；用户 16:22「先补跑缺 7 pass 的那轮，约 10.87h」）；采集 `run_v398_t3_redo.sh`（16:27:48 起，2026-12-27 04:49:50 完，7 新 pass 全 rc=0）；分析器沿用 `bench/evidence/l153_s466/analyze_t3_v397.py`（零改动，sha16 `790d9735b261092a`）；读数 `readings_v398.json`。
+> 证据 `bench/evidence/l154_s467/`；性质（630）：**执行轮（补跑；真实 LLM 调用 × 7 pass）**。不改 V397 旧读数/旧判决（V397 仍为无效轮记录）；`mw/*` 零改动、`harness_sha` 仍 `b1a08766bafcf29d`；冻结 8 文件 8/8。
+
+### 467.1 范围 / 预注册（T1~T6）
+
+| 项 | 内容 |
+|---|---|
+| 批准 | 用户 2026-12-26 16:22「先补跑缺 7 pass 的那轮，约 10.87h」 |
+| 范围 | 补 **7 pass**：B1 → A2 → B2 → A3 → B3 → A4 → B4（i=2..8，同 V397 原排程）；**复用 V397 A1**（携带五件 + suite/split 逐字节、`inputs_carried.json` sha 断言；l153_s466 原件不动）→ 合并 8 pass |
+| 批额 | **10.87h = 39132s**（= V397 有效余 9.4925h（34173s）+ 本轮补足 1.3775h（4959s））；`WALL_CAP=45760s`（截断线，未触） |
+| 题池 / 切分 | pool128 `522b3a0ef5511628` / split `8922450ae55199fd`（seed 20261223，val64/test64；逐字节 == V397） |
+| 协议 | k=4、T=0.8、19 exports 逐字同 V397；`analyze_t3_v397.py` 零改动；联判 G0'~G3'、kill K1~K4、S1/S3/S4 |
+| 红线补丁（V397 纪律 889） | AC 门禁 + `power_guard` 60s（742 行全程 AC）；`timeline`/耗时 `>>` 追加（9 行）；`copy_verified`（14/14 ok=1 + sha16）；rc 回读；`console_v398.log` |
+
+- `preflight_v398.py` **37/37**：题池/切分/重算/组成；脚本 `bash -n` rc=0、diff 仅白名单、19 exports 逐字同；携带 7 文件 sha 逐位；冻结 8 8/8；`mw/*` 相对 HEAD 零 diff；`harness_sha=b1a08766bafcf29d`；分析器 sha16 `790d9735b261092a`；legacy 校准复现 V373 锚（strict sha `525a9e4c…`、accepted 12、val .501319、test .459075、Δ −.0116075、1↑/1↓/18=、p .75、gap .042244、z 0 接受）；负控 3/3。
+- 跑前：`PREREG_v398.md` 16:26 落盘 < `preflight_v398.json` 16:27 < 首个新产物 `rc_B1.txt` 18:15。
+
+### 467.2 读数（`readings_v398.json`；校验器 `run_v398.py` → `validation_v398.json` 40/40）
+
+**采集（7 新 pass 全 GREEN；合计 43878s = 12.1883h）**
+
+| pass | 臂 | holdout | 秒 | rc | attempted/recorded/skipped | mean（分母 128） |
+|---|---|---:|---:|---:|---|---:|
+| B1 | B | on | 6434 | 0 | 128/128/0 | .760330 |
+| A2 | A | off | 5723 | 0 | 128/128/0 | .641675 |
+| B2 | B | on | 7479 | 0 | 128/128/0 | .763257 |
+| A3 | A | off | 5317 | 0 | 128/128/0 | .683411 |
+| B3 | B | on | 6846 | 0 | 128/128/0 | .765420 |
+| A4 | A | off | 4738 | 0 | 128/128/0 | .634127 |
+| B4 | B | on | 7341 | 0 | 128/128/0 | .728272 |
+
+- 7 新 pass 全 `errors=[]`、`skipped_no_answer=0`、`failed_scorer=0`、`verdict GREEN`、`caliber_sig` 同 `956e8e19e8b35f04`；ansrs 8×129 行；holdout A2/A3/A4 off（armed=0 / asked=0 / suite=''）、B1~B4 on（armed=128 / asked=132 / n_tasks_in_suite=128 / hits_by_task 128 键全 1 / missed 去空 `[]`）。
+- 红线补丁：`power_guard.log` 742 行全程 AC（16:27:48 AC 89% charging → 尾 100% charged）；`timeline.txt` 9 行（header + 7 pass rc=0 rc_check=ok + `ROUNDS_DONE 2..8 fail=0`）；`copy_check.txt` 14/14 ok=1 attempts=1（sha16 对拍一致）；无 `COPYFAIL`/`POWER_ALERT`/`RC_MISMATCH`/`NO_RUN`。
+- 日志最大时间断层：B1 138 / A2 178 / B2 76 / A3 64 / B3 57 / A4 56 / B4 124 秒（3/7 超 P5 的 ≤120s 子句；单题生成跨度、无休眠；W4）。
+
+**联判（`analyze_t3_v397.py` 零改动，rc=0；8 pass 合并）**
+
+| 判据 | 结果 | 关键数 |
+|---|---|---|
+| G0' 数据锚 | ✅ | 8/8 per_pass ok；sig 同 `956e8e19e8b35f04`；features_ok/split_ok/split_matches_ref true；means A1 .681147 / A2 .641675 / A3 .683411 / A4 .634127、B1 .760330 / B2 .763257 / B3 .765420 / B4 .728272 |
+| G1' 机制 | ✅ 15/15 | invalid 0；counts_sum 4000；谱系 4000 行 9 键无 test；签名无 test；main_replay ok；strict/z 审计 0 mismatch；z n_se0=943、min margin .002511562242；两终载体 validate 过、复杂度 ≤40；往返 sha 一致 |
+| G2' 主判 | ❌ | strict 终载体 test 相对 B1 Δ = **+0.000651172**（1↑ / 0↓ / 63=；单侧精确符号检验 p = **0.5**）；Δ>0 但 p≥.05 ⇒ 不过 |
+| G3' gap | ✅ | val .721421875 − test .790863672 = **−0.069441797** ≤ .05 |
+| all_checks' | **false** | G0' ∧ G1' ∧ G2' ∧ G3' |
+
+- strict 终载体：sha `c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5`、复杂度 8、default 2、规则 3、accepted 5 / rejected 3995 / invalid 0；vs B0 Δ +0.101831641（25↑/3↓/36=、p=1.372e-05，仅参照）；vs B1 sd .005209375、MDE80 .001822891。
+- baselines：B1（恒打回）val .718426953 / test .7902125；B0（恒收下）sha `4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23`。
+- z 对照格（不进判据）：accepted 0 / rejected 4000 / invalid 0 / audit 0 mismatch；val .631148047、test .689032031、gap −.057883984、复杂度 0（终载体 == B0）。
+- kill：K2/K3 未触发（strict_gap −.06944 不是 >.05；z accepted 0）；K1/K4 护栏未触。
+- 次要（只描述）：
+  - S1（V373 冻结 strict 载体 sha `525a9e4c…`、复杂度 14，fresh test64）：test .780851562、vs B1 Δ −0.009360937（0↑/6↓/58=）、p=1.0、sd .038201024、MDE80 .013367493。
+  - S3（fresh test64 ANOVA）：d mean .101180469 / τ² .010412601 / σ² .083384077 / sd4 .176801076 / MDE80 .061867117；g .023366016 / 7.1924e-05 / .014413065 / .060623347 / .021213625；Δ .000651172 / 0 / .00010855 / .005209375 / .001822891。
+  - S4（fresh test64 按题源四分组，描述）：pool45 n=15 Δ +.002778333（1↑/0↓/14=）；all39_only n=22 Δ 0（0/0/22）；pool73_only n=17 Δ 0（0/0/17）；new16 n=10 Δ 0（0/0/10）。S2（V372 答案选择重放）不在分析器范围，本轮未跑。
+
+**判决（按 PREREG_v398 §4 / PREREG_v376 §1.2 口径）**
+
+- **G2' 不过 ⇒ fresh 样本未复现（Phase 1 保持停）**；⛔ 写「策略无效/无差异」；n_test=64（pool128 切分）限度照写。
+- 观察（描述，不改判）：strict test .790864 与 B1 恒打回 .7902125 几乎相同（Δ +.00065，64 题中仅 1 题向上、63 题打平）；G3' gap 为负（−.06944）过线；vs B0 +.1018（25↑/3↓）但与 V386 T2 同形——相对恒打回无 test 增益；S4 的 Δ 仅在 pool45 的 1 题（+.00278）。
+
+### 467.3 预测对账（PREREG_v398 §5）
+
+| 预测 | 结果 |
+|---|---|
+| P1 采集（7 新 pass rc=0、128/128、errors []、sig 同；holdout A off / B on） | ✅ |
+| P2 G0' 合并 8 pass 全过、分析器 rc=0 写出 readings | ✅ |
+| P3 G1' 15/15 | ✅ |
+| P4 判决不预设 | ✅ 按实读报：G2'❌ / G3'✅ / all_checks'=false / kill 未触发 |
+| P5 耗时/电源（合计 ∈ [30000, 45760]s；最大断层 ≤120s；power_guard 全程 AC） | ⚠️ 部分：合计 43878s ∈ 区间 ✅、power_guard 742 行全 AC ✅；断层 3/7 超 120s（B1 138 / A2 178 / B4 124）❌子句（单题生成跨度、无休眠；W4） |
+| P6 账本（timeline 9 行；copy_check 14/14；无失败标记） | ✅ |
+
+### 467.4 自踩 / 局限（W1~W9）
+
+**W1** 预注册非盲（`PREREG_v398.md` 16:26 跑前落盘）。**W2** 补跑是「复用 A1 + 补 7 pass」合 8 pass（逐字节携带、sha 断言；非「另加 8 次」）。**W3** AC 接电 + power_guard 60s（742 行全 AC）⇒ V397 的低电量休眠未再现。**W4** 日志最大断层 3/7 超 P5 的 ≤120s 子句（138/178/124s）：单题生成跨度、无休眠（power_guard 佐证）；预注册子句不过如实记，⛔ 改阈值。**W5** 超批额 +1.3183h（7 pass 实测 43878s vs 预期 39121s，+4757s）；抵旧余 0.99h（3564s）后仍差 1182s = 0.3283h，待 638 追认；⛔ 四舍五入。**W6** V397 旧读数/旧判决不改（V397 仍为无效轮记录）。**W7** 判决只写「fresh 样本未复现（Phase 1 保持停）」，⛔「策略无效/无差异」。**W8** S4 只描述；Δ 只在 pool45 的 1 题，其余三组 0。**W9** 630 执行轮（补跑）；Phase 1 仍停；不改 V397 旧读数。
+
+### 467.5 纪律
+
+**891.** ⭐ 补跑「携带复用 + 新采补齐」合 8 pass：复用件必须逐字节（source/target sha 断言 + copied_identical；旧目录原件不动），补跑目录自洽（suite/split 各自携带）。
+**892.** ⭐ 补跑/重开必带红线补丁并留可核实测：AC 门禁 + power_guard（行数 + 全程 AC 断言）、timeline/耗时用 `>>` 追加（9 行含 header/7 pass/ROUNDS_DONE）、copy_verified（14/14 ok=1 + sha16 对拍）、rc 回读；补跑后如实记账：实耗超批额（+1.3183h）照列，抵旧余后仍有缺口（0.3283h）待 638 追认；⛔ 隐去超支。
+**893.** ⭐ 重开/补跑拿齐 8 pass 后按 PREREG 全判 G0'~G3'：G2' 不过（Δ>0 但 p=.5）只写「fresh 样本未复现（Phase 1 保持停）」，⛔「策略无效/无差异」；G3' 过（负 gap）≠ 可报；n_test=64 限度照写；kill K2/K3 未触照记。
+**894.** ⭐ 预注册子句不过（日志最大断层 3/7 >120s）必须如实记并区分量级：单题生成跨度（56~178s）vs 休眠（时级，靠 pmset/power_guard 佐证）；⛔ 改阈值、⛔ 藏子句。
+
+- 校验器 `run_v398.py` **40/40 `validator_all_checks=true`**（0.091s；只核账、不覆盖分析产物）；交付探针 `probe_v398.py` → `readings_v398_probe.json` **36/36**；门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 54 处 0 漂移、3c 426 轮、3d 396/396）；`gen_verdicts --check` rc=0（426 轮）。
+- **CI**：（补记录时填）

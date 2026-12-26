@@ -1,0 +1,195 @@
+{
+  "round": "V398",
+  "section": "§467",
+  "passed": 36,
+  "total": 36,
+  "all_checks": true,
+  "kill": {
+    "K1_task_set_or_calibration": "not_triggered (preflight 37/37; carried inputs 7/7 exact; legacy calibration exact)",
+    "K2_strict_gap_gt_05_and_test_not_significant": "not_triggered (strict gap −0.069441797 not > .05)",
+    "K3_z_accepted_0_and_strict_gap_gt_05": "not_triggered (z accepted 0 but gap <= .05)",
+    "K4_guardrails": "not_triggered (frozen8 8/8; mw/* zero diff; harness_sha b1a08766bafcf29d)"
+  },
+  "checks": [
+    {
+      "name": "prereg_before_readings",
+      "ok": true,
+      "detail": "prereg_mtime<readings_mtime=True"
+    },
+    {
+      "name": "validator_40_of_40",
+      "ok": true,
+      "detail": "40/40 0.091s"
+    },
+    {
+      "name": "verdicts_g0_g1_true_g2_false_g3_true_all_false",
+      "ok": true,
+      "detail": "G0/G1/G3=true G2=false all_checks=false"
+    },
+    {
+      "name": "gate_status_fresh_not_reproduced",
+      "ok": true,
+      "detail": "G2' fail -> fresh sample not reproduced; Phase 1 still stopped"
+    },
+    {
+      "name": "llm_round_true",
+      "ok": true,
+      "detail": "redo collection round"
+    },
+    {
+      "name": "collection_wall_batch_cap",
+      "ok": true,
+      "detail": "wall 43878s=12.1883h > batch 39132s=10.87h (+4746s=+1.3183h); cap 45760 not hit"
+    },
+    {
+      "name": "collection_redline",
+      "ok": true,
+      "detail": "power_guard 742 all AC; timeline 9; copy 14/14; gaps>120 = A2/B1/B4"
+    },
+    {
+      "name": "budget_over_batch_shortfall",
+      "ok": true,
+      "detail": "over +1.3183h; after old 0.99h still short 0.3283h; awaiting 638"
+    },
+    {
+      "name": "passes_reused_A1_ran_7",
+      "ok": true,
+      "detail": "reused A1 + ran 7; all rc=0"
+    },
+    {
+      "name": "pass_all8_green",
+      "ok": true,
+      "detail": "8/8 GREEN 128/128/0 sig 956e8e19e8b35f04"
+    },
+    {
+      "name": "strict_cell_and_G2_fail",
+      "ok": true,
+      "detail": "strict accepted 5; test .790863672; Δ +.000651172 (1↑/0↓/63=; p=.5) ⇒ G2' fail"
+    },
+    {
+      "name": "G3_gap_ok",
+      "ok": true,
+      "detail": "val − test = −.069441797 ≤ .05"
+    },
+    {
+      "name": "z_zero_accepted",
+      "ok": true,
+      "detail": "z 0 accepted; val .6311 / test .6890"
+    },
+    {
+      "name": "S1_frozen_v373",
+      "ok": true,
+      "detail": "S1 Δ −.009360937 (0↑/6↓/58=; p=1.0)"
+    },
+    {
+      "name": "S3_anova",
+      "ok": true,
+      "detail": "d .1012 / g .0234 / Δ .00065"
+    },
+    {
+      "name": "S4_four_groups",
+      "ok": true,
+      "detail": "pool45 n15 Δ+.002778 (1↑/14=); others 0"
+    },
+    {
+      "name": "kill_not_triggered",
+      "ok": true,
+      "detail": "K2/K3 not triggered"
+    },
+    {
+      "name": "results_keywords",
+      "ok": true,
+      "detail": "RESULTS keywords + W1..W9"
+    },
+    {
+      "name": "design_section",
+      "ok": true,
+      "detail": "§467 subsections 5/5"
+    },
+    {
+      "name": "design_discipline_891_894",
+      "ok": true,
+      "detail": "891..894"
+    },
+    {
+      "name": "readme_row",
+      "ok": true,
+      "detail": "len=1196"
+    },
+    {
+      "name": "readme_hist_last_row_is_v398",
+      "ok": true,
+      "detail": "history table last row V398"
+    },
+    {
+      "name": "readme_recent_ci_consistent",
+      "ok": true,
+      "detail": "recent ci line present (V397 pre / V398 post)"
+    },
+    {
+      "name": "assessment_bullet",
+      "ok": true,
+      "detail": "V398 bullet"
+    },
+    {
+      "name": "assessment_anchor_v397",
+      "ok": true,
+      "detail": "anchor 0b5ea35 / date 2026-12-27"
+    },
+    {
+      "name": "assessment_roll_v398",
+      "ok": true,
+      "detail": "5 roll refs -> V398"
+    },
+    {
+      "name": "assessment_budget_line",
+      "ok": true,
+      "detail": "budget line"
+    },
+    {
+      "name": "verdicts_426",
+      "ok": true,
+      "detail": "426 rounds"
+    },
+    {
+      "name": "verdicts_check_rc0",
+      "ok": true,
+      "detail": "引与 DESIGN 一致（426 轮（✗ 25 / ✓ 56 / · 345））"
+    },
+    {
+      "name": "backlog_status_v398",
+      "ok": true,
+      "detail": "D5.3 status note"
+    },
+    {
+      "name": "files_present",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "frozen8_live_8_of_8",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "old_shas_unchanged",
+      "ok": true,
+      "detail": "{'f6_probe_v1.py': True, 'readings_v395.json': True, 'readings_v396.json': True, 'readings_v397.json': True, 'g0_fail_v397.json': True, 'analyze_t3_v397.py': True}"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "harness_sha",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "zero_network_words",
+      "ok": true,
+      "detail": "hits=[]"
+    }
+  ]
+}

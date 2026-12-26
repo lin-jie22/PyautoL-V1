@@ -1,0 +1,494 @@
+{
+ "round": "V398",
+ "section": "§467",
+ "kind": "A-tier #1 T3 redo (7 missing passes B1/A2/B2/A3/B3/A4/B4; reuses V397 A1; 8-pass merged): G0'✓ G1'✓ G2'✗ G3'✓ ⇒ all_checks'=false; fresh sample not reproduced (Phase 1 stays stopped)",
+ "prereg": "bench/evidence/l154_s467/PREREG_v398.md",
+ "llm_round": true,
+ "gate_status": {
+  "G0_data_anchor": "PASS (8/8 passes ok; sig 956e8e19e8b35f04; features_ok; split_matches_ref)",
+  "G1_evolution": "PASS (15/15); strict accepted 5 / z accepted 0",
+  "G2_vs_B1": "FAIL: strict Δ +0.000651172 (1↑/0↓/63=; one-sided exact sign p=0.5) >0 but p≥.05",
+  "G3_gap": "PASS: val .721421875 − test .790863672 = −0.069441797 ≤ .05",
+  "all_checks": false,
+  "fresh_verdict": "fresh sample not reproduced (G2' failed; Phase 1 stays stopped)",
+  "phase1": "still stopped (unchanged)",
+  "verdicts_changed": false,
+  "efficacy_claimed": false,
+  "closer_to_measurable": "yes with qualification: T3 merged 8 passes gave fresh readings (pool128 val64/test64), but G2' failed ⇒ no test gain over always-reject; Phase 1 stays stopped; needs 638 decision"
+ },
+ "verdicts": {
+  "G0": true,
+  "G1": true,
+  "G2": false,
+  "G3": true,
+  "all_checks": false
+ },
+ "checks": [
+  {
+   "name": "P0_prereg_before_first_new_product",
+   "ok": true,
+   "detail": "prereg<pf_json<rc_B1=True"
+  },
+  {
+   "name": "P0_preflight_37_of_37",
+   "ok": true,
+   "detail": "37/37 all=True"
+  },
+  {
+   "name": "P0_carried_inputs_7_exact",
+   "ok": true,
+   "detail": "n=7 bad=[]"
+  },
+  {
+   "name": "P0_frozen8_stamp_8_of_8",
+   "ok": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "name": "P0_guard_dirs_clean_vs_head",
+   "ok": true,
+   "detail": "lines=0"
+  },
+  {
+   "name": "P0_harness_sha",
+   "ok": true,
+   "detail": "harness_sha=b1a08766bafcf29d"
+  },
+  {
+   "name": "P0_old_sha16_unchanged",
+   "ok": true,
+   "detail": "mismatch=[]"
+  },
+  {
+   "name": "P0_analyzer_zero_change",
+   "ok": true,
+   "detail": "analyzer sha16=790d9735b261092a"
+  },
+  {
+   "name": "P1_suite128_sha16_n128",
+   "ok": true,
+   "detail": "sha16=522b3a0ef5511628 n=128"
+  },
+  {
+   "name": "P1_split_sha16_64_64_recompute",
+   "ok": true,
+   "detail": "val=64 test=64 seed=20261223"
+  },
+  {
+   "name": "P2_rc_all8_0",
+   "ok": true,
+   "detail": "rcs={'A1': 0, 'B1': 0, 'A2': 0, 'B2': 0, 'A3': 0, 'B3': 0, 'A4': 0, 'B4': 0}"
+  },
+  {
+   "name": "P2_timeline_9_lines",
+   "ok": true,
+   "detail": "n=9 header+7 pass+ROUNDS_DONE"
+  },
+  {
+   "name": "P2_elapsed_sum_7_passes",
+   "ok": true,
+   "detail": "elapsed=[6434, 5723, 7479, 5317, 6846, 4738, 7341] sum=43878"
+  },
+  {
+   "name": "P2_runs_7_green_128_sig_mean",
+   "ok": true,
+   "detail": "7/7 GREEN 128/128 sig 956e8e19e8b35f04; means=B1:0.76033,A2:0.641675,B2:0.763257,A3:0.683411,B3:0.76542,A4:0.634127,B4:0.728272"
+  },
+  {
+   "name": "P2_carried_A1_green_128",
+   "ok": true,
+   "detail": "carried A1 mean=0.681147 sig=956e8e19e8b35f04"
+  },
+  {
+   "name": "P2_ansrs_8x129_lines",
+   "ok": true,
+   "detail": "8 files x 129 lines"
+  },
+  {
+   "name": "P2_holdout_A_off_3",
+   "ok": true,
+   "detail": "A2/A3/A4 armed=0 asked=0 suite=''"
+  },
+  {
+   "name": "P2_holdout_B_on_4",
+   "ok": true,
+   "detail": "B1..B4 armed=128 asked=132 hits=128x1 missed=[]"
+  },
+  {
+   "name": "P2_copy_check_14_of_14",
+   "ok": true,
+   "detail": "n=14 bad=[]"
+  },
+  {
+   "name": "P2_no_failure_markers",
+   "ok": true,
+   "detail": "no COPYFAIL/POWER_ALERT/RC_MISMATCH/NO_RUN"
+  },
+  {
+   "name": "P2_power_guard_all_ac",
+   "ok": true,
+   "detail": "n=742 all_AC=True"
+  },
+  {
+   "name": "P2_log_max_gaps_recorded",
+   "ok": true,
+   "detail": "gaps=B1:138,A2:178,B2:76,A3:64,B3:57,A4:56,B4:124 (3 over pre-reg P5 <=120s; single-task generation spans, far below sleep scale)"
+  },
+  {
+   "name": "P2_wall_cap_not_triggered",
+   "ok": true,
+   "detail": "wall 43878s < WALL_CAP 45760s (no truncation; 7/7 passes completed)"
+  },
+  {
+   "name": "P3_readings_present_G0_ok",
+   "ok": true,
+   "detail": "sha16=1810b54d651d163c G0_ok=True"
+  },
+  {
+   "name": "P3_G0_per_pass_8_ok_sig_agg",
+   "ok": true,
+   "detail": "8/8 ok; sig same; features/split ref ok"
+  },
+  {
+   "name": "P3_G0_means_8",
+   "ok": true,
+   "detail": "8 means match"
+  },
+  {
+   "name": "P3_G1_15_of_15",
+   "ok": true,
+   "detail": "15/15 g1_parts true"
+  },
+  {
+   "name": "P3_main_replay_ok",
+   "ok": true,
+   "detail": "main_replay 5/5"
+  },
+  {
+   "name": "P3_strict_cell_and_carrier",
+   "ok": true,
+   "detail": "strict accepted 5; val .721421875 test .790863672 gap -.069441797; cx 8; 3 rules/default2"
+  },
+  {
+   "name": "P3_strict_vs_B1_G2_fail",
+   "ok": true,
+   "detail": "Δ +.000651172 (1↑/0↓/63=; p=.5) >0 but p≥.05 ⇒ G2' fail"
+  },
+  {
+   "name": "P3_strict_vs_B0_ref",
+   "ok": true,
+   "detail": "vs B0 Δ +.101831641 (25↑/3↓/36=; p 1.372e-05) reference"
+  },
+  {
+   "name": "P3_z_cell_0_accepted",
+   "ok": true,
+   "detail": "z 0 accepted; val .631148047 test .689032031; audit 0"
+  },
+  {
+   "name": "P3_G2_false_G3_true_all_false",
+   "ok": true,
+   "detail": "G2'=false G3'=true all_checks'=false"
+  },
+  {
+   "name": "P3_kill_K2_K3_false",
+   "ok": true,
+   "detail": "K2/K3 not triggered (strict gap −.06944 not > .05)"
+  },
+  {
+   "name": "P3_S1_frozen_v373",
+   "ok": true,
+   "detail": "S1 test .780851562; Δ −.009360937 (0↑/6↓/58=; p=1.0)"
+  },
+  {
+   "name": "P3_S3_anova_d_g_delta",
+   "ok": true,
+   "detail": "d .101180469 / g .023366016 / Δ .000651172; MDE80 .0619/.0212/.0018"
+  },
+  {
+   "name": "P3_S4_4_groups",
+   "ok": true,
+   "detail": "n 15/22/17/10; strict Δ +.002778 only pool45 (1↑/14=), others 0"
+  },
+  {
+   "name": "P3_baselines",
+   "ok": true,
+   "detail": "B1 val .718426953 test .7902125; B0 sha matches z default"
+  },
+  {
+   "name": "P4_budget_counts",
+   "ok": true,
+   "detail": "wall 43878s=12.1883h; batch 39132s=10.87h; over +4746s=+1.3183h; after old-pkg 3564s (0.99h) still short 1182s=0.3283h"
+  },
+  {
+   "name": "P4_static_no_net_words_py",
+   "ok": true,
+   "detail": "hits=[] (analyzer from l153 零改动另核)"
+  }
+ ],
+ "validator_passed": 40,
+ "validator_total": 40,
+ "validator_all_checks": true,
+ "elapsed_seconds": 0.091,
+ "passes": {
+  "reused": "A1",
+  "ran": [
+   "B1",
+   "A2",
+   "B2",
+   "A3",
+   "B3",
+   "A4",
+   "B4"
+  ],
+  "rc": {
+   "A1": 0,
+   "B1": 0,
+   "A2": 0,
+   "B2": 0,
+   "A3": 0,
+   "B3": 0,
+   "A4": 0,
+   "B4": 0
+  },
+  "all": {
+   "A1": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.681147,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "B1": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.76033,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "A2": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.641675,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "B2": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.763257,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "A3": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.683411,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "B3": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.76542,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "A4": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.634127,
+    "caliber_sig": "956e8e19e8b35f04"
+   },
+   "B4": {
+    "verdict": "GREEN",
+    "attempted": 128,
+    "recorded": 128,
+    "skipped": 0,
+    "errors": [],
+    "mean_den128": 0.728272,
+    "caliber_sig": "956e8e19e8b35f04"
+   }
+  }
+ },
+ "collection": {
+  "wall_s": 43878,
+  "wall_h": 12.1883,
+  "batch_s": 39132,
+  "batch_h": 10.87,
+  "over_batch_s": 4746,
+  "over_batch_h": 1.3183,
+  "wall_cap_s": 45760,
+  "truncated": false,
+  "power_guard_lines": 742,
+  "power_guard_all_ac": true,
+  "timeline_lines": 9,
+  "copy_check_ok": "14/14",
+  "gaps": {
+   "B1": {
+    "max_gap_s": 138,
+    "span": "18:12:50->18:15:08",
+    "n_ts": 2052
+   },
+   "A2": {
+    "max_gap_s": 178,
+    "span": "19:13:40->19:16:38",
+    "n_ts": 1260
+   },
+   "B2": {
+    "max_gap_s": 76,
+    "span": "21:16:39->21:17:55",
+    "n_ts": 2068
+   },
+   "A3": {
+    "max_gap_s": 64,
+    "span": "22:23:45->22:24:49",
+    "n_ts": 1275
+   },
+   "B3": {
+    "max_gap_s": 57,
+    "span": "23:57:14->23:58:11",
+    "n_ts": 1976
+   },
+   "A4": {
+    "max_gap_s": 56,
+    "span": "02:00:24->02:01:20",
+    "n_ts": 1204
+   },
+   "B4": {
+    "max_gap_s": 124,
+    "span": "03:43:22->03:45:26",
+    "n_ts": 2011
+   }
+  },
+  "gaps_over_120s": [
+   "A2",
+   "B1",
+   "B4"
+  ]
+ },
+ "budget": {
+  "batch_s": 39132,
+  "batch_h": 10.87,
+  "spent_s": 43878,
+  "spent_h": 12.1883,
+  "over_batch_s": 4746,
+  "over_batch_h": 1.3183,
+  "v397_remaining_s": 34173,
+  "new_piece_s": 4959,
+  "old_pkg_remaining_s": 3564,
+  "shortfall_after_old_pkg_s": 1182,
+  "shortfall_after_old_pkg_h": 0.3283,
+  "awaiting_638_ratification": true,
+  "note": "batch 10.87h = V397 remaining 9.4925h + new 1.3775h; actual 12.1883h over +1.3183h; old pkg 0.99h covers 0.99h, still short 0.3283h pending 638 ratification"
+ },
+ "analysis": {
+  "strict": {
+   "accepted": 5,
+   "val": 0.721421875,
+   "test": 0.790863672,
+   "gap": -0.069441797,
+   "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+   "complexity": 8,
+   "vs_B1": {
+    "delta": 0.000651172,
+    "delta_raw": 0.0006511718750000003,
+    "sd": 0.005209375,
+    "mde80": 0.001822891,
+    "up": 1,
+    "down": 0,
+    "tie": 63,
+    "sign_test_one_sided_p": 0.5,
+    "sign_test_one_sided_p_raw": 0.5
+   }
+  },
+  "z": {
+   "accepted": 0,
+   "val": 0.631148047,
+   "test": 0.689032031
+  },
+  "S1": {
+   "test": 0.780851562,
+   "vs_B1": {
+    "delta": -0.009360937,
+    "delta_raw": -0.0093609375,
+    "sd": 0.038201024,
+    "mde80": 0.013367493,
+    "up": 0,
+    "down": 6,
+    "tie": 58,
+    "sign_test_one_sided_p": 1.0,
+    "sign_test_one_sided_p_raw": 1.0
+   }
+  },
+  "S3": {
+   "d": 0.101180469,
+   "g": 0.023366016,
+   "delta": 0.000651172,
+   "mde80": {
+    "d": 0.061867117,
+    "g": 0.021213625,
+    "delta": 0.001822891
+   }
+  },
+  "S4": {
+   "pool45": {
+    "n": 15,
+    "strict_delta": 0.002778333,
+    "strict_up_down_tie": [
+     1,
+     0,
+     14
+    ]
+   },
+   "all39_only": {
+    "n": 22,
+    "strict_delta": 0.0,
+    "strict_up_down_tie": [
+     0,
+     0,
+     22
+    ]
+   },
+   "pool73_only": {
+    "n": 17,
+    "strict_delta": 0.0,
+    "strict_up_down_tie": [
+     0,
+     0,
+     17
+    ]
+   },
+   "new16": {
+    "n": 10,
+    "strict_delta": 0.0,
+    "strict_up_down_tie": [
+     0,
+     0,
+     10
+    ]
+   }
+  },
+  "kill": {
+   "K2_strict_gap_gt_05_and_test_not_significant": false,
+   "K3_z_accepted_0_and_strict_gap_gt_05": false,
+   "strict_gap": -0.069441797,
+   "z_accepted": 0
+  }
+ },
+ "readings_sha16": "1810b54d651d163c"
+}

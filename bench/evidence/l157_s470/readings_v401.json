@@ -1,0 +1,242 @@
+{
+  "round": "V401",
+  "section": "§470",
+  "kind": "0h_implementation_theta_slow_loop_v1_plus_w4_fix",
+  "llm_round": false,
+  "prereg": "bench/evidence/l157_s470/PREREG_v401.md",
+  "script": "bench/evidence/l157_s470/probe_v401.py",
+  "elapsed_s": 0.196,
+  "p0": {
+    "passed": 35,
+    "total": 35,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_edits",
+      "ok": true,
+      "detail": "order=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "prereg user quote"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "theta_layer_files_exist",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "anchor_all_ok",
+      "ok": true,
+      "detail": "4 keys"
+    },
+    {
+      "name": "anchor_accepted_12",
+      "ok": true,
+      "detail": "accepted=12 rejected=3988 invalid=0"
+    },
+    {
+      "name": "anchor_carrier_sha",
+      "ok": true,
+      "detail": "4b85e09e6c6571fc"
+    },
+    {
+      "name": "anchor_val",
+      "ok": true,
+      "detail": "0.736572"
+    },
+    {
+      "name": "anchor_lineage_sha256",
+      "ok": true,
+      "detail": "9fba9d7856f4f82a"
+    },
+    {
+      "name": "theta_v1_body_identical",
+      "ok": true,
+      "detail": "body_len=8585"
+    },
+    {
+      "name": "zero_theta_consistent_6656",
+      "ok": true,
+      "detail": "counts=(6656, 6656, 6656, 6656)"
+    },
+    {
+      "name": "fit_matches_v387",
+      "ok": true,
+      "detail": "fit_n=309 sha=a0b1c4f1e6af6617"
+    },
+    {
+      "name": "validate_negatives_10_of_10",
+      "ok": true,
+      "detail": "rejected=10/10"
+    },
+    {
+      "name": "slow_lineage_keys_exact",
+      "ok": true,
+      "detail": "n_keys=11"
+    },
+    {
+      "name": "slow_back_and_replay",
+      "ok": true,
+      "detail": "back=True replay=True"
+    },
+    {
+      "name": "theta_sha_roundtrip_rollback",
+      "ok": true,
+      "detail": "init=ab0035c6d4a92abd final=a0b1c4f1e6af6617"
+    },
+    {
+      "name": "record_recomputed_from_val2",
+      "ok": true,
+      "detail": "delta=0.076904297 se=0.004802002 z=16.015048 val=0.820801"
+    },
+    {
+      "name": "val2_sha_matches_prereg",
+      "ok": true,
+      "detail": "sha=774dd0b9adb5fbed"
+    },
+    {
+      "name": "val2_disjoint",
+      "ok": true,
+      "detail": "inter={'train': 0, 'val4096': 0, 'test': 0}"
+    },
+    {
+      "name": "val2_size_seed",
+      "ok": true,
+      "detail": "n=4096 unique=4096 seed=20261228"
+    },
+    {
+      "name": "gate_only_val2",
+      "ok": true,
+      "detail": "gate=val2 rec_val=0.820801 cmp_gate=val4096"
+    },
+    {
+      "name": "comparison_row_matches_v387",
+      "ok": true,
+      "detail": "val=0.815918 z=15.685345"
+    },
+    {
+      "name": "theta_src_no_make_split",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "runner_test_read_once_after",
+      "ok": true,
+      "detail": "calls=1 slow_idx=1683 read_idx=1817"
+    },
+    {
+      "name": "lineage_theta_no_test_key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "elapsed_lt_60",
+      "ok": true,
+      "detail": "total_s=7.943"
+    },
+    {
+      "name": "stdlib_zero_llm",
+      "ok": true,
+      "detail": "bad_imports=[]"
+    },
+    {
+      "name": "design_sec470_disciplines",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_row_v401_last",
+      "ok": true,
+      "detail": "last=| **V401** | **0h 实施轮：#3"
+    },
+    {
+      "name": "assess_rolling_anchor_v401",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_429",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（429 轮（✗ 25 / ✓ 56 / · 348））"
+    }
+  ],
+  "readings_ref": {
+    "main_gate_set": "val2",
+    "val2_sha256": "774dd0b9adb5fbed1eb6b5e24d5527d86e2c98a42d91c505da737eafaa92e038",
+    "record": {
+      "accepted": true,
+      "cand": "a0b1c4f1e6af6617",
+      "carrier": "4b85e09e6c6571fc",
+      "delta": 0.076904297,
+      "fit_n": 309,
+      "op": "ridge",
+      "parent": "ab0035c6d4a92abd",
+      "s": 1,
+      "se": 0.004802002,
+      "val": 0.820801,
+      "z": 16.015048
+    },
+    "test": {
+      "baseline": 0.4404296875,
+      "fast_final_zero_theta": 0.7197265625,
+      "post_slow": 0.7861328125,
+      "post_slow_minus_baseline": 0.345703125,
+      "post_slow_minus_fast_zero_theta": 0.06640625
+    },
+    "gap": 0.034668,
+    "comparison_w4_record": {
+      "accepted": true,
+      "cand": "a0b1c4f1e6af6617",
+      "carrier": "4b85e09e6c6571fc",
+      "delta": 0.079345703,
+      "fit_n": 309,
+      "op": "ridge",
+      "parent": "ab0035c6d4a92abd",
+      "s": 1,
+      "se": 0.005058588,
+      "val": 0.815918,
+      "z": 15.685345
+    }
+  },
+  "sha16": {
+    "bench/theta_layer/theta_v1.py": "790ac2bb986312b7",
+    "bench/theta_layer/env_extra.py": "e641ad95b49cc936",
+    "bench/theta_layer/run_theta_v1.py": "53646e36535cf095",
+    "bench/evidence/l157_s470/readings_theta_v1.json": "eef900077dec3789",
+    "bench/evidence/l157_s470/theta_l157_lineage.jsonl": "49bab05ecb1c4572",
+    "DESIGN.md": "1e69201095fa2ecf",
+    "README.md": "c042a38a832a17e7",
+    "ASSESSMENT.md": "ce60ea9439c068fe",
+    "docs/VERDICTS.md": "4c15e69b553cee73",
+    "bench/evidence/l157_s470/PREREG_v401.md": "0305fe7f3329c74f"
+  },
+  "note": "零 LLM、零 mw/*、预算 0h；只读对拍；不改任何旧读数/判决（V387 W4 原样留档）。"
+}

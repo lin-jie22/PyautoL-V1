@@ -1,0 +1,164 @@
+{
+  "anchor_v369": {
+    "accepted": true,
+    "all_ok": true,
+    "carrier_sha": true,
+    "expected": {
+      "accepted": 12,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "val": 0.736572
+    },
+    "lineage_sha256": true,
+    "val": true
+  },
+  "baseline_scores": {
+    "test": 0.44043,
+    "train": 0.46875,
+    "val2": 0.46167,
+    "vals": 0.463623
+  },
+  "comparison_same_val_w4": {
+    "accepted": true,
+    "gate_set": "val4096",
+    "label": "对照行：同 val4096 双用（V387 主格口径 W4）；非主判、不进主谱系",
+    "record": {
+      "accepted": true,
+      "cand": "a0b1c4f1e6af6617",
+      "carrier": "4b85e09e6c6571fc",
+      "delta": 0.079345703,
+      "fit_n": 309,
+      "op": "ridge",
+      "parent": "ab0035c6d4a92abd",
+      "s": 1,
+      "se": 0.005058588,
+      "val": 0.815918,
+      "z": 15.685345
+    },
+    "theta_final_sha": "a0b1c4f1e6af6617285f1795a3dc304578b4acd091c4e57e5537bc6f58bf53d3"
+  },
+  "config": {
+    "n_eval": 4000,
+    "primary_seed": 20261222,
+    "ridge_lambda": 1.0,
+    "slow_lineage_keys": [
+      "s",
+      "op",
+      "carrier",
+      "parent",
+      "cand",
+      "fit_n",
+      "val",
+      "delta",
+      "se",
+      "z",
+      "accepted"
+    ],
+    "test_n": 2048,
+    "train_n": 512,
+    "val2_n": 4096,
+    "val2_seed": 20261228,
+    "val_n": 4096,
+    "z_crit": 4.214799669993037
+  },
+  "kind": "0h implementation: theta slow-loop minimal impl (bench/theta_layer) + W4 fix (independent val2 gate)",
+  "main": {
+    "fast": {
+      "accepted": 12,
+      "carrier": {
+        "default": 0,
+        "rules": [
+          {
+            "act": 1,
+            "lits": [
+              [
+                ">=",
+                3,
+                0.29
+              ],
+              [
+                ">",
+                1,
+                0.71
+              ]
+            ]
+          },
+          {
+            "act": 2,
+            "lits": [
+              [
+                ">",
+                0,
+                0.63
+              ],
+              [
+                "<=",
+                1,
+                0.47
+              ]
+            ]
+          }
+        ],
+        "v": 1
+      },
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "complexity": 6,
+      "invalid": 0,
+      "lineage_keys_all_exact": true,
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "rejected": 3988,
+      "seconds": 7.859,
+      "val": 0.736572,
+      "validate_ok": true
+    },
+    "gap_val2_minus_test": 0.034668,
+    "gate_set": "val2",
+    "slow": {
+      "accepted": true,
+      "gate_set": "val2",
+      "lineage_file": "theta_l157_lineage.jsonl",
+      "record": {
+        "accepted": true,
+        "cand": "a0b1c4f1e6af6617",
+        "carrier": "4b85e09e6c6571fc",
+        "delta": 0.076904297,
+        "fit_n": 309,
+        "op": "ridge",
+        "parent": "ab0035c6d4a92abd",
+        "s": 1,
+        "se": 0.004802002,
+        "val": 0.820801,
+        "z": 16.015048
+      },
+      "record_back_ok": true,
+      "replay_ok": true,
+      "seconds": 0.015,
+      "theta_candidate_sha16": "a0b1c4f1e6af6617",
+      "theta_final_sha": "a0b1c4f1e6af6617285f1795a3dc304578b4acd091c4e57e5537bc6f58bf53d3",
+      "theta_init_sha": "ab0035c6d4a92abd0524f81bd76a949f14ee3b383d1940cc4deeffbf0d6d1eed",
+      "val2_final": 0.820801,
+      "val2_init": 0.743896
+    },
+    "test": {
+      "baseline": 0.4404296875,
+      "fast_final_zero_theta": 0.7197265625,
+      "post_slow": 0.7861328125,
+      "post_slow_minus_baseline": 0.345703125,
+      "post_slow_minus_fast_zero_theta": 0.06640625
+    }
+  },
+  "round": "V401",
+  "section": "§470",
+  "total_seconds": 7.943,
+  "val2": {
+    "canonical_sha256": "774dd0b9adb5fbed1eb6b5e24d5527d86e2c98a42d91c505da737eafaa92e038",
+    "intersections": {
+      "test": 0,
+      "train": 0,
+      "val4096": 0
+    },
+    "n": 4096,
+    "seed": 20261228,
+    "unique_x": 4096
+  }
+}

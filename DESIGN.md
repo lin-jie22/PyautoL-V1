@@ -51979,3 +51979,57 @@ kill K1~K3 未触发。
 - 校验器/探针 `probe_v400.py` → `readings_v400.json` **31/31 全过**；`gen_verdicts --check` rc=0（428 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 56 处 0 漂移、3c 428 轮、3d 396/396）。
 - **CI**：`c601053` → run **52057072865**（py3.11 / 3.12 / 3.13 三档全绿）。
+
+---
+
+## §470（V401）—— #3 θ 慢环最小实现 + W4 修（独立 val2 闸；0h、零 LLM、纯 stdlib）
+
+> 用户 2026-12-27 12:45「两个都点头，#2 从余量 0.9305h 支取」⇒ 本轮 = backlog §10.3 实施卡的 **0h 实施**（#2 pilot v2 另轮 V402）。性质（630）：0h 实施轮；合成环境；⛔ 能力进展；⛔ 「已做到慢环固化 / L4」；不改旧读数 / 判决（Phase 1 仍停）。
+
+### 470.1 改动表
+
+| 文件 | 改动 | 旧文 |
+|---|---|---|
+| `bench/theta_layer/`（新建） | `__init__.py`、`theta_v1.py`（稳定实现：镜像 `bench/evidence/l143_s456/theta_v1.py`，`from __future__` 之后逐字节同）、`env_extra.py`（`val2` 生成器：镜像 `env_v1.make_split_n` 取数顺序、seed 20261228、n=4096）、`run_theta_v1.py`（主格 runner：快环锚 → θ 拟合 → **val2** 闸 → 决策后 test 一次 → 对照行 W4） | 不碰 `carrier_proto/`、冻结 8、`mw/*` |
+| `bench/evidence/l157_s470/`（新建） | `PREREG_v401.md`（12:47 跑前落盘；含 val2 预注册 sha256 `774dd0b9…`）、`readings_theta_v1.json`、`theta_l157_init.json` / `theta_l157_final.json`、`theta_l157_lineage.jsonl`、`probe_v401.py` → `readings_v401.json`、`RESULTS_v401.md`、`readings_v401_delivery.json` | — |
+| 记录面 | DESIGN §470（470.1~470.5、纪律 900~902）；README V401 行；ASSESSMENT §19 滚动→V401 + §19.4 条目 + §19.5 锚→V400 补记录 `a7119fb`；`docs/VERDICTS.md` 重生成（429 轮） | backlog §10 卡原样留档；l137~l156 证据零 diff |
+
+### 470.2 读数（零 LLM / 0h / 纯 stdlib；主格 + 对照行）
+
+- **快环锚（逐位 = V369 val4096_z）**：accepted **12**、carrier sha `4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162`、val **.736572**、lineage sha256 `9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083`；complexity 6；lineage keys 恰等 `LINEAGE_KEYS_V1`；7.907s。
+- **val2（独立留出闸集，S2）**：seed **20261228**、n **4096**、unique x **4096**、规范化 sha256 **`774dd0b9adb5fbed1eb6b5e24d5527d86e2c98a42d91c505da737eafaa92e038`**（== PREREG §3 预注册值）；与 train / val4096 / test 的 x 交集 **0 / 0 / 0**。
+- **主格（θ 闸 = val2；W4 洁净格）**：`fit_theta` fit_n **309**（train 未命中区）、cand sha `a0b1c4f1e6af6617…`；val2 **.743896 → .820801**（Δ **+.076904297**、SE **.004802002**、z **16.015048**）⇒ `accept_z` 过，**accepted True**（θ 换新）；慢环 0.016s。
+- **test（决策后只读一次，n=2048）**：baseline **.4404296875**；快环终载体 + zero_theta **.7197265625**；慢环后 **.7861328125**（vs 快 **+.06640625**；vs baseline +.345703125）；`val2_final − test_post_slow` gap **+.034668**。⛔ 把 val2 闸读数叫泛化证据。
+- **对照行（同 val4096 双用 = V387 主格口径 W4；非主判、不进主谱系）**：val4096 **.736572 → .815918**（Δ .079345703、SE .005058588、z 15.685345、accepted True）—— 逐位 = V387 主格。
+- **耗时**：主格全程 **7.943s**（快环 7.859s + 慢环 0.015s + test/写入）；零 LLM、0h。
+
+### 470.3 预测对账（PREREG_v401 §5）
+
+| 预测 | 结果 |
+|---|---|
+| P1 锚逐位复现 V369（accepted 12 / sha / val / lineage） | ✅ 四项全等 |
+| P2 装置逐位：zero_theta 6656/6656；fit_n 309；cand sha `a0b1c4f1…`；负控 10/10 拒 | ✅ |
+| P3 val2 sha == `774dd0b9…`；n=4096；unique=4096；交集 0/0/0 | ✅ |
+| P4 主格 record 可用 val2 独立复算；复跑一致；无 test 泄漏 | ✅ |
+| P5 对照行逐位复现 V387 主格 | ✅ |
+| P6 耗时 < 60s；探针全过；门禁 rc=0 | ✅（见下） |
+| ❓ 主格 val2 上 accepted | 实读 **True**（Δ +.076904297、z 16.015048）—— 不预设、不称「修干净后收益仍在」 |
+
+### 470.4 自踩 / 局限（W1~W6）
+
+**W1** val2（seed 20261228）与 val4096（seed 1002）随机划分不同 ⇒ 主格 val2 的 Δ/z（.076904297 / 16.015048）与 V387 同-val 数（.079345703 / 15.685345）不逐位同属预期；⛔ 读成「W4 修正后增益变大/变小」。
+**W2** 主格只跑主 seed 20261222（V369 锚）；V387 的次格 20261245 本轮未跑 ⇒ 单 seed 描述、无「方向一致」复证。
+**W3** 对照行与主格共用同一 fast 载体与 train 拟合 ⇒ 候选 θ 同一（cand `a0b1c4f1…`），只换闸集；它只演示 W4 口径可逐位复现，不算新证据。
+**W4** val2 一旦用于闸即成为「被看过的闸集」：后续若要改 θ 假设 / 再调，须换新留出（与 V387 W4 同类风险前移），⛔ 反复在同一 val2 上试探。
+**W5** 探针首跑 32/35：① `no_net_words` 命中探针自身（`FORBIDDEN_IMPORTS` 写了未拼接的 `requests`/`openai` 等字面）⇒ 改为拼接串；② `theta_src_no_make_split` 命中 `env_extra.py` docstring 的 `make_split_n` 字面 ⇒ 改为查调用 `make_split(` 与 import 行；③ `runner_test_read_once_after` 发现 **runner 首版在决策前多读了一次 `make_split("test")`（算 val2∩test 交集）** ⇒ 实现修：交集改到决策后 test 读入后再算（读数不变，交集仍 0/0/0；`test` 读入回到唯一 1 次且在决策后）。
+**W6** 门禁 3b 处数预测 57（README 新行 +1），实测 **57 处**（0 漂移）✅ 未破。
+
+### 470.5 纪律
+
+**900.** ⭐ 慢环闸集独立性落成后：闸集证书 = 生成器 + seed + 规范化 sha256 **预注册**（PREREG 先落盘）；主格记录须写 `gate_set`、并用闸集独立复算（val/Δ/SE/z）；同 val 双用只可作**对照行**（带标签、不进主判/主谱系）。
+**901.** ⭐ 0h 实施轮：稳定实现放新目录（`bench/theta_layer/`），与原型**逐字节 / 逐位**对拍（body 相同 + zero_theta 6656/6656 + fit sha 同 + 对照行逐位复现）；负控与泄漏检查为硬判据；⛔ 把实施轮说成能力进展 / L4 / 慢环固化。
+**902.** ⭐ 慢环读数报告口径：主格报闸集 Δ/SE/z/accepted + test（决策后一次）+ `闸集_final − test` gap；闸读数 ⛔ 叫泛化证据；单 seed 须写明；⛔ 把 W4 修正后与旧同-val 数比较说成增益变化。
+
+- 校验器/探针 `probe_v401.py` → `readings_v401.json` **35/35 全过**；`gen_verdicts --check` rc=0（429 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 57 处 0 漂移、3c 429 轮、3d 396/396）。
+- **CI**：（补记录时填）

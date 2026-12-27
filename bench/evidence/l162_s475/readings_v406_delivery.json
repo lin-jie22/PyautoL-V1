@@ -1,0 +1,108 @@
+{
+  "round": "V406",
+  "section": "§475",
+  "kind": "theta_real_record_collection_protocol_and_prereg_draft_zero_budget_design",
+  "llm_round": false,
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0 预算设计/草案轮：零 LLM、零预算、零采集；任何批额度均未动（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "gate_status": {
+    "what": "0-budget design/draft round: #3 real-record x theta slow-loop collection protocol + PREREG drafts",
+    "collected": false,
+    "ran": false,
+    "budget_spent": false,
+    "capability_progress": false,
+    "phase1": "still stopped (unchanged)",
+    "decision": "draft = pending 638 (suggest tier 0 or A; B/C not recommended; any >0.6h needs new allocation)",
+    "design_time_arithmetic": {
+      "nature": "derived; non-reading; non-blind",
+      "headroom_task_mean": 0.03292,
+      "headroom_task_sd": 0.079872,
+      "headroom_pos_tasks": 30,
+      "headroom_rule_hit": 87,
+      "headroom_unhit_rounds": 425,
+      "tasks_with_unhit": 115,
+      "mde80_n42": 0.034501,
+      "z_threshold_n42": 0.051945,
+      "n_for_z": 105,
+      "theta_sim_n_runs": 15,
+      "theta_sim_degenerate_or_negative": 15,
+      "const_theta_identity": "512/512",
+      "theta0_sha16": "ef85a433c27268dc",
+      "price_pool128_1pair_h": [
+        3.4513,
+        3.5426,
+        3.3392
+      ],
+      "suggest_1pair_h": 3.63,
+      "price_pool128_k4_h": [
+        13.805,
+        14.1705,
+        13.3569
+      ],
+      "suggest_k4_h": 14.5,
+      "split_seed": 20261229,
+      "three_way": {
+        "train": 44,
+        "val2": 42,
+        "test": 42
+      },
+      "four_way": {
+        "train": 32,
+        "val": 32,
+        "val2": 32,
+        "test": 32
+      }
+    }
+  },
+  "probe": {
+    "passed": 28,
+    "total": 28,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "98bb086",
+    "run": 52084590097,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 62 declarations 0 drift, 3c 434 rounds, withdraw 396/396); gen_verdicts --check rc=0 (434)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l162_s475/PREREG_v406.md",
+    "bench/evidence/l162_s475/COLLECTION_PROTOCOL_v406_DRAFT.md",
+    "bench/evidence/l162_s475/PREREG_v406_DRAFT.md",
+    "bench/evidence/l162_s475/arith_v406.py",
+    "bench/evidence/l162_s475/arith_v406.json",
+    "bench/evidence/l162_s475/probe_v406.py",
+    "bench/evidence/l162_s475/RESULTS_v406.md",
+    "bench/evidence/l162_s475/readings_v406.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "80a862035752fb1a",
+    "README.md": "19c79e84512a3c0a",
+    "ASSESSMENT.md": "73e8be1a3f93a9c5",
+    "docs/DESIGN_BACKLOG_2026-12.md": "ad50b5fb5d44d038",
+    "docs/VERDICTS.md": "9123e8c626a35cea",
+    "bench/evidence/l162_s475/PREREG_v406.md": "9abae01270dc85bd",
+    "bench/evidence/l162_s475/COLLECTION_PROTOCOL_v406_DRAFT.md": "3c5245426eede672",
+    "bench/evidence/l162_s475/PREREG_v406_DRAFT.md": "192655211c42c9ea",
+    "bench/evidence/l162_s475/arith_v406.py": "1502a88bf6988a1f",
+    "bench/evidence/l162_s475/arith_v406.json": "26d8f80e69a0a337",
+    "bench/evidence/l162_s475/probe_v406.py": "78c6e04dae4411fc",
+    "bench/evidence/l162_s475/RESULTS_v406.md": "39cc97c74bf64b12",
+    "bench/evidence/l162_s475/readings_v406.json": "bbfbabd9704b96ea"
+  },
+  "note": "草案 = 待 638 拍板，不是已批 / 已采集 / 已跑；设计期算术全部非读数、非盲、派生，⛔ 当读数或功效承诺；Phase 1 仍停。"
+}

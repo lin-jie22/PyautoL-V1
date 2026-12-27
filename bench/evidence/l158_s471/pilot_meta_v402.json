@@ -1,0 +1,74 @@
+{
+  "round": "V402",
+  "section": "§471",
+  "smoke": false,
+  "k_target": 100,
+  "k_done": 100,
+  "stop_reason": "completed",
+  "elapsed_total_s": 437.023,
+  "cap_s": 1800.0,
+  "accepted": 3,
+  "rejected": 41,
+  "valid": 44,
+  "invalid": 56,
+  "invalid_reasons": {
+    "call_error": 0,
+    "parse_fail": 0,
+    "apply_fail": 56,
+    "carrier_invalid": 0
+  },
+  "valid_rate": 0.44,
+  "lineage_n": 100,
+  "lineage_sha256": "b4587cadc36a3a83956a680b0aae1fc56aa1d770d46f613c1a013358bc5085f1",
+  "lineage_keys": [
+    "t",
+    "op",
+    "parent",
+    "cand",
+    "val",
+    "delta",
+    "se",
+    "z",
+    "accepted"
+  ],
+  "final_carrier": {
+    "v": 1,
+    "default": 0,
+    "rules": [
+      {
+        "lits": [
+          [
+            ">=",
+            0,
+            0.6
+          ]
+        ],
+        "act": 2
+      }
+    ]
+  },
+  "final_carrier_sha": "7ece8c4f3b145595e301082c87c7e813a312ca31c59e0c9e712ff2910d157510",
+  "final_val": 0.537841797,
+  "n_train": 512,
+  "n_val": 4096,
+  "z_crit": 4.214799669993037,
+  "model": "qwen2.5:7b",
+  "temperature": 0.2,
+  "num_predict": 512,
+  "timeout_s": 150,
+  "pilot_seed": 20261224,
+  "budget": {
+    "quote_s": 540.0,
+    "quote_h": 0.15,
+    "drawn_from_h": 0.9305,
+    "elapsed_h": 0.1214,
+    "remaining_h_main_only": 0.8091,
+    "over_quote": false
+  },
+  "outcome": {
+    "a": 3,
+    "a_ge_2": true,
+    "usable_valid_rate_ge_0.5": false,
+    "slope_reading": "slope_signal"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "round": "V402",
+  "section": "§471",
+  "kind": "pilot_v2_execution_single_edit_object_K100_llm",
+  "llm_round": true,
+  "prereg": "bench/evidence/l158_s471/PREREG_v402.md",
+  "script": "bench/evidence/l158_s471/probe_v402.py",
+  "elapsed_s": 0.183,
+  "p0": {
+    "passed": 28,
+    "total": 28,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_edits",
+      "ok": true,
+      "detail": "order=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "prereg user quote + K=100"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "probe_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "pilot_local_endpoint_only",
+      "ok": true,
+      "detail": "urls=['http://127.0.0.1:11434/api/chat']"
+    },
+    {
+      "name": "raw_lines_100",
+      "ok": true,
+      "detail": "n=100"
+    },
+    {
+      "name": "candidates_lines_100",
+      "ok": true,
+      "detail": "n=100"
+    },
+    {
+      "name": "lineage_lines_100",
+      "ok": true,
+      "detail": "n=100"
+    },
+    {
+      "name": "k_done_100_completed",
+      "ok": true,
+      "detail": "k_done=100 stop=completed smoke=False"
+    },
+    {
+      "name": "lineage_keys_exact",
+      "ok": true,
+      "detail": "keys=['t', 'op', 'parent', 'cand', 'val', 'delta', 'se', 'z', 'accepted']"
+    },
+    {
+      "name": "lineage_replay_bitwise",
+      "ok": true,
+      "detail": "ok=True mismatches=[]"
+    },
+    {
+      "name": "counts_recomputed",
+      "ok": true,
+      "detail": "a=3 valid=44 inv=56 reasons={'call_error': 0, 'parse_fail': 0, 'apply_fail': 56, 'carrier_invalid': 0}"
+    },
+    {
+      "name": "a_rule_applied",
+      "ok": true,
+      "detail": "a=3 a_ge_2=True"
+    },
+    {
+      "name": "usable_rule_applied",
+      "ok": true,
+      "detail": "valid_rate=0.44 usable=False"
+    },
+    {
+      "name": "elapsed_le_cap",
+      "ok": true,
+      "detail": "elapsed=437.023 cap=1800.0"
+    },
+    {
+      "name": "config_frozen",
+      "ok": true,
+      "detail": "model=qwen2.5:7b K=100 cap=1800.0"
+    },
+    {
+      "name": "budget_recorded",
+      "ok": true,
+      "detail": "elapsed_h=0.1214 over_quote=False"
+    },
+    {
+      "name": "prompt_reproducible_t1",
+      "ok": true,
+      "detail": "sha_match=True n_ex=6"
+    },
+    {
+      "name": "raw_has_response_and_error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_test_access_in_pilot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "raw_no_test_key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "design_sec471_disciplines",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_row_v402_last",
+      "ok": true,
+      "detail": "last=| **V402** | **#2 智能变异器 "
+    },
+    {
+      "name": "assess_rolling_anchor_v402",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_430",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（430 轮（✗ 25 / ✓ 56 / · 349））"
+    }
+  ],
+  "pilot": {
+    "k_done": 100,
+    "elapsed_total_s": 437.023,
+    "accepted": 3,
+    "valid": 44,
+    "invalid": 56,
+    "invalid_reasons": {
+      "call_error": 0,
+      "parse_fail": 0,
+      "apply_fail": 56,
+      "carrier_invalid": 0
+    },
+    "valid_rate": 0.44,
+    "outcome": {
+      "a": 3,
+      "a_ge_2": true,
+      "usable_valid_rate_ge_0.5": false,
+      "slope_reading": "slope_signal"
+    },
+    "final_val": 0.537841797,
+    "budget": {
+      "quote_s": 540.0,
+      "quote_h": 0.15,
+      "drawn_from_h": 0.9305,
+      "elapsed_h": 0.1214,
+      "remaining_h_main_only": 0.8091,
+      "over_quote": false
+    }
+  },
+  "sha16": {
+    "bench/evidence/l158_s471/PREREG_v402.md": "308f3edaac4cab4b",
+    "bench/evidence/l158_s471/pilot_v402.py": "1e49996c39a6d1c7",
+    "bench/evidence/l158_s471/pilot_meta_v402.json": "78432533d9bed484",
+    "bench/evidence/l158_s471/pilot_raw_v402.jsonl": "8aebf2eecebe98ce",
+    "bench/evidence/l158_s471/candidates_v402.jsonl": "bd162af10e154da7",
+    "bench/evidence/l158_s471/lineage_v402.jsonl": "de526dc2417d8ffe",
+    "DESIGN.md": "d783df7b9f9ef7f4",
+    "README.md": "56a45f14bd1b6439",
+    "ASSESSMENT.md": "f2e1687d634a38ac",
+    "docs/VERDICTS.md": "9a780219708b9ebd"
+  },
+  "note": "探针零 LLM（不调用模型）；只读复核/重放；一轮 pilot，⛔ 能力进展 / ⛔ k=4 结论。"
+}

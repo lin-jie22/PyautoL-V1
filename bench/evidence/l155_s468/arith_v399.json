@@ -1,0 +1,56 @@
+{
+  "round": "V399",
+  "section": "§468",
+  "kind": "derived_arithmetic_planning_only",
+  "source": "bench/evidence/l154_s467/readings_v398.json",
+  "observed": {
+    "n_test": 64,
+    "up": 1,
+    "down": 0,
+    "tie": 63,
+    "p_sign_one_sided": 0.5,
+    "discordance_rate": "1/64"
+  },
+  "alpha_one_sided": 0.05,
+  "all_win_threshold_up": 5,
+  "p_at_threshold": 0.03125,
+  "p_at_below": 0.0625,
+  "hours_per_test_question": 0.19044,
+  "target_power_heuristic": 0.8,
+  "rows": [
+    {
+      "rate": "1/64",
+      "rate_float": 0.015625,
+      "n_min": 429,
+      "p_at_n_min": 0.800358,
+      "p_at_n_min_minus_1": 0.798741,
+      "hours_linear": 81.7,
+      "hours_raw": 81.6997
+    },
+    {
+      "rate": "3/64",
+      "rate_float": 0.046875,
+      "n_min": 143,
+      "p_at_n_min": 0.804831,
+      "p_at_n_min_minus_1": 0.799957,
+      "hours_linear": 27.2,
+      "hours_raw": 27.2332
+    },
+    {
+      "rate": "6/64",
+      "rate_float": 0.09375,
+      "n_min": 71,
+      "p_at_n_min": 0.806907,
+      "p_at_n_min_minus_1": 0.796895,
+      "hours_linear": 13.5,
+      "hours_raw": 13.5214
+    }
+  ],
+  "assumptions": [
+    "非平局率 r 固定（不随 n 变）",
+    "非平局全为胜（乐观上界；胜负混合时所需 n 更大）",
+    "题量翻倍耗时线性（V398：8-pass 12.1883h / 64 test 题）",
+    "val 同步放大不改闸的接受率（未验证；实际上会改）"
+  ],
+  "note": "派生算术，规划用；非读数、非功效宣称、非承诺；⛔ 当功效结论。"
+}

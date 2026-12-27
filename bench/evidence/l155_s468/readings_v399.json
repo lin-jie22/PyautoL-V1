@@ -1,0 +1,199 @@
+{
+  "round": "V399",
+  "section": "§468",
+  "kind": "maintenance_docs_plus_derived_arithmetic",
+  "llm_round": false,
+  "prereg": "bench/evidence/l155_s468/PREREG_v399.md",
+  "script": "bench/evidence/l155_s468/probe_v399.py",
+  "elapsed_s": 1.887,
+  "p0": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_edits",
+      "ok": true,
+      "detail": "mtime_order=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "prereg user quotes"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs_changed=6 bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "fr_sec6_exists",
+      "ok": true,
+      "detail": "sec6 heading"
+    },
+    {
+      "name": "fr_top_pointer",
+      "ok": true,
+      "detail": "pointer line"
+    },
+    {
+      "name": "fr_old_sections_unchanged",
+      "ok": true,
+      "detail": "old_sections=5 bad=[]"
+    },
+    {
+      "name": "fr_sec6_table_10_rows",
+      "ok": true,
+      "detail": "hidx=6 rows=10 cell_lens=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3]"
+    },
+    {
+      "name": "fr_sec6_covers_items",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "fr_sec6_v385_v387_numbers",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "fr_sec6_v386_v398_numbers",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "fr_sec6_v390_v391_v392_numbers",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "fr_sec6_arith_numbers",
+      "ok": true,
+      "detail": "missing=[] recompute_ok=True rec={'1/64': 429, '3/64': 143, '6/64': 71} h={'1/64': 81.7, '3/64': 27.2, '6/64': 13.5}"
+    },
+    {
+      "name": "fr_sec6_arith_labeled",
+      "ok": true,
+      "detail": "labels"
+    },
+    {
+      "name": "fr_sec6_not_claims",
+      "ok": true,
+      "detail": "not-claims"
+    },
+    {
+      "name": "bk_sec9_exists",
+      "ok": true,
+      "detail": "sec9 heading"
+    },
+    {
+      "name": "bk_old_sections_unchanged",
+      "ok": true,
+      "detail": "old_sections=7 bad=[]"
+    },
+    {
+      "name": "bk_sec9_o1_o5_rows",
+      "ok": true,
+      "detail": "nums=['O1', 'O2', 'O3', 'O4', 'O5'] lens=[6, 6, 6, 6, 6]"
+    },
+    {
+      "name": "bk_sec9_prices",
+      "ok": true,
+      "detail": "prices"
+    },
+    {
+      "name": "bk_sec9_mapping",
+      "ok": true,
+      "detail": "mapping"
+    },
+    {
+      "name": "bk_sec9_opinion_marked",
+      "ok": true,
+      "detail": "opinion label"
+    },
+    {
+      "name": "design_sec468",
+      "ok": true,
+      "detail": "sec468"
+    },
+    {
+      "name": "design_468_subsections",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "design_468_disciplines",
+      "ok": true,
+      "detail": "895/896"
+    },
+    {
+      "name": "readme_row_v399_last",
+      "ok": true,
+      "detail": "last=| **V399** | **维护轮：前"
+    },
+    {
+      "name": "assess_rolling_anchor_v399",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_427",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（427 轮（✗ 25 / ✓ 56 / · 346））"
+    }
+  ],
+  "arith": {
+    "rows": [
+      {
+        "rate": "1/64",
+        "n_min": 429,
+        "hours_linear": 81.7
+      },
+      {
+        "rate": "3/64",
+        "n_min": 143,
+        "hours_linear": 27.2
+      },
+      {
+        "rate": "6/64",
+        "n_min": 71,
+        "hours_linear": 13.5
+      }
+    ],
+    "source": "bench/evidence/l154_s467/readings_v398.json",
+    "note": "派生算术，规划用；非读数、非功效宣称"
+  },
+  "sha16": {
+    "docs/FRONTIER_2026-12.md": "905196e43b9627b2",
+    "docs/DESIGN_BACKLOG_2026-12.md": "6c823104616d54e2",
+    "DESIGN.md": "209a5e841c1f8c3b",
+    "README.md": "1008fdbedd30c06b",
+    "ASSESSMENT.md": "3019c1d0ba42fe7b",
+    "docs/VERDICTS.md": "41bb584076b93f50",
+    "bench/evidence/l155_s468/arith_v399.json": "f15849d782b2e90d",
+    "bench/evidence/l155_s468/arith_v399.py": "dbea94d36b38643d",
+    "bench/evidence/l155_s468/PREREG_v399.md": "30824914e2c22958"
+  },
+  "note": "零 LLM、零 mw/*、零预算；只读对拍；不改任何旧读数/判决（Phase 1 仍停）。"
+}

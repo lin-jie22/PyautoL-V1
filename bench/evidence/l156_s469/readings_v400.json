@@ -1,0 +1,205 @@
+{
+  "round": "V400",
+  "section": "§469",
+  "kind": "design_round_o1_ledger_plus_v2_design_plus_theta_card",
+  "llm_round": false,
+  "prereg": "bench/evidence/l156_s469/PREREG_v400.md",
+  "script": "bench/evidence/l156_s469/probe_v400.py",
+  "elapsed_s": 0.174,
+  "p0": {
+    "passed": 31,
+    "total": 31,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_edits",
+      "ok": true,
+      "detail": "mtime_order=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "prereg user quote"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs_changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "bk_sec10_exists",
+      "ok": true,
+      "detail": "sec10 heading"
+    },
+    {
+      "name": "bk_old_sections_unchanged",
+      "ok": true,
+      "detail": "old_sections=8 bad=[]"
+    },
+    {
+      "name": "bk_sec101_o1_ledger",
+      "ok": true,
+      "detail": "missing=[] recompute_ok=True"
+    },
+    {
+      "name": "bk_sec101_o1_ratified",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec102_v2_diagnoses",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec102_v2_protocol",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec102_v2_criteria",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec102_v2_power_labeled",
+      "ok": true,
+      "detail": "missing=[] recompute_ok=True rec={'2%': 0.597, '3%': 0.805, '5%': 0.963}"
+    },
+    {
+      "name": "bk_sec102_v2_quote",
+      "ok": true,
+      "detail": "missing=[] recompute_ok=True"
+    },
+    {
+      "name": "bk_sec102_v2_kill",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec103_theta_goal",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec103_theta_anchor",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec103_theta_slots",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec103_theta_steps_accept",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec103_theta_budget",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec104_decision_table",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec105_no_claims",
+      "ok": true,
+      "detail": "occ=4 all_neg=True"
+    },
+    {
+      "name": "design_sec469",
+      "ok": true,
+      "detail": "sec469"
+    },
+    {
+      "name": "design_469_subsections",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "design_469_disciplines",
+      "ok": true,
+      "detail": "897/898/899"
+    },
+    {
+      "name": "design_469_ci_placeholder",
+      "ok": true,
+      "detail": "ci_line=（补记录时填）"
+    },
+    {
+      "name": "readme_row_v400_last",
+      "ok": true,
+      "detail": "last=| **V400** | **0 预算设计 / "
+    },
+    {
+      "name": "assess_rolling_anchor_v400",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_428",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（428 轮（✗ 25 / ✓ 56 / · 347））"
+    }
+  ],
+  "derived_arith": {
+    "o1": {
+      "over_s": 4746,
+      "gap_s": 1182,
+      "gap_h": 0.3283
+    },
+    "v2": {
+      "p0": 0.003,
+      "K": 100,
+      "a_crit": 2,
+      "p_X_ge_a_crit_under_p0": 0.0367,
+      "power_at_a_crit": {
+        "2%": 0.597,
+        "3%": 0.805,
+        "5%": 0.963
+      },
+      "per_call_s": 3.5173,
+      "cost_s": 351.73,
+      "cost_h": 0.0977,
+      "cost_with_retry_h": 0.1172
+    },
+    "note": "派生算术，非读数、非功效承诺"
+  },
+  "sha16": {
+    "docs/DESIGN_BACKLOG_2026-12.md": "6090824ad46f6f4c",
+    "DESIGN.md": "511d2147b1472ac9",
+    "README.md": "d8370defc7e27fa4",
+    "ASSESSMENT.md": "58eaa82674743b24",
+    "docs/VERDICTS.md": "f9b47d632b018daf",
+    "bench/evidence/l156_s469/arith_v400.json": "fabd6f54072a8c01",
+    "bench/evidence/l156_s469/arith_v400.py": "7f1b93808adac5b0",
+    "bench/evidence/l156_s469/PREREG_v400.md": "9abde3f5b3a96cbe"
+  },
+  "note": "零 LLM、零 mw/*、零预算；只读对拍；不改任何旧读数/判决（Phase 1 仍停）。"
+}

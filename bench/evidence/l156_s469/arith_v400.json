@@ -1,0 +1,58 @@
+{
+  "round": "V400",
+  "section": "§469",
+  "kind": "derived_arithmetic_only",
+  "llm_round": false,
+  "o1_ledger": {
+    "batch_s": 39132,
+    "used_s": 43878,
+    "over_s": 4746,
+    "over_h": 1.3183,
+    "used_h": 12.1883,
+    "old_rem_s": 3564,
+    "gap_s": 1182,
+    "gap_h": 0.3283,
+    "gap_h_raw": 0.3283333333333333,
+    "checks": {
+      "over_eq": true,
+      "gap_eq": true,
+      "gap_h_eq": true,
+      "old_rem_note": "0.99h 登记值=3564s；24.4-23.413=0.987h=3553.2s（舍入差 10.8s，沿用登记口径）"
+    },
+    "ratified": "用户 2026-12-27 12:21「先做 O1 平账」⇒ 追认 0.3283h；追认 ≠ 新预算、不产生可花余额",
+    "other_batches": {
+      "new_13_03h_total": 13.03,
+      "new_13_03h_used": 12.4187,
+      "new_13_03h_unused": 0.6113,
+      "pilot_line_cap_s": 3420,
+      "pilot_line_used_s": 70.347,
+      "pilot_line_left_h": 0.9305,
+      "v397_batch_eff_s": 18027,
+      "v397_batch_eff_left_h": 9.4925
+    }
+  },
+  "v2_pilot_sensitivity": {
+    "p0": 0.003,
+    "K": 100,
+    "a_crit": 2,
+    "p_X_ge_a_crit_under_p0": 0.0367,
+    "p_X_ge_1_under_p0": 0.2595,
+    "power_at_a_crit": {
+      "2%": 0.597,
+      "3%": 0.805,
+      "5%": 0.963
+    },
+    "v1_false_pos_K20_a1": 0.0583,
+    "per_call_s": 3.5173,
+    "cost_s": 351.73,
+    "cost_h": 0.0977,
+    "cost_with_retry_h": 0.1172,
+    "quote_h": 0.15,
+    "note": "派生算术，非读数、非功效承诺；假设：独立同分布、p0 不随 incumbent 变（未验证）、耗时线性"
+  },
+  "source_readings": [
+    "bench/evidence/l154_s467/elapsed_sum.txt",
+    "bench/evidence/l154_s467/readings_v398.json",
+    "bench/evidence/l141_s454/readings_v385.json"
+  ]
+}

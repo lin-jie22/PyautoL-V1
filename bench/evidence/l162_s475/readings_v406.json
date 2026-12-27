@@ -1,0 +1,233 @@
+{
+  "round": "V406",
+  "section": "§475",
+  "kind": "theta_real_record_collection_protocol_and_prereg_draft_zero_budget_design",
+  "llm_round": false,
+  "prereg": "bench/evidence/l162_s475/PREREG_v406.md",
+  "script": "bench/evidence/l162_s475/probe_v406.py",
+  "elapsed_s": 0.188,
+  "p0": {
+    "passed": 28,
+    "total": 28,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "early=PREREG_v406_DRAFT.md mtime_ok=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs_changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "diff_lines=0 status_lines=0"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "py=['arith_v406.py', 'probe_v406.py'] hits={}"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "changed=[] arith_inputs_match=True"
+    },
+    {
+      "name": "bk_sec12_exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bk_old_sections_unchanged",
+      "ok": true,
+      "detail": "prefix_ok=True tail_head='\\n---\\n\\n## 12 '"
+    },
+    {
+      "name": "bk_sec12_drafts",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec12_arith",
+      "ok": true,
+      "detail": "missing=[] tokens=['+.0329', '.0345', '.0519', 'n≥105'] recomp=True"
+    },
+    {
+      "name": "bk_sec12_no_overclaim",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "cp_exists_sections",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "cp_pool_protocol",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "cp_split",
+      "ok": true,
+      "detail": "missing=[] sp_ok=True"
+    },
+    {
+      "name": "cp_guardrails",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "cp_price",
+      "ok": true,
+      "detail": "missing=[] price_recomp_ok=True"
+    },
+    {
+      "name": "pd_exists_sections",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "pd_definition",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "pd_gates",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "pd_decision_table",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "pd_power_table",
+      "ok": true,
+      "detail": "missing=[] recomp=True mde42=0.034501 z42=0.051945 n_for_z=105 n_deg=15"
+    },
+    {
+      "name": "pd_marks_nonblind",
+      "ok": true,
+      "detail": "marks=设计期/非盲/非读数/读过/既有"
+    },
+    {
+      "name": "arith_price_recompute",
+      "ok": true,
+      "detail": "{\"t_old\": 48.5333, \"t_new\": 49.8181, \"t_t3\": 46.958, \"p128_1_old\": 3.4513, \"p128_1_new\": 3.5426, \"p128_1_t3\": 3.3392, \"p128_k4_old\": 13.805, \"p128_k4_new\": 14.1705, \"p128_k4_t3\": 13.3569, \"p45_1_old\": 1.2133, \"p45_k4_old\": 4.8533, \"sug_1\": 3.63, \"sug_k4\": 14.5, \"sug_45\": 1.24}"
+    },
+    {
+      "name": "arith_headroom_recompute",
+      "ok": true,
+      "detail": "carrier_ok=True rec={\"rounds\": 512, \"rule_hit\": 87, \"unhit_rounds\": 425, \"tasks_with_unhit\": 115, \"oracle_round_gain_mean\": 0.039659, \"oracle_task_gain_mean\": 0.03292, \"oracle_task_gain_sd\": 0.079872, \"oracle_task_gain_pos_tasks\": 30, \"oracle_task_gain_r1_only_mean\": 0.03007, \"oracle_task_gain_r1_only_sd\": 0.123674}"
+    },
+    {
+      "name": "arith_theta_sim",
+      "ok": true,
+      "detail": "n_runs=15 n_deg=15 diff=[]"
+    },
+    {
+      "name": "records_surface",
+      "ok": true,
+      "detail": "design=True readme=True assess=True (miss=[]) verdicts=True [✅ 判决索引与 DESIGN 一致（434 轮（✗ 25 / ✓ 56 / · 353））]"
+    }
+  ],
+  "design_arith_summary": {
+    "price": {
+      "t_old": 48.5333,
+      "t_new": 49.8181,
+      "t_t3": 46.958,
+      "p128_1_old": 3.4513,
+      "p128_1_new": 3.5426,
+      "p128_1_t3": 3.3392,
+      "p128_k4_old": 13.805,
+      "p128_k4_new": 14.1705,
+      "p128_k4_t3": 13.3569,
+      "p45_1_old": 1.2133,
+      "p45_k4_old": 4.8533,
+      "sug_1": 3.63,
+      "sug_k4": 14.5,
+      "sug_45": 1.24
+    },
+    "headroom": {
+      "rounds": 512,
+      "rule_hit": 87,
+      "unhit_rounds": 425,
+      "tasks_with_unhit": 115,
+      "oracle_round_gain_mean": 0.039659,
+      "oracle_task_gain_mean": 0.03292,
+      "oracle_task_gain_sd": 0.079872,
+      "oracle_task_gain_pos_tasks": 30,
+      "oracle_task_gain_r1_only_mean": 0.03007,
+      "oracle_task_gain_r1_only_sd": 0.123674
+    },
+    "power": {
+      "mde42": 0.034501,
+      "z42": 0.051945,
+      "n_for_z": 105,
+      "C_mde": 2.7994,
+      "z_crit": 4.214799669993037,
+      "mu": 0.03292,
+      "sd": 0.079872
+    },
+    "const_theta_identity": {
+      "default": 2,
+      "ok": 512,
+      "theta0_sha16": "ef85a433c27268dc",
+      "total": 512
+    },
+    "theta_sim": {
+      "n_runs": 15,
+      "n_test_mean_le_0": 15
+    },
+    "splits": {
+      "seed": 20261229,
+      "three": {
+        "train": 44,
+        "val2": 42,
+        "test": 42
+      },
+      "four": {
+        "train": 32,
+        "val": 32,
+        "val2": 32,
+        "test": 32
+      },
+      "disjoint_union_128": true
+    }
+  },
+  "sha16": {
+    "PREREG_v406.md": "9abae01270dc85bd",
+    "COLLECTION_PROTOCOL_v406_DRAFT.md": "3c5245426eede672",
+    "PREREG_v406_DRAFT.md": "192655211c42c9ea",
+    "arith_v406.py": "1502a88bf6988a1f",
+    "arith_v406.json": "26d8f80e69a0a337",
+    "RESULTS_v406.md": "588a804d1d6db41e",
+    "DESIGN.md": "1c64227bd474f1fb",
+    "README.md": "180c75c7ad303d6c",
+    "ASSESSMENT.md": "45e9156ba43a5f88",
+    "docs/VERDICTS.md": "9123e8c626a35cea"
+  },
+  "note": "设计期算术全部为派生（非读数、非盲）；⛔ 当读数/功效承诺；草案待 638 拍板，未采集、未开跑。"
+}

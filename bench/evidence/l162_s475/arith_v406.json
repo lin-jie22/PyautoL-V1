@@ -1,0 +1,571 @@
+{
+  "carrier": {
+    "b1_sha": "41a08aa3709476a0edfe07aa7707c4707a4c3856669b24f0e634471f06ee1edf",
+    "complexity": 8,
+    "default": 2,
+    "sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5"
+  },
+  "concl": {
+    "default_draft_tier": "0（停/0h 装置轮）除非 638 另批",
+    "headroom_below_mde_at_n42": true,
+    "n_for_z_at_oracle_mean": 105,
+    "non_blind": true,
+    "note": "以上全是派生算术；⛔ 当读数/功效承诺。",
+    "theta_sim_all_degenerate_or_negative": true,
+    "z_gate_unreachable_at_n42_even_for_oracle": true
+  },
+  "const_theta_identity": {
+    "default": 2,
+    "ok": 512,
+    "theta0_sha16": "ef85a433c27268dc",
+    "total": 512
+  },
+  "headroom": {
+    "carrier_default": 2,
+    "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+    "complexity": 8,
+    "oracle_round_gain_mean": 0.039659,
+    "oracle_task_gain_mean": 0.03292,
+    "oracle_task_gain_pos_tasks": 30,
+    "oracle_task_gain_r1_only_mean": 0.03007,
+    "oracle_task_gain_r1_only_sd": 0.123674,
+    "oracle_task_gain_sd": 0.079872,
+    "rounds": 512,
+    "rule_hit": 87,
+    "rule_hit_frac": 0.1699,
+    "tasks_with_unhit": 115,
+    "unhit_rounds": 425
+  },
+  "inputs": {
+    "env_v5.py": "fef80e0cae7df29f",
+    "readings_theta_v1.json": "eef900077dec3789",
+    "readings_v398.json": "1810b54d651d163c",
+    "split_v397.json": "8922450ae55199fd",
+    "suite_pool128.jsonl": "522b3a0ef5511628",
+    "theta_v1.py": "790ac2bb986312b7"
+  },
+  "kind": "design_time_arithmetic_non_reading",
+  "power": {
+    "C_mde": 2.7994,
+    "half_oracle_n_for_z": 419,
+    "mde80_by_n": {
+      "15": 0.057732,
+      "32": 0.039526,
+      "42": 0.034501,
+      "64": 0.027949
+    },
+    "mde_le_headroom_at_n42": false,
+    "mu_used": 0.03292,
+    "n_for_t_at_oracle_mean": 47,
+    "n_for_z_at_oracle_mean": 105,
+    "sd_used": 0.079872,
+    "sign_kmin_by_n": {
+      "32": 22,
+      "42": 27,
+      "64": 40
+    },
+    "z_crit": 4.214799669993037,
+    "z_gate_reachable_at_n42_for_oracle": false,
+    "z_threshold_by_n": {
+      "15": 0.086921,
+      "32": 0.059511,
+      "42": 0.051945,
+      "64": 0.042081
+    }
+  },
+  "price": {
+    "calibers": {
+      "t_new_s_per_task_pass": 49.8181,
+      "t_new_src": "V386 T2 44637s/896",
+      "t_old_s_per_task_pass": 48.5333,
+      "t_old_src": "V359 17472s/360",
+      "t_t3_s_per_task_pass": 46.958,
+      "t_t3_src": "V397 A1 4207 + V398 43878 = 48085s/1024"
+    },
+    "pool128_1pair": {
+      "t_new_h": 3.5426,
+      "t_old_h": 3.4513,
+      "t_t3_h": 3.3392
+    },
+    "pool128_k4": {
+      "t_new_h": 14.1705,
+      "t_old_h": 13.805,
+      "t_t3_h": 13.3569
+    },
+    "pool45_1pair": {
+      "t_old_h": 1.2133
+    },
+    "pool45_k4": {
+      "t_old_h": 4.8533
+    },
+    "suggest": {
+      "pool128_1pair_h": 3.63,
+      "pool128_k4_h": 14.5,
+      "pool45_1pair_h": 1.24,
+      "pool45_1pair_note": "pool45 无 t_new 口径（未在 pool45 测过 T2 单价）；按 t_old 1.2133h 计，+2.33% ⇒ 1.24h（V375 记 1.21325h）",
+      "rule": "建议额 = round(T_B × 1.0233, 2)（V396 同口径 +2.33% buffer；k4 值 14.50 即 V396 的 14.5h）"
+    }
+  },
+  "round": "V406",
+  "section": "§475",
+  "splits": {
+    "four_way": {
+      "disjoint_union_128": true,
+      "sizes": {
+        "test": 32,
+        "train": 32,
+        "val": 32,
+        "val2": 32
+      }
+    },
+    "note": "id 排序 → random.Random(seed).shuffle → 依次切份",
+    "seed": 20261229,
+    "three_way": {
+      "disjoint_union_128": true,
+      "sizes": {
+        "test": 42,
+        "train": 44,
+        "val2": 42
+      }
+    }
+  },
+  "theta_sim": {
+    "modes": [
+      "A",
+      "B",
+      "Bal"
+    ],
+    "n_runs": 15,
+    "n_test_mean_le_0": 15,
+    "note": "设计期非盲试算（读全部 128 题既有记录；非读数、非功效）",
+    "runs": [
+      {
+        "argmax_counts": [
+          0,
+          0,
+          512
+        ],
+        "fit_n": 148,
+        "mode": "A",
+        "seed": 20261229,
+        "test": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "theta_sha16": "3ba12967c124f2b0",
+        "val2": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          479,
+          33,
+          0
+        ],
+        "fit_n": 148,
+        "mode": "B",
+        "seed": 20261229,
+        "test": {
+          "mean": -0.043175,
+          "neg": 9,
+          "pos": 7,
+          "sd": 0.179302,
+          "sign_p": 0.772751,
+          "ties": 26
+        },
+        "theta_sha16": "33277b03bac7195b",
+        "val2": {
+          "mean": -0.067279,
+          "neg": 16,
+          "pos": 4,
+          "sd": 0.153181,
+          "sign_p": 0.998712,
+          "ties": 22
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          269,
+          243,
+          0
+        ],
+        "fit_n": 148,
+        "mode": "Bal",
+        "seed": 20261229,
+        "test": {
+          "mean": -0.038095,
+          "neg": 6,
+          "pos": 2,
+          "sd": 0.138666,
+          "sign_p": 0.964844,
+          "ties": 34
+        },
+        "theta_sha16": "f9b6ceb9e18563b7",
+        "val2": {
+          "mean": -0.042683,
+          "neg": 10,
+          "pos": 1,
+          "sd": 0.126124,
+          "sign_p": 0.999512,
+          "ties": 31
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          0,
+          0,
+          512
+        ],
+        "fit_n": 147,
+        "mode": "A",
+        "seed": 20261230,
+        "test": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "theta_sha16": "f9c59ef73948e222",
+        "val2": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          490,
+          22,
+          0
+        ],
+        "fit_n": 147,
+        "mode": "B",
+        "seed": 20261230,
+        "test": {
+          "mean": -0.084129,
+          "neg": 16,
+          "pos": 2,
+          "sd": 0.152739,
+          "sign_p": 0.999928,
+          "ties": 24
+        },
+        "theta_sha16": "70671b64fab6421b",
+        "val2": {
+          "mean": -0.067233,
+          "neg": 16,
+          "pos": 7,
+          "sd": 0.192928,
+          "sign_p": 0.982655,
+          "ties": 19
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          314,
+          198,
+          0
+        ],
+        "fit_n": 147,
+        "mode": "Bal",
+        "seed": 20261230,
+        "test": {
+          "mean": -0.045565,
+          "neg": 11,
+          "pos": 3,
+          "sd": 0.137423,
+          "sign_p": 0.99353,
+          "ties": 28
+        },
+        "theta_sha16": "054a07cee91b8085",
+        "val2": {
+          "mean": -0.058266,
+          "neg": 12,
+          "pos": 6,
+          "sd": 0.187256,
+          "sign_p": 0.951874,
+          "ties": 24
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          0,
+          0,
+          512
+        ],
+        "fit_n": 141,
+        "mode": "A",
+        "seed": 1,
+        "test": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "theta_sha16": "172538c296fa9847",
+        "val2": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          504,
+          8,
+          0
+        ],
+        "fit_n": 141,
+        "mode": "B",
+        "seed": 1,
+        "test": {
+          "mean": -0.063805,
+          "neg": 17,
+          "pos": 7,
+          "sd": 0.164227,
+          "sign_p": 0.988672,
+          "ties": 18
+        },
+        "theta_sha16": "a13de1f170af004a",
+        "val2": {
+          "mean": -0.026661,
+          "neg": 11,
+          "pos": 5,
+          "sd": 0.108618,
+          "sign_p": 0.961594,
+          "ties": 26
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          221,
+          291,
+          0
+        ],
+        "fit_n": 141,
+        "mode": "Bal",
+        "seed": 1,
+        "test": {
+          "mean": -0.026413,
+          "neg": 9,
+          "pos": 3,
+          "sd": 0.107001,
+          "sign_p": 0.980713,
+          "ties": 30
+        },
+        "theta_sha16": "df39a40d5e908df4",
+        "val2": {
+          "mean": 0.007242,
+          "neg": 3,
+          "pos": 3,
+          "sd": 0.06862,
+          "sign_p": 0.65625,
+          "ties": 36
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          10,
+          0,
+          502
+        ],
+        "fit_n": 152,
+        "mode": "A",
+        "seed": 7,
+        "test": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "theta_sha16": "669a3d546f59a495",
+        "val2": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          485,
+          27,
+          0
+        ],
+        "fit_n": 152,
+        "mode": "B",
+        "seed": 7,
+        "test": {
+          "mean": -0.091567,
+          "neg": 15,
+          "pos": 2,
+          "sd": 0.175918,
+          "sign_p": 0.999863,
+          "ties": 25
+        },
+        "theta_sha16": "822e363bcf83ae16",
+        "val2": {
+          "mean": -0.064727,
+          "neg": 16,
+          "pos": 4,
+          "sd": 0.154609,
+          "sign_p": 0.998712,
+          "ties": 22
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          258,
+          254,
+          0
+        ],
+        "fit_n": 152,
+        "mode": "Bal",
+        "seed": 7,
+        "test": {
+          "mean": -0.066815,
+          "neg": 9,
+          "pos": 1,
+          "sd": 0.163734,
+          "sign_p": 0.999023,
+          "ties": 32
+        },
+        "theta_sha16": "62278db9408e0945",
+        "val2": {
+          "mean": -0.029092,
+          "neg": 8,
+          "pos": 2,
+          "sd": 0.12345,
+          "sign_p": 0.989258,
+          "ties": 32
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          0,
+          0,
+          512
+        ],
+        "fit_n": 138,
+        "mode": "A",
+        "seed": 101,
+        "test": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "theta_sha16": "0425d3eb5b732128",
+        "val2": {
+          "mean": 0.0,
+          "neg": 0,
+          "pos": 0,
+          "sd": 0.0,
+          "sign_p": 1.0,
+          "ties": 42
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          500,
+          12,
+          0
+        ],
+        "fit_n": 138,
+        "mode": "B",
+        "seed": 101,
+        "test": {
+          "mean": -0.097413,
+          "neg": 14,
+          "pos": 5,
+          "sd": 0.197144,
+          "sign_p": 0.990395,
+          "ties": 23
+        },
+        "theta_sha16": "1ba2398bc8e3d496",
+        "val2": {
+          "mean": -0.040998,
+          "neg": 13,
+          "pos": 5,
+          "sd": 0.13611,
+          "sign_p": 0.984558,
+          "ties": 24
+        },
+        "validate_ok": true
+      },
+      {
+        "argmax_counts": [
+          255,
+          257,
+          0
+        ],
+        "fit_n": 138,
+        "mode": "Bal",
+        "seed": 101,
+        "test": {
+          "mean": -0.052802,
+          "neg": 8,
+          "pos": 3,
+          "sd": 0.154201,
+          "sign_p": 0.967285,
+          "ties": 31
+        },
+        "theta_sha16": "34cfdf92e42e4ebe",
+        "val2": {
+          "mean": -0.009524,
+          "neg": 5,
+          "pos": 3,
+          "sd": 0.079582,
+          "sign_p": 0.855469,
+          "ties": 34
+        },
+        "validate_ok": true
+      }
+    ],
+    "seeds": [
+      20261229,
+      20261230,
+      1,
+      7,
+      101
+    ]
+  }
+}

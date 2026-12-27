@@ -1,0 +1,148 @@
+{
+  "round": "V402",
+  "section": "§471",
+  "kind": "pilot_v2_execution_single_edit_object_K100_real_llm",
+  "llm_round": true,
+  "budget": {
+    "drawn_from_h": 0.9305,
+    "pilot_elapsed_s": 437.023,
+    "pilot_elapsed_h": 0.1214,
+    "smoke_elapsed_s": 8.056,
+    "smoke_elapsed_h": 0.0022,
+    "total_charged_s": 445.079,
+    "total_charged_h": 0.1236,
+    "remaining_h": 0.8069,
+    "quote_s": 540.0,
+    "within_quote": true,
+    "note": "pilot 主体 0.1214h ≤ 0.15h 报价；冒烟 1 次 8.056s 计入同一余量（meta.budget 只记主体口径）"
+  },
+  "gate_status": {
+    "what": "1-pass pilot v2 (K=100) of smart mutator with single-edit-object schema on synthetic env; qwen2.5:7b local",
+    "capability_progress": false,
+    "phases_verdicts_changed": false,
+    "phase1": "still stopped (unchanged)",
+    "p1_chain": true,
+    "p2_slope_reading_a": 3,
+    "p2_a_ge_2": true,
+    "p3_usable_valid_rate_ge_0.5": false,
+    "p4_elapsed_le_900s": true,
+    "kill_k3_triggered": true,
+    "decision": "K3 触发（valid 44/100=0.44 < 0.5）⇒ 停并改协议（另批）；a=3 仅为斜率读数，不启动 k=4"
+  },
+  "probe": {
+    "passed": 28,
+    "total": 28,
+    "all_checks": true,
+    "elapsed_s": 0.183,
+    "note": "first run 27/28 (probe_no_net_words self-hit on expected URL literal) -> fixed -> 28/28"
+  },
+  "pilot": {
+    "k_done": 100,
+    "stop_reason": "completed",
+    "elapsed_total_s": 437.023,
+    "call_sum_s": 436.7,
+    "mean_call_s": 4.367,
+    "max_call_s": 5.901,
+    "retries": 0,
+    "valid": 44,
+    "invalid": 56,
+    "invalid_reasons": {
+      "call_error": 0,
+      "parse_fail": 0,
+      "apply_fail": 56,
+      "carrier_invalid": 0
+    },
+    "apply_fail_breakdown": {
+      "i_range": 32,
+      "j_range": 19,
+      "lit_invalid": 5
+    },
+    "valid_rate": 0.44,
+    "accepted": 3,
+    "rejected": 41,
+    "accepted_steps": [
+      {
+        "t": 42,
+        "edit_op": "add_rule",
+        "response": "{\"op\":\"add_rule\",\"pos\":0,\"act\":2,\"lit\":[\">=\",0,0.5]}",
+        "delta": 0.047851562,
+        "z": 5.332567,
+        "val": 0.511474609
+      },
+      {
+        "t": 43,
+        "edit_op": "edit_thr",
+        "response": "{\"op\":\"edit_thr\",\"i\":0,\"j\":0,\"thr\":0.55}",
+        "delta": 0.014404297,
+        "z": 5.337673,
+        "val": 0.525878906
+      },
+      {
+        "t": 81,
+        "edit_op": "edit_thr",
+        "response": "{\"op\":\"edit_thr\",\"i\":0,\"j\":0,\"thr\":0.6}",
+        "delta": 0.011962891,
+        "z": 4.662634,
+        "val": 0.537841797
+      }
+    ],
+    "valid_delta_distribution": {
+      "gt0": 14,
+      "eq0": 4,
+      "lt0": 26
+    },
+    "edit_op_distribution_all": {
+      "edit_thr": 44,
+      "retarget_rule": 31,
+      "add_rule": 16,
+      "edit_feat": 9
+    },
+    "final_val": 0.537841797,
+    "final_carrier_sha": "7ece8c4f3b145595e301082c87c7e813a312ca31c59e0c9e712ff2910d157510",
+    "lineage_sha256": "b4587cadc36a3a83956a680b0aae1fc56aa1d770d46f613c1a013358bc5085f1"
+  },
+  "ci": {
+    "subject_sha": "53dcadc",
+    "run": 52061295355,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 58 declarations 0 drift, 3c 430 rounds, withdraw 396/396); gen_verdicts --check rc=0 (430)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l158_s471/PREREG_v402.md",
+    "bench/evidence/l158_s471/RESULTS_v402.md",
+    "bench/evidence/l158_s471/pilot_v402.py",
+    "bench/evidence/l158_s471/probe_v402.py",
+    "bench/evidence/l158_s471/readings_v402.json",
+    "bench/evidence/l158_s471/pilot_meta_v402.json",
+    "bench/evidence/l158_s471/pilot_raw_v402.jsonl",
+    "bench/evidence/l158_s471/candidates_v402.jsonl",
+    "bench/evidence/l158_s471/lineage_v402.jsonl",
+    "bench/evidence/l158_s471/pilot_console_v402.log"
+  ],
+  "sha16": {
+    "DESIGN.md": "55f13bae00d08429",
+    "README.md": "b0762b4533a6a0eb",
+    "ASSESSMENT.md": "0fba9abce9bc5a52",
+    "docs/VERDICTS.md": "9a780219708b9ebd",
+    "bench/evidence/l158_s471/PREREG_v402.md": "308f3edaac4cab4b",
+    "bench/evidence/l158_s471/RESULTS_v402.md": "a897baadf6763c85",
+    "bench/evidence/l158_s471/pilot_v402.py": "1e49996c39a6d1c7",
+    "bench/evidence/l158_s471/probe_v402.py": "adb6f485bf56656c",
+    "bench/evidence/l158_s471/readings_v402.json": "80036044629f1577",
+    "bench/evidence/l158_s471/pilot_meta_v402.json": "78432533d9bed484",
+    "bench/evidence/l158_s471/pilot_raw_v402.jsonl": "8aebf2eecebe98ce",
+    "bench/evidence/l158_s471/candidates_v402.jsonl": "bd162af10e154da7",
+    "bench/evidence/l158_s471/lineage_v402.jsonl": "de526dc2417d8ffe",
+    "bench/evidence/l158_s471/pilot_console_v402.log": "230a725f6833d4ad"
+  },
+  "note": "V402 补记录：填 CI 52061295355（53dcadc 三档全绿）+ README 最近核验→V402 + 交付读数；1 pass pilot v2（K=100，真实 LLM），P3❌ K3 触发停并改协议（另批），不改旧读数/判决，冻结 8 8/8，mw/* 零 diff。"
+}

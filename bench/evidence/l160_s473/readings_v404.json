@@ -1,0 +1,162 @@
+{
+  "round": "V404",
+  "section": "§473",
+  "kind": "g2_repair_diagnosis_plus_card",
+  "llm_round": false,
+  "prereg": "bench/evidence/l160_s473/PREREG_v404.md",
+  "script": "bench/evidence/l160_s473/probe_v404.py",
+  "elapsed_s": 0.14,
+  "p0": {
+    "passed": 24,
+    "total": 24,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "mtime_order=True"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "G2修复 + 14:43"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs_changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "changed=[]"
+    },
+    {
+      "name": "bk_sec11_exists",
+      "ok": true,
+      "detail": "## 11 V404 / §473：G2' 修复卡（先诊断后修复；0 预算，2026-12-27）"
+    },
+    {
+      "name": "bk_old_sections_unchanged",
+      "ok": true,
+      "detail": "old_sections=9 bad=[]"
+    },
+    {
+      "name": "diag_d1_repro",
+      "ok": true,
+      "detail": "d1_test=0.790863672 repro=True"
+    },
+    {
+      "name": "diag_d2_trajectory",
+      "ok": true,
+      "detail": "steps=5 dig=True tele=True"
+    },
+    {
+      "name": "diag_d3_panels",
+      "ok": true,
+      "detail": "strict_final:True B1:True"
+    },
+    {
+      "name": "diag_d4_arith",
+      "ok": true,
+      "detail": "{\"k_star\": 5, \"p_k\": 0.03125, \"p_km1\": 0.0625, \"mde80\": 0.001822891, \"t\": 1.0, \"p_t\": 0.160568016, \"n_t\": 395.684, \"n_t_ceil\": 396, \"n_sign\": 320, \"unit\": 0.190"
+    },
+    {
+      "name": "bk_sec11_options",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "bk_sec11_no_overclaim",
+      "ok": true,
+      "detail": "bad_lines=[]"
+    },
+    {
+      "name": "design_sec473",
+      "ok": true,
+      "detail": "idx=1913999"
+    },
+    {
+      "name": "design_473_disciplines",
+      "ok": true,
+      "detail": "909/910/911"
+    },
+    {
+      "name": "design_473_ci_placeholder",
+      "ok": true,
+      "detail": "ci_line=（补记录时填）"
+    },
+    {
+      "name": "readme_row_v404_last",
+      "ok": true,
+      "detail": "last=| **V404** | **0 预算诊断轮：G"
+    },
+    {
+      "name": "assess_rolling_anchor_v404",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_432",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（432 轮（✗ 25 / ✓ 56 / · 351））"
+    },
+    {
+      "name": "diag_script_reads_only_l154",
+      "ok": true,
+      "detail": "tokens=['l153_s466', 'l154_s467', 'l160_s473'] writes=1"
+    },
+    {
+      "name": "x1_posthoc_present",
+      "ok": true,
+      "detail": "x1_keys=['one_lit', 'two_lit']"
+    }
+  ],
+  "derived_recompute": {
+    "k_star": 5,
+    "p_k": 0.03125,
+    "p_km1": 0.0625,
+    "mde80": 0.001822891,
+    "t": 1.0,
+    "p_t": 0.160568016,
+    "n_t": 395.684,
+    "n_t_ceil": 396,
+    "n_sign": 320,
+    "unit": 0.1904
+  },
+  "sha16": {
+    "PREREG_v404.md": "b4de3525f16ba7b1",
+    "diag_g2_v404.py": "738d5151d58566a9",
+    "diag_x1_v404.py": "85673ece6f1566be",
+    "readings_g2_v404.json": "46a6682c1d4b219b",
+    "readings_x1_v404.json": "15a9d3798f3df60d",
+    "RESULTS_v404.md": "63cc35a3c259d108",
+    "DESIGN.md": "843d93b502690aef",
+    "README.md": "be19fd3ed4b63df0",
+    "ASSESSMENT.md": "c93c0b0d7b721aa0",
+    "docs/DESIGN_BACKLOG_2026-12.md": "4f857bda6b9a7ebf",
+    "docs/VERDICTS.md": "92a8d11be1175850"
+  },
+  "note": "0 预算诊断；零 LLM；只读对拍；不改任何旧读数/判决（Phase 1 仍停）。"
+}

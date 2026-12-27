@@ -1,0 +1,344 @@
+{
+  "round": "V404",
+  "section": "§473",
+  "kind": "g2_repair_diagnosis_d1_d5",
+  "llm_round": false,
+  "prereg": "bench/evidence/l160_s473/PREREG_v404.md",
+  "script": "bench/evidence/l160_s473/diag_g2_v404.py",
+  "inputs": {
+    "readings_v398_sha16": "1810b54d651d163c",
+    "analyzer_sha16": "790d9735b261092a",
+    "suite_sha16": "522b3a0ef5511628",
+    "split_sha16": "8922450ae55199fd"
+  },
+  "elapsed_s": 3.819,
+  "D1": {
+    "accepted_strict": 5,
+    "accepted_ts": [
+      1,
+      67,
+      140,
+      437,
+      446
+    ],
+    "lineage_sha256": "fef5ad3e2cd02073ee5ca3f775aea697036e94602a4d86f75a0a4137317e70d0",
+    "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+    "complexity": 8,
+    "val": 0.721421875,
+    "test": 0.790863672,
+    "delta_b1": 0.000651172,
+    "delta_b1_raw": 0.0006511718750000003,
+    "up": 1,
+    "down": 0,
+    "tie": 63,
+    "p": 0.5,
+    "accepted_z": 0,
+    "z_carrier_sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23",
+    "B0": {
+      "val": 0.631148047,
+      "test": 0.689032031,
+      "sha": "4ca8207df792ba5d343a527b033036dc66e619758735d9cfc7d4b6cdd3192b23"
+    },
+    "B1": {
+      "val": 0.718426953,
+      "test": 0.7902125,
+      "sha": "41a08aa3709476a0edfe07aa7707c4707a4c3856669b24f0e634471f06ee1edf"
+    },
+    "repro_ok": true,
+    "v398_file": {
+      "readings_sha16": "1810b54d651d163c",
+      "test": 0.790863672,
+      "delta_b1": 0.000651172,
+      "up": 1,
+      "down": 0,
+      "tie": 63,
+      "p": 0.5,
+      "accepted": 5,
+      "accepted_ts": [
+        1,
+        67,
+        140,
+        437,
+        446
+      ],
+      "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5"
+    },
+    "matches_v398_file": true
+  },
+  "D2": {
+    "lineage_sha256_recomputed": "fef5ad3e2cd02073ee5ca3f775aea697036e94602a4d86f75a0a4137317e70d0",
+    "lineage_digest_matches": true,
+    "n_accepted_steps": 5,
+    "steps": [
+      {
+        "t": 1,
+        "op": "change_default",
+        "carrier_sha": "dca53b6145bb7d8cbb1440abeeeb5e8179359a08b36ff9ddace99205bbdcc634",
+        "val": 0.718426953,
+        "val_delta_prev": 0.087278906,
+        "delta": 0.087278906,
+        "se": 0.023495544,
+        "z": 3.7147,
+        "complexity": 0,
+        "validate_ok": true,
+        "validate_why": "",
+        "test": 0.7902125,
+        "test_delta_prev": 0.101180469,
+        "test_delta_b1": 0.0
+      },
+      {
+        "t": 67,
+        "op": "add_rule",
+        "carrier_sha": "6d7a726a7c5eefc18f94b678480262c7d832858523b20258b0c9fd06e27fd4c9",
+        "val": 0.719078125,
+        "val_delta_prev": 0.000651172,
+        "delta": 0.000651172,
+        "se": 0.000651172,
+        "z": 1.0,
+        "complexity": 3,
+        "validate_ok": true,
+        "validate_why": "",
+        "test": 0.7902125,
+        "test_delta_prev": 0.0,
+        "test_delta_b1": 0.0
+      },
+      {
+        "t": 140,
+        "op": "add_rule",
+        "carrier_sha": "180a799c9330365e7a303804627fdb2be55c9a1d17e9811c165dc0f27e9c6bf9",
+        "val": 0.719208203,
+        "val_delta_prev": 0.000130078,
+        "delta": 0.000130078,
+        "se": 0.001024952,
+        "z": 0.126911,
+        "complexity": 6,
+        "validate_ok": true,
+        "validate_why": "",
+        "test": 0.792166016,
+        "test_delta_prev": 0.001953516,
+        "test_delta_b1": 0.001953516
+      },
+      {
+        "t": 437,
+        "op": "add_rule",
+        "carrier_sha": "50d0593baaff5930c044e805bcde38ae2df6af07729b30b621ac4ce8a1897a79",
+        "val": 0.719859375,
+        "val_delta_prev": 0.000651172,
+        "delta": 0.000651172,
+        "se": 0.000651172,
+        "z": 1.0,
+        "complexity": 8,
+        "validate_ok": true,
+        "validate_why": "",
+        "test": 0.790863672,
+        "test_delta_prev": -0.001302344,
+        "test_delta_b1": 0.000651172
+      },
+      {
+        "t": 446,
+        "op": "edit_thr",
+        "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+        "val": 0.721421875,
+        "val_delta_prev": 0.0015625,
+        "delta": 0.0015625,
+        "se": 0.0015625,
+        "z": 1.0,
+        "complexity": 8,
+        "validate_ok": true,
+        "validate_why": "",
+        "test": 0.790863672,
+        "test_delta_prev": 0.0,
+        "test_delta_b1": 0.000651172
+      }
+    ],
+    "final_val": 0.721421875,
+    "final_test": 0.790863672,
+    "telescoping_ok": true,
+    "B0_test": 0.689032031,
+    "B1_test": 0.7902125
+  },
+  "D3": {
+    "strict_final": {
+      "name": "strict_final",
+      "incumbent_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+      "seed": 20261247,
+      "n_total": 4000,
+      "n_valid": 4000,
+      "n_invalid": 0,
+      "val_delta": {
+        "mean": -0.010208360938,
+        "sd": 0.020847542212,
+        "n_pos": 3,
+        "n_neg": 2843,
+        "n_zero": 1154
+      },
+      "test_delta": {
+        "mean": -0.009447421094,
+        "sd": 0.020096090398,
+        "n_pos": 651,
+        "n_neg": 1641,
+        "n_zero": 1708
+      },
+      "pearson_r": 0.971871372054,
+      "spearman_rho": 0.696483326214,
+      "sign_table": {
+        "val_pos_test_pos": 0,
+        "val_pos_test_neg": 0,
+        "val_pos_test_zero": 3,
+        "val_neg_test_pos": 602,
+        "val_neg_test_neg": 1631,
+        "val_neg_test_zero": 610,
+        "val_zero_test_pos": 49,
+        "val_zero_test_neg": 10,
+        "val_zero_test_zero": 1095
+      },
+      "p_test_pos_given_val_pos": 1.0,
+      "p_test_pos_given_val_neg": 0.426310235667,
+      "topk_by_val": {
+        "1": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.001432421875,
+          "n_test_pos": 0
+        },
+        "5": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.000859453125,
+          "n_test_pos": 0
+        },
+        "20": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.000214863281,
+          "n_test_pos": 0
+        },
+        "50": {
+          "mean_test_delta": -0.0,
+          "mean_val_delta": 8.5945312e-05,
+          "n_test_pos": 1
+        },
+        "100": {
+          "mean_test_delta": 2.2332031e-05,
+          "mean_val_delta": 4.2972656e-05,
+          "n_test_pos": 4
+        }
+      },
+      "all_mean_test_delta": -0.009447421094,
+      "max_test_delta": 0.00390625,
+      "max_test_delta_val_delta": 0.0,
+      "oracle_strictly_better": 0.00390625,
+      "sums": {
+        "n": 4000,
+        "sum_x": -40.83344375,
+        "sum_y": -37.789684375,
+        "sum_xx": 2.154887977257996,
+        "sum_yy": 1.9720226056005856,
+        "sum_xy": 2.014041524604492
+      },
+      "note": "post-hoc 诊断面板（读 test 仅用于「val 有没有可选的信号」）；⛔ 当终判、⛔ 当新读数"
+    },
+    "B1": {
+      "name": "B1",
+      "incumbent_sha": "41a08aa3709476a0edfe07aa7707c4707a4c3856669b24f0e634471f06ee1edf",
+      "seed": 20261248,
+      "n_total": 4000,
+      "n_valid": 4000,
+      "n_invalid": 0,
+      "val_delta": {
+        "mean": -0.031362901367,
+        "sd": 0.039622479338,
+        "n_pos": 4,
+        "n_neg": 1732,
+        "n_zero": 2264
+      },
+      "test_delta": {
+        "mean": -0.035886586328,
+        "sd": 0.04512971516,
+        "n_pos": 2,
+        "n_neg": 1730,
+        "n_zero": 2268
+      },
+      "pearson_r": 0.992404780265,
+      "spearman_rho": 0.993078200416,
+      "sign_table": {
+        "val_pos_test_pos": 0,
+        "val_pos_test_neg": 0,
+        "val_pos_test_zero": 4,
+        "val_neg_test_pos": 2,
+        "val_neg_test_neg": 1721,
+        "val_neg_test_zero": 9,
+        "val_zero_test_pos": 0,
+        "val_zero_test_neg": 9,
+        "val_zero_test_zero": 2255
+      },
+      "p_test_pos_given_val_pos": 1.0,
+      "p_test_pos_given_val_neg": 0.006351039261,
+      "topk_by_val": {
+        "1": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.002734375,
+          "n_test_pos": 0
+        },
+        "5": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.00127609375,
+          "n_test_pos": 0
+        },
+        "20": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.000319023437,
+          "n_test_pos": 0
+        },
+        "50": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 0.000127609375,
+          "n_test_pos": 0
+        },
+        "100": {
+          "mean_test_delta": 0.0,
+          "mean_val_delta": 6.3804687e-05,
+          "n_test_pos": 0
+        }
+      },
+      "all_mean_test_delta": -0.035886586328,
+      "max_test_delta": 0.0020859375,
+      "max_test_delta_val_delta": -0.00743671875,
+      "oracle_strictly_better": 0.0020859375,
+      "sums": {
+        "n": 4000,
+        "sum_x": -125.45160546874999,
+        "sum_y": -143.5463453125,
+        "sum_xx": 10.212719863230285,
+        "sum_yy": 13.296116383824463,
+        "sum_xy": 11.598534520350647
+      },
+      "note": "post-hoc 诊断面板（读 test 仅用于「val 有没有可选的信号」）；⛔ 当终判、⛔ 当新读数"
+    }
+  },
+  "D4": {
+    "delta": 0.000651172,
+    "sd": 0.005209375,
+    "n": 64,
+    "sign_k_star": 5,
+    "sign_p_at_k_star": 0.03125,
+    "sign_p_at_k_minus_1": 0.0625,
+    "mde80": 0.001822891,
+    "paired_t": 1.0,
+    "paired_t_one_sided_p": 0.160568016,
+    "normal_approx_one_sided_p": 0.158655,
+    "n_required_paired_t": 395.684,
+    "n_required_paired_t_ceil": 396,
+    "n_required_sign_rough": 320,
+    "unit_cost_h_per_task": 0.1904,
+    "o4_reference": {
+      "hours": 81.7,
+      "n_test": 429
+    },
+    "note": "派生算术（非读数、非功效承诺）：假设观测效应=真效应、题独立同分布、题间方差可沿用"
+  },
+  "D5": {
+    "sign_test_p": 0.5,
+    "paired_t_one_sided_p": 0.160568016,
+    "both_fail": true,
+    "note": "同数据换统计量两路都不过 ⇒ 不是检验方法卡住"
+  },
+  "note": "0 预算诊断；零 LLM；不改任何旧读数/判决；D3 面板为 post-hoc 诊断（⛔ 当终判）。"
+}

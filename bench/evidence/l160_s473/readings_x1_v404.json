@@ -1,0 +1,106 @@
+{
+  "round": "V404",
+  "section": "§473",
+  "kind": "addendum_x1_post_hoc_stronger_search_scan",
+  "llm_round": false,
+  "post_hoc": true,
+  "prereg": null,
+  "note": "读后追加诊断（非预注册）；受限族（default=打回 + 单条 act=0 规则，1~2 文字）；⛔ 当终判、⛔ 当新读数",
+  "elapsed_s": 1.345,
+  "reference": {
+    "B1": {
+      "val": 0.718426953,
+      "test": 0.7902125
+    },
+    "oracle_round_max": {
+      "val": 0.776767969,
+      "test": 0.813578516
+    }
+  },
+  "X1": {
+    "one_lit": {
+      "family": "one_lit_and_accept_default_reject",
+      "n_candidates": 168,
+      "n_val_gt_B1": 2,
+      "n_test_gt_B1_over_family": 0,
+      "base_rate_test_gt_B1": 0.0,
+      "n_val_gt_B1_and_test_gt_B1": 0,
+      "p_test_gt_B1_given_val_gt_B1": 0.0,
+      "mean_test_all": 0.739622266,
+      "mean_test_given_val_gt_B1": 0.7902125,
+      "best_val": {
+        "val": 0.719859375,
+        "test": 0.7902125,
+        "lits": [
+          [
+            "<",
+            2,
+            0.15
+          ]
+        ]
+      },
+      "top10_by_val": {
+        "mean_val": 0.71864832,
+        "mean_test": 0.7902125,
+        "max_test_among_top10": 0.7902125,
+        "n_test_gt_B1": 0
+      },
+      "max_test_over_family": 0.7902125,
+      "max_test_lits": [
+        [
+          "<",
+          2,
+          0.15
+        ]
+      ],
+      "max_test_val_of_that": 0.719859375
+    },
+    "two_lit": {
+      "family": "two_lit_and_accept_default_reject",
+      "n_candidates": 10584,
+      "n_val_gt_B1": 211,
+      "n_test_gt_B1_over_family": 57,
+      "base_rate_test_gt_B1": 0.005385,
+      "n_val_gt_B1_and_test_gt_B1": 18,
+      "p_test_gt_B1_given_val_gt_B1": 0.085308,
+      "mean_test_all": 0.764917383,
+      "mean_test_given_val_gt_B1": 0.789569735,
+      "best_val": {
+        "val": 0.723114453,
+        "test": 0.78630625,
+        "lits": [
+          [
+            ">=",
+            1,
+            0.3
+          ],
+          [
+            "<",
+            2,
+            0.65
+          ]
+        ]
+      },
+      "top10_by_val": {
+        "mean_val": 0.72058418,
+        "mean_test": 0.788735703,
+        "max_test_among_top10": 0.7902125,
+        "n_test_gt_B1": 0
+      },
+      "max_test_over_family": 0.79411875,
+      "max_test_lits": [
+        [
+          ">=",
+          1,
+          0.55
+        ],
+        [
+          "<",
+          2,
+          0.95
+        ]
+      ],
+      "max_test_val_of_that": 0.719078125
+    }
+  }
+}

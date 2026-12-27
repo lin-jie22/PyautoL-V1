@@ -1,0 +1,99 @@
+{
+  "round": "V400",
+  "section": "§469",
+  "kind": "zero_budget_design_and_accounting_round",
+  "llm_round": false,
+  "gate_status": {
+    "what": "0-budget design/accounting round: O1 reconciliation (user acknowledges 0.3283h overspend) + #2 pilot v2 design + #3 theta implementation card; docs + derived arithmetic only",
+    "capability_progress": false,
+    "fresh_readings": false,
+    "phase1": "still stopped (unchanged)",
+    "verdicts_changed": false,
+    "efficacy_claimed": false,
+    "budget_spent_h": 0,
+    "closer_to_measurable": "no: docs + derived arithmetic only; zero LLM / 0h; no new experiment; #2 v2 and #3 card await user go/no-go"
+  },
+  "probe": {
+    "passed": 31,
+    "total": 31,
+    "all_checks": true,
+    "elapsed_s": 0.155,
+    "note": "post-wrap re-run also 31/31 (two-state CI placeholder tolerance verified)"
+  },
+  "arith": {
+    "o1": {
+      "batch_budget_s": 39132,
+      "actual_s": 43878,
+      "overspend_s": 4746,
+      "overspend_h": 1.3183,
+      "old_remainder_s": 3564,
+      "gap_s": 1182,
+      "gap_h": 0.3283,
+      "user_ack_at": "2026-12-27 12:21",
+      "gap_cleared": true,
+      "new_spendable_balance_h": 0
+    },
+    "v2_sensitivity": {
+      "p0": "12/4000=0.003",
+      "K": 100,
+      "a_crit": 2,
+      "p_ge2": 0.0367,
+      "p_ge1": 0.2595,
+      "power_at_p1_2pct": 0.597,
+      "power_at_p1_3pct": 0.805,
+      "power_at_p1_5pct": 0.963,
+      "v1_false_pos": 0.0583,
+      "note": "派生算术，非读数、非功效结论；假设写死于 backlog §10.2"
+    },
+    "v2_quote": {
+      "per_call_s": 3.5173,
+      "total_s": 351.73,
+      "total_h": 0.0977,
+      "with_1p2x_h": 0.1172,
+      "quote_h": 0.15,
+      "note": "报价点估计，非读数"
+    },
+    "source_readings": [
+      "bench/evidence/l154_s467/readings_v398.json",
+      "bench/evidence/l137_s450/readings_v385.json"
+    ]
+  },
+  "ci": {
+    "subject_sha": "c601053",
+    "run": 52057072865,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 56 declarations 0 drift, 3c 428 rounds, withdraw 396/396); gen_verdicts --check rc=0 (428)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l156_s469/PREREG_v400.md",
+    "bench/evidence/l156_s469/RESULTS_v400.md",
+    "bench/evidence/l156_s469/arith_v400.json",
+    "bench/evidence/l156_s469/arith_v400.py",
+    "bench/evidence/l156_s469/probe_v400.py",
+    "bench/evidence/l156_s469/readings_v400.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "302dc51fac961e89",
+    "README.md": "3e60310ba9f917ef",
+    "ASSESSMENT.md": "69954833b18c9474",
+    "docs/DESIGN_BACKLOG_2026-12.md": "6090824ad46f6f4c",
+    "docs/VERDICTS.md": "f9b47d632b018daf",
+    "bench/evidence/l156_s469/PREREG_v400.md": "9abde3f5b3a96cbe",
+    "bench/evidence/l156_s469/RESULTS_v400.md": "911e89d420fdb6bf",
+    "bench/evidence/l156_s469/arith_v400.json": "fabd6f54072a8c01",
+    "bench/evidence/l156_s469/arith_v400.py": "7f1b93808adac5b0",
+    "bench/evidence/l156_s469/probe_v400.py": "78d83b621fcad9ee",
+    "bench/evidence/l156_s469/readings_v400.json": "170fcc7d9e1dbf41"
+  },
+  "note": "V400 补记录：填 CI 52057072865（c601053 三档全绿）+ README 最近核验→V400 + 交付读数；0 预算设计/记账轮，零 LLM/0h，不改旧读数/判决，冻结 8 8/8，mw/* 零 diff。"
+}

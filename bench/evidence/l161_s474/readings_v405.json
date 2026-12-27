@@ -1,0 +1,171 @@
+{
+  "round": "V405",
+  "section": "§474",
+  "kind": "f3_pilot_llm_mutator_strict_val64_k100",
+  "llm_round": true,
+  "prereg": "bench/evidence/l161_s474/PREREG_v405.md",
+  "script": "bench/evidence/l161_s474/probe_v405.py",
+  "elapsed_s": 0.178,
+  "p0": {
+    "passed": 26,
+    "total": 26,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "mtime_order=True"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "docs_changed=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/VERDICTS.md'] bad=[]"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "mismatch=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "lines=0"
+    },
+    {
+      "name": "probe_no_net_words",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "changed=[]"
+    },
+    {
+      "name": "pilot_no_third_split_access",
+      "ok": true,
+      "detail": "no_forbidden_substr=True uses_val=True"
+    },
+    {
+      "name": "anchors_B0_B1",
+      "ok": true,
+      "detail": "B0=0.631148047 B1=0.718426953"
+    },
+    {
+      "name": "lineage_k_lines_and_keys",
+      "ok": true,
+      "detail": "lineage=100 raw=100 k_done=100 keys_ok=True"
+    },
+    {
+      "name": "counts_sum",
+      "ok": true,
+      "detail": "6+94+0=100 k=100"
+    },
+    {
+      "name": "invalid_breakdown_sum",
+      "ok": true,
+      "detail": "sum=0 invalid=0 br={'call_error': 0, 'parse_fail': 0, 'apply_fail': 0, 'carrier_invalid': 0}"
+    },
+    {
+      "name": "replay_candidates_strict",
+      "ok": true,
+      "detail": "{\"n_val\": 64, \"replay_ok\": true, \"acc_replay\": 6, \"final_ok\": true, \"b0_ok\": true}"
+    },
+    {
+      "name": "accepted_consistent",
+      "ok": true,
+      "detail": "a=6 ts=[1, 73, 74, 75, 76, 77]"
+    },
+    {
+      "name": "p0_from_v398",
+      "ok": true,
+      "detail": "accepted=5 rejected=3995 p0=0.00125"
+    },
+    {
+      "name": "binomial_recompute",
+      "ok": true,
+      "detail": "p_at_2=0.007130558 p_at_1=0.117572097 p_value(a=6)=0.000000004 a_crit=2"
+    },
+    {
+      "name": "valid_rate_consistent",
+      "ok": true,
+      "detail": "valid=100/100 rate=1.0"
+    },
+    {
+      "name": "elapsed_and_cap_recorded",
+      "ok": true,
+      "detail": "elapsed_pilot_s=581.501 cap=1800.0 stop=completed charged=590.313"
+    },
+    {
+      "name": "smoke_recorded_not_in_k",
+      "ok": true,
+      "detail": "smoke_s=8.812 parse_ok=True apply_ok=True"
+    },
+    {
+      "name": "budget_arithmetic",
+      "ok": true,
+      "detail": "charged=590.313 remaining=1805.512 within_quote=False"
+    },
+    {
+      "name": "results_required_tokens",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "design_sec474",
+      "ok": true,
+      "detail": "len=4058"
+    },
+    {
+      "name": "readme_row_v405_last",
+      "ok": true,
+      "detail": "last=| **V405** | **F3 快环新假设 pilot：LLM 单编辑变异器（strict 闸 "
+    },
+    {
+      "name": "assess_rolling_anchor_v405",
+      "ok": true,
+      "detail": "has_V405=True"
+    },
+    {
+      "name": "verdicts_433",
+      "ok": true,
+      "detail": "✅ 判决索引与 DESIGN 一致（433 轮（✗ 25 / ✓ 56 / · 352））"
+    },
+    {
+      "name": "sec474_no_overclaim_block",
+      "ok": true,
+      "detail": "has_flag=True"
+    }
+  ],
+  "pilot_summary": {
+    "k_done": 100,
+    "accepted": 6,
+    "valid": 100,
+    "invalid": 0,
+    "p_value": 4.111857850195754e-09,
+    "a_crit": 2,
+    "charged_s": 590.313,
+    "remaining_s": 1805.512,
+    "final_val": 0.718426953
+  },
+  "sha16": {
+    "PREREG_v405.md": "505a2dc77f69f2e0",
+    "pilot_f3_v405.py": "d46283aa80fbea17",
+    "pilot_meta_v405.json": "1cde4cb7412d4224",
+    "pilot_raw_v405.jsonl": "aef83c219eefe6a8",
+    "candidates_v405.jsonl": "7b29fe7b792957bd",
+    "lineage_v405.jsonl": "31a667989f6b789c",
+    "RESULTS_v405.md": "76ad797590364bc0",
+    "DESIGN.md": "0652e26db0bc9295",
+    "README.md": "0e2610b2c3b7d9dd",
+    "ASSESSMENT.md": "369a3ae7e9a57c00",
+    "docs/VERDICTS.md": "2b8dbbec6631b64a"
+  },
+  "note": "F3 pilot 只测斜率读数（a 对盲基线 p0 的精确二项）；⛔ 当终判 / ⛔ G2' 已修。"
+}

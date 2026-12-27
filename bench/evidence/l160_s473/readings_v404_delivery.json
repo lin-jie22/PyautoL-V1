@@ -1,0 +1,105 @@
+{
+  "round": "V404",
+  "section": "§473",
+  "kind": "g2pp_diagnosis_and_fix_card_zero_budget_zero_llm",
+  "llm_round": false,
+  "budget": {
+    "charged_h": 0.0,
+    "note": "0 预算诊断轮：零 LLM、零 mw/*；未动 #2 线余量 0.6655h 与 24.4h 包余 0.99h"
+  },
+  "diagnosis": {
+    "d1_repro": {
+      "repro_ok": true,
+      "matches_v398_file": true,
+      "delta": "+.000651172",
+      "up": 1,
+      "down": 0,
+      "tie": 63,
+      "p": 0.5,
+      "accepted": 5
+    },
+    "d2_trajectory": "t=1 change_default -> B1; later 4 steps val +.002994922 vs test delta over B1 +.000651172",
+    "d3_panel": {
+      "strict_step_val_pos": 3,
+      "b1_step_val_pos": 4,
+      "top20_test_delta": 0.0,
+      "pearson_r": {
+        "strict": 0.971871372054,
+        "b1": 0.992404780265
+      }
+    },
+    "d4_power": {
+      "k_star": 5,
+      "sign_p_at_k_star": 0.03125,
+      "mde80": 0.001822891,
+      "paired_t": 1.0,
+      "paired_t_p": 0.160568016,
+      "n_t": 395.684,
+      "n_sign": 320,
+      "o4_n": 429,
+      "hours_equiv": 81.7
+    },
+    "d5_both_fail": true,
+    "x1_posthoc": {
+      "two_lit_n": 10584,
+      "val_gt_b1": 211,
+      "test_gt_b1": 57,
+      "val_gt_and_test_gt": 18,
+      "top10_test_gt_b1": 0,
+      "max_test": 0.79411875
+    }
+  },
+  "gate_status": {
+    "what": "V404 diagnosis + fix card (backlog §11)",
+    "capability_progress": false,
+    "phases_verdicts_changed": false,
+    "phase1": "still stopped (unchanged)",
+    "decision": "G2' 修复卡 F1~F5 交 638 拍板；F3 须另批 pilot；F5 默认；未开跑"
+  },
+  "probe": {
+    "passed": 24,
+    "total": 24,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "bdcff74",
+    "run": 52071927350,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 60 declarations 0 drift, 3c 432 rounds, withdraw 396/396); gen_verdicts --check rc=0 (432)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l160_s473/PREREG_v404.md",
+    "bench/evidence/l160_s473/RESULTS_v404.md",
+    "bench/evidence/l160_s473/diag_g2_v404.py",
+    "bench/evidence/l160_s473/diag_x1_v404.py",
+    "bench/evidence/l160_s473/probe_v404.py",
+    "bench/evidence/l160_s473/readings_g2_v404.json",
+    "bench/evidence/l160_s473/readings_x1_v404.json",
+    "bench/evidence/l160_s473/readings_v404.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "5ef9ffe2306fed9f",
+    "README.md": "bda640c7ec105c08",
+    "ASSESSMENT.md": "4601274500c048fe",
+    "docs/DESIGN_BACKLOG_2026-12.md": "4f857bda6b9a7ebf",
+    "docs/VERDICTS.md": "92a8d11be1175850",
+    "bench/evidence/l160_s473/PREREG_v404.md": "b4de3525f16ba7b1",
+    "bench/evidence/l160_s473/RESULTS_v404.md": "ffb6798caba4dcd7",
+    "bench/evidence/l160_s473/diag_g2_v404.py": "738d5151d58566a9",
+    "bench/evidence/l160_s473/diag_x1_v404.py": "85673ece6f1566be",
+    "bench/evidence/l160_s473/probe_v404.py": "ada6342229ecfeab",
+    "bench/evidence/l160_s473/readings_g2_v404.json": "46a6682c1d4b219b",
+    "bench/evidence/l160_s473/readings_x1_v404.json": "15a9d3798f3df60d",
+    "bench/evidence/l160_s473/readings_v404.json": "4f0aa3f593640c3f"
+  }
+}

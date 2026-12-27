@@ -108,9 +108,9 @@
 | P3 D3 \|r\|<0.15；top-k（k≥20）testΔ 均值 ≪ MDE80 .001823 | ⚠️ 部分失：r=.971871372/.992404780（不是 <0.15）；top-k 对（top-20 0.0、top-100 +2.2e-5）——W1 |
 | P4 D4/D5：k*=5（p=.03125）；MDE80≈.001823；t≈1.0、p≈.16；n_t≈396；n_sign≈320 | ✅ |
 | P5 D6 卡：F1 不建议、F2 由 D3 判、F3 须另批、F4 无坏件、F5 默认 | ✅（backlog §11） |
-| P6 不改旧读数/判决；`mw/*` 零改动；冻结 8 8/8；门禁 rc=0；3b 60 处；探针全过；VERDICTS 432 轮 | 见下（实测） |
+| P6 不改旧读数/判决；`mw/*` 零改动；冻结 8 8/8；门禁 rc=0；3b 60 处；探针全过；VERDICTS 432 轮 | ✅ 见下 |
 
 - 探针 `probe_v404.py` → `readings_v404.json`：**24/24 全过**；`gen_verdicts --check` rc=0（432 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b **60 处** 0 漂移、3c 432 轮、3d 396/396）。
 - 冻结 8 8/8、`mw/*` 与 `carrier_proto` 零 diff、`harness_sha` 仍 `b1a08766bafcf29d`、l137~l159 证据零 diff、旧读数（`readings_v398.json`）未改。
-- （CI：填于提交后）
+- 主体 `bdcff74` → run **52071927350**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v404_delivery.json`。

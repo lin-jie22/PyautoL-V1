@@ -1,0 +1,116 @@
+{
+  "round": "V401",
+  "section": "§470",
+  "kind": "zero_budget_implementation_round_theta_slow_loop_v1_plus_w4_fix",
+  "llm_round": false,
+  "budget_h": 0,
+  "gate_status": {
+    "what": "0h implementation round: #3 theta slow-loop minimal implementation (bench/theta_layer/) + W4 fix (theta gate on independent holdout val2); synthetic env, pure stdlib, zero LLM",
+    "capability_progress": false,
+    "fresh_readings": true,
+    "fresh_readings_scope": "synthetic env only (val2 gate); NOT a generalization claim; NOT real-record tasks",
+    "phase1": "still stopped (unchanged)",
+    "verdicts_changed": false,
+    "efficacy_claimed": false,
+    "closer_to_measurable": "no: 0h implementation round; W4 fixed but val2 gate reading is not generalization evidence"
+  },
+  "probe": {
+    "passed": 35,
+    "total": 35,
+    "all_checks": true,
+    "elapsed_s": 0.205,
+    "note": "first run 32/35 (no_net_words self-hit; theta_src_no_make_split docstring literal; runner second make_split('test') before decision) -> probe/impl fixed -> 35/35; W5"
+  },
+  "readings": {
+    "anchor_v369": {
+      "accepted": 12,
+      "rejected": 3988,
+      "invalid": 0,
+      "carrier_sha": "4b85e09e6c6571fc56c84d5e4cd8a7bfd67033e982b506e5650c6b8a68ea8162",
+      "val": 0.736572,
+      "lineage_sha256": "9fba9d7856f4f82ae0297ce08d134484961c52b704747974057229a51b067083",
+      "all_ok": true
+    },
+    "val2": {
+      "seed": 20261228,
+      "n": 4096,
+      "unique_x": 4096,
+      "canonical_sha256": "774dd0b9adb5fbed1eb6b5e24d5527d86e2c98a42d91c505da737eafaa92e038",
+      "intersections": {"train": 0, "val4096": 0, "test": 0}
+    },
+    "main_gate_val2": {
+      "fit_n": 309,
+      "cand_sha16": "a0b1c4f1e6af6617",
+      "theta_final_sha": "a0b1c4f1e6af6617285f1795a3dc304578b4acd091c4e57e5537bc6f58bf53d3",
+      "val2_init": 0.743896,
+      "val2_final": 0.820801,
+      "delta": 0.076904297,
+      "se": 0.004802002,
+      "z": 16.015048,
+      "accepted": true
+    },
+    "test_once_after_decision": {
+      "baseline": 0.4404296875,
+      "fast_final_zero_theta": 0.7197265625,
+      "post_slow": 0.7861328125,
+      "post_slow_minus_fast_zero_theta": 0.06640625,
+      "post_slow_minus_baseline": 0.345703125,
+      "gap_val2_minus_test": 0.034668
+    },
+    "comparison_same_val_w4": {
+      "label": "对照行（同 val4096 双用，V387 主格口径；非主判、不进主谱系）",
+      "val_init": 0.736572,
+      "val_final": 0.815918,
+      "delta": 0.079345703,
+      "se": 0.005058588,
+      "z": 15.685345,
+      "accepted": true,
+      "matches_v387_bitwise": true
+    },
+    "elapsed": {"total_s": 7.943, "fast_s": 7.859, "slow_s": 0.015}
+  },
+  "ci": {
+    "subject_sha": "4611ce5",
+    "run": 52059239710,
+    "conclusion": "success",
+    "jobs": {"py3.11": "success", "py3.12": "success", "py3.13": "success"}
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 57 declarations 0 drift, 3c 429 rounds, withdraw 396/396); gen_verdicts --check rc=0 (429)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/theta_layer/__init__.py",
+    "bench/theta_layer/theta_v1.py",
+    "bench/theta_layer/env_extra.py",
+    "bench/theta_layer/run_theta_v1.py",
+    "bench/evidence/l157_s470/PREREG_v401.md",
+    "bench/evidence/l157_s470/RESULTS_v401.md",
+    "bench/evidence/l157_s470/probe_v401.py",
+    "bench/evidence/l157_s470/readings_v401.json",
+    "bench/evidence/l157_s470/readings_theta_v1.json",
+    "bench/evidence/l157_s470/theta_l157_lineage.jsonl",
+    "bench/evidence/l157_s470/theta_l157_init.json",
+    "bench/evidence/l157_s470/theta_l157_final.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "7e623abd07aa08a1",
+    "README.md": "d5834883404fe46e",
+    "ASSESSMENT.md": "914a4800b2c4c8b7",
+    "docs/VERDICTS.md": "4c15e69b553cee73",
+    "bench/theta_layer/__init__.py": "d3496c9172cab891",
+    "bench/theta_layer/theta_v1.py": "790ac2bb986312b7",
+    "bench/theta_layer/env_extra.py": "e641ad95b49cc936",
+    "bench/theta_layer/run_theta_v1.py": "53646e36535cf095",
+    "bench/evidence/l157_s470/PREREG_v401.md": "0305fe7f3329c74f",
+    "bench/evidence/l157_s470/RESULTS_v401.md": "0ecf3ce7f5dbee98",
+    "bench/evidence/l157_s470/probe_v401.py": "74fb0310cd0a54f6",
+    "bench/evidence/l157_s470/readings_v401.json": "7e4eefce0c825bb0",
+    "bench/evidence/l157_s470/readings_theta_v1.json": "eef900077dec3789",
+    "bench/evidence/l157_s470/theta_l157_lineage.jsonl": "49bab05ecb1c4572",
+    "bench/evidence/l157_s470/theta_l157_init.json": "42d81b27610c971b",
+    "bench/evidence/l157_s470/theta_l157_final.json": "985f514a8223b724"
+  },
+  "note": "V401 补记录：填 CI 52059239710（4611ce5 三档全绿）+ README 最近核验→V401 + 交付读数；0h 实施轮、零 LLM、零预算、不改旧读数/判决、冻结 8 8/8、mw/* 零 diff。"
+}

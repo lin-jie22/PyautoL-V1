@@ -56,4 +56,4 @@
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b **57 处** 0 漂移、3c 429 轮、3d 396/396）。
 - 边界：`mw/*` 零 diff、`bench/carrier_proto/` 零 diff、冻结 8 8/8、`harness_sha` 仍 `b1a08766bafcf29d`、l137~l156 证据零 diff；预算未动。
 - 纪律：900 闸集证书（生成器 + seed + sha256 预注册）＋ 对照行标签；901 0h 实施逐字节/逐位对拍；902 慢环报告口径（见 DESIGN §470.5）。
-- **CI**：主体 `PENDING` → run **PENDING**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v401_delivery.json`。
+- **CI**：主体 `4611ce5` → run **52059239710**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v401_delivery.json`。

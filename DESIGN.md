@@ -52087,3 +52087,59 @@ kill K1~K3 未触发。
 - 校验器/探针 `probe_v402.py` → `readings_v402.json` **28/28 全过**；`gen_verdicts --check` rc=0（430 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 58 处 0 漂移、3c 430 轮、3d 396/396）。
 - **CI**：`53dcadc` → run **52061295355**（py3.11 / 3.12 / 3.13 三档全绿）。
+
+---
+
+## §472（V403）—— #2 智能变异器 pilot v3 执行（K3 后改协议：仅提示层 / K=100 / valid 97/100=0.97 / a=1 / 0.1393h ≤0.15h 报价）
+
+> 用户 2026-12-27 14:02「K3 按你说的改，余量归 #2 线，另冒烟 1 次 8.056s 也跑」⇒ 本轮 = V402 K3 触发后的**改协议另批**：协议 v3 = v2 逐项不变、**只改提示层三处**；余量 0.8069h 归 #2 线支取。性质（630）：pilot 执行轮；**⛔ 能力进展**；⛔ 把 valid 0.97 读成质量/收益；⛔ 把 a=1 与 v2 的 a=3 比成「变差」；⛔ 把 a 读数当独立确认 / 启动 k=4；不改旧读数 / 判决（Phase 1 仍停）。
+
+### 472.1 改动表
+
+| 文件 | 改动 | 旧文 |
+|---|---|---|
+| `bench/evidence/l159_s472/`（新建） | `PREREG_v403.md`（14:03 跑前落盘）；`pilot_v403.py`（= v402 仅提示层三处改）；`pilot_raw_v403.jsonl`（100 行）、`candidates_v403.jsonl`（100 行）、`lineage_v403.jsonl`（100 行）、`pilot_meta_v403.json`、`pilot_console_v403.log`；`probe_v403.py` → `readings_v403.json`；`RESULTS_v403.md`；`readings_v403_delivery.json` | 冻结 8 / `carrier_proto/` / `mw/*` / `bench/theta_layer/` / l137~l158 证据零 diff |
+| 记录面 | DESIGN §472（472.1~472.5、纪律 906~908）；README V403 行；ASSESSMENT §19 滚动→V403 + §19.4 条目 + §19.5 锚→V402 补记录 `498b9c1`；`docs/VERDICTS.md` 重生成（431 轮） | backlog §10.2 原样留档 |
+
+### 472.2 提示层改了什么（仅此三处；其余逐项不变）
+
+- **C1 `Carrier state` 段**（新增，置于 Current carrier JSON 之后）：`len(rules)=0` ⇒ `Carrier state: rules list is EMPTY (len(rules)=0). Only these edits can apply now: add_rule (pos must be 0), change_default. Edits that index a rule (del_rule, retarget_rule, add_lit, del_lit, edit_thr, flip_op, edit_feat, move_rule) will be REJECTED because no rule exists (i_range).`；`len(rules)>0` ⇒ `Carrier state: len(rules)=N; lits per rule = [...]. Rule index i must be an integer in 0..N-1; literal index j must be an integer in 0..(lits count of rule i)-1; pos for add_lit must be 0..(lits count of rule i); to for move_rule must be 0..N-1.`
+- **C2 thr 两位小数强约束句**（新增，语义块后）：`- thr must have AT MOST 2 decimals: 0.5, 0.55, 0.60 are OK; 0.562 is REJECTED (3 decimals).`
+- **C3 空表样例**（新增，Example 后）：`Example (when rules is empty): {"op":"add_rule","pos":0,"act":2,"lit":[">=",0,0.56]}`
+- **不改**（与 v402 源码切片逐等，探针 `protocol_change_prompt_only`）：`EDIT_KEYS`、`SCHEMA_LINES`、`apply_edit`（白名单 / 域 / thr 两位小数 / 不钳制）、`carrier.validate`、模型 `qwen2.5:7b`、`temperature=0.2`、`num_predict=512`、`seed=20261224`、`timeout=150s`、train 512 / val4096、`Z_CRIT`、`LINEAGE_KEYS_V1`、K=100、`CAP_S=1800`、`QUOTE_S=540`。
+
+### 472.3 读数（真实 LLM：qwen2.5:7b；K=100）
+
+- **链路（P1）**：`K_done=100`（completed）；raw / candidates / lineage 各 100 行；`attempts` 全 1；0 `call_error` / 0 `parse_fail` / 0 `carrier_invalid`；谱系键集恰等 `LINEAGE_KEYS_V1`（9 键、无 test）；`lineage_sha256` `90e4b39c7f8f30ddc30e9bb51c2f17dc0e963caaae497cfd6ebb284656ff58aa`；探针独立重放逐位一致；`prompt_reproducible_t1` ✅。
+- **可用率（P2 主判）**：valid **97/100 = 0.97**（≥0.5 ✅）；invalid **3 = apply_fail 3**（`lit_invalid` ×3·thr 三位小数：t=16 `[">=",3,0.507]`、t=42 `[">=",1,0.855]`、t=95 `[">=",3,0.695]`，均 `add_rule`）。合法算子分布：`add_rule` 82 / `edit_thr` 11 / `add_lit` 4。
+- **斜率读数（P3，非独立确认）**：**a = 1**（≤1 ⇒「v3 未见斜率」）——t=1 `add_rule` `{"op":"add_rule","pos":0,"act":1,"lit":[">=",1,0.65]}` Δ +.0859375、z 10.308297、val .549560547；`final_val` **.549560547**（final carrier sha `9f8873f0c842601b…`）；97 个合法候选 Δ>0 12 / =0 9 / <0 76。
+- **耗时（P4）**：调用合计 500.7s，均值 **5.007s/次**（max 6.465s / min 1.525s）；总 **501.345s = 0.1393h** ≤ 900s ✅、≤ 540s（报价 0.15h）✅；CAP 1800s 未触。
+- **预算**：#2 线起点余量 **0.8069h（2904.721s）**（= 0.9305h − V402 主体 437.023s − V402 冒烟 8.056s）；本轮主体 501.345s + 冒烟 1 次 7.551s ⇒ 合计 **508.896s = 0.1414h**；#2 线余 **2395.825s = 0.6655h**。
+- **判决**：P1 ✅；**P2 ✅ 0.97 ≥ 0.5 ⇒ 协议 v3 可用率达标（K3 修复达成）**；P3 a=1 ≤ 1 ⇒「v3 未见斜率」（读数）；P4 ✅；kill′：K1′ / K2′ / K3′ 均未触。
+
+### 472.4 预测对账 / 自踩（W1~W6）
+
+| 预测 / 判据 | 结果 |
+|---|---|
+| P1 链路完整（P0 探针全过） | ✅（见下） |
+| P2 主判 valid/100 ≥ 0.5 | ✅ **0.97** |
+| P3 读数 a（≥2 / ≤1） | a=**1** ⇒「v3 未见斜率」（⛔ 独立确认） |
+| P4 ≤ 900s | ✅ 501.345s |
+| 报价 ≤ 540s（0.15h） | ✅ 0.1393h（冒烟另计 0.0021h ⇒ 0.1414h） |
+
+**W1** 提示层改动同时改变了候选分布（v2 合法 `edit_thr 26 / add_rule 11 / edit_feat 7` → v3 `add_rule 82 / edit_thr 11 / add_lit 4`；t=1 接受后 99 步大量 `add_rule`、Δ<0 76/97）⇒ 两个协议的 a **不可直接比**；⛔ 说「a 3→1 变差」。
+**W2** 提示强约束后仍有 **3/100** 逃逸（`lit_invalid`·thr 三位小数 0.507/0.855/0.695）—— 提示层修不彻底；0.97 达标但非 1.0。
+**W3** 耗时均值 5.007s/次（v402 4.367s，+14.7%；v385 3.517s，+42%）；501.345s 仍 ≤540s，但余量仅 38.7s（7.2%）。
+**W4** 冒烟 1 次 **7.551s**（`/tmp/v403_smoke`，`--k 1`，t=1 `add_rule` valid+accepted，与正式 t=1 同输出）未计入 `K_done` 与 `meta.budget`；预算合计须 **508.896s = 0.1414h**、余 **0.6655h**（不是 0.6676h）。
+**W5** 探针首跑 **29/29** 全过（零 LLM、0.311s；未修正）；`protocol_change_prompt_only`（源码切片对拍 `apply_edit`/`EDIT_KEYS`/`SCHEMA_LINES` 与 v402 逐等 + 提示 sha 变：v3 `cf3c1fa4e619…` vs v2 `b7d2ff27370e…`）✅。
+**W6** 门禁 3b 处数预测 59（README 新行 +1），实测 **59 处**（0 漂移）✅ 未破。
+
+### 472.5 纪律
+
+**906.** ⭐ K3 后的改协议只许改 invalid 分解指出的**那一层**（本轮 = 提示层），且须新 PREREG 写死改动逐项、**其余协议逐项不变**（探针用源码切片对拍 `apply_edit` / `EDIT_KEYS` / `SCHEMA_LINES` 与上一版逐等，并查提示 sha 确实变了）；⛔ 顺手改参数域 / `validate` / 阈值续命。
+**907.** ⭐ 改协议轮的主判 = 上一轮失败的那道闸（如 `valid/K ≥ 0.5`）；`a` 照报但 ⛔ 当独立确认（同一 val 已被上轮看过）、⛔ 与上轮 a 直接比大小；主判不过 ⇒ 停、不再改协议（K2′）。
+**908.** ⭐ 「余量归某线」须写明金额与来源（线起点 = 原批 − 已用含冒烟）并逐轮扣减、写出余额；冒烟每轮照跑（1 次）照计（入同线预算，不计 K_done）。
+
+- 校验器/探针 `probe_v403.py` → `readings_v403.json` **29/29 全过**；`gen_verdicts --check` rc=0（431 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 59 处 0 漂移、3c 431 轮、3d 396/396）。
+- **CI**：（补记录时填）

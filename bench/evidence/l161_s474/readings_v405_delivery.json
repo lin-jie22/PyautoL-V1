@@ -1,0 +1,179 @@
+{
+  "round": "V405",
+  "section": "§474",
+  "kind": "f3_pilot_llm_mutator_strict_val64_k100",
+  "llm_round": true,
+  "budget": {
+    "line": "#2",
+    "line_start_h": 0.6655,
+    "line_start_s": 2395.825,
+    "charged_s": 590.313,
+    "charged_h": 0.164,
+    "remaining_s": 1805.512,
+    "remaining_h": 0.5015,
+    "quote_s": 540.0,
+    "within_quote": false,
+    "note": "charged = pilot + smoke (1 call); excludes import/load; #2 线余 0.6655h 起扣"
+  },
+  "protocol": {
+    "gate": "strict",
+    "start": "baseline()",
+    "k_target": 100,
+    "cap_s": 1800.0,
+    "quote_s": 540.0,
+    "elapsed_pred_s": 900.0,
+    "model": "qwen2.5:7b",
+    "chat_url_local": true,
+    "temperature": 0.2,
+    "num_predict": 512,
+    "timeout_s": 150,
+    "retries": 1,
+    "pilot_seed": 20261224,
+    "n_examples": 6,
+    "val_n": 64,
+    "expect_sig": "956e8e19e8b35f04",
+    "split_seed": 20261223,
+    "lineage_keys": [
+      "t",
+      "op",
+      "parent",
+      "cand",
+      "val",
+      "delta",
+      "se",
+      "z",
+      "accepted"
+    ],
+    "ref_pilot_v403_sha16": "4ccb8b90b23202ce",
+    "ref_analyzer_sha16": "790d9735b261092a"
+  },
+  "anchors": {
+    "B0_val": 0.631148047,
+    "B1_val": 0.718426953,
+    "B0_val_expect": 0.631148047,
+    "B1_val_expect": 0.718426953,
+    "anchors_ok": true
+  },
+  "pilot": {
+    "k_done": 100,
+    "stop_reason": "completed",
+    "valid": 100,
+    "invalid": 0,
+    "invalid_reasons": {
+      "call_error": 0,
+      "parse_fail": 0,
+      "apply_fail": 0,
+      "carrier_invalid": 0
+    },
+    "accepted": 6,
+    "accepted_ts": [
+      1,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "final_val": 0.718426953,
+    "final_carrier_sha": "8bb1871d3b900558ce33be9fa1aa11b024ff3f44a3b5763f605af14705143059",
+    "lineage_sha256": "f0fc86f9a05e2a892d9134fbaaa9754606dac30317f12c6c61a6c7449a1614a0",
+    "elapsed_pilot_s": 581.501,
+    "elapsed_smoke_s": 8.812,
+    "charged_s": 590.313,
+    "call_stats": {
+      "n_calls": 100,
+      "mean_s": 5.813,
+      "max_s": 7.991,
+      "min_s": 4.928,
+      "attempts_total": 100
+    },
+    "binomial": {
+      "p0_num": 5,
+      "p0_den": 4000,
+      "p0": 0.00125,
+      "k_sig": 100,
+      "a": 6,
+      "a_crit": 2,
+      "p_at_a_crit": 0.007130557533826023,
+      "p_at_1": 0.1175720972964708,
+      "p_value": 4.111857850195754e-09,
+      "a_ge_a_crit": true,
+      "sensitivity_derived": {
+        "p1_0.01": 0.26423802107704353,
+        "p1_0.02": 0.5967282892179945,
+        "p1_0.03": 0.8053778799341618,
+        "p1_0.05": 0.9629187906726409,
+        "note": "derived; not a reading or promise (assumes i.i.d. calls, p0 constant)"
+      }
+    },
+    "outcome": {
+      "valid_ok": true,
+      "elapsed_within_pred": true,
+      "over_quote": true,
+      "slope_reading": "slope_signal_pilot_only"
+    },
+    "smoke": {
+      "calls": 1,
+      "elapsed_s": 8.812,
+      "parse_ok": true,
+      "apply_ok": true,
+      "counted_in_k_done": false,
+      "counted_in_budget": true
+    }
+  },
+  "gate_status": {
+    "what": "F3 pilot (slope reading only)",
+    "capability_progress": false,
+    "phases_verdicts_changed": false,
+    "phase1": "still stopped (unchanged)",
+    "decision": "P2 主判 有斜率信号 (pilot only) a=6 p=4.111858e-09; G2' 未修"
+  },
+  "probe": {
+    "passed": 26,
+    "total": 26,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "0df2d21",
+    "run": 52080432247,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 61 declarations 0 drift, 3c 433 rounds, withdraw 396/396); gen_verdicts --check rc=0 (433)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l161_s474/PREREG_v405.md",
+    "bench/evidence/l161_s474/RESULTS_v405.md",
+    "bench/evidence/l161_s474/pilot_f3_v405.py",
+    "bench/evidence/l161_s474/probe_v405.py",
+    "bench/evidence/l161_s474/pilot_meta_v405.json",
+    "bench/evidence/l161_s474/pilot_raw_v405.jsonl",
+    "bench/evidence/l161_s474/candidates_v405.jsonl",
+    "bench/evidence/l161_s474/lineage_v405.jsonl",
+    "bench/evidence/l161_s474/pilot_console_v405.log",
+    "bench/evidence/l161_s474/readings_v405.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "0c85cfd9c402aeed",
+    "README.md": "7f82c975cbb4ed35",
+    "ASSESSMENT.md": "ae0ed82cee461ee2",
+    "docs/VERDICTS.md": "2b8dbbec6631b64a",
+    "bench/evidence/l161_s474/PREREG_v405.md": "505a2dc77f69f2e0",
+    "bench/evidence/l161_s474/RESULTS_v405.md": "b3c9670a3bc319e5",
+    "bench/evidence/l161_s474/pilot_f3_v405.py": "d46283aa80fbea17",
+    "bench/evidence/l161_s474/probe_v405.py": "c53a90b193d1f062",
+    "bench/evidence/l161_s474/pilot_meta_v405.json": "1cde4cb7412d4224",
+    "bench/evidence/l161_s474/pilot_raw_v405.jsonl": "aef83c219eefe6a8",
+    "bench/evidence/l161_s474/candidates_v405.jsonl": "7b29fe7b792957bd",
+    "bench/evidence/l161_s474/lineage_v405.jsonl": "31a667989f6b789c",
+    "bench/evidence/l161_s474/pilot_console_v405.log": "96399221c4fe1e1b",
+    "bench/evidence/l161_s474/readings_v405.json": "926e2731240ef972"
+  }
+}

@@ -54,4 +54,4 @@
 - 探针 `probe_v405.py` → `readings_v405.json`：**26/26 全过**；`gen_verdicts --check` rc=0（**433 轮**）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b **61 处** 0 漂移、3c 433 轮、3d 396/396）。
 - 冻结 8 8/8、`mw/*` 与 `carrier_proto` 零 diff、`harness_sha` 仍 `b1a08766bafcf29d`、`l137~l160` 零 diff、旧读数未改。
-- 主体 → run（补记录时填）；交付读数 `readings_v405_delivery.json`。
+- 主体 `0df2d21` → run **52080432247**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v405_delivery.json`。

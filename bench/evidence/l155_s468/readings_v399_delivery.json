@@ -1,0 +1,94 @@
+{
+  "round": "V399",
+  "section": "§468",
+  "kind": "maintenance_docs_plus_derived_arithmetic",
+  "llm_round": false,
+  "gate_status": {
+    "what": "maintenance round: FRONTIER §6 snapshot (V383~V398) + backlog §9 options table + derived sample-size arithmetic",
+    "capability_progress": false,
+    "fresh_readings": false,
+    "phase1": "still stopped (unchanged)",
+    "verdicts_changed": false,
+    "efficacy_claimed": false,
+    "closer_to_measurable": "no: docs+derived arithmetic only; zero LLM/0h; no new experiment"
+  },
+  "probe": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true,
+    "elapsed_s": 1.904
+  },
+  "arith": {
+    "rows": [
+      {
+        "rate": "1/64",
+        "rate_float": 0.015625,
+        "n_min": 429,
+        "p_at_n_min": 0.800358,
+        "p_at_n_min_minus_1": 0.798741,
+        "hours_linear": 81.7,
+        "hours_raw": 81.6997
+      },
+      {
+        "rate": "3/64",
+        "rate_float": 0.046875,
+        "n_min": 143,
+        "p_at_n_min": 0.804831,
+        "p_at_n_min_minus_1": 0.799957,
+        "hours_linear": 27.2,
+        "hours_raw": 27.2332
+      },
+      {
+        "rate": "6/64",
+        "rate_float": 0.09375,
+        "n_min": 71,
+        "p_at_n_min": 0.806907,
+        "p_at_n_min_minus_1": 0.796895,
+        "hours_linear": 13.5,
+        "hours_raw": 13.5214
+      }
+    ],
+    "note": "派生算术，规划用；非读数、非功效宣称",
+    "source": "bench/evidence/l154_s467/readings_v398.json"
+  },
+  "ci": {
+    "subject_sha": "43d4ffb",
+    "run": 52053457786,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 55 declarations 0 drift, 3c 427 rounds, withdraw 396/396); gen_verdicts --check rc=0 (427)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/FRONTIER_2026-12.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l155_s468/PREREG_v399.md",
+    "bench/evidence/l155_s468/RESULTS_v399.md",
+    "bench/evidence/l155_s468/arith_v399.json",
+    "bench/evidence/l155_s468/arith_v399.py",
+    "bench/evidence/l155_s468/probe_v399.py",
+    "bench/evidence/l155_s468/readings_v399.json"
+  ],
+  "sha16": {
+    "DESIGN.md": "1a14199c3f8498ab",
+    "README.md": "8fe11d9f111d3ef4",
+    "ASSESSMENT.md": "44d6aec1e9b8c182",
+    "docs/FRONTIER_2026-12.md": "905196e43b9627b2",
+    "docs/DESIGN_BACKLOG_2026-12.md": "6c823104616d54e2",
+    "docs/VERDICTS.md": "41bb584076b93f50",
+    "bench/evidence/l155_s468/PREREG_v399.md": "30824914e2c22958",
+    "bench/evidence/l155_s468/RESULTS_v399.md": "6018f8ab6225819a",
+    "bench/evidence/l155_s468/arith_v399.json": "f15849d782b2e90d",
+    "bench/evidence/l155_s468/arith_v399.py": "dbea94d36b38643d",
+    "bench/evidence/l155_s468/probe_v399.py": "5210568e982140e1",
+    "bench/evidence/l155_s468/readings_v399.json": "1117dea248dc29ab"
+  },
+  "note": "V399 补记录：填 CI 52053457786（43d4ffb 三档全绿）+ README 最近核验→V399 + 交付读数 + W5；维护轮（文档对拍 30/30），零 LLM/0 预算、不改旧读数、冻结 8 8/8、mw/* 零 diff。"
+}

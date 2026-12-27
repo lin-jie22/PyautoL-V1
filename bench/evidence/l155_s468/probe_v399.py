@@ -51,6 +51,7 @@ ALLOWED_DOCS = {
 GUARD_PREFIX = "bench/evidence/l155_s468/"
 FR_HEADER = "| 项 | 12-23 快照（§2） | 12-27 现状（V383~V398） |"
 BK_HEADING = "## 9 差距 → 可拍板选项（V399 / §468 整理，2026-12-27）"
+BASE_REF = "220c1e6"  # V398 补记录（本轮改前的基线；提后复跑稳定）
 
 
 def sha16(p: pathlib.Path) -> str:
@@ -129,7 +130,7 @@ def main() -> int:
         "跟最前沿的 rsi 和 agi 比，还差哪些" in ptxt and "继续" in ptxt,
         "prereg user quotes")
     # 3
-    changed = set(git("diff", "--name-only", "HEAD").split())
+    changed = set(git("diff", "--name-only", BASE_REF).split())
     bad = sorted(p for p in changed if p not in ALLOWED_DOCS and not p.startswith(GUARD_PREFIX))
     docs_changed = sorted(p for p in changed if p in ALLOWED_DOCS)
     chk("changed_paths_whitelisted",
@@ -173,7 +174,7 @@ def main() -> int:
         "2026-12-27 更新" in preamble and "§6" in preamble and "2026-12-27" in preamble,
         "pointer line")
     # 10
-    old_fr = git("show", "HEAD:docs/FRONTIER_2026-12.md")
+    old_fr = git("show", f"{BASE_REF}:docs/FRONTIER_2026-12.md")
     old_parts = [p for p in split_sections(old_fr) if p.startswith("## ")]
     new_map = {p.split("\n", 1)[0]: p for p in parts if p.startswith("## ")}
     def _same(old_part: str, new_part: str) -> bool:
@@ -236,7 +237,7 @@ def main() -> int:
     # 19
     chk("bk_sec9_exists", BK_HEADING in bk, "sec9 heading")
     # 20
-    old_bk = git("show", "HEAD:docs/DESIGN_BACKLOG_2026-12.md")
+    old_bk = git("show", f"{BASE_REF}:docs/DESIGN_BACKLOG_2026-12.md")
     old_bk_parts = [p for p in split_sections(old_bk) if p.startswith("## ")]
     new_bk_map = {p.split("\n", 1)[0]: p for p in split_sections(bk) if p.startswith("## ")}
     bad_bk = [p.split("\n", 1)[0] for p in old_bk_parts if p.split("\n", 1)[0] not in new_bk_map

@@ -1,0 +1,141 @@
+{
+  "round": "V403",
+  "section": "§472",
+  "kind": "pilot_v3_execution_prompt_only_protocol_fix_K100_real_llm",
+  "llm_round": true,
+  "budget": {
+    "line": "#2",
+    "line_start_h": 0.8069,
+    "line_start_s": 2904.721,
+    "pilot_elapsed_s": 501.345,
+    "pilot_elapsed_h": 0.1393,
+    "smoke_elapsed_s": 7.551,
+    "smoke_elapsed_h": 0.0021,
+    "total_charged_s": 508.896,
+    "total_charged_h": 0.1414,
+    "remaining_s": 2395.825,
+    "remaining_h": 0.6655,
+    "quote_s": 540.0,
+    "within_quote": true,
+    "note": "主体 0.1393h ≤ 0.15h 报价；冒烟 1 次 7.551s 计入 #2 线同一余量（meta.budget 只记主体口径）；#2 线起点 0.8069h = 0.9305h − V402 主体 437.023s − V402 冒烟 8.056s"
+  },
+  "protocol_change": {
+    "layer": "prompt_only",
+    "c1": "Carrier state segment (empty rules => only add_rule/change_default; else i/j/pos/to domains)",
+    "c2": "thr AT MOST 2 decimals strong note",
+    "c3": "empty-rules example",
+    "unchanged": "EDIT_KEYS / SCHEMA_LINES / apply_edit / carrier.validate / model / temperature / num_predict / seed / timeout / train512 / val4096 / Z_CRIT / LINEAGE_KEYS_V1 / K=100 / CAP_S=1800 / QUOTE_S=540",
+    "prompt_sha256_v3_t1": "cf3c1fa4e6197c80caf327c136ea5e3eb33174b66a50020fa2d7211509354e9e",
+    "prompt_sha256_v2_t1": "b7d2ff27370ec36757b1189de2053623771d745051b55007772a162299847f7a"
+  },
+  "gate_status": {
+    "what": "1-pass pilot v3 (K=100) of smart mutator, K3-fixed prompt-only protocol, qwen2.5:7b local",
+    "capability_progress": false,
+    "phases_verdicts_changed": false,
+    "phase1": "still stopped (unchanged)",
+    "p1_chain": true,
+    "p2_main_valid_rate_ge_0.5": true,
+    "p3_reading_a": 1,
+    "p3_a_ge_2": false,
+    "p4_elapsed_le_900s": true,
+    "kill_k1_k2_k3pp": "none triggered",
+    "decision": "P2 主判 ✅ valid 97/100=0.97 ⇒ 协议 v3 可用率达标（K3 修复达成）；P3 读数 a=1 ≤1 ⇒「v3 未见斜率」（⛔ 独立确认、⛔ 与 v2 a=3 直比）"
+  },
+  "probe": {
+    "passed": 29,
+    "total": 29,
+    "all_checks": true,
+    "elapsed_s": 0.311,
+    "note": "first run 29/29"
+  },
+  "pilot": {
+    "k_done": 100,
+    "stop_reason": "completed",
+    "elapsed_total_s": 501.345,
+    "call_sum_s": 500.7,
+    "mean_call_s": 5.007,
+    "max_call_s": 6.465,
+    "min_call_s": 1.525,
+    "retries": 0,
+    "valid": 97,
+    "invalid": 3,
+    "invalid_reasons": {
+      "call_error": 0,
+      "parse_fail": 0,
+      "apply_fail": 3,
+      "carrier_invalid": 0
+    },
+    "apply_fail_breakdown": {
+      "lit_invalid": 3
+    },
+    "valid_rate": 0.97,
+    "accepted": 1,
+    "rejected": 96,
+    "accepted_steps": [
+      {
+        "t": 1,
+        "edit_op": "add_rule",
+        "response": "{\"op\":\"add_rule\",\"pos\":0,\"act\":1,\"lit\":[\">=\",1,0.65]}",
+        "delta": 0.0859375,
+        "z": 10.308297,
+        "val": 0.549560547
+      }
+    ],
+    "valid_delta_distribution": {
+      "gt0": 12,
+      "eq0": 9,
+      "lt0": 76
+    },
+    "valid_edit_op_distribution": {
+      "add_rule": 82,
+      "edit_thr": 11,
+      "add_lit": 4
+    },
+    "final_val": 0.549560547,
+    "final_carrier_sha": "9f8873f0c842601bfd0dbe29e2def023e64f5dbc51fa036471718feda5ffddf4",
+    "lineage_sha256": "90e4b39c7f8f30ddc30e9bb51c2f17dc0e963caaae497cfd6ebb284656ff58aa"
+  },
+  "ci": {
+    "subject_sha": "26e70e0",
+    "run": 52067761631,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 59 declarations 0 drift, 3c 431 rounds, withdraw 396/396); gen_verdicts --check rc=0 (431)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l159_s472/PREREG_v403.md",
+    "bench/evidence/l159_s472/RESULTS_v403.md",
+    "bench/evidence/l159_s472/pilot_v403.py",
+    "bench/evidence/l159_s472/probe_v403.py",
+    "bench/evidence/l159_s472/readings_v403.json",
+    "bench/evidence/l159_s472/pilot_meta_v403.json",
+    "bench/evidence/l159_s472/pilot_raw_v403.jsonl",
+    "bench/evidence/l159_s472/candidates_v403.jsonl",
+    "bench/evidence/l159_s472/lineage_v403.jsonl",
+    "bench/evidence/l159_s472/pilot_console_v403.log"
+  ],
+  "sha16": {
+    "DESIGN.md": "fa67e0364af07c7d",
+    "README.md": "78c31479420081f2",
+    "ASSESSMENT.md": "466bac68cf20809e",
+    "docs/VERDICTS.md": "48d147a96a04155d",
+    "bench/evidence/l159_s472/PREREG_v403.md": "f0d0830b249b09c0",
+    "bench/evidence/l159_s472/RESULTS_v403.md": "35ee09937e7c08d4",
+    "bench/evidence/l159_s472/pilot_v403.py": "4ccb8b90b23202ce",
+    "bench/evidence/l159_s472/probe_v403.py": "d2d81fa512d51a6a",
+    "bench/evidence/l159_s472/readings_v403.json": "a1d54fea22926a74",
+    "bench/evidence/l159_s472/pilot_meta_v403.json": "8bf152f3bd9d4f0c",
+    "bench/evidence/l159_s472/pilot_raw_v403.jsonl": "f4b0a5bc2a3a6134",
+    "bench/evidence/l159_s472/candidates_v403.jsonl": "9381dfd170d849d8",
+    "bench/evidence/l159_s472/lineage_v403.jsonl": "2b218163e48a21e6",
+    "bench/evidence/l159_s472/pilot_console_v403.log": "9fdd6742a1e16f41"
+  }
+}

@@ -69,4 +69,4 @@
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b **59 处** 0 漂移、3c 431 轮、3d 396/396）。
 - 边界：`mw/*` 零 diff、`bench/carrier_proto/` 零 diff、冻结 8 8/8、`harness_sha` 仍 `b1a08766bafcf29d`、l137~l158 证据零 diff。
 - 纪律：906 改协议只改 invalid 分解指出的层（提示）且其余逐项不变（源码切片对拍）；907 改协议轮主判 = 上轮失败闸，a 只作读数 ⛔ 独立确认；908 余量归线须写明金额/来源/逐轮扣减、冒烟照跑照计（见 DESIGN §472.5）。
-- **CI**：主体 `PENDING` → run **PENDING**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v403_delivery.json`。
+- **CI**：主体 `26e70e0` → run **52067761631**（py3.11/3.12/3.13 三档全绿）；交付读数 `readings_v403_delivery.json`。

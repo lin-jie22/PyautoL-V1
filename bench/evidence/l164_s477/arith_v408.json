@@ -1,0 +1,163 @@
+{
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "note": "0 预算设计轮：零 LLM、零 mw/*、0h；未动任何余额（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）"
+  },
+  "concl": {
+    "default_tier": "0",
+    "derived": true,
+    "non_blind": true,
+    "non_reading": true,
+    "note": "以上全是设计期算术（非读数、非盲、派生）；⛔ 当读数 / 报价 / 功效承诺。",
+    "suggest": "档 0 或 档 A"
+  },
+  "derived": true,
+  "hit_rate": {
+    "K": 100,
+    "K80": {
+      "0.0025": 7692,
+      "0.005": 1343,
+      "0.01": 427,
+      "0.02": 149,
+      "0.04": 74
+    },
+    "k_crit": 2,
+    "note": "单侧精确二项 vs 盲基线 p0；派生算术，⛔ 当功效承诺",
+    "p0": 0.00125,
+    "p0_src": "V398 strict accepted 5/4000 = 0.00125",
+    "power_K100": {
+      "0.0025": 0.0263,
+      "0.005": 0.0898,
+      "0.01": 0.2642,
+      "0.02": 0.5967,
+      "0.04": 0.9128
+    },
+    "prob_ge_1": 0.117572,
+    "prob_ge_2": 0.007131
+  },
+  "inputs": {
+    "candidates_v402.jsonl": "bd162af10e154da7",
+    "candidates_v403.jsonl": "9381dfd170d849d8",
+    "candidates_v405.jsonl": "7b29fe7b792957bd",
+    "failure_ledger_v1.json": "00aad4b3b6c07c48",
+    "lineage_v405.jsonl": "31a667989f6b789c",
+    "readings_v398.json": "1810b54d651d163c",
+    "readings_v402.json": "80036044629f1577",
+    "readings_v403.json": "a1d54fea22926a74",
+    "readings_v405.json": "926e2731240ef972"
+  },
+  "kind": "design_time_arithmetic_non_reading",
+  "llm_cost": {
+    "note": "三个 K=100 pilot 的实耗耗时（V402/V403/V405）；⛔ 当报价 —— 仅量级 0.12~0.16h/100 次 LLM 单发",
+    "range_h_per_100": [
+      0.1214,
+      0.1615
+    ],
+    "v385": {
+      "h": 0.0195,
+      "k": 20,
+      "s": 70.347,
+      "s_per_call": 3.5173499999999995
+    },
+    "v402": {
+      "h": 0.1214,
+      "k": 100,
+      "s": 437.023,
+      "s_per_call": 4.37023
+    },
+    "v403": {
+      "h": 0.1393,
+      "k": 100,
+      "s": 501.345,
+      "s_per_call": 5.013450000000001
+    },
+    "v405": {
+      "h": 0.1615,
+      "k": 100,
+      "s": 581.501,
+      "s_per_call": 5.81501,
+      "smoke_s": 8.812,
+      "total_h": 0.164,
+      "total_s": 590.313
+    }
+  },
+  "non_blind": true,
+  "non_reading": true,
+  "record_fullness": {
+    "ledger": {
+      "content_failure": 2,
+      "double_layer": 0,
+      "n": 58,
+      "not_a_failure": 41,
+      "process_failure": 15
+    },
+    "v398_lineage_has_edit": false,
+    "v398_lineage_keys": [
+      "t",
+      "op",
+      "parent",
+      "cand",
+      "val",
+      "delta",
+      "se",
+      "z",
+      "accepted"
+    ],
+    "v398_strict": {
+      "accepted": 5,
+      "invalid": 0,
+      "n_eval": 4000,
+      "rejected": 3995
+    },
+    "v398_z": {
+      "accepted": 0,
+      "invalid": 0,
+      "rejected": 4000
+    },
+    "v402_candidates": 100,
+    "v402_with_edit": 0,
+    "v403_candidates": 100,
+    "v403_with_edit": 0,
+    "v405_candidates": 100,
+    "v405_lineage_has_edit": false,
+    "v405_lineage_keys": [
+      "t",
+      "op",
+      "parent",
+      "cand",
+      "val",
+      "delta",
+      "se",
+      "z",
+      "accepted"
+    ],
+    "v405_with_edit": 100
+  },
+  "round": "V408",
+  "section": "§477",
+  "tiers": {
+    "0": {
+      "default": true,
+      "h": 0.0,
+      "what": "停（D7 设计落盘即止）"
+    },
+    "A": {
+      "default": false,
+      "h": 0.0,
+      "what": "0h 装置轮：记录补 edit 字段（另轮）+ 反事实归因装置（Dg-A）+ 负控 + 探针"
+    },
+    "B": {
+      "default": false,
+      "h": null,
+      "h_note": "≈0.12~0.16h 量级（非报价）",
+      "what": "Dg-C LLM 诊断 pilot（K=100，qwen2.5:7b）+ 独立题校验"
+    },
+    "C": {
+      "default": false,
+      "h": null,
+      "h_note": "数 h ~ 数十 h 量级",
+      "what": "Ab-B 约束化 → 独立题验证（须 fresh 题）"
+    }
+  }
+}

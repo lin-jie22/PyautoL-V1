@@ -1,0 +1,194 @@
+{
+  "budget": {
+    "charged_h": 0.0774,
+    "charged_s": 278.762,
+    "lines_touched": [
+      "#2 线余 1805.512s（V405 后余 0.5015h）"
+    ],
+    "note": "真实 LLM 轮（qwen2.5:7b，本机 Ollama）：pilot 268.836s + 冒烟 9.926s = 278.762s（0.0774h）自 #2 线余 1805.512s 支取 ⇒ 余 1526.75s（0.4241h）；其它余额未动（新批 13.03h 未用 0.6113h；V397 批 9.4925h 未申请）；首崩 W1 在任何 LLM 调用之前（0 调用 0 费用）。"
+  },
+  "ci": {
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    },
+    "run": 52299979209,
+    "subject_sha": "0fb9b4f"
+  },
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l168_s481/PREREG_v412.md",
+    "bench/evidence/l168_s481/dgc_v412.py",
+    "bench/evidence/l168_s481/diagnosis_raw_v412.jsonl",
+    "bench/evidence/l168_s481/diagnosis_v412.jsonl",
+    "bench/evidence/l168_s481/readings_v412.json",
+    "bench/evidence/l168_s481/probe_v412.py",
+    "bench/evidence/l168_s481/readings_v412_probe.json",
+    "bench/evidence/l168_s481/pilot_console_v412.log",
+    "bench/evidence/l168_s481/RESULTS_v412.md"
+  ],
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 68 declarations 0 drift, 3c 440 rounds, withdraw 396/396); gen_verdicts --check rc=0 (440)",
+  "gate_status": {
+    "artifact_readings": {
+      "call_stats": {
+        "attempts_total": 100,
+        "max_s": 9.15,
+        "mean_s": 2.688,
+        "min_s": 1.311,
+        "n_calls": 100
+      },
+      "charged_h": 0.0774,
+      "charged_s": 278.762,
+      "direction_ok_n": 89,
+      "direction_rate": 0.9468,
+      "elapsed_pilot_s": 268.836,
+      "elapsed_smoke_s": 9.926,
+      "joint_ok_n": 37,
+      "joint_rate_on_valid_complete": 0.3936,
+      "k_done": 100,
+      "k_planned": 100,
+      "p1_ok": true,
+      "p2_signal_pilot_only": false,
+      "p2_status": "fail",
+      "pattern_collapse": "shown==0 -> (no_change,none); shown>0 -> (worsen,R1); 100/100",
+      "remaining_h": 0.4241,
+      "remaining_s": 1526.75,
+      "smoke": {
+        "attempts": 1,
+        "call_error": null,
+        "call_meta": {
+          "eval_count": 47,
+          "eval_duration_ns": 2310816000,
+          "prompt_eval_count": 915
+        },
+        "calls": 1,
+        "counted_in_budget": true,
+        "counted_in_k_done": false,
+        "elapsed_s": 9.926,
+        "parse_ok": true,
+        "response_excerpt": "{\"direction\":\"worsen\",\"worst_round\":\"R1\",\"reason\":\"The new rule incorrectly predicts 1 for a sample where the parent predicts 0, reducing the score from 0 to -0.5.\"}",
+        "schema_ok": true,
+        "schema_why": "",
+        "t": 1
+      },
+      "stop_reason": "completed",
+      "test_reads": 0,
+      "test_used_for_scoring": false,
+      "trivial_best_all100": {
+        "count": 49,
+        "n": 100,
+        "pair": {
+          "direction": "worsen",
+          "worst_round": "R2"
+        },
+        "rate": 0.49
+      },
+      "trivial_best_valid_complete": {
+        "count": 49,
+        "n": 94,
+        "pair": {
+          "direction": "worsen",
+          "worst_round": "R2"
+        },
+        "rate": 0.5213
+      },
+      "truth_dist": {
+        "complete_n": 94,
+        "direction": {
+          "improve": 6,
+          "no_change": 41,
+          "worsen": 53
+        },
+        "joint_pairs": {
+          "improve|R1": 1,
+          "improve|R2": 1,
+          "improve|R3": 1,
+          "improve|none": 3,
+          "no_change|R2": 3,
+          "no_change|R3": 1,
+          "no_change|none": 37,
+          "worsen|R2": 49,
+          "worsen|R4": 4
+        },
+        "nf_hist": {
+          "0": 37,
+          "3": 3,
+          "35": 1,
+          "4": 49,
+          "43": 1,
+          "48": 2,
+          "5": 3,
+          "54": 1,
+          "6": 1,
+          "70": 1,
+          "8": 1
+        },
+        "partial_n": 6,
+        "partial_ts": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          87
+        ],
+        "worst_round": {
+          "R1": 1,
+          "R2": 53,
+          "R3": 2,
+          "R4": 4,
+          "R5": 0,
+          "R6": 0,
+          "R7": 0,
+          "R8": 0,
+          "none": 40
+        }
+      },
+      "valid": 100,
+      "valid_complete_n": 94,
+      "valid_rate": 1.0,
+      "worst_ok_n": 38,
+      "worst_rate_on_valid": 0.38
+    },
+    "budget_spent": true,
+    "capability_progress": false,
+    "collected": false,
+    "device_ok": true,
+    "device_readings_not_ability_verdict": true,
+    "implemented": true,
+    "phase1": "still stopped (unchanged)",
+    "ran": true
+  },
+  "kind": "o3_tier_b_dgc_llm_diagnosis_pilot_k100",
+  "llm_round": true,
+  "note": "pilot only、非能力判决（pilot_only=true, non_verdict=true, phase1_still_stopped=true）：P1 ✅ valid 100/100=1.0；P2 ❌ joint 37/94=0.3936 < 平凡基线 49/94=0.5213（且 <0.70）⇒ 未见诊断信号（p2_signal_pilot_only=false）；输出两模式坍缩；探针 30/30（首跑 29/30：W5 docstring 措辞命中 reason 子串，仅改 docstring）；门禁 rc=0；冻结 8 8/8、harness_sha b1a08766bafcf29d；⛔ 能力判决 / 诊断有效 / 复现。",
+  "probe": {
+    "all_checks": true,
+    "passed": 30,
+    "total": 30
+  },
+  "round": "V412",
+  "section": "§481",
+  "sha16": {
+    "ASSESSMENT.md": "308a8d943658db3d",
+    "DESIGN.md": "c2fa9baa8cb46130",
+    "README.md": "17b27f594a39ed92",
+    "bench/evidence/l168_s481/PREREG_v412.md": "057935b7415d1a90",
+    "bench/evidence/l168_s481/RESULTS_v412.md": "2bc5c6310877cb10",
+    "bench/evidence/l168_s481/dgc_v412.py": "c6b9105d8b0c78bc",
+    "bench/evidence/l168_s481/diagnosis_raw_v412.jsonl": "4f8dd23286208d66",
+    "bench/evidence/l168_s481/diagnosis_v412.jsonl": "ff60825e62e01bf4",
+    "bench/evidence/l168_s481/pilot_console_v412.log": "76746500e9c0f8fc",
+    "bench/evidence/l168_s481/probe_v412.py": "04bc7dc69022ed0d",
+    "bench/evidence/l168_s481/readings_v412.json": "acbb372c254c91a1",
+    "bench/evidence/l168_s481/readings_v412_probe.json": "c4a964aab7f63e96",
+    "docs/DESIGN_BACKLOG_2026-12.md": "68b1823151f32759",
+    "docs/VERDICTS.md": "2a23f7149206cd99"
+  }
+}

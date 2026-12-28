@@ -1,0 +1,136 @@
+{
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0h 文书/装置轮：零 LLM、零预算、零采集、零网络、零 mw/*；未动任何余额（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "ci": {
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    },
+    "run": 52296343282,
+    "subject_sha": "3c0b08b"
+  },
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l167_s480/PREREG_v411.md",
+    "bench/evidence/l167_s480/PREREG_F1_v411.md",
+    "bench/evidence/l167_s480/COLLECTION_PROTOCOL_F1_v411.md",
+    "bench/evidence/l167_s480/collect_f1.sh",
+    "bench/evidence/l167_s480/preflight_f1_v411.py",
+    "bench/evidence/l167_s480/readings_v411.json",
+    "bench/evidence/l167_s480/analyze_f1_v411.py",
+    "bench/evidence/l167_s480/probe_v411.py",
+    "bench/evidence/l167_s480/readings_v411_probe.json",
+    "bench/evidence/l167_s480/RESULTS_v411.md"
+  ],
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 67 declarations 0 drift, 3c 439 rounds, withdraw 396/396); gen_verdicts --check rc=0 (439)",
+  "gate_status": {
+    "artifact_readings": {
+      "collect_script": {
+        "bash_n_rc": 0,
+        "executed": false,
+        "exports_eq_v398": true,
+        "exports_n": 19,
+        "passes": [
+          "A1",
+          "B1",
+          "A2",
+          "B2",
+          "A3",
+          "B3",
+          "A4",
+          "B4"
+        ],
+        "wall_cap_s": 176184
+      },
+      "collection_ran": false,
+      "constants": {
+        "b1_sha16": "41a08aa3",
+        "calib_evidence_id": "8e288157a7dfd1a9",
+        "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+        "n_total": 496,
+        "quote_tier_a": {
+          "suggest": 48.94,
+          "t_new": 47.82,
+          "t_old": 46.59,
+          "t_t3": 45.08
+        },
+        "seed": 20261230,
+        "sign_power_r1_64": 0.8051,
+        "split_sha16": "8c6e9d68a7a484d8",
+        "suite_sha16": "31f95be489955409",
+        "test_n": 432,
+        "val_n": 64
+      },
+      "disk_free_gb": 173.37,
+      "legacy_selftest": {
+        "b1_sha16": "41a08aa3709476a0",
+        "carrier_sha16": "c47db799ba716cd1",
+        "checks_all_true": true,
+        "delta": 0.000651172,
+        "down": 0,
+        "g2": false,
+        "m": 1,
+        "ok": true,
+        "p": 0.5,
+        "synthetic_all_true": true,
+        "test_n": 64,
+        "tie": 63,
+        "up": 1
+      },
+      "llm_probe_ran": false,
+      "preflight_all_checks": true,
+      "preflight_passed": 12,
+      "preflight_total": 12,
+      "rundir_exists": false,
+      "suite_view_expected_sha16": "bee9d53ba2295d96",
+      "suite_view_materialized": false,
+      "test_reads": 0,
+      "test_slot_used_for_selection": false
+    },
+    "budget_spent": false,
+    "capability_progress": false,
+    "collected": false,
+    "device_ok": true,
+    "device_readings_not_ability_verdict": true,
+    "implemented": true,
+    "phase1": "still stopped (unchanged)",
+    "ran": false
+  },
+  "kind": "f1_collection_prereg_and_harness_landed_not_collected",
+  "llm_round": false,
+  "note": "文书/装置落盘（非读数、未采集、未开跑、未出判决）：F1 档 A 正式 PREREG + 协议 + 采集脚本（未执行）+ 预检 12/12 + 分析器 legacy 自检 + 探针 30/30；F1 待 638 批（档 A 建议额 48.94h）；test432 视图未物化；Phase 1 仍停；未动预算。",
+  "probe": {
+    "all_checks": true,
+    "passed": 30,
+    "total": 30
+  },
+  "round": "V411",
+  "section": "§480",
+  "sha16": {
+    "ASSESSMENT.md": "04f06b74ec907db6",
+    "DESIGN.md": "960c67b2998ad791",
+    "README.md": "bed92257ba3411d6",
+    "bench/evidence/l167_s480/COLLECTION_PROTOCOL_F1_v411.md": "7a9f51a7a3c1efce",
+    "bench/evidence/l167_s480/PREREG_F1_v411.md": "20a76b2608e92981",
+    "bench/evidence/l167_s480/PREREG_v411.md": "ec3c342594f16b7c",
+    "bench/evidence/l167_s480/RESULTS_v411.md": "7a56330e11efbed3",
+    "bench/evidence/l167_s480/analyze_f1_v411.py": "ad06d73a4c4c6f62",
+    "bench/evidence/l167_s480/collect_f1.sh": "5027d80d0c8824d2",
+    "bench/evidence/l167_s480/preflight_f1_v411.py": "c3974f5221900303",
+    "bench/evidence/l167_s480/probe_v411.py": "63bfbe6272253619",
+    "bench/evidence/l167_s480/readings_v411.json": "a11c3cd2498ac8b9",
+    "bench/evidence/l167_s480/readings_v411_probe.json": "fc3d1f38de35b03e",
+    "docs/DESIGN_BACKLOG_2026-12.md": "935da1b37828aab4",
+    "docs/VERDICTS.md": "1817349d1068a4af"
+  }
+}

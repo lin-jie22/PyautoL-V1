@@ -104,7 +104,7 @@ E 收尾 4：`prereg_lists_30_checks`、`no_budget_moved`、`collection_not_run_
 - 探针：`python3 bench/evidence/l167_s480/probe_v411.py --out bench/evidence/l167_s480/readings_v411_probe.json` → **30/30**。
 - 门禁：`./run_tests.sh` → rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、3c **439** 轮、撤回态 396/396）。
 - 冻结 8：8/8 同 STAMP；`harness_sha` `b1a08766bafcf29d` 同。
-- CI：主体 `（CI：填于提交后）`；补记录 `（CI：填于提交后）`。
+- CI：主体 `3c0b08b` → run **52296343282**（py3.11/3.12/3.13 三档全绿）。
 
 ## 8 不声称
 

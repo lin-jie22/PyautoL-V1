@@ -1,0 +1,135 @@
+{
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0h 装置轮：零 LLM、零预算、零采集、零 mw/*、零网络；未动任何余额（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "ci": {
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    },
+    "run": 52292574783,
+    "subject_sha": "f40fd77"
+  },
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l166_s479/PREREG_v410.md",
+    "bench/evidence/l166_s479/dga_v410.py",
+    "bench/evidence/l166_s479/readings_v410.json",
+    "bench/evidence/l166_s479/counterfactual_v410.jsonl",
+    "bench/evidence/l166_s479/probe_v410.py",
+    "bench/evidence/l166_s479/readings_v410_probe.json",
+    "bench/evidence/l166_s479/RESULTS_v410.md"
+  ],
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 66 declarations 0 drift, 3c 438 rounds, withdraw 396/396); gen_verdicts --check rc=0 (438)",
+  "gate_status": {
+    "artifact_readings": {
+      "accepted": 6,
+      "accepted_ts": [
+        1,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "assertions_holds": 100,
+      "assertions_sha16": "6c0eb2be8fdbc826",
+      "blame_by_op": {
+        "add_lit": {
+          "max_delta_prime": 0.003125,
+          "mean_delta_prime": 0.00135798,
+          "n": 7,
+          "sum_delta_prime": 0.00950586
+        },
+        "edit_feat": {
+          "max_delta_prime": 0.004166406,
+          "mean_delta_prime": 0.004166406,
+          "n": 1,
+          "sum_delta_prime": 0.004166406
+        },
+        "edit_thr": {
+          "max_delta_prime": 0.00078125,
+          "mean_delta_prime": 0.000654063,
+          "n": 45,
+          "sum_delta_prime": 0.029432818
+        }
+      },
+      "chain_size": 7,
+      "delta_prime_neg": 6,
+      "delta_prime_pos": 53,
+      "delta_prime_zero": 41,
+      "final_sha16": "8bb1871d3b900558",
+      "identity_ok": 100,
+      "needs_old_value": 73,
+      "neg_controls": {
+        "accepted_negative": 6,
+        "double_withdraw_not_parent": 27,
+        "leakage_inputs_modified": false,
+        "leakage_test_used": false,
+        "naive_old_thr_mismatch": 69,
+        "wrong_counterfactual_mismatch": 53,
+        "zero_exact": 41
+      },
+      "op_counts": {
+        "add_lit": 25,
+        "add_rule": 2,
+        "edit_feat": 4,
+        "edit_thr": 69
+      },
+      "parents_found": 100,
+      "path_i_invertible": 27,
+      "path_i_ok": 27,
+      "reapply_ok": 100,
+      "rejected_neg": 53,
+      "rejected_total_loss": 0.043105084,
+      "rejected_zero": 41,
+      "rescore_delta_match": 100,
+      "rescore_val_match": 100,
+      "rows": 100,
+      "t1_gap_needs_old_value": "73/100",
+      "top_loss_t": 87,
+      "top_loss_value": 0.004166406
+    },
+    "budget_spent": false,
+    "capability_progress": false,
+    "collected": false,
+    "device_ok": true,
+    "device_readings_not_ability_verdict": true,
+    "implemented": true,
+    "phase1": "still stopped (unchanged)",
+    "ran": true
+  },
+  "kind": "counterfactual_attribution_device_dga_zero_budget",
+  "llm_round": false,
+  "note": "装置读数（非能力判决）：只读 V405 候选/谱系 + V398 val64；单编辑撤回=回父 ⇒ Δ′≡−delta 为代数恒等式（非发现）；T1 缺口量化 73/100 仅记录未改 schema；Phase 1 仍停；未动预算、未采集。",
+  "probe": {
+    "all_checks": true,
+    "passed": 30,
+    "total": 30
+  },
+  "round": "V410",
+  "section": "§479",
+  "sha16": {
+    "ASSESSMENT.md": "cc05fba9c4ebe246",
+    "DESIGN.md": "82ef3fafa0a11f1b",
+    "README.md": "dab3af07b3badf4d",
+    "bench/evidence/l166_s479/PREREG_v410.md": "24fb171d6fa210ae",
+    "bench/evidence/l166_s479/RESULTS_v410.md": "998317ce87c84447",
+    "bench/evidence/l166_s479/counterfactual_v410.jsonl": "6c0eb2be8fdbc826",
+    "bench/evidence/l166_s479/dga_v410.py": "fd1395d8e8d79768",
+    "bench/evidence/l166_s479/probe_v410.py": "2de162ebb9181dfb",
+    "bench/evidence/l166_s479/readings_v410.json": "3b328545e84eadb6",
+    "bench/evidence/l166_s479/readings_v410_probe.json": "81876c8fc679635e",
+    "docs/DESIGN_BACKLOG_2026-12.md": "7c4b7d048e65d656",
+    "docs/VERDICTS.md": "74e38271297bbabb"
+  }
+}

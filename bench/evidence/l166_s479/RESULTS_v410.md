@@ -94,7 +94,7 @@ E 收尾 4：`prereg_lists_30_checks`、`no_budget_moved`、`device_readings_lab
 - 探针：`python3 bench/evidence/l166_s479/probe_v410.py --out bench/evidence/l166_s479/readings_v410_probe.json` → **30/30**。
 - 门禁：`./run_tests.sh` → rc=0（契约 871/0、锚层 100/0、3b 66 处 0 漂移、3c 438 轮、撤回态 396/396）。
 - 冻结 8：8/8 同 STAMP；`harness_sha` `b1a08766bafcf29d` 同。
-- CI：主体 `（CI：填于提交后）`；补记录 `（CI：填于提交后）`。
+- CI：主体 `f40fd77` → run **52292574783**（py3.11/3.12/3.13 三档全绿）。
 
 ## 8 不声称
 

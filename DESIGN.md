@@ -52701,3 +52701,86 @@ T1 记录先决（记全 `edit` / diff + `cand` 全量；只追加字段、另 P
 - 探针 `probe_v410.py` → `readings_v410_probe.json` **30/30**；`gen_verdicts --check` rc=0（**438** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 438 轮**、3d 396/396）。
 - **CI**：主体 `f40fd77` → run **52292574783**（py3.11/3.12/3.13 三档全绿）。
+
+## §480（V411）—— F1 档 A：正式 PREREG / 采集协议 / 采集脚本 / 分析器落盘（0h 文书/装置轮；零 LLM、零 `mw/*`、0h、未采集、未开跑、未出判决；Phase 1 仍停）
+
+> 用户 2026-12-28 19:41 答「全做了」→ 范围选「**0h 装置 + O3 档 B pilot**」；本轮 = 该范围 **第 3 件：F1 档 A**（选项原文：「F1 正式 PREREG/采集装置落盘（不采集）。0h、零 LLM、不动余额；采集仍待新批」）。上游：V407（§476，两份 F1 草案 + `suite_f1.jsonl` 496 题 / `split_f1.json` seed 20261230 64/432）；V404（§473）F1 修复卡。前一程：V409 = #3 档 A（`07e3bab`）；V410 = O3 档 A（`f40fd77`）。**下一轮 V412 = O3 档 B（Dg-C LLM 诊断 pilot K=100，另 PREREG、自 #2 线余 0.5015h 支取）**。
+> **性质**：0h 文书/装置轮——零 LLM、零预算、零采集、零网络、零 `mw/*`；本轮只落「正式 PREREG + 正式采集协议 + 采集脚本（**未执行**）+ 预检（12/12，零网络）+ 分析器（只跑旧数据 legacy 自检）+ 探针（30/30）」；**F1 档 A 待 638 批（建议额 48.94h）**；**⛔ 未采集、未开跑、未出判决**；**Phase 1 仍停**。证据目录 `bench/evidence/l167_s480/`。
+
+### 480.1 改动
+
+| 件 | 内容 |
+|---|---|
+| `PREREG_v411.md` | 跑前落盘（mtime 最早）；30 项 P0 名 + 预测 P0~P9 + 自踩规则 + 不声称 |
+| `PREREG_F1_v411.md` | **正式** F1 档 A PREREG：H1/H0、数据（496/432/64、seed 20261230、载体 `c47db799…` / B1 `41a08aa3…`、k=4 8 pass）、G0'/G1'/G2'（`Δ>0 且 精确符号 p<.05`，`p = Σ_{i=k_up}^{m} C(m,i)·2^-m`，`m=0 ⇒ p=1`）、K1~K5、设计期算术（非读数、非盲、派生）、预测、拍板表 **档 0/档 A/档 B/档 C**、红线、差异清单 **D1~D5**（仅可执行化补充，判据未改）、未批水印 |
+| `COLLECTION_PROTOCOL_F1_v411.md` | **正式**采集协议：题源 / 臂 / 轮数 / 切分 / 19 exports / 轮数与成本（`WALL_CAP=176184`）/ 装置行为 / 采集产物清单（本轮均不存在）/ 预检 7 条（含磁盘 ≥40GB；模型探针不在预检）/ 跑后分析 / 红线 / 不声称 |
+| `collect_f1.sh` | 采集脚本（**未执行**，`bash -n` rc=0）：19 exports 逐字 == V398；`for i in 1..8`（`A1 B1 A2 B2 A3 B3 A4 B4`）；`WALL_CAP=176184`；AC 门禁 `POWER_REFUSE` exit 4；`power_guard` 60s；`probe()` 中位 ≥13 / `sleep 300` 复探 / `NO_RUN: speed still <13`；`copy_verified`；`rc` 回读；`timeline >>`；`RUNDIR` 存在 exit 2；缺 `SUITE` 视图 exit 3 |
+| `preflight_f1_v411.py` → `readings_v411.json` | 跑前预检（0 LLM / 零网络）：12 项（suite/split sha、shape、fields、split 重算逐位、互斥并、旧池隔离、标定锚、冻结 8、`harness_sha` + `mw/*` 净、无采集产物、磁盘）；**12/12**、`all_checks true`、`llm_probe_ran false` |
+| `analyze_f1_v411.py` | 跑后分析器（G0'/G1'/G2' + 精确符号检验 + 描述统计）；本轮只跑 `--selftest-legacy`：旧 test64 逐项复现 `Δ +.000651172 / 1↑0↓63= / m=1 / p=.5 / g2 false`；checks 9/9、synthetic 7/7、`ok true` |
+| `probe_v411.py` → `readings_v411_probe.json` | 30 项 P0（A 8 / B 7 / C 6 / D 5 / E 4），独立重读 + 独立复算 split + 篡改副本必红 + 复跑预检可复现；**30/30** |
+| `RESULTS_v411.md` | 判据 / 改动 / 落盘件 / 预检与自检 / 负控 / 预测对账 / 自踩 W1~W8 / 门禁·CI / 不声称 |
+| 文档 5 处 | `DESIGN.md` §480（本节）/ `docs/DESIGN_BACKLOG_2026-12.md` §17 / `README.md` V411 行 / `ASSESSMENT.md` 滚动 + §19.4 条 + §19.5 锚 `0137858` + 预算句 / `docs/VERDICTS.md` 重生成 **439** 轮 |
+| 未改 | `mw/*`、`bench/carrier_proto/*`（冻结 8 8/8）、`bench/theta_layer/*`、旧证据（l137_s450…l166_s479）、旧读数 / 旧判决 / 旧草案、任何余额 |
+
+### 480.2 问题与现状
+
+- F1 修复卡（V404 §473）的前置：V398 fresh test64 未复现（G2'❌），n=64 功效太低；V407（§476）已备好新题 496 道（`suite_f1.jsonl` `31f95be489955409`，三臂标定 496/496、margin 1.0、middle 496、`evidence_id 8e288157a7dfd1a9`）与 64/432 切分（`split_f1.json` seed `20261230`、`8c6e9d68a7a484d8`），并出两份**草案**。
+- 本轮把草案**转正为可执行文书 + 装置**，但**不动一分钱、不采一题**：F1 档 A（432 题 k=4 8 pass）报价 `t_old 46.59h / t_new 47.82h / t_t3 45.08h`、**建议额 48.94h = 176184s**；档 B 56.19h、档 C 97.88h 不建议；档 0 停为默认。判据 / 切分 / 臂 / 主判**逐字同草案**。
+
+### 480.3 装置（`collect_f1.sh` + `preflight_f1_v411.py` + `analyze_f1_v411.py`）
+
+- **预检**（执行轮起第一个 pass 前必跑）：suite/split sha16 对期望；496 题 / 唯一 / 14 断言；split 字段；**独立重算切分**（`sorted(ids)` → `Random(20261230).shuffle` → 前 64 = `val_slot`、余 432 = `test_slot`，**保留 shuffle 后顺序逐位比对**）；互斥且并 496；test_slot 全 `f1q*` 且与 pool128 交集 0；标定锚；冻结 8；`harness_sha` `b1a08766bafcf29d` + `mw/*` 净；无采集产物；磁盘 ≥40GB。**零网络**：模型探针不在预检内（`llm_probe_ran false`），由 `collect_f1.sh probe()` 在每 pass 前跑。
+- **采集脚本**：`RUNDIR` 不存在才起（存在 exit 2）；`SUITE` 视图（`$EV/suite_f1_test432.jsonl`，432 题 test_slot 视图，由执行轮 `preflight_f1_v411.py --materialize-view` 生成，**本轮未生成**）缺失 exit 3；8 pass 顺序 `A1 B1 A2 B2 A3 B3 A4 B4`（奇 A 偶 B；B 臂 `V1_HOLDOUT_SUITE=pool128`、A 臂空）；每 pass 独立 `V1_STATE_DIR/LOG_DIR/WORKSPACE/BENCH_DIR`、`V1_HOLDOUT_LOG=$EV/holdout_<tag>.json`、`run_holdout.py --bench --suite $SUITE --no-external --no-ledger --temperature 0.8`；19 exports 逐字同 V398；`rc` 写 `rc_<tag>.txt` 回读核对 `rc_check=ok|MISMATCH`；`copy_verified` 重试 2 次 + `cmp -s` + sha16 落 `copy_check.txt`；`timeline >>`；`elapsed_sum >>`；`power_guard` 60s 后台 + `trap cleanup EXIT`；`WALL_CAP=176184` 累计 elapsed ≥ 后不再起新 pass（`WALL_CAP reached` 截断，只按已完成 pass 报，不看 δ̂）；`exit "$FAIL"`。
+- **分析器**：`sign_test_one_sided(m, k_up)`（`m≤0 ⇒ 1.0`；`k≤0 ⇒ 1.0`；`k>m ⇒ 0.0`；`Σ_{i=k_up}^{m} C(m,i)/2^m`）；`g2_eval(per_task)`（`d = c − b`，`TIE_EPS=1e-12`，`up/down/tie/m/k_up/p/r`，`g2 = delta>0 and p<0.05`）；`--selftest-legacy` 用 V398 旧 test64 与旧 A1 合流复现旧 G2'（含负控：swap / perm）；`analyze_ev(ev)` 跑后判 G0'/G1'/G2'/kill（本轮**不跑**）。
+
+### 480.4 装置读数（**预检 / 自检读数，非能力判决**）
+
+| 项 | 读数 |
+|---|---|
+| 输入 8 件 | sha16 全同（`suite_f1.jsonl 31f95be489955409`、`split_f1.json 8c6e9d68a7a484d8`、`prep_v407_summary.json dfc9baaeba045c1c`、`readings_calib_v407.json f9c741236cf5bf62`、`gen_f1_meta.json 6c8096697ce9cb08`、`readings_v407.json 38ff42708c778e49`、`readings_v398.json 1810b54d651d163c`、`PREREG_F1_v407_DRAFT.md 66862b6a225c6d90`） |
+| 常量 | suite `31f95be489955409`、split `8c6e9d68a7a484d8`、seed `20261230`、64/432/496、carrier `c47db799ba716cd1…`、B1 `41a08aa3`、标定 `8e288157a7dfd1a9`、passes 8、`WALL_CAP 176184`、`exports_n 19`、档 A 报价 `46.59/47.82/45.08/48.94`、`sign_power_r1_64 .8051` |
+| 预检 | **12/12** `all_checks true`；`suite_shape n=496 uniq=496 tests14=496`；`split_recompute_match True`；`split_disjoint_union 64/432/0/496`；`test_slot_no_pool128 inter 0`；`calib 496/496 margin 1.0`；`frozen8 bad=[]`；`mw/*` 净；`no_collection_outputs 0`；`free_gb 173.38`；`llm_probe_ran false`；`test_reads 0`；`collection_ran false`；`elapsed_s 0.064` |
+| 采集脚本静态 | `bash -n` rc=0；19 exports == V398；排程 8 pass 齐；`RUNDIR` 不存在；`VIEW` 不存在；采集产物 0 |
+| 分析器 legacy 自检 | `test_n 64`、`carrier_sha16 c47db799ba716cd1`、`b1_sha16 41a08aa3709476a0`、`delta 0.000651172`、`1↑ / 0↓ / 63=`、`m 1`、`p 0.5`、`g2 false`；checks 9/9、synthetic 7/7、`ok true` |
+| 视图 | `suite_f1_test432.jsonl` 期望 sha16 `bee9d53ba2295d96`、n=432；**未物化**（`materialized false`） |
+| 收尾 | 探针 **30/30**；`gen_verdicts --check` rc=0（**439** 轮）；门禁 rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、3c **439** 轮、3d 396/396） |
+
+### 480.5 负控 / 泄漏
+
+| 负控 | 读数 | ok |
+|---|---|---|
+| test_slot 未触 | `test_reads=0`、`test_slot_used_for_selection=false`；本轮脚本无对 test 打分 | ✅ |
+| 旧池隔离 + 独立重算切分 | 432 全 `f1q*`；`val∩test=∅`；并 496；pool128 交集 0；`Random(20261230)` shuffle 逐位 == 文件 | ✅ |
+| 预算零 | `charged_h 0.0`、`charged_s 0.0`、note 含「未动」；`collection_ran false` | ✅ |
+| 本轮零网络 | 本轮 `.py` 无网络词；`RUNDIR` / `VIEW` 均不存在；`exports_n 19` | ✅ |
+| 篡改副本必红 | suite 副本改 `f1q0001→f1q9999` ⇒ preflight rc≠0 且 `failed` 含 `suite_sha16`；原文件 sha 不变 | ✅ |
+| 闸门在脚本里 | `check_ac / sleep 60 / sleep 300 / power_guard () / copy_verified () / rc_flag=ok / NO_RUN: speed still <13 / exit 4` 全在 | ✅ |
+
+### 480.6 边界 / 不声称
+
+- 本轮是**文书/装置轮**：只证「正式 PREREG + 协议 + 脚本（静态）+ 预检（12/12）+ 分析器（旧数据 legacy 自检复现 V398 G2'）+ 探针（30/30）」落盘且口径自洽、零采集、零网络、零预算；**⛔ 离可测没更近**；**⛔ F1 已批 / 已采集 / 已开跑 / 已出判决**；**⛔ F1 已修好 G2' / 复现 / 能力进展 / L2 / L4**。
+- **⛔ 执行 `collect_f1.sh`**（只 `bash -n` + 静态 + 预检）；**⛔ 造任何采集产物**；档 A 需 638 新批 48.94h（任何档 >0.6h 须新批或明示指定余额）；档 0 停为默认。
+- **⛔ 把设计期算术当读数 / 功效承诺**（`.8051` 是 `r=1/64` 反推的设计期算术；`r` 新题族未知，`r=1/96` ⇒ `.4684`、`1/128` ⇒ `.2507`）。
+- **⛔ 动任何余额**（#2 线余 0.5015h / 新批未用 0.6113h / V397 批余 9.4925h）；**⛔ 改旧草案 / 旧读数 / 旧判决**；**⛔ 自动触发 V412**（O3 档 B 另 PREREG 先落盘、自 #2 线余支取）。
+
+### 480.7 预测对账 / 自踩
+
+- P0~P9 全对（详见 `RESULTS_v411.md` §5）：边界 8/8；正式 PREREG / 协议各节齐；常量逐项同；脚本 `bash -n` rc=0 / 19 exports 逐字 == V398 / 8 pass / `WALL_CAP 176184` / 零产物；分析器 legacy 自检 `Δ +.000651172 / 1↑0↓63= / p .5 / m 1 / g2 false`；预检 12/12 + 篡改必红；负控 6/6；探针 30/30；门禁 rc=0；零 LLM / 0h / 未动预算 / 未采集 / 未执行脚本；Phase 1 仍停。
+- **W1**：预检初版带 `--probe-llm`（`urllib` 打 11434）⇒ 触「预检零网络」边界与网络词检查；整段移除，探针委托 `collect_f1.sh probe()`（`llm_probe_ran false`），同步改协议 §7 第 6 条与 docstring；判据未动。
+- **W2**：预检用 `importlib` 直载 `mw/loop.py` ⇒ 相对导入失败；改 `from mw import loop as _loop`。
+- **W3**：分析器自检把 `g0["split"]["test"]`（dict 列表）当 id 列表 ⇒ `unhashable type: 'dict'`；改 `[str(t["id"]) for t in ...]`。
+- **W4**：分析器 `B1_SHA16` 写 8 位而比较对象是 16 位 ⇒ `sha_ok false`；改 `41a08aa3709476a0`。`constants.b1_sha16` 仍是 `41a08aa3`（展示常数，探针断言）——两处**有意不同形**，勿互相覆盖。
+- **W5**：`PREREG_v411.md` 笔误（报价串错排、`RUNDIR already exists` 多空格）；`collect_f1.sh` 头注释乱 + 缺 `SUITE` 视图守卫；`probe_v411.py` 残留 `if False` 写法。均已修（加 `exit 3` 守卫属红线加强）；判据未动。
+- **W6**：`PREREG_v411.md` 检查 11 的报价一度串入 V406 #3 的价（48.53/49.81/46.95）；改回 F1 档 A `46.59/47.82/45.08/48.94` + `sign_power_r1_64 .8051`。
+- **W7**：`split_f1.json` 的槽位是 **shuffle 后顺序**（非排序后）；预检重算与探针独立复算均按 shuffle 后顺序逐位比对（实测 True）；按排序后比对会假红。
+- **W8**：探针首跑 **27/30**（三红）：① `PREREG_F1_v411.md` 沿用草案 `## 0` 写法不含「§0」字面 ⇒ 标题改 `## §0`~`## §9`；② RESULTS 段名缺字面「预检与自检」⇒ 段名改「落盘件 / 预检与自检」；③ `readings_reproducible` 红：预检 `model_probe_and_disk` detail 内嵌易变 `free_gb` ⇒ 两次运行 `checks` 不逐位等；detail 改 `disk_ge_40={bool} probe=...`（数值仍写顶层 `disk_free_gb`），重跑预检 + 探针 ⇒ 30/30。⛔ 未改判据。
+
+**934.** ⭐ 采集脚本「落盘」≠「开跑」：只 `bash -n` + 静态检查 + 预检（0 网络、0 LLM）+ 记录 `harness_executed=false` / `collection_ran=false` / `collected=false`；⛔ 任何「未批先采」；采集脚本的 `probe()`（本机模型速度）也不得在预检/文书轮跑（预检零网络）——**预检定静态、脚本定执行**。⛔ 把「装置已落盘 / 探针 30/30」说成「离可测更近 / 已采集 / 已出判决」。
+**935.** ⭐ 草案转正只许**可执行化补充**并单列**差异清单**（D1~D5：预检化 / 脚本常数 / 分析器代码化 / 符号检验显式公式 / 记账口径），判据 / 切分 / 臂 / 主判**逐字不动**；转正文件须带**未批水印** + 拍板表（默认档不得是花钱档）+ 引用 sha16 锁；⛔ 转正时偷改判据、⛔ 把「正式 PREREG」写成「已批」。
+**936.** ⭐ 跑前预检须**独立重算**切分（`sorted(ids)` → `Random(seed).shuffle` → 前 val_n / 余 test_n，**按 shuffle 后顺序逐位比**，非排序后）并核 `test_slot ∩ pool128 = ∅`、互斥并 == n；须带**篡改必红**负控（改 1 处 id ⇒ rc≠0 且 `failed` 含 `suite_sha16`）；模型探针不入预检（`llm_probe_ran false`）；所有 sha16 落 readings 供探针独立复算。
+**937.** ⭐ 新分析器先过 **legacy 自检**：在**旧数据**上逐项复现旧判决（V398 test64 `Δ +.000651172 / 1↑0↓63= / m=1 / p=.5 / g2 false`）+ 负控（swap / perm）+ 合成边界（`m=5 k=5 ⇒ p=1/32 < .05`、`m=4 k=4 ⇒ .0625` 不过、`m=0 ⇒ p=1`）；⛔ 预注册前先跑分析器 / 先看新数据；⛔ 把 legacy 自检通过当「新题会复现」。
+
+- 不声称：⛔ F1 档 A 已批 / 已采集 / 已开跑 / 已出判决 / 已修好 G2' / 复现 / 能力进展 / L2 / L4；⛔ 把文书落盘说成离可测更近；⛔ 动余额；⛔ 自动触发 V412。
+- 探针 `probe_v411.py` → `readings_v411_probe.json` **30/30**；`gen_verdicts --check` rc=0（**439** 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 439 轮**、3d 396/396）。
+- **CI**：（补记录时填）

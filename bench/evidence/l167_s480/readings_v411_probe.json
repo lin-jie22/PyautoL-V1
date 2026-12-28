@@ -1,0 +1,162 @@
+{
+  "round": "V411",
+  "section": "§480",
+  "p0": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg_mtime=1798460722 earliest_artifact=collect_f1.sh@1798460788 have=8/8"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "len=8083"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] n_docs=5 docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md']"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "dirty=[] n_guard=33"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "bad=[] vs_readings=[] n=8"
+    },
+    {
+      "name": "formal_prereg_sections",
+      "ok": true,
+      "detail": "missing=[] len=6776"
+    },
+    {
+      "name": "formal_protocol_sections",
+      "ok": true,
+      "detail": "missing=[] len=5789"
+    },
+    {
+      "name": "protocol_constants_ok",
+      "ok": true,
+      "detail": "keys=['b1_sha16', 'calib_evidence_id', 'carrier_sha', 'exports_n', 'n_total', 'passes', 'quote_hours', 'seed'] wall=176184"
+    },
+    {
+      "name": "collect_script_static_ok",
+      "ok": true,
+      "detail": "bash_n=0 ex_f1=19 ex_eq_v398=True prods=[] view=False"
+    },
+    {
+      "name": "analyzer_legacy_selftest_ok",
+      "ok": true,
+      "detail": "rc=0 legacy_delta=0.000651172 up=1 down=0 tie=63 p=0.5"
+    },
+    {
+      "name": "preflight_all_checks_ok",
+      "ok": true,
+      "detail": "passed=12/12 names=['suite_sha16', 'suite_shape', 'split_sha16', 'split_fields']"
+    },
+    {
+      "name": "no_collection_outputs",
+      "ok": true,
+      "detail": "prods=[] view=False ran=False"
+    },
+    {
+      "name": "neg_test_slot_untouched",
+      "ok": true,
+      "detail": "test_reads=0 sel=False"
+    },
+    {
+      "name": "neg_no_old_pool_in_test",
+      "ok": true,
+      "detail": "val_eq=True test_eq=True pool_inter=0"
+    },
+    {
+      "name": "neg_budget_zero",
+      "ok": true,
+      "detail": "charged_h=0.0 note_head='0h 文书/装置落盘轮：零 LLM、零采'"
+    },
+    {
+      "name": "neg_no_network_this_round",
+      "ok": true,
+      "detail": "net_hits=[] rundir_exists=False view=False"
+    },
+    {
+      "name": "neg_tamper_detected",
+      "ok": true,
+      "detail": "rc=1 failed=['suite_sha16', 'split_recompute_match', 'split_disjoint_union'] orig_sha=31f95be489955409"
+    },
+    {
+      "name": "neg_gates_present_in_script",
+      "ok": true,
+      "detail": "len=7117"
+    },
+    {
+      "name": "design_section_480",
+      "ok": true,
+      "detail": "sec=True ci_two=True miss=[]"
+    },
+    {
+      "name": "readme_row_v411",
+      "ok": true,
+      "detail": "last_row_head='| **V411** | **F1 档 A：正式 PREREG / 采集协议 / 采集脚本 / 分析器落盘（0h 文书/'"
+    },
+    {
+      "name": "assess_anchors_v411",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_439_and_backlog_17",
+      "ok": true,
+      "detail": "vc_rc=0 vout='✅ 判决索引与 DESIGN 一致（439 轮（✗ 25 / ✓ 56 / · 358））' bk_prefix=True tail_head='\\n## 17 V411 '"
+    },
+    {
+      "name": "results_v411_complete",
+      "ok": true,
+      "detail": "missing=[] ci=True len=10736"
+    },
+    {
+      "name": "prereg_lists_30_checks",
+      "ok": true,
+      "detail": "missing=[] n=30"
+    },
+    {
+      "name": "no_budget_moved",
+      "ok": true,
+      "detail": "charged_h=0.0"
+    },
+    {
+      "name": "collection_not_run_labeled",
+      "ok": true,
+      "detail": "kind=f1_collection_prereg_and_harness_landed_not_collected note='非读数、未采集、未开跑（F1 档 A 待 638 批；采集脚本只落盘 + bas'"
+    },
+    {
+      "name": "readings_reproducible",
+      "ok": true,
+      "detail": "rc=0 err=''"
+    }
+  ],
+  "elapsed_s": 1.34
+}

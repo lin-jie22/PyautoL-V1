@@ -726,3 +726,29 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 
 ### 16.4 不声称
 - ⛔ 诊断 / 抽象能力 / 七步 5/7 / 复现 / 能力进展；⛔ 把恒等式当发现；⛔ 把 blame 当约束；⛔ 未动预算；⛔ 未采集。
+
+## 17 V411 / §480：F1 档 A —— 正式 PREREG / 采集协议 / 采集装置落盘（0h 文书/装置轮，2026-12-28）
+
+> 用户 2026-12-28 19:41 答「全做了」→ 范围「0h 装置 + O3 档 B pilot」第 3 件（选项原文「F1 正式 PREREG/采集装置落盘（不采集）。0h、零 LLM、不动余额；采集仍待新批」）。证据 `bench/evidence/l167_s480/`。**0h、零 LLM、零网络、零采集、未开跑、未出判决（文书/装置轮）**；F1 档 A 待 638 批（建议额 48.94h = 176184s）；Phase 1 仍停。
+
+### 17.1 落盘件
+| 项 | 内容 |
+|---|---|
+| `PREREG_F1_v411.md` | 正式 PREREG：V407 草案转正 + 差异清单 D1~D5（仅可执行化，判据未改）+ 未批水印；G0'/G1'/G2'、K1~K5、拍板表 档 0/A/B/C |
+| `COLLECTION_PROTOCOL_F1_v411.md` | 正式协议：题源 / 臂 / 轮数 / 切分 / 19 exports / `WALL_CAP=176184` / 装置行为 / 预检 7 条 / 跑后分析 / 红线 / 不声称 |
+| `collect_f1.sh` | 采集脚本（**未执行**；`bash -n` rc=0）：19 exports 逐字 == V398；8 pass `A1 B1 A2 B2 A3 B3 A4 B4`；`WALL_CAP=176184`；AC 门禁 / `power_guard` 60s / `copy_verified` / `rc` 回读 / `timeline >>` / RUNDIR 存在 exit 2 / 缺视图 exit 3 |
+| `preflight_f1_v411.py` → `readings_v411.json` | 预检（0 LLM / 零网络）**12/12**：suite/split sha、shape 496、split 重算逐位（shuffle 后顺序）、互斥并、旧池隔离、标定锚、冻结 8、`harness_sha` + `mw/*` 净、无采集产物、磁盘 173.38GB；`llm_probe_ran false` |
+| `analyze_f1_v411.py` | 跑后分析器；本轮只跑 `--selftest-legacy`：V398 test64 逐项复现 `Δ +.000651172 / 1↑0↓63= / m 1 / p .5 / g2 false`；checks 9/9、synthetic 7/7、`ok true` |
+| `probe_v411.py` → `readings_v411_probe.json` | **30/30**（含篡改副本必红、预检可复现） |
+
+### 17.2 装置要点
+- 预检 12 项含**独立重算切分**（`sorted(ids)` → `Random(20261230).shuffle` → 前 64 / 余 432，按 shuffle 后顺序逐位）与 `test_slot ∩ pool128 = 0`。
+- `suite_f1_test432.jsonl` 视图（期望 sha16 `bee9d53ba2295d96`、432 题）**未物化**；执行轮先 `--materialize-view`。
+- 无任何采集产物；`~/f1_tierA_test432_T08` 不存在；本轮零 `.py` 网络词。
+
+### 17.3 下一轮
+- **V412 = O3 档 B**：Dg-C LLM 诊断 pilot K=100（本地 `qwen2.5:7b`；另 PREREG 先落盘；约 0.12~0.16h 量级非报价，自 #2 线余 0.5015h = 1805.512s 支取；独立题校验）。
+- F1 档 A 待 638 拍板：档 0 停 / 档 A 48.94h / 档 B 56.19h / 档 C 97.88h（建议档 0 或 A；档 B/C 不建议）。
+
+### 17.4 不声称
+- ⛔ F1 已批 / 已采集 / 已开跑 / 已出判决 / 已修好 G2' / 复现 / 能力进展；⛔ 把文书落盘当离可测更近；⛔ 动余额；⛔ 未批先采。

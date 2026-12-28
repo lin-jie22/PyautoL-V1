@@ -52531,3 +52531,86 @@ T1 记录先决（记全 `edit` / diff + `cand` 全量；只追加字段、另 P
 - 探针 `probe_v408.py` → `readings_v408.json` **30/30**；`gen_verdicts --check` rc=0（**436** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、**3b 64 处 0 漂移**、**3c 436 轮**、3d 396/396）。
 - **CI**：主体 `d929b50` → run **52284441443**（py3.11/3.12/3.13 三档全绿）。
+
+
+## §478（V409）—— #3 档 A：θ 层接真实记录重放（0h 装置轮；零 LLM、零 `mw/*`、0h、不采集、不出判决；Phase 1 仍停）
+
+> 638（用户）2026-12-28 19:41 对「全做了」的范围选择 =「**0h 装置 + O3 档 B pilot**」⇒ 本轮落 **第 1 件：`#3 档 A`**（V406 / §475 草案 §9 档 A：「0h 装置轮：把 θ 层接进真实记录重放（`const_theta` / 切分 / 拟合 / 负控 / 探针），不采集、不出判决」）。
+> 证据 `bench/evidence/l165_s478/`：`PREREG_v409.md`（19:45 前跑前落盘）/ `replay_v409.py` → `readings_v409.json` + `lineage_v409.jsonl` / `probe_v409.py` → `readings_v409.json`（探针 30/30）/ `RESULTS_v409.md`。
+> 性质：**只读既有真实记录**（V397 A1 + V398 7 pass = pool128 × 8 pass，均在 `l154_s467`）；零 LLM、零预算、零采集、零网络、零 `mw/*`。**装置读数（非能力判决）**：旧 val64/test64 已烧、V406 设计期算术已非盲读全表 ⇒ 本轮不出复现 / 能力 / 新终判。
+
+### 478.1 改动表
+
+| 件 | 路径 | 说明 |
+|---|---|---|
+| 预注册 | `bench/evidence/l165_s478/PREREG_v409.md` | 19:45 前跑前落盘；P0 30 项 + 预测 P0~P9 |
+| 装置 | `bench/evidence/l165_s478/replay_v409.py` | G0 锚 → 512 轮特征 → 两套切分（seed 20261229）→ `const_theta` 恒等 → 慢环一步（α 主 + β/γ 描述 + 四份 α）→ val2 z 闸 → 负控（4）→ test 决策后读一次 |
+| 装置读数 | `bench/evidence/l165_s478/readings_v409.json` | `kind = device_round_reading_non_verdict`；`non_verdict = true`；`phase1_still_stopped = true` |
+| 谱系 | `bench/evidence/l165_s478/lineage_v409.jsonl` | 4 行（α / β / γ / 四份 α），键集恰等 `SLOW_LINEAGE_KEYS`（11 键，无 test 键） |
+| 探针 | `bench/evidence/l165_s478/probe_v409.py` → `readings_v409.json`（另 `--out`） | 30/30 |
+| 文档 | DESIGN §478 + 纪律 926~929；backlog §15；README V409 行；ASSESSMENT 锚点 | — |
+
+### 478.2 问题与现状
+
+- `#3` 要的是「真实记录重放 × θ 慢环」：题级三份（train / val2 / test）+ θ 层（规则未命中区放行）+ z 闸（`Z_CRIT` 不变）+ 独立验证。
+- 现成真实记录（pool128 8 pass）**无 train / val2 份**（V397 split 是 val64/test64，seed 20261223），且 val64/test64 **已烧**（V397/V398 读过）、V406 草案的算术也已非盲 ⇒ **即使在旧记录上跑出数，也不能当判决**（§475 草案 §1/§5）。
+- 所以本轮只做**装置**：把 V401 的 `theta_v1` 接到 V397/V398 的真实记录语义上（`env_v5`：x 4 维、a/b、act==0 收下取 a），验证口径能跑通、负控能拒、泄漏为零，**不买数据、不出判决**。
+
+### 478.3 装置（`replay_v409.py`）
+
+- **输入（9 件，sha16 入读数）**：`suite_pool128.jsonl`（`522b3a0ef5511628`）、`split_v397.json`（`8922450ae55199fd`）、`readings_v398.json`（`1810b54d651d163c`）、`readings_v397.json`（`54011f44b3ee0bd9`）、`arith_v406.json`（`26d8f80e69a0a337`）、`analyze_t3_v397.py`（`790d9735b261092a`）、`theta_v1.py`（`790ac2bb986312b7`）、`env_v5.py`（`fef80e0cae7df29f`）、`gate.py`（`a62e4efdb1021c3e`）。
+- **G0 锚（8 pass）**：`rc=0`、`runs` 单行、`attempted/recorded=128`、`errors=[]`、`skipped_no_answer=0`、`failed_scorer=0`、`kernel_external.calls=0`、`per_task` 128 题齐、`caliber_sig` 8 个同（`956e8e19e8b35f04`）、A 臂 4×128 答案 sha/len 合法、`holdout` A off / B on；并与 `readings_v398.json` 的 `G0.per_pass`（score_mean / sig）逐位对拍（`score_mean_matches_readings_v398=true`）。
+- **特征**：`env_v5.featurize`（4 维：`task_sim` / `len_norm` / `kw_norm` / `def_norm`，取自 A_p 答案）；512 轮全 ∈[0,1]（min .021、max 1.0）。
+- **切分**（seed 20261229；`id` 排序 → shuffle → 切；题级）：三份 **train 44 / val2 42 / test 42**；四份（备选 F）**32/32/32/32**；均离互斥并 128。
+- **载体**：V398 strict 终载体 `c47db799ba716cd1…`（default 2、3 规则、复杂度 8），冻结不重选。
+- **incumbent**：`const_theta(default)`（w=0、b[2]=1）⇒ 恒预测 2；**恒等断言** `predict_mixed(carrier, const_theta(default), x) == predict(carrier, x)` 逐例 512/512；`theta0_sha16 = ef85a433c27268dc`（同 V406）。
+- **慢环一步**：只用 train 未命中区（`rule_match == False`，148 轮）拟合；主口径 **α** `y = 0 if a > b else 2`（`theta_v1.fit_theta`，ridge λ=1.0）；描述口径 β（`a >= b` 取 0 否则 1）与 γ（平衡加权）；`val2`（42 题）上题级配对差 `d_i = task_score(θ_cand) − task_score(θ_inc)`，Δ / SE / z = Δ/SE，`accepted = accept_z(Δ, SE, Z_CRIT)`；不接受 ⇒ `θ_out = θ_inc`；谱系写 11 键（`SLOW_LINEAGE_KEYS`，无 test 键）。
+- **test**：全部决策完成后读一次（`test_phase.test_reads = 1`、`read_after_decision = true`）；测 `θ_out` vs 载体原样（= `theta_inc`）；守卫：任何 test 题在决策前被 `task_score` 碰到即抛错。
+- **负控**：① 标签置换（train α 标签按 seed 20261231 打乱 28 个）→ 同闸；② 常量标签（全 2）→ θ ≡ default、Δ=0；③ 坏 θ = `const_theta(0)`（恒收下，与 default=2 反向）→ Δ<0；④ 泄漏审计（fit/gate/test 题集互斥并 128、fit ⊆ train、`fit_theta` 签名无 `test` 参数、test 只读一次）。
+
+### 478.4 装置读数（`readings_v409.json`；**非能力判决**）
+
+| 项 | 读数 |
+|---|---|
+| G0 锚 | 8 pass 全 ok；sig `956e8e19e8b35f04`；score_mean 与 `readings_v398` 逐位同（A1 .681147 / A2 .641675 / A3 .683411 / A4 .634127 / B1 .76033 / B2 .763257 / B3 .76542 / B4 .728272） |
+| 特征 | 512 轮、4 维 ∈[.021, 1.0]；`x_sha16 = a52e909e34fce57d` |
+| 切分 | 三份 44/42/42：train `fc0675e697e83e44` / val2 `562611790d4c0b9b` / test `d7f7cc5be42ba0ca`；四份 32×4：train `02bcb2832fae206c` / val `6032d0e2dae528bc` / val2 `8f9c66dcac619b2e` / test `7c71eae587c8d4b1` |
+| θ0 恒等 | 512/512；sha16 `ef85a433c27268dc` |
+| **α（主）** | `fit_n=148`；θ cand `acc84ae04ec5dec8`（validate 过）；裸 argmax `[0,0,512]`、含规则 action `[6,0,506]`；val2 **Δ=0.0、SE=0.0、z=null、accepted=False**（`val=0.788434`）；test `Δ=0.0`（0↑/0↓/42=，p=1.0）⇒ 无改变（θ≡default on val2） |
+| β（描述） | `fit_n=148`；θ `483f1d71a4b95b3f`；裸 argmax `[479,33,0]`；val2 Δ **−.067279167**、SE `.02363639`、z **−2.846423**、accepted=False；test Δ=0.0（θ_out 同 incumbent） |
+| γ（描述） | `fit_n=148`；θ `f9b6ceb9e18563b7`；裸 argmax `[269,243,0]`；val2 Δ **−.042683333**、SE `.019461348`、z **−2.193236**、accepted=False；test Δ=0.0 |
+| 四份 α（备选 F） | `fit_n=100`；θ `574aafabe442d02c`；argmax 裸 `[0,0,512]`；val2 Δ=0.0、accepted=False；test（32 题）Δ=0.0 |
+
+### 478.5 负控与泄漏
+
+| 负控 | 读数 | 结论 |
+|---|---|---|
+| 标签置换（seed 20261231，28/148 标签变） | `fit_n=148`；θ `779fe3ce65b56a5d`；Δ=0.0、SE=0.0、z=null、**accepted=False** | 噪声标签不被闸接受（且退化为 default） |
+| 常量标签（全 2） | `fit_n=148`；θ `96ad3d6575456fcc`；`predict_eq_default = 512/512`；Δ=0.0、**accepted=False** | 常量标签 ≡ default |
+| 坏 θ = `const_theta(0)` | Δ **−.067279167**、SE `.02363639`、z **−2.846423**、`delta_lt_0=true`、**accepted=False** | 闸不是恒真（反向动作被拒） |
+| 泄漏审计 | fit 44 / gate 42 / test 42；互斥并 128；`fit_eq_train` / `gate_eq_val2` / `test_eq_test` 全 true；`fit_theta_has_test_param=false`；`test_reads=1`、决策前触碰 0 | 零泄漏 |
+| `device_ok` | **true**（装置全过） | 只证装置，不证能力 |
+
+### 478.6 边界 / 不声称
+
+- 本轮是**装置轮**：所有读数只说明「θ 层接进真实记录重放能跑、口径自洽、负控会拒、泄漏为零」；**⛔ 慢环固化 / θ 有效 / #3 可检 / 复现 / 能力进展 / L2 / L4 / 新终判**。
+- 旧记录（pool128 8 pass）val64/test64 已烧且 V406 已非盲 ⇒ α 的 `Δ=0.0` 与 β/γ 的负 Δ **不能**读成「θ 失败」或「#3 结论」；V406 草案「结构性不可检 / 不建议花采集钱」不变。
+- Phase 1 仍停；#3 的采集档 B/C/D 仍不建议（V406 §12.3）；本轮**未动任何余额**（#2 线余 0.5015h、新批 13.03h 未用 0.6113h、V397 批 9.4925h 均未动）。
+- 用户 19:41 选择里的其余三件排后续轮：V410 O3 档 A / V411 F1 档 A 装置与正式 PREREG / V412 O3 档 B（LLM 诊断 pilot，另 PREREG、从 #2 线余 0.5015h 支取）；⛔ 未到轮不实施。
+
+### 478.7 预测对账 / 自踩
+
+- P0~P9 全对（详见 `RESULTS_v409.md` §4）：锚 8/8、特征 512、切分 44/42/42 与 32×4、θ0 512/512、α `fit_n=148`、val2 Δ=0 accepted=False、负控 4/4、探针 30/30、门禁 rc=0。
+- **W1** 预测 P6 把 β/γ 的「candidate test Δ」（V406 设计期试算）写成本轮装置 test 的预期；装置按 G3' 语义 test 测 `θ_out`（未接受 ⇒ `θ_out = incumbent`）⇒ β/γ test Δ=0.0 而非负。口径差，不改判据。
+- **W2** V406 设计期 α 写「argmax 全 2」是**裸 θ argmax**；装置同报裸 argmax `[0,0,512]` 与含规则 action `[6,0,506]`（那 6 轮是载体规则命中 act 0，非 θ 的错）。θ sha16 与 V406 `fit_ridge` 略异（`theta_v1.fit_theta` 保留 −0.0、`fit_ridge` 有零符号归一 ⇒ 同一数值不同 sha）；行为逐位同（α 512 轮 action 同）。
+- **W3** PREREG 初稿检查 18 坏 θ 写「b 三项各 −5.0 / 唯一正项翻负」→ argmax 不变、Δ=0，证不了 `Δ<0`；在产物落盘前改为 `const_theta(0)`（PREREG mtime 早于产物），判据阈值未动。
+
+**926.** ⭐ 装置读数 ≠ 能力判决：旧记录已烧（val64/test64）或设计期算术非盲 ⇒ 重放装置轮只能标 `kind = device_round_reading_non_verdict` / `non_verdict = true` / `Phase 1 仍停`；⛔ 写复现 / 有效 / 新终判。
+**927.** ⭐ 慢环 θ 在真实记录上的评价是**题级得分配对差** `d_i = task_score(θ_cand) − task_score(const_theta(default))`（act==0 取 a 其余取 b；⛔ 当成准确率 / 逐轮独立）；Δ/SE/z 同式；incumbent 用 `const_theta(default)`（⛔ `zero_theta`，纪律 917）并逐例恒等断言；test 测 `θ_out`（决策后），未接受 ⇒ `θ_out = incumbent` ⇒ test Δ=0 属语义非读数。
+**928.** ⭐ 0h 装置轮须带负控 + 泄漏审计：标签置换（accepted False）、常量标签（θ≡default、Δ=0、False）、反向恒常 θ（Δ<0、False）、fit/gate/test 题集互斥并 128 + fit ⊆ train + fit 函数无 test 参数 + test 只在决策后读一次；任一红 ⇒ 按 sha 回滚、⛔ 交付。
+**929.** ⭐ 「全做了」类一句话授权须先落范围（选项卡）：⛔ 默认扩成花钱档；范围里的 0 预算件按轮拆（每轮独立 PREREG / 证据 / 两枚提交）；金额档（如 O3 档 B LLM pilot）另轮另 PREREG 并写明支取余量；⛔ 把范围选择当批 F1 档 A（48.94h）等未选件。
+
+- 不声称：⛔ 慢环固化 / θ 有效 / #3 可检 / 复现 / 能力进展 / L2 / L4；⛔ 把装置读数当判决；⛔ 把 test 描述当新终判；⛔ 动任何余额与待批草案。
+- 探针 `probe_v409.py` → `readings_v409.json` **30/30**；`gen_verdicts --check` rc=0（**437** 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 437 轮**、3d 396/396）。
+- **CI**：（补记录时填）

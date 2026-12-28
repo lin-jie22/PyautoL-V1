@@ -752,3 +752,29 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 
 ### 17.4 不声称
 - ⛔ F1 已批 / 已采集 / 已开跑 / 已出判决 / 已修好 G2' / 复现 / 能力进展；⛔ 把文书落盘当离可测更近；⛔ 动余额；⛔ 未批先采。
+
+## 18 V412 / §481：O3 档 B —— Dg-C LLM 诊断 pilot K=100（真实 LLM 轮，2026-12-28）
+
+> 用户 2026-12-28 19:41 答「全做了」→ 范围「0h 装置 + O3 档 B pilot」第 4 件（末件；选项原文「再加 Dg-C LLM 诊断 pilot K=100（≈0.12~0.16h 量级，从 #2 线余 0.5015h 支取；先落 PREREG 再跑）」）。证据 `bench/evidence/l168_s481/`。**真实 LLM（`qwen2.5:7b`，K=100 + 1 冒烟）**；自 #2 线余 1805.512s 实扣 **278.762s（0.0774h）** ⇒ 余 **1526.75s（0.4241h）**；`pilot_only=true`、`non_verdict=true`；**⛔ 能力判决**；Phase 1 仍停。
+
+### 18.1 协议
+- 对 V405 候选 100 行逐行 1 次单发：父载体 + `edit` + 载体状态 + 语义 + 改动轮证据（val64 上 `predict` 变化的前 8 条：`R1..Rk: x a b parent_pred cand_pred`；另给 `changed_total/shown/complete`）。
+- 输出 JSON `{"direction","worst_round","reason"}`；`valid` = 三键在、值合法、`reason` 非空 ≤300。
+- 机械真值（独立程序）：`diffs = cand_chosen − parent_chosen`；`worst_gt`（差最小；并列取最小编号；无改动或全非负 ⇒ none）；`direction_gt`（`delta` 符号）；partial 行（nf>8，6 行：t=73..77,87）direction 不入评分。
+- 主判：P1 `valid_rate ≥ 0.70`；P2（pilot only）`valid∧complete` 上 `joint_ok ≥ 0.70` 且 `≥ 同子集最优平凡基线 + 0.15`。
+
+### 18.2 读数（pilot only，非能力判决）
+- 成本：`elapsed_pilot_s 268.836` + 冒烟 `9.926` = **`charged_s 278.762`（0.0774h）** ≤ 报价 720s / CAP 900s；余 **1526.75s（0.4241h）**；100 次全一次成功（mean 2.688s / min 1.311s / max 9.15s）；`k_done 100`。
+- P1 ✅：`valid 100/100 = 1.0`（7b 严格 schema 全过）。
+- P2 ❌：`joint_ok 37/94 = 0.3936` < 平凡基线 `("worsen","R2")` 49/94 = 0.5213（且 < 0.70）⇒ **p2_status="fail"、p2_signal_pilot_only=false**。
+- 字段：`direction` 89/94 = 0.9468（错 5：t=1 improve→worsen；t=16/22/28/54 no_change→worsen）；`worst_round` 38/100 = 0.38（预测只出 R1 63 / none 37）。
+- 模式坍缩：`shown==0 ⇒ (no_change,none)`；`shown>0 ⇒ (worsen,R1)`（100/100）⇒ 未对 a/b 做差；`direction` 高命中是启发式巧合；`joint_ok` 37 = 恰好 37 个 `nf==0` 行。
+- 负控 6/6；探针 30/30；门禁 rc=0（3b 计数 0 漂移、3c 440 轮、3d 396/396）；冻结 8 8/8。
+
+### 18.3 结论与下一轮
+- **用户 19:41 所选范围 4 件全部完成**（V409 #3 档 A / V410 O3 档 A / V411 F1 档 A / V412 O3 档 B）。
+- Dg-C pilot：**schema 可行（100%）但未见诊断信号（联合低于平凡基线，输出模式坍缩）** ⇒ 不建议「原样放大 K / 加大预算」；若要继续 LLM 诊断须另轮另 PREREG（更强模型 / 更细提示 / 可核验中间步骤 / 不同任务），且须先说明凭什么 believe（variance / 模式坍缩解析）。
+- F1 档 A 待 638 拍板（档 0 停 / 档 A 48.94h / 档 B 56.19h / 档 C 97.88h；建议 0 或 A）；T1 记录补 old 值 / diff、Ab-B 约束化均另轮另批；Phase 1 仍停。
+
+### 18.4 不声称
+- ⛔ 诊断能力已证 / 有效 / 可泛化 / 抽象 / 复现 / 能力进展；⛔ 把 `direction 89/94` 当能力；⛔ 把 pilot 读数当判决；⛔ 动余额；⛔ 把 F1 草案当已批。

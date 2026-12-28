@@ -1,0 +1,212 @@
+{
+  "round": "V412",
+  "section": "§481",
+  "kind": "dgc_llm_diagnosis_pilot_k100",
+  "llm_round": true,
+  "pilot_only": true,
+  "non_verdict": true,
+  "phase1_still_stopped": true,
+  "protocol": {
+    "model": "qwen2.5:7b",
+    "chat_url_local": true,
+    "temperature": 0.2,
+    "num_predict": 512,
+    "timeout_s": 150,
+    "retries": 1,
+    "seed": 20261224,
+    "k": 100,
+    "max_show": 8,
+    "quote_s": 720.0,
+    "cap_s": 900.0,
+    "line_start_s": 1805.512,
+    "line_start_h": 0.5015,
+    "reason_max": 300,
+    "tie_eps": 1e-12
+  },
+  "inputs": {
+    "candidates_v405.jsonl": "7b29fe7b792957bd",
+    "lineage_v405.jsonl": "31a667989f6b789c",
+    "pilot_meta_v405.json": "1cde4cb7412d4224",
+    "pilot_v403.py": "4ccb8b90b23202ce",
+    "analyze_t3_v397.py": "790d9735b261092a",
+    "readings_v398.json": "1810b54d651d163c"
+  },
+  "anchors": {
+    "val_n": 64,
+    "B0_val": 0.631148047,
+    "B1_val": 0.718426953,
+    "B0_expect": 0.631148047,
+    "B1_expect": 0.718426953,
+    "anchors_ok": true,
+    "expect_sig": "956e8e19e8b35f04",
+    "chain_ok": 100,
+    "reapply_ok": 100
+  },
+  "truth_dist": {
+    "direction": {
+      "worsen": 53,
+      "improve": 6,
+      "no_change": 41
+    },
+    "worst_round": {
+      "none": 40,
+      "R1": 1,
+      "R2": 53,
+      "R3": 2,
+      "R4": 4,
+      "R5": 0,
+      "R6": 0,
+      "R7": 0,
+      "R8": 0
+    },
+    "nf_hist": {
+      "0": 37,
+      "3": 3,
+      "4": 49,
+      "5": 3,
+      "6": 1,
+      "8": 1,
+      "35": 1,
+      "43": 1,
+      "48": 2,
+      "54": 1,
+      "70": 1
+    },
+    "complete_n": 94,
+    "partial_n": 6,
+    "partial_ts": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      87
+    ],
+    "joint_pairs": {
+      "improve|R2": 1,
+      "no_change|none": 37,
+      "worsen|R2": 49,
+      "no_change|R2": 3,
+      "no_change|R3": 1,
+      "worsen|R4": 4,
+      "improve|R3": 1,
+      "improve|none": 3,
+      "improve|R1": 1
+    }
+  },
+  "counts": {
+    "k_target": 100,
+    "k_done": 100,
+    "stop_reason": "completed",
+    "valid": 100,
+    "invalid": 0,
+    "schema_fail_reasons": {},
+    "smoke_calls": 1
+  },
+  "metrics": {
+    "valid_rate": 1.0,
+    "valid_n": 100,
+    "valid_complete_n": 94,
+    "direction_ok_n": 89,
+    "dir_rate_on_valid_complete": 0.9468,
+    "worst_ok_n": 38,
+    "worst_rate_on_valid": 0.38,
+    "joint_ok_n": 37,
+    "joint_rate_on_valid_complete": 0.3936
+  },
+  "baselines": {
+    "trivial_best_all100": {
+      "pair": {
+        "direction": "worsen",
+        "worst_round": "R2"
+      },
+      "count": 49,
+      "n": 100,
+      "rate": 0.49
+    },
+    "trivial_best_valid_complete": {
+      "pair": {
+        "direction": "worsen",
+        "worst_round": "R2"
+      },
+      "count": 49,
+      "n": 94,
+      "rate": 0.5213
+    },
+    "design_phase_all100_best": {
+      "pair": {
+        "direction": "worsen",
+        "worst_round": "R2"
+      },
+      "count": 49,
+      "n": 100,
+      "rate": 0.49
+    }
+  },
+  "smoke": {
+    "t": 1,
+    "calls": 1,
+    "attempts": 1,
+    "elapsed_s": 9.926,
+    "call_error": null,
+    "parse_ok": true,
+    "schema_ok": true,
+    "schema_why": "",
+    "response_excerpt": "{\"direction\":\"worsen\",\"worst_round\":\"R1\",\"reason\":\"The new rule incorrectly predicts 1 for a sample where the parent predicts 0, reducing the score from 0 to -0.5.\"}",
+    "call_meta": {
+      "eval_count": 47,
+      "eval_duration_ns": 2310816000,
+      "prompt_eval_count": 915
+    },
+    "counted_in_k_done": false,
+    "counted_in_budget": true
+  },
+  "load_s": 0.013,
+  "call_stats": {
+    "n_calls": 100,
+    "mean_s": 2.688,
+    "max_s": 9.15,
+    "min_s": 1.311,
+    "attempts_total": 100
+  },
+  "budget": {
+    "line": "#2",
+    "line_start_s": 1805.512,
+    "line_start_h": 0.5015,
+    "elapsed_pilot_s": 268.836,
+    "elapsed_smoke_s": 9.926,
+    "charged_s": 278.762,
+    "charged_h": 0.0774,
+    "remaining_s": 1526.75,
+    "remaining_h": 0.4241,
+    "quote_s": 720.0,
+    "cap_s": 900.0,
+    "within_quote": true,
+    "within_cap": true,
+    "note": "charged = pilot 实测 + 冒烟；不含 import/加载/写盘；#2 线余 0.5015h 起扣"
+  },
+  "outcome": {
+    "valid_rate": 1.0,
+    "p1_valid_min": 0.7,
+    "p1_ok": true,
+    "valid_complete_n": 94,
+    "joint_ok_n": 37,
+    "joint_rate": 0.3936,
+    "p2_joint_min": 0.7,
+    "p2_above_trivial": 0.15,
+    "p2_min_denom": 40,
+    "p2_status": "fail",
+    "p2_signal_pilot_only": false,
+    "note": "pilot only：K=100 单发诊断；⛔ 当能力判决 / 功效承诺 / 诊断有效"
+  },
+  "test_reads": 0,
+  "test_used_for_scoring": false,
+  "concl": {
+    "pilot_only": true,
+    "llm_round": true,
+    "p1_ok": true,
+    "p2_status": "fail",
+    "p2_signal_pilot_only": false,
+    "note": "Dg-C LLM 诊断 pilot（K=100、qwen2.5:7b）pilot only：读数只证本 pilot 的可行性与机械可核验诊断命中率；⛔ 能力判决 / 诊断能力已证 / 泛化 / 复现；Phase 1 仍停；自 #2 线余支取，其余额未动"
+  }
+}

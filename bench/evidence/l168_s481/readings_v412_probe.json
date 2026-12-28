@@ -1,0 +1,162 @@
+{
+  "round": "V412",
+  "section": "§481",
+  "p0": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg_mtime=1798462028 earliest_artifact=probe_v412.py@1798462151 have=6/6"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "len=10911"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] n_docs=5"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "dirty=[] n_guard=34"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "bad=[] vs_readings=[] n=6"
+    },
+    {
+      "name": "no_test_split_words_device",
+      "ok": true,
+      "detail": "bad_words=[] has_val_split=True"
+    },
+    {
+      "name": "raw_rows_all_k",
+      "ok": true,
+      "detail": "raw=101 smoke=1 diag=100 k_done=100 stop=completed"
+    },
+    {
+      "name": "truth_matches_probe_recompute",
+      "ok": true,
+      "detail": "rows=100 bad=[] nbad=0"
+    },
+    {
+      "name": "valid_rule_ok",
+      "ok": true,
+      "detail": "valid=100 raw_schema_ok=100 valid_rate=1.0 exp=1.0"
+    },
+    {
+      "name": "metrics_match_recompute",
+      "ok": true,
+      "detail": "vc=94 d=89 w=38 j=37 jrate=0.3936 drate=0.9468 wrate=0.38"
+    },
+    {
+      "name": "trivial_baselines_ok",
+      "ok": true,
+      "detail": "all100=('worsen', 'R2')/49/0.49 vc=('worsen', 'R2')/49/0.5213 db=49/100"
+    },
+    {
+      "name": "budget_charged_matches",
+      "ok": true,
+      "detail": "charged=278.762 pilot=268.836 smoke=9.926 remaining=1526.75"
+    },
+    {
+      "name": "outcome_flags_consistent",
+      "ok": true,
+      "detail": "p1_exp=True p2_exp=fail vr=1.0 j=0.3936 vc_triv=0.5213"
+    },
+    {
+      "name": "neg_no_self_grade",
+      "ok": true,
+      "detail": "call_llm_calls=1 score_row_body_len=472"
+    },
+    {
+      "name": "neg_swap_ab_detected",
+      "ok": true,
+      "detail": "orig=R1/worsen sw=none/improve bad={'diffs': [0.0], 'worst_gt': 'none', 'direction_gt': 'no_change', 'complete': True}"
+    },
+    {
+      "name": "neg_wrong_direction_penalized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neg_partial_excluded",
+      "ok": true,
+      "detail": "partial_n=6 ts=[73, 74, 75, 76, 77, 87]"
+    },
+    {
+      "name": "neg_test_slot_untouched",
+      "ok": true,
+      "detail": "test_reads=0 used=False bad=[]"
+    },
+    {
+      "name": "neg_cap_and_smoke_accounted",
+      "ok": true,
+      "detail": "smoke_rows=1 el_s=9.926 el_p=268.836 cap=900.0 quote=720.0"
+    },
+    {
+      "name": "design_section_481",
+      "ok": true,
+      "detail": "sec=True ci_two=True miss=[]"
+    },
+    {
+      "name": "readme_row_v412",
+      "ok": true,
+      "detail": "last_row_head='| **V412** | **O3 档 B：Dg-C LLM 诊断 pilot K=100（真实 LLM 轮；`qwen'"
+    },
+    {
+      "name": "assess_anchors_v412",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_440_and_backlog_18",
+      "ok": true,
+      "detail": "vc_rc=0 vout='✅ 判决索引与 DESIGN 一致（440 轮（✗ 25 / ✓ 56 / · 359））' bk_prefix=True"
+    },
+    {
+      "name": "results_v412_complete",
+      "ok": true,
+      "detail": "missing=[] ci=True len=8245"
+    },
+    {
+      "name": "prereg_lists_30_checks",
+      "ok": true,
+      "detail": "missing=[] n=30"
+    },
+    {
+      "name": "llm_round_labeled",
+      "ok": true,
+      "detail": "llm_round=True model=qwen2.5:7b resp_ok=100/100 ce_ok=100"
+    },
+    {
+      "name": "budget_accounted_in_docs",
+      "ok": true,
+      "detail": "charged=278.762 remaining=1526.75 in_design=True in_readme=True in_assess=True"
+    },
+    {
+      "name": "scoring_reproducible",
+      "ok": true,
+      "detail": "ind_ok=True ind={'dir': 89, 'worst': 38, 'joint': 37} readings=(89,38,37) tmp=tmpnnq7u"
+    }
+  ],
+  "elapsed_s": 1.12
+}

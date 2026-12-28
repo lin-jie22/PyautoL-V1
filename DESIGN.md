@@ -52784,3 +52784,85 @@ T1 记录先决（记全 `edit` / diff + `cand` 全量；只追加字段、另 P
 - 探针 `probe_v411.py` → `readings_v411_probe.json` **30/30**；`gen_verdicts --check` rc=0（**439** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 439 轮**、3d 396/396）。
 - **CI**：主体 `3c0b08b` → run **52296343282**（py3.11/3.12/3.13 三档全绿）。
+
+## §481（V412）—— O3 档 B：Dg-C LLM 诊断 pilot K=100（真实 LLM 轮；`qwen2.5:7b`；pilot only、非能力判决；自 #2 线余 0.5015h 支取）
+
+> 用户 2026-12-28 19:41 答「全做了」→ 范围选「**0h 装置 + O3 档 B pilot**」；本轮 = 该范围 **第 4 件（末件）：O3 档 B**（选项原文：「再加 Dg-C LLM 诊断 pilot K=100（≈0.12~0.16h 量级，从 #2 线余 0.5015h 支取；先落 PREREG 再跑）」）。上游：V408（§477，D7 草案 §3.1 Dg-C = qwen2.5:7b 读候选 / 谱系 / 题面写失败原因；须独立验证 + 另批）、V410（§479 Dg-A 装置）、V405（§474 候选表 100 行）、V398（§467 val64）。前序：V409 #3 档 A（`07e3bab`）/ V410 O3 档 A（`f40fd77`）/ V411 F1 档 A（`3c0b08b`）。
+> **性质**：真实 LLM pilot（`llm_round: true`；`pilot_only=true`；`non_verdict=true`）——K=100 单发诊断（+1 冒烟）；自 **#2 线余 1805.512s（0.5015h）** 实扣 **278.762s（0.0774h）** ⇒ 余 **1526.75s（0.4241h）**；**⛔ 能力判决 / 诊断有效 / 终判**；Phase 1 仍停。证据目录 `bench/evidence/l168_s481/`。
+
+### 481.1 改动
+
+| 件 | 内容 |
+|---|---|
+| `PREREG_v412.md` | 跑前落盘（mtime 最早）；协议 §3（输入 / 输出 / 机械真值 / 主判 / 设计期算术）+ 30 项 P0 名 + 预测 P0~P9 + 自踩规则 + 不声称 |
+| `dgc_v412.py` | 装置：读 V405 候选 100 行 + val64 → 链重建（baseline + accepted 6）→ 逐行枚举改动轮（前 8，val 序）→ 机械真值 `direction_gt / worst_gt` → 冒烟 1 + K=100 次 `qwen2.5:7b` 单发 → schema → `score_row(pred_fields, truth)`（不读 reason）→ 落 raw / diagnosis / readings |
+| `diagnosis_raw_v412.jsonl` | 101 行原样（冒烟 1 + K=100）：t / is_smoke / response / call_elapsed_s / call_error / call_meta / prompt_sha / parse_ok / parse_err / schema_ok / schema_why |
+| `diagnosis_v412.jsonl` | 100 行：t / op / nf / shown / complete / direction_gt / worst_gt / diffs / schema_ok / pred_direction / pred_worst_round / reason / dir_ok / worst_ok / joint_ok |
+| `readings_v412.json` | 读数：protocol / inputs / anchors / truth_dist / counts / metrics / baselines / smoke / call_stats / budget / outcome / concl（`pilot_only`、`non_verdict`、`phase1_still_stopped`） |
+| `probe_v412.py` → `readings_v412_probe.json` | 30 项 P0（A 8 / B 7 / C 6 / D 5 / E 4），独立重建链 + 独立重算真值 / 指标 / 基线 + 负控 + 文档锚；**30/30** |
+| `pilot_console_v412.log` | 运行控制台日志（含 smoke 与每 10 行进度） |
+| `RESULTS_v412.md` | 判据 / 改动 / 落盘件 / 读数 / 负控 / 预测对账 / 自踩 W1~W4 / 门禁·CI / 不声称 |
+| 文档 5 处 | `DESIGN.md` §481（本节）/ `docs/DESIGN_BACKLOG_2026-12.md` §18 / `README.md` V412 行 / `ASSESSMENT.md` 滚动 + §19.4 条 + §19.5 锚 `079a43b` + 预算句 / `docs/VERDICTS.md` 重生成 **440** 轮 |
+| 未改 | `mw/*`、`bench/carrier_proto/*`（冻结 8 8/8）、`bench/theta_layer/*`、旧证据（l137_s450…l167_s480）、旧读数 / 旧判决 / 旧记录 / 旧草案 |
+
+### 481.2 问题与协议
+
+- D7 §3.1 的 Dg-C：「本地 qwen2.5:7b 读候选 / 谱系 / 题面写失败原因 | 同源自评风险（V79）；7b JSON 纪律弱（V385 W2 6/20 结构坏）⇒ 须独立验证 + 另批」；§5.3 成本量级 0.12~0.16h。
+- 本轮把 Dg-C 落成**可机器核验的 pilot**：对 V405 每行（父载体 + 单编辑 `edit` + 该编辑在 val64 上的改动轮证据 ≤8：x / a / b / parent_pred / cand_pred）让模型输出 `{"direction", "worst_round", "reason"}`；**独立真值**由程序从记录重算：`diffs = cand_chosen − parent_chosen`、`worst_gt`（差最小，并列取最小编号；无改动或全非负 ⇒ `none`）、`direction_gt`（记录 `delta` 符号）；`partial` 行（nf>8，6 行 t=73..77,87）`direction` 不入评分。
+- 主判：**P1** `valid_rate ≥ 0.70`；**P2（pilot only）** 在 `valid ∧ complete` 行上 `joint_ok` 率 `≥ 0.70` 且 `≥ 同子集最优平凡基线 + 0.15`（`valid∧complete < 40` ⇒ insufficient）。评分 `score_row(pred_fields, truth)` **不读 reason 文本**。
+
+### 481.3 装置（`dgc_v412.py`）
+
+- 只读 val64（`check_g0(l154_s467,"956e8e19e8b35f04")["split"]["val"]`，n=64）；⛔ 不读 test / 留出题（`test_reads 0`、`test_used_for_scoring false`）。
+- 输入 6 件 sha16 全同；`chain_ok 100`、`reapply_ok 100`；锚 `B0 .631148047 / B1 .718426953`。
+- 真值分布：`direction` worsen 53 / no_change 41 / improve 6；`worst_round` R2 53 / none 40 / R4 4 / R3 2 / R1 1；`nf` 0→37、3→3、4→49、5→3、6→1、8→1、>8→6；`complete 94`、`partial 6`（t=73..77,87）。
+- 平凡基线：全 100 行最优常数对 `("worsen","R2")` = 49/100（0.49）；`valid∧complete` 子集最优同 = 49/94 = 0.5213。
+- 调用：`l159_s472/pilot_v403.py` 的 `call_llm`（只 import 不改；`qwen2.5:7b`，temperature 0.2，num_predict 512，seed 20261224，超时 150s，重试 1 次）；每行 1 次、光冒烟 1 次，源码恰 1 处 `call_llm(`。
+
+### 481.4 读数（**pilot only，非能力判决**）
+
+| 项 | 读数 |
+|---|---|
+| 调用 / 成本 | `k_done 100`、`stop_reason completed`；冒烟 1 次（t=1，`schema_ok true`，9.926s）；`elapsed_pilot_s 268.836` + 冒烟 `9.926` = **`charged_s 278.762`（0.0774h）** ≤ 报价 720s / CAP 900s；余 **1526.75s（0.4241h）**；100 次全一次成功，`mean 2.688s / min 1.311s / max 9.15s` |
+| schema（valid） | **100/100 = 1.0**（`reason` 非空 ≤300、三键在、值合法；多余键忽略）⇒ **P1 ✅** |
+| `direction` | 真值 worsen 53 / no_change 41 / improve 6；预测 worsen 63 / no_change 37 / improve 0；**89/94 = 0.9468**（complete）；错 5：t=1（improve→worsen）、t=16/22/28/54（no_change→worsen） |
+| `worst_round` | 真值 R2 53 / none 40 / R4 4 / R3 2 / R1 1；预测 **R1 63 / none 37**；**38/100 = 0.38**（complete 上 38/94 = 0.4043） |
+| 联合 `joint_ok` | **37/94 = 0.3936** = 恰好 37 个 `nf==0` 行（`(no_change, none)`）；`nf>0` 行联合全错 ⇒ **P2 ❌**（< 0.70 且 < 平凡 0.5213 + 0.15；`p2_status="fail"`、`p2_signal_pilot_only=false`） |
+| 行为型观测 | 模型输出只有两模式：`shown==0 ⇒ (no_change, none)`；`shown>0 ⇒ (worsen, R1)`（100/100 行符合）。未对 a/b 做差取 min；`direction` 高命中是「有改动即 worsen」启发式巧合（多数真值恰是 worsen） |
+| 收尾 | 探针 **30/30**；`gen_verdicts --check` rc=0（**440** 轮）；门禁 rc=0；冻结 8 8/8 |
+
+### 481.5 负控 / 泄漏
+
+| 负控 | 读数 | ok |
+|---|---|---|
+| 非自评（`neg_no_self_grade`） | 源码恰 1 处 `call_llm(`；`score_row` 体不出现 `reason`，只读 `direction` / `worst_round` | ✅ |
+| `a/b` 互换 + 改坏 pred（`neg_swap_ab_detected`） | 合成：`worsen/R1` → 互换变 `improve/none`；`cand_pred` 改 0 ⇒ diffs `[0.0]` | ✅ |
+| 错字段必罚（`neg_wrong_direction_penalized`） | 方向错/worst 对 ⇒ joint false；反之亦然 | ✅ |
+| partial 排除（`neg_partial_excluded`） | `partial_n 6`（t=73..77,87）joint_ok 恒 false；joint_ok 行全 `complete` | ✅ |
+| 未触保留切分（`neg_test_slot_untouched`） | `test_reads 0`、`test_used_for_scoring false`；装置无 test 槽 / 留出词；只 `["split"]["val"]` | ✅ |
+| CAP / 冒烟记账（`neg_cap_and_smoke_accounted`） | 冒烟 raw 1 行、`counted_in_k_done false` / `counted_in_budget true`；`cap_s 900`、`quote_s 720` | ✅ |
+| 探针独立重算 | 独立链重建 + 独立改动轮枚举 ⇒ 100 行 `nf/shown/complete/direction_gt/worst_gt/diffs` 100/100；独立评分复算 100 行与 readings 逐项一致 | ✅ |
+
+### 481.6 边界 / 不声称
+
+- 本轮是 **pilot only（K=100，单模型单发，非盲设计期算术）**：**⛔ 诊断能力已证 / 有效 / 可泛化 / 抽象 / 七步 4/7→5/7 / 复现 / 能力进展 / L2 / L4**；**⛔ 把 pilot 读数当能力判决或终判**；**Phase 1 仍停**。
+- **⛔ 把 `direction 89/94` 当诊断能力**：模型输出只有两模式（`shown>0 ⇒ (worsen,R1)`），未做 a/b 差；联合 0.3936 **低于**平凡基线 0.5213 ⇒ 本 pilot 未见诊断信号。`reason` 文本只原样记录、未做语义裁判（W4）。
+- 预算：只自 #2 线余 1805.512s 扣 278.762s ⇒ 余 1526.75s；⛔ 动新批未用 0.6113h / V397 批 9.4925h；⛔ 改旧读数 / 判决 / 记录；⛔ 自动触发后续（更大 K / 更强模型 / 更多轮 = 另轮另 PREREG 另批）。
+
+### 481.7 预测对账 / 自踩
+
+- P0~P9（详见 `RESULTS_v412.md` §6）：边界 8/8、输入 6 件不变、P1 ✅（valid 100/100）、P2 ❌（joint 0.3936 < 平凡 0.5213）、P4 ✅（nf==0 37/37）、P5 ✅（278.762s ≤ 720s、未截断）、P6 ✅（负控 6/6、探针 30/30）、P7 ✅（门禁 rc=0、3c 440 轮、冻结 8 8/8）、P8 ✅（#2 线实扣 278.762s，余 1526.75s）、P9 ✅（未声称能力）。
+- **W1**：装置首次启动在**任何 LLM 调用之前**崩掉：链重建写 `chain[cand_sha(cand)] = cand` 而 `cand_sha` 未定义（应 `carrier_sha(cand)`）⇒ `NameError`、rc=1；**0 次 LLM 调用、0 产物、0 费用**；改 `carrier_sha(cand)` + 离线 dry-run（`call_llm(` 计数 1、schema/评分小测）后重起。⛔ 改判据 / ⛔ 把首崩当数据。
+- **W2**：预测 P1 区间写 0.70~0.95，实测 `valid_rate = 1.00`（100/100 schema 全过，超上界）⇒ 预测偏保守；如实记，不改判据。
+- **W3**：预测 P3「`worst_ok ≥ dir_ok`」落空（38/100 vs 89/94）：7b 未算 diffs，输出只有 `(no_change,none)` 与 `(worsen,R1)`；`direction` 高命中是「有改动即 worsen」启发式（多数真值恰是 worsen）；`worst_ok 38` = 37 个 none + 1 个恰为 R1。
+- **W4**：`reason` 只做格式检查（非空 ≤300），不做语义裁判；例 t=1 的 reason 称「score from 0 to −0.5」，而记录 R1 是 a=b=0（`diff 0.0`）⇒ 文本与数据不符，只原样记录、⛔ 当结论。
+
+**938.** ⭐ LLM 诊断 pilot 的判据必须落在**可机械核验的结构化字段**上（`direction` / `worst_round`），真值由独立程序从记录重算（`diffs = cand_chosen − parent_chosen`、`delta` 符号）；`reason` 自由文本只原样记录、**不做语义裁判**、⛔ 当已验证结论。评分函数只读结构化字段（源码可查 `reason` 不出现于评分体），并配「错字段必罚 / `a/b` 互换真值变 / partial 排除」负控。
+**939.** ⭐ 主判必须与**平凡常数基线**对比（同子集重算）：本例 `("worsen","R2")` 在 `valid∧complete` 上 49/94 = 0.5213；joint 命中 0.3936 低于平凡 ⇒ 判「未见诊断信号」；⛔ 把单字段高命中（`direction` 89/94）当诊断能力——须查**输出模式坍缩**（本例 `shown>0 ⇒ (worsen,R1)` 100/100，是启发式巧合而非对 a/b 做差）。
+**940.** ⭐ 真实 LLM 轮的预算先落盘：起点余额、`quote_s`、`cap_s`、`charged = pilot + smoke` 口径、`remaining = start − charged`；cap 在每次调用**前**检查（超 cap 即停，按已完成行报）；**首崩在第一次 LLM 调用之前 ⇒ 0 费用**并如实记 W（⛔ 把首崩当数据 / ⛔ 改判据）；smoke 不计 K_done 但计费。
+**941.** ⭐ 截断证据的评分边界：`nf > 8` 的 partial 行 `direction` 不可由提示推得 ⇒ **不入评分**（`joint_ok` 恒 false、`complete=false`），并把 `partial_n / partial_ts` 落 readings；`worst_gt` 以**已展示轮**为域；平分取最小 R 号；无改动或全非负 ⇒ `none`；探针须独立复算 `nf/shown/complete/truth` 100/100。
+
+- 不声称：⛔ 诊断能力已证 / 有效 / 可泛化 / 抽象 / 七步 4/7→5/7 / 复现 / 能力进展 / L2 / L4；⛔ 把 `direction 89/94` 当诊断能力；⛔ 把 pilot 读数当能力判决或终判（Phase 1 仍停）；⛔ 动余额（#2 线扣 278.762s 余 1526.75s；其它未动）；⛔ 自动触发更大 K / 更强模型。
+- 探针 `probe_v412.py` → `readings_v412_probe.json` **30/30**；`gen_verdicts --check` rc=0（**440** 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 440 轮**、3d 396/396）。
+- **CI**：（补记录时填）

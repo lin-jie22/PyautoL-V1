@@ -1,0 +1,209 @@
+{
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0 预算设计轮：零 LLM、零预算、零采集、零 mw/*；任何批额度均未动（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "ci": {
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    },
+    "run": 52284441443,
+    "subject_sha": "d929b50"
+  },
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l164_s477/PREREG_v408.md",
+    "bench/evidence/l164_s477/DESIGN_DIAGNOSE_ABSTRACT_v408_DRAFT.md",
+    "bench/evidence/l164_s477/arith_v408.py",
+    "bench/evidence/l164_s477/arith_v408.json",
+    "bench/evidence/l164_s477/probe_v408.py",
+    "bench/evidence/l164_s477/readings_v408.json",
+    "bench/evidence/l164_s477/RESULTS_v408.md"
+  ],
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 64 declarations 0 drift, 3c 436 rounds, withdraw 396/396); gen_verdicts --check rc=0 (436)",
+  "gate_status": {
+    "budget_spent": false,
+    "capability_progress": false,
+    "collected": false,
+    "decision": "D7 design pending 638 (suggest tier 0 default or tier A zero-budget harness round; tier B ~0.12-0.16h magnitude not a quote; tier C hours-to-tens-of-hours magnitude; any >0.6h needs new allocation); #3 (V406) and F1 (V407) collection drafts still pending 638 (not collected, not run)",
+    "design_time_arithmetic": {
+      "concl": {
+        "default_tier": "0",
+        "derived": true,
+        "non_blind": true,
+        "non_reading": true,
+        "note": "以上全是设计期算术（非读数、非盲、派生）；⛔ 当读数 / 报价 / 功效承诺。",
+        "suggest": "档 0 或 档 A"
+      },
+      "hit_rate": {
+        "K": 100,
+        "K80": {
+          "0.0025": 7692,
+          "0.005": 1343,
+          "0.01": 427,
+          "0.02": 149,
+          "0.04": 74
+        },
+        "k_crit": 2,
+        "note": "单侧精确二项 vs 盲基线 p0；派生算术，⛔ 当功效承诺",
+        "p0": 0.00125,
+        "p0_src": "V398 strict accepted 5/4000 = 0.00125",
+        "power_K100": {
+          "0.0025": 0.0263,
+          "0.005": 0.0898,
+          "0.01": 0.2642,
+          "0.02": 0.5967,
+          "0.04": 0.9128
+        },
+        "prob_ge_1": 0.117572,
+        "prob_ge_2": 0.007131
+      },
+      "llm_cost": {
+        "note": "三个 K=100 pilot 的实耗耗时（V402/V403/V405）；⛔ 当报价 —— 仅量级 0.12~0.16h/100 次 LLM 单发",
+        "range_h_per_100": [
+          0.1214,
+          0.1615
+        ],
+        "v385": {
+          "h": 0.0195,
+          "k": 20,
+          "s": 70.347,
+          "s_per_call": 3.5173499999999995
+        },
+        "v402": {
+          "h": 0.1214,
+          "k": 100,
+          "s": 437.023,
+          "s_per_call": 4.37023
+        },
+        "v403": {
+          "h": 0.1393,
+          "k": 100,
+          "s": 501.345,
+          "s_per_call": 5.013450000000001
+        },
+        "v405": {
+          "h": 0.1615,
+          "k": 100,
+          "s": 581.501,
+          "s_per_call": 5.81501,
+          "smoke_s": 8.812,
+          "total_h": 0.164,
+          "total_s": 590.313
+        }
+      },
+      "nature": "derived; non-reading; non-blind",
+      "record_fullness": {
+        "ledger": {
+          "content_failure": 2,
+          "double_layer": 0,
+          "n": 58,
+          "not_a_failure": 41,
+          "process_failure": 15
+        },
+        "v398_lineage_has_edit": false,
+        "v398_lineage_keys": [
+          "t",
+          "op",
+          "parent",
+          "cand",
+          "val",
+          "delta",
+          "se",
+          "z",
+          "accepted"
+        ],
+        "v398_strict": {
+          "accepted": 5,
+          "invalid": 0,
+          "n_eval": 4000,
+          "rejected": 3995
+        },
+        "v398_z": {
+          "accepted": 0,
+          "invalid": 0,
+          "rejected": 4000
+        },
+        "v402_candidates": 100,
+        "v402_with_edit": 0,
+        "v403_candidates": 100,
+        "v403_with_edit": 0,
+        "v405_candidates": 100,
+        "v405_lineage_has_edit": false,
+        "v405_lineage_keys": [
+          "t",
+          "op",
+          "parent",
+          "cand",
+          "val",
+          "delta",
+          "se",
+          "z",
+          "accepted"
+        ],
+        "v405_with_edit": 100
+      },
+      "tiers": {
+        "0": {
+          "default": true,
+          "h": 0.0,
+          "what": "停（D7 设计落盘即止）"
+        },
+        "A": {
+          "default": false,
+          "h": 0.0,
+          "what": "0h 装置轮：记录补 edit 字段（另轮）+ 反事实归因装置（Dg-A）+ 负控 + 探针"
+        },
+        "B": {
+          "default": false,
+          "h": null,
+          "h_note": "≈0.12~0.16h 量级（非报价）",
+          "what": "Dg-C LLM 诊断 pilot（K=100，qwen2.5:7b）+ 独立题校验"
+        },
+        "C": {
+          "default": false,
+          "h": null,
+          "h_note": "数 h ~ 数十 h 量级",
+          "what": "Ab-B 约束化 → 独立题验证（须 fresh 题）"
+        }
+      }
+    },
+    "implemented": false,
+    "phase1": "still stopped (unchanged)",
+    "ran": false,
+    "what": "0-budget design round: O3 diagnose/abstract design (D7 draft: Dg-A counterfactual attribution + Ab-A fidelity archive, T1-T8, tier table with default tier 0) + design-time arithmetic (record fullness / power / LLM cost magnitude)"
+  },
+  "kind": "o3_diagnose_abstract_design_d7_draft_zero_budget_design_round",
+  "llm_round": false,
+  "note": "D7 设计 = 待 638 拍板，不是已实施 / 已批 / 已采集 / 已跑；设计期算术全部非读数、非盲、派生，⛔ 当读数、报价或功效承诺；Phase 1 仍停；#3 / F1 待批草案与任何余额未动。",
+  "probe": {
+    "all_checks": true,
+    "passed": 30,
+    "total": 30
+  },
+  "round": "V408",
+  "section": "§477",
+  "sha16": {
+    "ASSESSMENT.md": "0083d78c585b86d4",
+    "DESIGN.md": "21e6f6523582ecab",
+    "README.md": "59bd4b80905eaa58",
+    "bench/evidence/l164_s477/DESIGN_DIAGNOSE_ABSTRACT_v408_DRAFT.md": "de0a205c523f9224",
+    "bench/evidence/l164_s477/PREREG_v408.md": "0157bebf71e27a36",
+    "bench/evidence/l164_s477/RESULTS_v408.md": "dee9cb49a840cf89",
+    "bench/evidence/l164_s477/arith_v408.json": "2c7406b8a157033b",
+    "bench/evidence/l164_s477/arith_v408.py": "a76e809a13fa203b",
+    "bench/evidence/l164_s477/probe_v408.py": "c4c043803af0e97c",
+    "bench/evidence/l164_s477/readings_v408.json": "ede85d8ee819a8a0",
+    "docs/DESIGN_BACKLOG_2026-12.md": "3628bc7b7e278be8",
+    "docs/VERDICTS.md": "59c4c63623acc40b"
+  }
+}

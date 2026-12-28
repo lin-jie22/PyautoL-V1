@@ -1,0 +1,226 @@
+{
+  "round": "V410",
+  "section": "§479",
+  "kind": "device_round_reading_non_verdict",
+  "non_verdict": true,
+  "phase1_still_stopped": true,
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "note": "0h 装置轮：零 LLM、零采集、零网络；未动任何余额（#2 线余 0.5015h / 新批未用 0.6113h / V397 批余 9.4925h 均未动）"
+  },
+  "inputs": {
+    "candidates_v405.jsonl": "7b29fe7b792957bd",
+    "lineage_v405.jsonl": "31a667989f6b789c",
+    "pilot_meta_v405.json": "1cde4cb7412d4224",
+    "pilot_v403.py": "4ccb8b90b23202ce",
+    "analyze_t3_v397.py": "790d9735b261092a",
+    "readings_v398.json": "1810b54d651d163c",
+    "carrier.py": "9773cc226f4177ab",
+    "env_v5.py": "fef80e0cae7df29f",
+    "gate.py": "a62e4efdb1021c3e"
+  },
+  "anchors": {
+    "g0_ok": true,
+    "sig": "956e8e19e8b35f04",
+    "val_n": 64,
+    "B0_val": 0.631148047,
+    "B1_val": 0.718426953,
+    "B0_expect": 0.631148047,
+    "B1_expect": 0.718426953,
+    "anchors_ok": true
+  },
+  "counts": {
+    "rows": 100,
+    "lineage_rows": 100,
+    "cand_keys_ok": true,
+    "lineage_keys_ok": true,
+    "op_counts": {
+      "add_rule": 2,
+      "add_lit": 25,
+      "edit_thr": 69,
+      "edit_feat": 4
+    },
+    "accepted": 6,
+    "accepted_ts": [
+      1,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "rejected": 94,
+    "rejected_neg": 53,
+    "rejected_zero": 41
+  },
+  "chain": {
+    "size": 7,
+    "parents_found": 100,
+    "reapply_ok": 100,
+    "accepted_chain_ok": 6,
+    "final_sha16": "8bb1871d3b900558",
+    "final_val": 0.718426953,
+    "b0_val": 0.631148047,
+    "accepted_delta_sum": 0.087278906,
+    "final_minus_b0": 0.087278906
+  },
+  "rescore": {
+    "val_match": 100,
+    "delta_match": 100,
+    "max_abs_val_diff": 2.5e-10,
+    "max_abs_delta_diff": 3.75e-10
+  },
+  "counterfactual": {
+    "identity_ok": 100,
+    "delta_prime_pos": 53,
+    "delta_prime_zero": 41,
+    "delta_prime_neg": 6,
+    "rejected_total_loss": 0.043105084,
+    "path_p_ok": 100,
+    "path_i_invertible": 27,
+    "path_i_ok": 27,
+    "needs_old_value": 73,
+    "blame_by_op": {
+      "edit_thr": {
+        "n": 45,
+        "sum_delta_prime": 0.029432818,
+        "max_delta_prime": 0.00078125,
+        "mean_delta_prime": 0.000654063
+      },
+      "add_lit": {
+        "n": 7,
+        "sum_delta_prime": 0.00950586,
+        "max_delta_prime": 0.003125,
+        "mean_delta_prime": 0.00135798
+      },
+      "edit_feat": {
+        "n": 1,
+        "sum_delta_prime": 0.004166406,
+        "max_delta_prime": 0.004166406,
+        "mean_delta_prime": 0.004166406
+      }
+    },
+    "top_loss": [
+      {
+        "t": 87,
+        "edit_op": "edit_feat",
+        "delta_prime": 0.004166406,
+        "delta": -0.004166406
+      },
+      {
+        "t": 34,
+        "edit_op": "add_lit",
+        "delta_prime": 0.003125,
+        "delta": -0.003125
+      },
+      {
+        "t": 50,
+        "edit_op": "add_lit",
+        "delta_prime": 0.003125,
+        "delta": -0.003125
+      },
+      {
+        "t": 30,
+        "edit_op": "edit_thr",
+        "delta_prime": 0.00078125,
+        "delta": -0.00078125
+      },
+      {
+        "t": 3,
+        "edit_op": "edit_thr",
+        "delta_prime": 0.000651172,
+        "delta": -0.000651172
+      }
+    ],
+    "most_negative": [
+      {
+        "t": 76,
+        "edit_op": "edit_thr",
+        "delta_prime": -0.029491797,
+        "delta": 0.029491797
+      },
+      {
+        "t": 73,
+        "edit_op": "edit_thr",
+        "delta_prime": -0.022763672,
+        "delta": 0.022763672
+      },
+      {
+        "t": 74,
+        "edit_op": "edit_thr",
+        "delta_prime": -0.020455859,
+        "delta": 0.020455859
+      }
+    ]
+  },
+  "assertions": {
+    "n": 100,
+    "holds": 100,
+    "file": "counterfactual_v410.jsonl",
+    "sha16": "6c0eb2be8fdbc826"
+  },
+  "neg_controls": {
+    "delta_zero_exact": {
+      "n": 41,
+      "exact_zero": 41,
+      "ok": true
+    },
+    "accepted_negative": {
+      "n": 6,
+      "negative": 6,
+      "ok": true,
+      "most_negative_t": 76,
+      "most_negative_delta_prime": -0.029491797
+    },
+    "wrong_counterfactual": {
+      "n": 53,
+      "mismatch": 53,
+      "ok": true
+    },
+    "naive_old_thr_zero": {
+      "n": 69,
+      "eq_parent": 0,
+      "mismatch": 69,
+      "ok": true
+    },
+    "double_withdraw": {
+      "n": 27,
+      "not_parent": 27,
+      "ok": true
+    },
+    "leakage": {
+      "val_n": 64,
+      "test_used": false,
+      "test_split_read": false,
+      "test_scored": false,
+      "test_words_in_device_script": [],
+      "only_val_from_check_g0": true,
+      "inputs_modified": false,
+      "records_modified": false,
+      "records_line_counts": {
+        "candidates": 100,
+        "lineage": 100
+      }
+    }
+  },
+  "t1_gap": {
+    "needs_old_value": 73,
+    "total": 100,
+    "invertible_from_cand_edit": 27,
+    "ops_needing_old_value": [
+      "edit_feat",
+      "edit_thr"
+    ],
+    "note": "V405 edit 只记「改到什么」不记「从什么」；值替换算子 73/100 须借父链才能撤回 ⇒ 记录补 old 值/全量 diff 属 T1，另轮另 PREREG；本轮只读不动 schema"
+  },
+  "concl": {
+    "device_ok": true,
+    "core_ok": true,
+    "neg_ok": true,
+    "leak_ok": true,
+    "note": "装置读数（非能力判决）；只读 V405 候选/谱系 + V398 val64，只重打分不重跑演化、不采集、未动预算；Phase 1 仍停",
+    "caveat": "V405 为单编辑候选 ⇒ 撤回 = 回到父载体，Δ′ ≡ −delta 是代数恒等式（⛔ 当发现）；装置有牙之处 = 独立 apply_edit 重放 100/100 + 链指针重建 100/100 + val64 重算对拍 + Path I 覆盖 27/73 量化 + 5 组负控"
+  },
+  "elapsed_s": 0.045
+}

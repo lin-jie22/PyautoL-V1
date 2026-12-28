@@ -52614,3 +52614,90 @@ T1 记录先决（记全 `edit` / diff + `cand` 全量；只追加字段、另 P
 - 探针 `probe_v409.py` → `readings_v409.json` **30/30**；`gen_verdicts --check` rc=0（**437** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 437 轮**、3d 396/396）。
 - **CI**：主体 `07e3bab` → run **52289296773**（py3.11/3.12/3.13 三档全绿）。
+
+## §479（V410）—— O3 档 A：反事实归因装置 Dg-A（0h 装置轮；零 LLM、零 `mw/*`、0h、只读既有记录、不采集、不出判决；Phase 1 仍停）
+
+> 用户 2026-12-28 19:41 答「全做了」→ 范围选「**0h 装置 + O3 档 B pilot**」；本轮 = 该范围 **第 2 件：O3 档 A**（D7 草案 §6 档 A；D7 = `bench/evidence/l164_s477/DESIGN_DIAGNOSE_ABSTRACT_v408_DRAFT.md`，Dg-A 定义 §3.1）。V409 = #3 档 A（已完成，主体 `07e3bab` → CI 52289296773）；下一轮 V411 = F1 档 A（正式 PREREG / 采集装置落盘，不采集，0h）；再 V412 = O3 档 B（Dg-C LLM 诊断 pilot K=100，另 PREREG、自 #2 线余 0.5015h 支取）。
+> **性质**：0h 装置轮——零 LLM、零预算、零采集、零网络、零新候选（只重打分）；本轮读数一律标「**装置读数（非能力判决）**」（`kind = device_round_reading_non_verdict`）；旧 V405 记录是 pilot only；**Phase 1 仍停**。证据目录 `bench/evidence/l166_s479/`。
+
+### 479.1 改动
+
+| 件 | 内容 |
+|---|---|
+| `PREREG_v410.md` | 跑前落盘（mtime 最早）；30 项 P0 名 + 预测 P0~P9 + 自踩规则 + 不声称 |
+| `dga_v410.py` | 装置：读 V405 候选 100 行 + 谱系 100 行 + meta 锚 → 链重建 → `apply_edit(parent, edit)==cand` 重放 → Path P / Path I 撤回 → val64 重打分 → Δ′ / blame / 可反证断言 → 负控 → 写 `readings_v410.json` + `counterfactual_v410.jsonl` |
+| `readings_v410.json` | 装置读数（`kind=device_round_reading_non_verdict`、`non_verdict=true`、`phase1_still_stopped=true`）+ anchors / counts / chain / rescore / counterfactual / assertions / neg_controls / t1_gap / concl |
+| `counterfactual_v410.jsonl` | 100 行逐行反事实记录（t / edit_op / parent_sha16 / cand_sha16 / needs_old_value / path_i_ok / delta / delta_prime / verdict / claim / predicted / observed / holds） |
+| `probe_v410.py` → `readings_v410_probe.json` | 30 项 P0（A 8 / B 7 / C 6 / D 5 / E 4），独立重读 + 独立重放 + 独立重打分；**30/30** |
+| `RESULTS_v410.md` | 判据 / 改动 / 装置读数 / 负控 / 预测对账 / 自踩 W1~W5 / 门禁·CI / 不声称 |
+| 文档 5 处 | `DESIGN.md` §479（本节）/ `docs/DESIGN_BACKLOG_2026-12.md` §16 / `README.md` V410 行 / `ASSESSMENT.md` 滚动 + §19.4 条 + §19.5 锚 / `docs/VERDICTS.md` 重生成 **438** 轮 |
+| 未改 | `mw/*`、`bench/carrier_proto/*`（冻结 8 8/8）、`bench/theta_layer/*`、旧证据（l137_s450…l165_s478）、旧读数 / 旧判决、任何余额、任何旧记录 / schema |
+
+### 479.2 问题与现状
+
+- D7 §3.1 的 Dg-A：「对被拒候选（谱系行 parent→cand，Δ<0）：把候选取回，逐个**撤回**其改动，在同一评分集上重打分 ⇒ 每个反事实的 Δ′；blame = 哪一步改动造成多少损失；输出可反证断言（若撤 X ⇒ Δ′ = +a）」。
+- 现状事实（D7 §2，已入库）：V398 快环谱系 9 键**无 edit / diff**（T1 缺口）；V405 候选表 **100/100 有 `edit`**（10 算子白名单；但只记「改到什么」）；V402 / V403 候选表 0/100 有 edit。
+- 本轮只读 V405 候选表（`l161_s474`）+ V398 val64（`l154_s467`，`check_g0(...)["split"]["val"]`，n=64）做 Dg-A **装置**；**不**做「记录补 `edit` 字段」schema 改动（T1 = 另轮）。
+
+### 479.3 装置
+
+- **链重建**：`baseline()` + 按 t 序每次 `accepted` 入链（V405 6 步）⇒ 7 个载体；行 t 父 = 当时 incumbent，核 `parent_sha == carrier_sha(parent)`。
+- **Path P（链指针撤回）**：`cand′(t) = parent(t)`（覆盖 100/100）。
+- **Path I（结构逆算子，只看 `(cand, edit)`）**：`add_rule→del_rule(pos)`、`add_lit→del_lit(i,pos)`、`move_rule→move_rule(to→i)`；值替换算子（`edit_thr / edit_feat / flip_op / retarget_rule / change_default`）`edit` 不记 old 值 ⇒ `needs_old_value`。
+- **重打分**：`val_mean(c) = mean(env_v5.task_scores(c, val64))`；`Δ′(t) = val_mean(parent(t)) − val_mean(cand(t))`。
+- **断言**：每行 `claim = "withdraw t=K (op) => delta_prime = ±x"`、`predicted = −delta`、`observed = Δ′`、`holds := |observed − predicted| <= 1e-9`。
+- **泄漏边界**：只读 val64；不读 test 切分 / 留出题；不重跑演化；不写证据目录外。
+
+### 479.4 装置读数（**装置读数，非能力判决**）
+
+| 项 | 读数 |
+|---|---|
+| 输入 9 件 | sha16 全同（cand `7b29fe7b792957bd` / lin `31a667989f6b789c` / meta `1cde4cb7412d4224` / pilot_v403 `4ccb8b90b23202ce` / analyzer `790d9735b261092a` / rv398 `1810b54d651d163c` / carrier `9773cc226f4177ab` / env_v5 `fef80e0cae7df29f` / gate `a62e4efdb1021c3e`） |
+| 候选 / 谱系 | 100 行 × 11 键 / 100 行 × 9 键；op `edit_thr 69 / add_lit 25 / edit_feat 4 / add_rule 2`；accepted 6（t=1,73,74,75,76,77）；拒 94（delta<0 53 / =0 41） |
+| G0 锚 | ok；val_n 64；B0 `.631148047`、B1 `.718426953` |
+| 链 | 7 载体；parent 100/100 可解析；accepted 链 6/6；终载体 `8bb1871d3b900558`、终值 `.718426953` |
+| 重放 | `apply_edit(parent, edit) == cand` 100/100 |
+| 重算对拍 | val 100/100（max |Δ| 2.5e-10）；delta 100/100（max |Δ| 3.75e-10） |
+| 反事实 Δ′ | `Δ′ == −delta` 100/100；正 53 / 零 41 / 负 6；accepted 望远镜 `.087278906 == final − B0` |
+| blame（拒行） | 总损失 `.043105084`：`edit_thr` 45 行 `.029432818`（max `.00078125`）/ `add_lit` 7 行 `.00950586`（max `.003125`）/ `edit_feat` 1 行 `.004166406`；top-5：t=87 `.004166406`、t=34 `.003125`、t=50 `.003125`、t=30 `.00078125`、t=3 `.000651172` |
+| Path I / T1 | 可逆 27/100（逆结果 == parent 27/27）；`needs_old_value` 73/100（edit_thr 69 + edit_feat 4） |
+| 断言表 | 100 条，holds 100/100；sha16 `6c0eb2be8fdbc826` |
+| `device_ok` | **true**（只证装置，不证能力） |
+
+### 479.5 负控 / 泄漏
+
+| 负控 | 读数 | ok |
+|---|---|---|
+| `delta==0` 41 行撤回 | `Δ′ == 0.0` 逐位 41/41 | ✅ |
+| accepted 6 行撤回 | `Δ′ < 0` 6/6（最负 t=76 `−.029491797`） | ✅ |
+| 错反事实（baseline↔final 互换） | 53 行 53/53 mismatch（断言非恒真） | ✅ |
+| `edit_thr` 旧阈值猜 0.0 | 69 行 == parent 0 行（69/69 不等） | ✅ |
+| 双重撤回（可逆 27 行） | 报错或 != parent 27/27（不幂等） | ✅ |
+| 泄漏审计 | val_n 64；test 全 false；本轮脚本无 test 词；输入 9 件 sha 前后同；记录 100/100 行不变 | ✅ 0 泄漏 |
+
+### 479.6 边界 / 不声称
+
+- 本轮是**装置轮**：只证「按既有 V405 记录能把「撤回→重打分→归因→断言」跑通、口径自洽、负控会分辨、零泄漏」；**⛔ 能力进展 / 诊断能力 / 抽象能力 / 七步 4/7→5/7 / 复现 / L2 / L4**。
+- **⛔ 把 `Δ′ ≡ −delta` 当发现**：V405 候选都是相对父载体的**单编辑**，撤回即回父 ⇒ 恒等式是代数必然；装置有牙之处是独立重放 + 链重建 + 重算对拍 + Path I 覆盖量化 + 5 组负控（W2）。
+- **T1 只量化、未改**：V405 `edit` 对值替换算子不记 old 值（73/100 须借父链）；「记录补 old 值 / 全量 diff / V398 谱系补 edit」= 另轮另 PREREG；本轮**未改任何旧记录 / schema**。
+- ⛔ 「归因结果可直接当约束 / 禁区」（Ab-B 属另轮另批；D7 §5.2 功效：约束若只把命中率翻倍需 7692 候选）；⛔ 动任何余额（#2 线余 0.5015h / 新批未用 0.6113h / V397 批余 9.4925h 均未动）。
+- 范围其余件：V411 F1 档 A（0h 装置 + 正式 PREREG，不采集）/ V412 O3 档 B（LLM 诊断 pilot，另 PREREG、从 #2 线余 0.5015h 支取）；⛔ 未到轮不实施。
+
+### 479.7 预测对账 / 自踩
+
+- P0~P9 全对（详见 `RESULTS_v410.md` §5）：边界 8/8、候选 100/11 键、op 69/25/4/2、accepted 6、链 7 / parent 100、重放 100、重算对拍 100/100、`Δ′==−delta` 100、正 53 零 41 负 6、Path I 27/73、负控 6 组全过、探针 30/30、门禁 rc=0。
+- **W1**：装置首跑 `device_ok=false` / `leak_ok=false` —— 泄漏词表命中**本脚本自己 docstring 与注释里的 `holdout` 字样**（`test_words_in_device_script: ["holdout"]`），非真读 test。修法：改注释措辞（「test 切分 / 留出题」），⛔ 不改词表；探针以同一词表复核设备脚本 0 命中。性质：口径假阳性。
+- **W2**：`Δ′ == −delta` 100/100 在单编辑候选下是**代数恒等式**，已写入 `readings_v410.concl.caveat` 与 PREREG §5；⛔ 当诊断能力。
+- **W3**：探针 `max_abs_delta_diff` 3.75e-10 为浮点舍入（重算与记录 delta 差），按 12 位舍入比对，30/30；未动判据。
+- **W4**：PREREG 在产物之前落盘（检查 1 mtime）；本轮无其它预注册改口。
+- **W5**：探针首跑 **29/30** —— `rescore_val_matches_recorded_100` 红：设备首版 `max_abs_val_diff` 先 `round(·, 9)` 再相减 ⇒ 报 `0.0` 掩盖真差 2.5e-10；探针独立未舍入重算得 2.5e-10。修法：设备改未舍入相减（判据未动）⇒ 30/30。
+
+**930.** ⭐ 单编辑候选下「撤回 edit = 回父载体」⇒ `Δ′ ≡ −delta` 是**代数恒等式**；⛔ 把恒等式当发现 / 诊断能力。反事实装置须证的不是恒等式而是：独立 `apply_edit` 重放 100/100、链指针重建 100/100、同一 val64 重算 val/delta 对拍、Path I 覆盖量化、5 组负控。
+**931.** ⭐ T1 记录缺口量化口径：`edit` 只记「改到什么」不记「从什么」⇒ 值替换算子（`edit_thr / edit_feat / flip_op / retarget_rule / change_default`）**不可**由 `(cand, edit)` 自反，须借父链指针；要可独立撤回 / 可重放，须另轮追加 old 值或全量 diff（另 PREREG，⛔ 改冻结 8 / ⛔ 改旧记录）；V398 谱系 9 键无 edit 同步记缺口。
+**932.** ⭐ 反事实归因装置须带四类负控：错反事实（换载体 ⇒ 断言 mismatch 53/53）、符号（accepted 撤回必负 6/6）、恰零（`delta==0 ⇒ Δ′==0` 逐位 41/41）、不幂等（二次撤回 27/27 非 parent）；外加泄漏审计（只 val64、test 全 false、输入 sha 不变）；任一红回滚、⛔ 交付。
+**933.** ⭐ 0h 装置轮的「可反证断言」须是程序可核验三列（`predicted / observed / holds`，容差 1e-9）并落 JSONL；blame 聚合须可由逐行表重算一致，且核望远镜恒等式 `Σ_{accepted} delta == final_val − B0_val`；⛔ 只写自然语言断言；⛔ 把 blame 直接当约束 / 禁区用（Ab-B 另轮另批）。
+
+- 不声称：⛔ 能力进展 / 诊断 / 抽象 / 七步 4/7→5/7 / 复现 / L2 / L4；⛔ 把装置读数当判决；⛔ 把恒等式当发现；⛔ 改旧记录 / schema / 动余额。
+- 探针 `probe_v410.py` → `readings_v410_probe.json` **30/30**；`gen_verdicts --check` rc=0（**438** 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 438 轮**、3d 396/396）。
+- **CI**：（补记录时填）

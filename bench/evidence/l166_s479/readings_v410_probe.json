@@ -1,0 +1,162 @@
+{
+  "round": "V410",
+  "section": "§479",
+  "p0": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg_mtime=1798459600 earliest_artifact=probe_v410.py@1798459716 have=5/5"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "len=8877"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] n_docs=5 docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md']"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "dirty=[] n_guard=32"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "bad=[] vs_readings=[] n=9"
+    },
+    {
+      "name": "candidates_100_rows",
+      "ok": true,
+      "detail": "ops={'add_rule': 2, 'add_lit': 25, 'edit_thr': 69, 'edit_feat': 4} acc=[1, 73, 74, 75, 76, 77]"
+    },
+    {
+      "name": "chain_reconstruct_100",
+      "ok": true,
+      "detail": "parents=100 chain=7 final=8bb1871d3b900558 reapply=100 B0=0.631148047 B1=0.718426953"
+    },
+    {
+      "name": "reapply_edit_equals_cand_100",
+      "ok": true,
+      "detail": "reapply=100/100"
+    },
+    {
+      "name": "rescore_val_matches_recorded_100",
+      "ok": true,
+      "detail": "val_match=100 delta_match=100 max_vd=2.500e-10 max_dd=3.750e-10"
+    },
+    {
+      "name": "counterfactual_identity_100",
+      "ok": true,
+      "detail": "identity=100/100 pos=53 zero=41 neg=6 telescope=0.087278906"
+    },
+    {
+      "name": "structural_inverse_coverage_27_73",
+      "ok": true,
+      "detail": "inv=27 inv_ok=27 needs=73"
+    },
+    {
+      "name": "blame_and_assertions_ok",
+      "ok": true,
+      "detail": "cf_n=100 holds=100 blame_same=True top=87 total_loss=0.043105084"
+    },
+    {
+      "name": "neg_delta_zero_41_exact",
+      "ok": true,
+      "detail": "n=41 exact_zero=41"
+    },
+    {
+      "name": "neg_accepted_6_negative",
+      "ok": true,
+      "detail": "neg=6/6 most_neg=(76, -0.029491797)"
+    },
+    {
+      "name": "neg_wrong_counterfactual_53_mismatch",
+      "ok": true,
+      "detail": "n=53 mismatch=53"
+    },
+    {
+      "name": "neg_needs_old_value_naive_mismatch",
+      "ok": true,
+      "detail": "n=69 eq_parent=0"
+    },
+    {
+      "name": "neg_double_withdraw_27_not_parent",
+      "ok": true,
+      "detail": "n=27 not_parent=27"
+    },
+    {
+      "name": "neg_leakage_absent",
+      "ok": true,
+      "detail": "leak={\"val_n\": 64, \"test_used\": false, \"test_split_read\": false, \"test_scored\": false, \"test_words_in_device_script\": [], \"only_val_from_check_g0\": true, \"inputs_modified\": false, \"records_modified\": false tw=[]"
+    },
+    {
+      "name": "design_section_479",
+      "ok": true,
+      "detail": "sec=True ci_two=True miss=[]"
+    },
+    {
+      "name": "readme_row_v410",
+      "ok": true,
+      "detail": "last_row_head='| **V410** | **O3 档 A：反事实归因装置 Dg-A（0h 装置轮；零 LLM、零 `mw/*`、0h、'"
+    },
+    {
+      "name": "assess_anchors_v410",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_438_and_backlog_16",
+      "ok": true,
+      "detail": "vc_rc=0 vout='✅ 判决索引与 DESIGN 一致（438 轮（✗ 25 / ✓ 56 / · 357））' bk_prefix=True tail_head='\\n## 16 V410 '"
+    },
+    {
+      "name": "results_v410_complete",
+      "ok": true,
+      "detail": "missing=[] ci=True len=7102"
+    },
+    {
+      "name": "prereg_lists_30_checks",
+      "ok": true,
+      "detail": "missing=[] n=30"
+    },
+    {
+      "name": "no_budget_moved",
+      "ok": true,
+      "detail": "charged_h=0.0 note_head='0h 装置轮：零 LLM、零采集、零网络'"
+    },
+    {
+      "name": "device_readings_labeled_non_verdict",
+      "ok": true,
+      "detail": "kind=device_round_reading_non_verdict note='装置读数（非能力判决）；只读 V405 候选/谱系 + V398 val64，只' device_ok=True"
+    },
+    {
+      "name": "readings_reproducible",
+      "ok": true,
+      "detail": "rc=0 err=''"
+    }
+  ],
+  "elapsed_s": 1.03
+}

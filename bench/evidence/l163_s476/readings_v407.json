@@ -1,0 +1,162 @@
+{
+  "round": "V407",
+  "section": "§476",
+  "p0": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg_mtime=1798453274 earliest_artifact=suite_f1.jsonl@1798453754 have=9/9"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] n_docs=5 docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/VERDICTS.md']"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "dirty=[] n_guard=29"
+    },
+    {
+      "name": "no_net_words_round_scripts",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "bad=[] vs_arith=[]"
+    },
+    {
+      "name": "suite_f1_fields_496",
+      "ok": true,
+      "detail": "n=496 ids_ok=True keys=True tests=True code=True meta=True"
+    },
+    {
+      "name": "suite_f1_seed_reproducible",
+      "ok": true,
+      "detail": "sha16=31f95be489955409 reb_sha16=31f95be489955409 lines_eq=True"
+    },
+    {
+      "name": "admit_496_all_pass",
+      "ok": true,
+      "detail": "bad=[] n=496"
+    },
+    {
+      "name": "naive_strictly_middle_496",
+      "ok": true,
+      "detail": "bad=[] n=496"
+    },
+    {
+      "name": "dedupe_vs_pool128_and_internal",
+      "ok": true,
+      "detail": "cross_prompt=0 cross_tests=0 dup_prompt=0 dup_rules=0 dup_sig=0 old_p=129 old_t=1032"
+    },
+    {
+      "name": "split_64_432_seed20261230",
+      "ok": true,
+      "detail": "seed=20261230 val=64 test=432 sha16=8c6e9d68a7a484d8"
+    },
+    {
+      "name": "calib_official_496_ok",
+      "ok": true,
+      "detail": "n=496 ok=496 margin=1.0 middle=496 verdict=GREEN bad=[]"
+    },
+    {
+      "name": "calib_independent_recompute",
+      "ok": true,
+      "detail": "arms=1488 bad=[]"
+    },
+    {
+      "name": "price_variants_match",
+      "ok": true,
+      "detail": "432=[46.592, 47.8254, 45.0797] 496=[53.4945, 54.9106, 51.7582] 864=[93.184, 95.6507, 90.1594] diff={}"
+    },
+    {
+      "name": "suggest_amounts_match",
+      "ok": true,
+      "detail": "sug={'A': 48.94, 'B': 56.19, 'C': 97.88}"
+    },
+    {
+      "name": "power_at_432_match",
+      "ok": true,
+      "detail": "sign=0.8051 tpow=0.8298 mde=0.0007016 z=2.598 zt=0.0010564"
+    },
+    {
+      "name": "power_sensitivity_r_match",
+      "ok": true,
+      "detail": "pow={'1/64': 0.8051, '1/96': 0.4684, '1/128': 0.2507, '1/48': 0.9468, '3/64': 1.0} n80={'1/64': 429, '1/96': 644, '1/128': 859, '1/48': 322, '3/64': 143} r80=0.015509"
+    },
+    {
+      "name": "n_requirements_match",
+      "ok": true,
+      "detail": "n_t80=396 n_mde80=502 n_zcrit=1137 n_sign80=429"
+    },
+    {
+      "name": "arith_json_reproducible",
+      "ok": true,
+      "detail": "suite=31f95be489955409/496/6944 split=8c6e9d68a7a484d8/20261230"
+    },
+    {
+      "name": "protocol_sections_and_tokens",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "prereg_draft_sections_and_tokens",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "draft_not_approved_not_run",
+      "ok": true,
+      "detail": "forbidden=[] missing=[]"
+    },
+    {
+      "name": "drafts_match_arith",
+      "ok": true,
+      "detail": "missing_core=[] missing_arith=[] num_miss=[]"
+    },
+    {
+      "name": "design_section_476",
+      "ok": true,
+      "detail": "sec=True ci_two_state=True miss=[]"
+    },
+    {
+      "name": "readme_row_v407",
+      "ok": true,
+      "detail": "last_row_head='| **V407** | **0 预算预备轮：F1 加题（新题 496 道 · '"
+    },
+    {
+      "name": "assess_anchors_v407",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_435_and_backlog_13",
+      "ok": true,
+      "detail": "vc_rc=0 vout='✅ 判决索引与 DESIGN 一致（435 轮（✗ 25 / ✓ 56 / · 354））' bk_prefix=True tail_head='\\n---\\n\\n## 13 '"
+    }
+  ],
+  "elapsed_s": 29.03
+}

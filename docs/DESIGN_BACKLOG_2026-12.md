@@ -578,3 +578,59 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 ### 12.4 不声称
 
 - ⛔ 草案 = 已批 / 已采集 / 已跑（本轮**未采集、未开跑**、未动预算）；⛔ 把设计期算术（头寸 / MDE / z 阈值 / θ 试算）当读数、功效结论或承诺；⛔ 报能力进展 / 慢环固化 / L4；⛔ 改旧读数 / 判决（Phase 1 仍停）；⛔ 销任何余额（本轮 0h）。
+
+---
+
+## 13 V407 / §476：F1 加题 + 加采集两份草案（0 预算预备轮，2026-12-28）
+
+> 用户 2026-12-28 18:12 原文「**F1 加题 + 加采集**」；证据 `bench/evidence/l163_s476/`；基线 `663a666`（V406 补记录）。
+> 性质：0 预算预备轮——零 LLM、零 `mw/*`、0h、零采集。**加题**本轮做完；**加采集** = 两份草案，**待 638**，未采集、未开跑。
+
+### 13.1 加题：新题 496 道
+
+| 件 | 值 |
+|---|---|
+| 生成器（既有，未改） | `bench/taskspec.py`（`mint` / `admit` / `naive_hits` / `tests_of` / `render_prompt` / `compile_oracle`）+ `bench/gen_spec_tasks.py` 的 `CASES` 14 条 |
+| 采样 | seed 1..539 依次 `mint(s, f"f1q{i:04d}")`，收满 496 即停；拒绝 `admit 3 / naive 0 / dup_prompt 6 / dup_rules 0 / dup_sig 34` |
+| 题集 | `suite_f1.jsonl`（496 行；sha16 `31f95be489955409`；6944 条 assert = 496×14）+ `gen_f1_meta.json` |
+| 准入 | `admit` 496/496 空；`naive_hits` 496/496 严格居中（`0<naive<14`） |
+| 去重 | prompt（fn 归 `FN`）旧池重合 0 / 池内 0；tests 字面 旧池 0；rules 0；**行为向量 0 重复**（496/496 唯一） |
+| 字段 | `id`（`f1q0001`..`f1q0496`）/ `prompt` / `tests`（14 条 `assert`）/ `oracle` / `partial` / `null`（`""`）/ `meta`（tags `specgen,f1-mint,row-pipeline`；level `mid`；`mint_seed`；`fn`） |
+| 切分 | `split_f1.json`（sha16 `8c6e9d68a7a484d8`）：seed **20261230**，`val_slot 64 / test_slot 432`，题级、互斥并 496，独立重算一致 |
+| 披露 | 新题 **100% 规则流水线（row-pipeline）族**（同 pool128 的 `sg01`~`sg10`），非 pool128 分布代表样本；⛔ 按分数 / 目标载体筛题 |
+
+### 13.2 三臂标定（零 LLM）与独立复算
+
+- **官方**：`run_v407_calib.sh`（`run.py --bench --suite suite_f1.jsonl --solver oracle --no-external --no-ledger --temperature 0`）→ `calib_oracle_v407.log` + `runs_calib_v407.jsonl` → `readings_calib_v407.json`：
+  `n=496`、`attempted=recorded=496`、`skipped_no_answer=0`、`failed_scorer=0`、`margin=1.0`、`middle_n=496`、`calibration.ok=true`、
+  `::VERDICT:: GREEN PASS=1 FAIL=0`、`evidence_id 8e288157a7dfd1a9`；逐题 `oracle=1.0000`、`0<partial<1`、`null=0.0000`；耗时 5m49s；零 LLM（外部能力=关、规划器调用 0）。
+- **独立复算**（探针 16）：子进程逐题三臂（python -I；逐 test try/except 计通过）496×3 = **1488 臂**：oracle 14/14、partial `0<k<14` 且 `round(k/14,4)` == 官方逐题、null 0/14 ⇒ **0 mismatch**。
+- 三臂标定只证「尺子能分辨」，⛔ 读成「题目难度合适 / 有区分度」。
+
+### 13.3 设计期算术（`arith_v407.json`；**非读数、非盲、派生**）
+
+- **单价**（s/题·pass）：`t_old 48.5333` / `t_new 49.8181` / `t_t3 46.9580`；V398 观测 `342.8s/题`。
+- **报价**（题 × 8 pass × t；suggest = `round(hours(t_new)×1.0233, 2)`）：
+
+| 档 | 做什么 | 题数 | t_old | t_new | t_t3 | 建议额 |
+|---|---|---:|---:|---:|---:|---:|
+| 档 A | 冻结载体 `c47db799…` vs B1 `41a08aa3…` 在新 test 432 | 432 | 46.59h | 47.82h | 45.08h | **48.94h** |
+| 档 B | 新 val_slot 64 重跑 strict + 新 test 432 | 496 | 53.49h | 54.91h | 51.76h | **56.19h** |
+| 档 C | val 432 + test 432 同放大 | 864 | 93.18h | 95.65h | 90.16h | **97.88h** |
+| 档 0 | 停（默认） | 0 | — | — | — | 0h |
+
+- **功效**（n=432；δ `.000651171875`、sd `.005209375`、C=2.7994、`Z_CRIT` 4.2148）：sign@`r=1/64` **`.8051`**（n80 **429**；n=429 `.8004`）；t 功效 **`.8298`**、MDE80 **`.0007016`**、z `2.598`、`Z_CRIT·SE .0010564`；
+  敏感度 r=1/48 `.9468`(322)、3/64 `1.0`(143)、**1/96 `.4684`(644)**、**1/128 `.2507`(859)**；r80@432 `.01551`；E[非平局] `6.75`；
+  n 需求：t 396 / sign 429 / MDE 502 / `Z_CRIT` 1137。**r 未知**（新题族无 LLM 答案测不出）⇒ 可能白花。
+- **一句话**：**档 A 是价格最低、主判最干净的一条（不碰 val_slot、不重选载体）；建议档 0 或档 A；档 B/C 不建议**；任一档 >0.6h 须 638 新批。
+
+### 13.4 草案两件与拍板点
+
+- `COLLECTION_PROTOCOL_F1_v407_DRAFT.md`：题源（`suite_f1.jsonl` 496 / `split_f1.json` 64/432）/ 两臂 / `k=4` 8 pass / 切分 seed 20261230 / 装置（`qwen2.5:7b`、`T=0.8`、`19 exports`）/ 红线（AC + `power_guard`、`>>`、`copy_verified`、rc 回读、`WALL_CAP`）/ 报价 / 预检。
+- `PREREG_F1_v407_DRAFT.md`：H1/H0；数据（新 test 432 为 G2' 唯一数据；pool128 已烧只作 B1 口径对照）；判据 `G0'` 数据锚 → `G1'` 载体锚 → `G2'` 主判（`Δ>0 且 单侧精确符号检验 p<.05`）；`all_checks' = G0'∧G1'∧G2'`；kill `K1~K5`；预测；拍板表。
+- **拍板（待 638）**：档 0（默认）／档 A 48.94h／档 B 56.19h／档 C 97.88h；建议 **档 0 或 A**；⛔ 未批不开跑。
+- 余额（未动）：#2 线余 0.5015h；新批 13.03h 未用 0.6113h；V397 批有效余 9.4925h 未申请；24.4h 包旧余 0。
+
+### 13.5 不声称
+
+- ⛔ 未采集、未开跑、未动预算；⛔ 草案 = 已批；⛔ 把设计期算术（报价 / 功效 / r 敏感度）当读数、功效承诺或结论；⛔ 把新题族当 pool128 分布代表；⛔ 把「题造出来 + 标定过」说成「难度合适 / 有区分度 / F1 已修好 G2'」；⛔ 能力进展 / L4；⛔ 改旧读数 / 旧判决（Phase 1 仍停）。

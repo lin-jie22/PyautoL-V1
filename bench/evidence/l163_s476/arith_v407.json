@@ -1,0 +1,206 @@
+{
+  "concl": {
+    "any_tier_over_0_6h": true,
+    "default_tier": "0（停）或 A（0h 装置轮之外须 638 新批；任一档 > 0.6h）",
+    "non_blind": true,
+    "note": "以上全是派生算术；⛔ 当读数 / 功效承诺。",
+    "r_unknown_risk": "新题族 r 未知：r=1/96 ⇒ power@432 .4684；r=1/128 ⇒ .2507 ⇒ 可能白花",
+    "suggest_A": 48.94,
+    "suggest_B": 56.19,
+    "suggest_C": 97.88
+  },
+  "inputs": {
+    "bench/gen_spec_tasks.py": "eee94571bb842263",
+    "bench/taskspec.py": "25408d78c005c839",
+    "carrier.py": "9773cc226f4177ab",
+    "env_v5.py": "fef80e0cae7df29f",
+    "gate.py": "a62e4efdb1021c3e",
+    "readings_v398.json": "1810b54d651d163c",
+    "split_v397.json": "8922450ae55199fd",
+    "suite_pool112.jsonl": "de0c23961ef3f52c",
+    "suite_pool128.jsonl": "522b3a0ef5511628"
+  },
+  "kind": "design_time_arithmetic_non_reading",
+  "power": {
+    "C_mde": 2.7994,
+    "delta_v398": 0.000651171875,
+    "e_nondraws_at_432": 6.75,
+    "k_need_nondraws": 5,
+    "k_need_reason": "单侧精确符号检验全胜：m=4 ⇒ p=.0625；m=5 ⇒ p=.03125 < .05",
+    "n432_from_v398": {
+      "mde80": 0.0007016,
+      "sign_r64": 0.8051,
+      "t_power": 0.8298
+    },
+    "n_requirements": {
+      "n_mde80_le_delta": 502,
+      "n_sign80_r64": 429,
+      "n_t80": 396,
+      "n_zcrit_threshold_le_delta": 1137
+    },
+    "sd_v398": 0.005209375,
+    "sensitivity_r": {
+      "1/128": {
+        "E_nz_at_432": 3.375,
+        "n80": 859,
+        "power_at_432": 0.2507,
+        "r": 0.007812
+      },
+      "1/48": {
+        "E_nz_at_432": 9.0,
+        "n80": 322,
+        "power_at_432": 0.9468,
+        "r": 0.020833
+      },
+      "1/64": {
+        "E_nz_at_432": 6.75,
+        "n80": 429,
+        "power_at_432": 0.8051,
+        "r": 0.015625
+      },
+      "1/96": {
+        "E_nz_at_432": 4.5,
+        "n80": 644,
+        "power_at_432": 0.4684,
+        "r": 0.010417
+      },
+      "3/64": {
+        "E_nz_at_432": 20.25,
+        "n80": 143,
+        "power_at_432": 1.0,
+        "r": 0.046875
+      }
+    },
+    "sign_at_432": {
+      "E_nz_at_432": 6.75,
+      "n80": 429,
+      "n_smallest_for_80pct": 429,
+      "power": 0.8051,
+      "power_at_429": 0.8004,
+      "r": "1/64",
+      "r_for_80pct_at_432": 0.015509
+    },
+    "t_at_432": {
+      "mde80_at_432": 0.0007016,
+      "power_norm": 0.8298,
+      "se_at_432": 0.00025064,
+      "z": 2.598,
+      "z_crit_se_at_432": 0.0010564
+    },
+    "z_crit": 4.2148
+  },
+  "price": {
+    "calibers": {
+      "t_new_s_per_task_pass": 49.8181,
+      "t_new_src": "V386 T2 44637s/896",
+      "t_obs_s_per_task_pass": 342.7969,
+      "t_obs_src": "V398 实耗 43878s / 128 题（8 pass）",
+      "t_old_s_per_task_pass": 48.5333,
+      "t_old_src": "V359 17472s/360",
+      "t_t3_s_per_task_pass": 46.958,
+      "t_t3_src": "V397 A1 4207 + V398 43878 = 48085s/1024"
+    },
+    "obs": {
+      "n432_h": 41.14,
+      "n496_h": 47.23,
+      "t_obs_s_per_task": 342.7969
+    },
+    "suggest": {
+      "A": 48.94,
+      "B": 56.19,
+      "C": 97.88
+    },
+    "suggest_rule": "建议额 = round(hours(t_new 单价) × 1.0233, 2)（V396 同口径 +2.33% buffer）",
+    "variants": {
+      "A": {
+        "hours_range": [
+          45.0797,
+          47.8254
+        ],
+        "hours_t_new": 47.8254,
+        "hours_t_old": 46.592,
+        "hours_t_t3": 45.0797,
+        "n_new": 432,
+        "n_new_test": 432,
+        "n_new_val_slot": 0,
+        "suggest_h": 48.94,
+        "what": "冻结 strict 终载体 vs B1 在新 test 432（k=4、8 pass、T=0.8）"
+      },
+      "B": {
+        "hours_range": [
+          51.7582,
+          54.9106
+        ],
+        "hours_t_new": 54.9106,
+        "hours_t_old": 53.4945,
+        "hours_t_t3": 51.7582,
+        "n_new": 496,
+        "n_new_test": 432,
+        "n_new_val_slot": 64,
+        "suggest_h": 56.19,
+        "what": "新 val_slot 64 重跑 strict（0-LLM 重放）+ 新 test 432"
+      },
+      "C": {
+        "hours_range": [
+          90.1594,
+          95.6507
+        ],
+        "hours_t_new": 95.6507,
+        "hours_t_old": 93.184,
+        "hours_t_t3": 90.1594,
+        "n_new": 864,
+        "n_new_test": 432,
+        "n_new_val_slot": 432,
+        "suggest_h": 97.88,
+        "what": "val 432 + test 432 同放大（闸接受率未验证）"
+      }
+    }
+  },
+  "round": "V407",
+  "section": "§476",
+  "split": {
+    "disjoint_union_496": true,
+    "old_prompts": 129,
+    "old_suites_read": 10,
+    "old_tests": 1032,
+    "prep_summary_sha16": "dfc9baaeba045c1c",
+    "seed": 20261230,
+    "sha16": "8c6e9d68a7a484d8",
+    "test_first5": [
+      "f1q0256",
+      "f1q0337",
+      "f1q0243",
+      "f1q0480",
+      "f1q0202"
+    ],
+    "test_n": 432,
+    "val_first5": [
+      "f1q0276",
+      "f1q0277",
+      "f1q0265",
+      "f1q0444",
+      "f1q0213"
+    ],
+    "val_n": 64
+  },
+  "suite": {
+    "attempted": 539,
+    "ids_first": "f1q0001",
+    "ids_last": "f1q0496",
+    "max_seed": 539,
+    "meta_sha16": "6c8096697ce9cb08",
+    "n": 496,
+    "n_tests_total": 6944,
+    "rejected": {
+      "admit": 3,
+      "dup_prompt": 6,
+      "dup_rules": 0,
+      "dup_sig": 34,
+      "naive": 0
+    },
+    "sha16": "31f95be489955409",
+    "tests_per_task": [
+      14
+    ]
+  }
+}

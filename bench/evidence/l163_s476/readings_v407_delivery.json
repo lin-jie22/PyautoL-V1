@@ -1,0 +1,192 @@
+{
+  "round": "V407",
+  "section": "§476",
+  "kind": "f1_add_tasks_496_and_collection_prereg_draft_zero_budget_prep",
+  "llm_round": false,
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0 预算预备轮：零 LLM、零预算、零采集；任何批额度均未动（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "gate_status": {
+    "what": "0-budget prep round: F1 add-tasks (496 minted tasks + three-arm calibration + split) + collection protocol/PREREG drafts",
+    "collected": false,
+    "ran": false,
+    "budget_spent": false,
+    "capability_progress": false,
+    "phase1": "still stopped (unchanged)",
+    "decision": "collection drafts pending 638 (suggest tier 0 or A; B/C not recommended; any >0.6h needs new allocation)",
+    "artifact_readings": {
+      "suite_f1_sha16": "31f95be489955409",
+      "n_tasks": 496,
+      "n_tests_total": 6944,
+      "max_seed": 539,
+      "rejected": {
+        "admit": 3,
+        "naive": 0,
+        "dup_prompt": 6,
+        "dup_rules": 0,
+        "dup_sig": 34
+      },
+      "admit_all_pass": "496/496",
+      "naive_strictly_middle": "496/496",
+      "dedupe_cross_old": 0,
+      "behaviour_sig_unique": "496/496",
+      "split_seed": 20261230,
+      "val_slot": 64,
+      "test_slot": 432,
+      "split_sha16": "8c6e9d68a7a484d8",
+      "calib_official": {
+        "n": 496,
+        "ok": 496,
+        "margin": 1.0,
+        "middle_n": 496,
+        "verdict": "GREEN",
+        "pass": 1,
+        "fail": 0,
+        "evidence_id": "8e288157a7dfd1a9",
+        "zero_llm": true
+      },
+      "calib_independent_recompute": {
+        "arms": 1488,
+        "mismatch": 0
+      }
+    },
+    "design_time_arithmetic": {
+      "nature": "derived; non-reading; non-blind",
+      "prices": {
+        "t_old": 48.5333,
+        "t_new": 49.8181,
+        "t_t3": 46.958
+      },
+      "tier_A_432_h": [
+        45.0797,
+        47.8254,
+        46.592
+      ],
+      "tier_B_496_h": [
+        51.7582,
+        54.9106,
+        53.4945
+      ],
+      "tier_C_864_h": [
+        90.1594,
+        95.6507,
+        93.184
+      ],
+      "suggest_h": {
+        "A": 48.94,
+        "B": 56.19,
+        "C": 97.88
+      },
+      "obs_432_h": 41.14,
+      "power_n432": {
+        "sign_r64": 0.8051,
+        "t_power": 0.8298,
+        "mde80": 0.0007016,
+        "z": 2.598,
+        "z_crit_se": 0.0010564,
+        "e_nondraws": 6.75,
+        "r80": 0.015509
+      },
+      "sensitivity_r": {
+        "1/64": [
+          0.8051,
+          429
+        ],
+        "1/96": [
+          0.4684,
+          644
+        ],
+        "1/128": [
+          0.2507,
+          859
+        ],
+        "1/48": [
+          0.9468,
+          322
+        ],
+        "3/64": [
+          1.0,
+          143
+        ]
+      },
+      "n_requirements": {
+        "t80": 396,
+        "sign80": 429,
+        "mde80": 502,
+        "zcrit": 1137
+      }
+    }
+  },
+  "probe": {
+    "passed": 30,
+    "total": 30,
+    "all_checks": true
+  },
+  "ci": {
+    "subject_sha": "dcb48a51",
+    "run": 52280272568,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 63 declarations 0 drift, 3c 435 rounds, withdraw 396/396); gen_verdicts --check rc=0 (435)",
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l163_s476/PREREG_v407.md",
+    "bench/evidence/l163_s476/COLLECTION_PROTOCOL_F1_v407_DRAFT.md",
+    "bench/evidence/l163_s476/PREREG_F1_v407_DRAFT.md",
+    "bench/evidence/l163_s476/gen_f1_tasks.py",
+    "bench/evidence/l163_s476/gen_f1_meta.json",
+    "bench/evidence/l163_s476/suite_f1.jsonl",
+    "bench/evidence/l163_s476/prep_v407.py",
+    "bench/evidence/l163_s476/prep_v407_summary.json",
+    "bench/evidence/l163_s476/split_f1.json",
+    "bench/evidence/l163_s476/run_v407_calib.sh",
+    "bench/evidence/l163_s476/calib_oracle_v407.log",
+    "bench/evidence/l163_s476/runs_calib_v407.jsonl",
+    "bench/evidence/l163_s476/make_calib_v407.py",
+    "bench/evidence/l163_s476/readings_calib_v407.json",
+    "bench/evidence/l163_s476/arith_v407.py",
+    "bench/evidence/l163_s476/arith_v407.json",
+    "bench/evidence/l163_s476/probe_v407.py",
+    "bench/evidence/l163_s476/readings_v407.json",
+    "bench/evidence/l163_s476/RESULTS_v407.md"
+  ],
+  "sha16": {
+    "DESIGN.md": "bb8a8b309282f634",
+    "README.md": "e5213677fd65fe16",
+    "ASSESSMENT.md": "aefdfbd43f3ffa0c",
+    "docs/DESIGN_BACKLOG_2026-12.md": "50e86fa061bc8c5c",
+    "docs/VERDICTS.md": "9f76c36d9a4110cd",
+    "bench/evidence/l163_s476/PREREG_v407.md": "0f0a1b36c94c31b8",
+    "bench/evidence/l163_s476/COLLECTION_PROTOCOL_F1_v407_DRAFT.md": "160d66a3eda9cc88",
+    "bench/evidence/l163_s476/PREREG_F1_v407_DRAFT.md": "66862b6a225c6d90",
+    "bench/evidence/l163_s476/gen_f1_tasks.py": "9fc1c7e1547f7bf4",
+    "bench/evidence/l163_s476/gen_f1_meta.json": "6c8096697ce9cb08",
+    "bench/evidence/l163_s476/suite_f1.jsonl": "31f95be489955409",
+    "bench/evidence/l163_s476/prep_v407.py": "5799af775a84772d",
+    "bench/evidence/l163_s476/prep_v407_summary.json": "dfc9baaeba045c1c",
+    "bench/evidence/l163_s476/split_f1.json": "8c6e9d68a7a484d8",
+    "bench/evidence/l163_s476/run_v407_calib.sh": "7928e13987149a83",
+    "bench/evidence/l163_s476/calib_oracle_v407.log": "0778ea31f7346f0b",
+    "bench/evidence/l163_s476/runs_calib_v407.jsonl": "30dcf98a7b65abf1",
+    "bench/evidence/l163_s476/make_calib_v407.py": "187179c80c3db885",
+    "bench/evidence/l163_s476/readings_calib_v407.json": "f9c741236cf5bf62",
+    "bench/evidence/l163_s476/arith_v407.py": "009d911e75581fb6",
+    "bench/evidence/l163_s476/arith_v407.json": "c2c4d8cdbfd7ee6b",
+    "bench/evidence/l163_s476/probe_v407.py": "8a1351b0b6fa204e",
+    "bench/evidence/l163_s476/readings_v407.json": "38ff42708c778e49",
+    "bench/evidence/l163_s476/RESULTS_v407.md": "b140daa9f9e4440f"
+  },
+  "note": "草案 = 待 638 拍板，不是已批 / 已采集 / 已跑；设计期算术全部非读数、非盲、派生，⛔ 当读数或功效承诺；新题 100% row-pipeline 同族、r 未知；Phase 1 仍停。"
+}

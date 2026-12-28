@@ -1,0 +1,210 @@
+{
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "lines_touched": [],
+    "note": "0h 装置轮：零 LLM、零预算、零采集、零 mw/*、零网络；未动任何余额（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）。"
+  },
+  "ci": {
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    },
+    "run": 52289296773,
+    "subject_sha": "07e3bab"
+  },
+  "files": [
+    "DESIGN.md",
+    "README.md",
+    "ASSESSMENT.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l165_s478/PREREG_v409.md",
+    "bench/evidence/l165_s478/replay_v409.py",
+    "bench/evidence/l165_s478/readings_v409.json",
+    "bench/evidence/l165_s478/lineage_v409.jsonl",
+    "bench/evidence/l165_s478/probe_v409.py",
+    "bench/evidence/l165_s478/readings_v409_probe.json",
+    "bench/evidence/l165_s478/RESULTS_v409.md"
+  ],
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 65 declarations 0 drift, 3c 437 rounds, withdraw 396/396); gen_verdicts --check rc=0 (437)",
+  "gate_status": {
+    "artifact_readings": {
+      "all_in_0_1": true,
+      "anchors_ok": true,
+      "caliber_sig": "956e8e19e8b35f04",
+      "carrier_sha16": "c47db799ba716cd1",
+      "identity": "512/512",
+      "modes": {
+        "alpha": {
+          "accepted": false,
+          "fit_n": 148,
+          "gate_delta": 0.0,
+          "gate_se": 0.0,
+          "gate_z": null,
+          "predicted_action_counts_512": [
+            6,
+            0,
+            506
+          ],
+          "test_delta": 0.0,
+          "test_down": 0,
+          "test_tie": 42,
+          "test_up": 0,
+          "theta_argmax_counts_512": [
+            0,
+            0,
+            512
+          ],
+          "theta_cand_sha16": "acc84ae04ec5dec8"
+        },
+        "alpha_four_way": {
+          "accepted": false,
+          "fit_n": 100,
+          "gate_delta": 0.0,
+          "gate_se": 0.0,
+          "gate_z": null,
+          "predicted_action_counts_512": [
+            6,
+            0,
+            506
+          ],
+          "test_delta": 0.0,
+          "test_down": 0,
+          "test_tie": 32,
+          "test_up": 0,
+          "theta_argmax_counts_512": [
+            0,
+            0,
+            512
+          ],
+          "theta_cand_sha16": "574aafabe442d02c"
+        },
+        "beta": {
+          "accepted": false,
+          "fit_n": 148,
+          "gate_delta": -0.067279167,
+          "gate_se": 0.02363639,
+          "gate_z": -2.846423,
+          "predicted_action_counts_512": [
+            431,
+            0,
+            81
+          ],
+          "test_delta": 0.0,
+          "test_down": 0,
+          "test_tie": 42,
+          "test_up": 0,
+          "theta_argmax_counts_512": [
+            479,
+            33,
+            0
+          ],
+          "theta_cand_sha16": "483f1d71a4b95b3f"
+        },
+        "gamma": {
+          "accepted": false,
+          "fit_n": 148,
+          "gate_delta": -0.042683333,
+          "gate_se": 0.019461348,
+          "gate_z": -2.193236,
+          "predicted_action_counts_512": [
+            269,
+            162,
+            81
+          ],
+          "test_delta": 0.0,
+          "test_down": 0,
+          "test_tie": 42,
+          "test_up": 0,
+          "theta_argmax_counts_512": [
+            269,
+            243,
+            0
+          ],
+          "theta_cand_sha16": "f9b6ceb9e18563b7"
+        }
+      },
+      "n_pass": 8,
+      "n_rounds": 512,
+      "neg_controls": {
+        "bad_theta_accepted": false,
+        "bad_theta_delta": -0.067279167,
+        "const_labels_delta": 0.0,
+        "const_labels_eq_default": "512/512",
+        "label_shuffle_accepted": false,
+        "leakage_pairwise_disjoint": true,
+        "leakage_union_128": true,
+        "test_reads": 1
+      },
+      "splits": {
+        "four_way": {
+          "disjoint_union_128": true,
+          "ids_sha16": {
+            "test": "7c71eae587c8d4b1",
+            "train": "02bcb2832fae206c",
+            "val": "6032d0e2dae528bc",
+            "val2": "8f9c66dcac619b2e"
+          },
+          "n": {
+            "test": 32,
+            "train": 32,
+            "val": 32,
+            "val2": 32
+          }
+        },
+        "seed": 20261229,
+        "three_way": {
+          "disjoint_union_128": true,
+          "ids_sha16": {
+            "test": "d7f7cc5be42ba0ca",
+            "train": "fc0675e697e83e44",
+            "val2": "562611790d4c0b9b"
+          },
+          "n": {
+            "test": 42,
+            "train": 44,
+            "val2": 42
+          }
+        }
+      },
+      "theta0_sha16": "ef85a433c27268dc",
+      "x_sha16": "a52e909e34fce57d"
+    },
+    "budget_spent": false,
+    "capability_progress": false,
+    "collected": false,
+    "device_ok": true,
+    "device_readings_not_ability_verdict": true,
+    "implemented": true,
+    "phase1": "still stopped (unchanged)",
+    "ran": true,
+    "what": "0-budget device round: theta layer on real-record replay (pool128 8 pass) — const_theta identity, splits seed 20261229, slow-step ridge on train unhit, val2 paired z-gate, test read once after decision, 4 negative controls"
+  },
+  "kind": "theta_layer_real_record_replay_device_round_zero_budget",
+  "llm_round": false,
+  "note": "装置读数（非能力判决）：旧 val64/test64 已烧 + V406 非盲 ⇒ 不出能力/复现/新终判；Phase 1 仍停；未动预算；未采集。",
+  "probe": {
+    "all_checks": true,
+    "passed": 30,
+    "total": 30
+  },
+  "round": "V409",
+  "section": "§478",
+  "sha16": {
+    "ASSESSMENT.md": "691e5a7713052771",
+    "DESIGN.md": "db7a51ee2a59983d",
+    "README.md": "be04e36b47df4c23",
+    "bench/evidence/l165_s478/PREREG_v409.md": "4c05a70031b1a03c",
+    "bench/evidence/l165_s478/RESULTS_v409.md": "64d03ab93418f191",
+    "bench/evidence/l165_s478/lineage_v409.jsonl": "634f8bf757a46ede",
+    "bench/evidence/l165_s478/probe_v409.py": "9e09852267f10512",
+    "bench/evidence/l165_s478/readings_v409.json": "a56fc946ca5eb79c",
+    "bench/evidence/l165_s478/readings_v409_probe.json": "50659a97d307f656",
+    "bench/evidence/l165_s478/replay_v409.py": "693aceb795ee982f",
+    "docs/DESIGN_BACKLOG_2026-12.md": "9934a9a31c4445b0",
+    "docs/VERDICTS.md": "5b20270eb945af7d"
+  }
+}

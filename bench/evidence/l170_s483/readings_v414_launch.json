@@ -1,0 +1,143 @@
+{
+ "budget": {
+  "budget_h": 191.0,
+  "budget_s": 687600,
+  "charged_h": null,
+  "charged_s": null,
+  "expected_h": 166.086,
+  "expected_s": 597910,
+  "margin_pct": 15.0,
+  "note": "新批 191.0h=687,600s 已批使用中；起跑轮未结算（8 pass 进行中，expected 166.086h = 119582/432×2160）；V413 批余 56602s、#2 线余 1526.75s、新批 13.03h 未用 0.6113h、V397 批 9.4925h 均未动。",
+  "v413_measured_per_pass_s": 14947.75,
+  "v413_measured_per_task_s": 276.810185
+ },
+ "calib": {
+  "evidence_id": "40330cc3a37108cd",
+  "fail": 0,
+  "margin": 1.0,
+  "middle_n": 2224,
+  "n": 2224,
+  "ok_n": 2224,
+  "pass": 1,
+  "verdict": "GREEN",
+  "zero_llm": true
+ },
+ "ci": {
+  "conclusion": "success",
+  "jobs": {
+   "py3.11": "success",
+   "py3.12": "success",
+   "py3.13": "success"
+  },
+  "run": 52759820681,
+  "subject_sha": "6da695c"
+ },
+ "deliverable": "P7 cost comparison table after 8 passes (budget 687600 vs measured / expected 597910 vs measured / V414 vs V413 per pass & per 100 tasks)",
+ "docs": [
+  "DESIGN.md §483 + 纪律 946~949",
+  "docs/DESIGN_BACKLOG_2026-12.md §20",
+  "README.md 表行 V414",
+  "ASSESSMENT.md 滚动 5 处 + §19.4 + §19.5（HEAD 1426ade）",
+  "docs/VERDICTS.md 442 轮"
+ ],
+ "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 69 declarations 0 drift, 3c 442 rounds, 3d 396/396)",
+ "has_verdict": false,
+ "kind": "f1_tier_a_prime_launch_round",
+ "launch": {
+  "monitor_only": [
+   "timeline.txt",
+   "elapsed_sum.txt",
+   "run_*.log line counts",
+   "power_guard.log",
+   "copy_check.txt",
+   "process alive"
+  ],
+  "pass_a1_started_at": "2026-12-30 19:01:43",
+  "pass_order": [
+   "A1",
+   "B1",
+   "A2",
+   "B2",
+   "A3",
+   "B3",
+   "A4",
+   "B4"
+  ],
+  "pid": 47647,
+  "probe_a1_median_tok_s": 19.15,
+  "rundir": "$HOME/f1_tierA_test2160_T08",
+  "stage": "pass A1 in progress (8 passes not finished; no collection outputs copied into repo)",
+  "started_at": "2026-12-30 19:01:05",
+  "wall_cap_s": 687600
+ },
+ "live_unhashed": [
+  "bench/evidence/l170_s483/power_guard.log",
+  "bench/evidence/l170_s483/run_A1.log"
+ ],
+ "llm_collection_started": true,
+ "llm_round": true,
+ "non_verdict": true,
+ "note": "起跑轮（非读数、非判决）：0-LLM 预备（续铸 2224 / 切分 / 三臂标定 2224/2224 / 预检 12/12）+ 19:01:05 脱管起跑 + pass A1 19:01:43 起；8 pass 未完成、未出 readings_v414.json、未写 probe_v414.py；⛔ 能力进展 / fresh 复现 / Phase 1 重启。",
+ "phase1_still_stopped": true,
+ "preflight": {
+  "all_checks": true,
+  "passed": 12,
+  "total": 12
+ },
+ "probe_ran": false,
+ "quote": {
+  "new_problem_not_retry": true,
+  "rationale": "K3 / 纪律 944 / 945：样本放大属新问题（新 PREREG + 新批）",
+  "user_2026_12_30_18_30": "2160 题档开跑，跑完把成本对比发我"
+ },
+ "round": "V414",
+ "section": "§483",
+ "sha16": {
+  "bench/evidence/l170_s483/PREREG_v414.md": "64ada586b8477068",
+  "bench/evidence/l170_s483/analyze_v414.py": "7edc5d804c0dccfe",
+  "bench/evidence/l170_s483/calib_oracle_v414.log": "dc51185ccef5652c",
+  "bench/evidence/l170_s483/collect_f1_v414.sh": "1ccba4c4041dc491",
+  "bench/evidence/l170_s483/console_v414.log": "a3b20a6b55ea4269",
+  "bench/evidence/l170_s483/gen_f1_meta_v414.json": "1d0783f737c1a1f2",
+  "bench/evidence/l170_s483/gen_v414_tasks.py": "4a4dbaee9bcc9877",
+  "bench/evidence/l170_s483/launch_v414.py": "d9ba364b3506d4f3",
+  "bench/evidence/l170_s483/launcher_pid_v414.txt": "dacdb7404dd791e7",
+  "bench/evidence/l170_s483/make_calib_v414.py": "35267adc76539269",
+  "bench/evidence/l170_s483/preflight_v414.py": "3974dd1902b40e1c",
+  "bench/evidence/l170_s483/prep_v414.py": "eebf52afc9da0c2c",
+  "bench/evidence/l170_s483/prep_v414_summary.json": "05d6ed1eb48a956f",
+  "bench/evidence/l170_s483/readings_calib_v414.json": "6cb74fda7c53a0bf",
+  "bench/evidence/l170_s483/readings_v414_preflight.json": "d2b93d55f7c5bf5c",
+  "bench/evidence/l170_s483/run_v414_calib.sh": "316afee45413d3a2",
+  "bench/evidence/l170_s483/runs_calib_v414.jsonl": "4ddd1077b9ee418a",
+  "bench/evidence/l170_s483/split_f1_2224.json": "c9215b361bf82f69",
+  "bench/evidence/l170_s483/suite_f1_2224.jsonl": "d22c6c15b57a7971",
+  "bench/evidence/l170_s483/suite_f1_test2160.jsonl": "c961215a1f7b9a47",
+  "bench/evidence/l170_s483/timeline.txt": "c86015fa54de7f51"
+ },
+ "split": {
+  "seed": 20261231,
+  "test_n": 2160,
+  "val_n": 64
+ },
+ "suite": {
+  "id_first": "f1q0497",
+  "id_last": "f1q2720",
+  "max_seed": 4337,
+  "n": 2224,
+  "n_tests_total": 31136,
+  "old_prompts": 625,
+  "old_sigs": 520,
+  "old_suites_n": 11,
+  "old_tests": 7976,
+  "rejected": {
+   "admit": 5,
+   "dup_prompt": 213,
+   "dup_rules": 0,
+   "dup_sig": 1356,
+   "dup_test": 0,
+   "naive": 0
+  },
+  "seed_start": 540
+ }
+}

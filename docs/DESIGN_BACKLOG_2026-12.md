@@ -803,3 +803,27 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 
 ### 19.4 不声称
 - ⛔ 能力进展 / fresh 复现 / F1 修好 / Phase 1 重启 / L4 / RSI L2+；⛔ 把 Δ +0.000372 当信号；⛔ 把字面 K2 洗成「电力小插曲」或说成「数据无用」；⛔ 动余额。
+
+## 20 V414 / §483：F1 档 A′（2160 题档）—— 起跑轮（新问题·新批 191.0h=687,600s；真实 LLM 采集进行中，未出读数）
+
+> 用户 2026-12-30 18:30「G2' 那题用样本放大重跑一版」→ 给成本–功效算术（0 花费）→ 18:30「**2160 题档开跑，跑完把成本对比发我**」。
+> 定性：**新问题**（K3、纪律 944/945）⇒ 新 PREREG + 新批，⛔ 称 V413 重试。证据 `bench/evidence/l170_s483/`；运行目录 `$HOME/f1_tierA_test2160_T08`。
+
+### 20.1 预算与算术（派生，非读数）
+- 新批 **191.0h = 687,600s** = 预计 597,910s（119582/432×2160 = 166.086h）× 1.15 截断余量；`WALL_CAP=687,600`。
+- V413 实测 276.810185 s/题、14947.75 s/pass；触发 1/1728 实例（0.058%）、非平局 r=1/432；n 2160 ⇒ E[m]=5、全↑ P(m≥5)≈0.56；Δ 全↑ ≈ +0.00037 量级。
+
+### 20.2 落盘（0-LLM 预备 + 起跑）
+- `PREREG_v414.md`（18:32:32 最先，sha16 `64ada586b8477068`）；`gen_v414_tasks.py` → `suite_f1_2224.jsonl`（2224 道、31,136 assert、seed 540..4337、`f1q0497..f1q2720`，sha16 `d22c6c15b57a7971`；rejected admit 5 / dup_prompt 213 / dup_sig 1356）+ `gen_f1_meta_v414.json`。
+- `prep_v414.py` → `split_f1_2224.json`（seed 20261231；val 64 / test 2160；`c9215b361bf82f69`）+ `prep_v414_summary.json`（`05d6ed1eb48a956f`）。
+- 三臂标定（0-LLM，26m53s）：`run_v414_calib.sh` / `calib_oracle_v414.log` / `runs_calib_v414.jsonl` / `make_calib_v414.py` → `readings_calib_v414.json`（**2224/2224 ok**、margin 1.0、evidence_id `40330cc3a37108cd`、GREEN PASS=1 FAIL=0、zero_llm）。
+- 预检 `preflight_v414.py`（`3974dd1902b40e1c`）→ `readings_v414_preflight.json` **12/12**；视图 `suite_f1_test2160.jsonl`（2160 行、`c961215a1f7b9a47`）。
+- `collect_f1_v414.sh`（`1ccba4c4041dc491`）、`launch_v414.py`、`launcher_pid_v414.txt`（pid 47647）；**19:01:05** 脱管起跑；`probe[A1]` 19.15 tok/s；pass A1 **19:01:43** 起；`analyze_v414.py`（`7edc5d804c0dccfe`，`EXPECT_SIG` 占位待填）。
+
+### 20.3 判决与下一步
+- **本轮不起判**：8 pass 未完成、未出 `readings_v414.json`、`probe_v414.py` 未写；Phase 1 仍停。
+- 跑完后：填 `EXPECT_SIG` → `readings_v414.json` → `probe_v414.py` → `RESULTS_v414.md`（**含 P7 成本对比表**：预算 687,600 vs 实测 / 预计 597,910 vs 实测 / V414 vs V413 每 pass、每 100 题）→ 执行轮文档与提交（另开新节）。
+- 监控只看进度面，⛔ 看逐题得分；⛔ 动其它余额。
+
+### 20.4 不声称
+- ⛔ 起跑/标定/预检当读数；⛔ 能力进展 / fresh 复现 / F1 修好 / Phase 1 重启 / L4 / RSI L2+；⛔ 把 166.086h 预计当承诺。

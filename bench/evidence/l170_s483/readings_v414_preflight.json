@@ -1,0 +1,146 @@
+{
+  "round": "V414",
+  "section": "§483",
+  "kind": "f1_tier_a_prime_preflight",
+  "collected": false,
+  "ran": false,
+  "non_verdict": true,
+  "phase1_still_stopped": true,
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "note": "0h 预检（0-LLM）；新批 191.0h=687600s 尚未开跑未动；其它余额未动"
+  },
+  "inputs": {
+    "suite_f1_2224.jsonl": "d22c6c15b57a7971",
+    "split_f1_2224.json": "c9215b361bf82f69",
+    "prep_v414_summary.json": "05d6ed1eb48a956f",
+    "readings_calib_v414.json": "6cb74fda7c53a0bf",
+    "gen_f1_meta_v414.json": "1d0783f737c1a1f2",
+    "PREREG_v414.md": "64ada586b8477068",
+    "readings_v413.json": "c8b3853dc0d2c0aa",
+    "readings_v398.json": "1810b54d651d163c"
+  },
+  "constants": {
+    "suite_sha16": "d22c6c15b57a7971",
+    "split_sha16": "c9215b361bf82f69",
+    "seed": 20261231,
+    "val_n": 64,
+    "test_n": 2160,
+    "n_total": 2224,
+    "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+    "b1_sha16": "41a08aa3",
+    "calib_evidence_id": "40330cc3a37108cd",
+    "passes": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4"
+    ],
+    "wall_cap_s": 687600,
+    "quote_hours": {
+      "tier_2160": {
+        "expected": 166.086,
+        "budget": 191.0
+      }
+    },
+    "suite_view": {
+      "path": "suite_f1_test2160.jsonl",
+      "n": 2160,
+      "sha16": "c961215a1f7b9a47",
+      "materialized": true,
+      "materialized_sha16": "c961215a1f7b9a47",
+      "materialized_n": 2160
+    }
+  },
+  "tamper": {},
+  "preflight": {
+    "passed": 12,
+    "total": 12,
+    "all_checks": true,
+    "checks": [
+      {
+        "name": "suite_sha16",
+        "ok": true,
+        "detail": "got=d22c6c15b57a7971 expect=d22c6c15b57a7971"
+      },
+      {
+        "name": "suite_shape",
+        "ok": true,
+        "detail": "n=2224 uniq=2224 err=None tests14=2224"
+      },
+      {
+        "name": "split_sha16",
+        "ok": true,
+        "detail": "got=c9215b361bf82f69 expect=c9215b361bf82f69"
+      },
+      {
+        "name": "split_fields",
+        "ok": true,
+        "detail": "seed=20261231 val_n=64 test_n=2160 suite=d22c6c15b57a7971"
+      },
+      {
+        "name": "split_recompute_match",
+        "ok": true,
+        "detail": "val_eq=True test_eq=True"
+      },
+      {
+        "name": "split_disjoint_union",
+        "ok": true,
+        "detail": "val=64 test=2160 inter=0 union=2224"
+      },
+      {
+        "name": "test_slot_no_pool128",
+        "ok": true,
+        "detail": "f1_pref=True inter_pool=0 pool_n=128"
+      },
+      {
+        "name": "calib_anchors",
+        "ok": true,
+        "detail": "ok_n=2224 margin=1.0 middle=2224 ev=40330cc3a37108cd"
+      },
+      {
+        "name": "frozen8_8_of_8",
+        "ok": true,
+        "detail": "bad=[]"
+      },
+      {
+        "name": "harness_sha_and_mw_clean",
+        "ok": true,
+        "detail": "harness_sha=b1a08766bafcf29d mw_dirty=False mw_diff=False"
+      },
+      {
+        "name": "no_collection_outputs",
+        "ok": true,
+        "detail": "present=[] n=0"
+      },
+      {
+        "name": "model_probe_and_disk",
+        "ok": true,
+        "detail": "disk_ge_40=True probe=delegated to collect_f1_v414.sh probe() (not run here; zero-network preflight)"
+      }
+    ],
+    "llm_probe_ran": false,
+    "llm_probe": {
+      "ran": false,
+      "detail": "delegated to collect_f1_v414.sh probe() (not run here; zero-network preflight)",
+      "ok": true,
+      "model": "qwen2.5:7b",
+      "speed_min": 13
+    },
+    "disk_free_gb": 170.72
+  },
+  "collection_ran": false,
+  "test_reads": 0,
+  "test_slot_used_for_selection": false,
+  "concl": {
+    "preflight_ok": true,
+    "collected": false,
+    "note": "预检轮（0-LLM）：预检全过才准起第一个 pass；⛔ 预检通过不是读数"
+  },
+  "elapsed_s": 0.134
+}

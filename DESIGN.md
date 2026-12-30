@@ -52866,3 +52866,91 @@ T1 记录先决（记全 `edit` / diff + `cand` 全量；只追加字段、另 P
 - 探针 `probe_v412.py` → `readings_v412_probe.json` **30/30**；`gen_verdicts --check` rc=0（**440** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 440 轮**、3d 396/396）。
 - **CI**：主体 `0fb9b4f` → run **52299979209**（py3.11/3.12/3.13 三档全绿）。
+
+
+## §482（V413）—— F1 档 A 执行轮：新 test 432 × 8 pass（真实 LLM 执行轮 `qwen2.5:7b`；G0'✅；G1' 字面❌/括号✅；G2'❌；fresh 未复现；Phase 1 停）
+
+> 用户 2026-12-28 21:29 原文「**F1 档 A，建议档 0，开跑**」→ 澄清问题选「**批档 A：照此开跑**」；**新批 48.94h = 176184s**。上游（只读）：V411（§480，`l167_s480` 五件 sha16 未变：`20a76b2608e92981` / `7a9f51a7a3c1efce` / `5027d80d0c8824d2` / `c3974f5221900303` / `ad06d73a4c4c6f62`）、V407（§476，`l163_s476` 题集 496 / 切分 seed 20261230 / 标定 496/496）、V398（§467 旧 test64 读数）、V404（§473 修复卡）。
+> **性质**：真实 LLM 执行轮（`llm_round: true`；非 pilot）；8 pass 自 12-28 21:32:09 起、12-30 06:50:23 完（`ROUNDS_DONE 1..8 fail=0`）；实测 `elapsed_sum` **119582s（33.2172h）** ≤ 176184s ⇒ 余 **56602s（15.7228h）**；**未触 `WALL_CAP`、未截断**。证据 `bench/evidence/l169_s482/`；采集产物 `bench/evidence/l167_s480/`（脚本原地未改）；RUNDIR `$HOME/f1_tierA_test432_T08`。
+> **结论一句话**：G0' ✅；G1' 字面 ❌（`power_guard` 77/1900 行 Battery、0 POWER_ALERT）／括号操作定义 ✅；G2' ❌（Δ +0.000372、1↑/0↓/431=、p=.5、m=1）⇒ **all_checks' = false（两读皆 false）** ⇒ 停（字面 K2 / 括号 K3+K5）⇒ **fresh 未复现；Phase 1 仍停**。
+
+### 482.1 判据（逐字同 `PREREG_v413.md` §3 / `PREREG_F1_v411.md` §3~§4；**未改一字**）
+
+- **G0' 数据锚**：全部 8 pass `rc=0`、432/432、`errors=[]`、`skipped_no_answer=0`、`failed_scorer=0`、`external.calls=0`、sig 同；4 特征 ∈[0,1]；`test_slot` 逐位 == 预注册 432 题；`ansrs` 432 answer 行；per-task 与 `runs` 逐题对拍 0 mismatch。
+- **G1' 机制锚**：载体 sha == `c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5`；B1 sha == `41a08aa3…`；432 题 × 4 轮配对 `(a,b)` 齐全；`act` 逐例 == `carrier.predict(x)`；`score(B1)_i == mean_j b_ij` 逐位；**test 只读一次**；`power_guard` 全程 AC（`power_guard.log` 无 `POWER_ALERT`）。
+- **G2' 主判**：`Δ > 0` 且 题级单侧精确符号检验 `p < .05`（`p = Σ_{i=k_up}^{m} C(m,i)·2^{-m}`，`m=0 ⇒ p=1`）；`all_checks' = G0' ∧ G1' ∧ G2'`。
+- **kill**：K1（G0' 不过 ⇒ 无效轮只算账）、K2（G1' 不过 ⇒ 停）、K3（G2' 不过 ⇒ 停，⛔改口径/换 seed/追加采集重试）、K4（护栏红/超批/泄漏 ⇒ 停）、K5（`m<5` ⇒ 仍按 G2' 判并停）。
+
+### 482.2 落盘与采集账
+
+| 件 | 内容 |
+|---|---|
+| `PREREG_v413.md` | 跑前落盘（12-28 21:31:50；早于预检 21:31:53 / 启动 21:32:03 / console 21:32）；638 批准登记、红线、判据逐字、30 项 P0 名、P1~P6 |
+| `launch_v413.py` | 脱管启动器（env 清洗 + `start_new_session=True`；pid 29163；console → `console_v413.log`） |
+| `readings_v413_preflight.json` | 预检 12/12；`--materialize-view` 生成 `l167_s480/suite_f1_test432.jsonl`（sha16 `bee9d53ba2295d96`、432 行）；`test_reads 0`、`test_slot_used_for_selection false` |
+| `analyze_v413.py` → `readings_v413.json` | 跑后分析器（G0'/G1' 两读 / G2' + 预算 + outcome；唯一一次读 test）；独立重算与探针一致 |
+| `probe_v413.py` → `readings_v413_probe.json` | 30 项 P0（A 8 / B 8 / C 8 / D 4 / E 2）；**29/30**（红 = `power_guard_ac_only`，见 482.4/482.7 W1） |
+| 采集产物 `l167_s480/`（45 件） | 8 pass × {`runs_` `ansrs_` `rc_` `holdout_` `run_`} + `suite_f1_test432.jsonl`、`timeline.txt`、`elapsed_sum.txt`、`copy_check.txt`、`power_guard.log` |
+
+| pass | secs | 小时 | | pass | secs | 小时 |
+|---|---:|---:|---|---|---:|---:|
+| A1 | 14852 | 4.1256 | | A3 | 20094 | 5.5817 |
+| B1 | 13031 | 3.6197 | | B3 | 14413 | 4.0036 |
+| A2 | 13140 | 3.6500 | | A4 | 16556 | 4.5989 |
+| B2 | 14158 | 3.9328 | | B4 | 13338 | 3.7050 |
+
+- 8 pass 全 `rc=0`、`rc_file=0`、`rc_check=ok`；合计 **119582s = 33.2172h**；余 56602s = 15.7228h；未截断。
+- sig 8 pass 同 **`5195df2035d6f748`**；`copy_check.txt` 16/16 `ok=1 attempts=1` 且 sha16 与现文件逐位同；速度探针 16.11~18.13 tok/s（≥13）。
+- **power_guard**：1900 行 = AC **1823** + Battery **77**（窗 1：行 793–868 共 76 行，12-29 10:44:41→11:59:45，落在 **B2** 内、电量 100%→56%；窗 2：行 1147，12-29 17:10:16，落在 **A3** 内）；`POWER_ALERT` **0**。脚本 `power_guard()` 每 60s 只 `printf` 不告警，`check_ac()` 只在 pass 起跑前调用 ⇒ 没有 pass 在电池上起跑，但「全程 AC」字面不成立。
+
+### 482.3 G0' 数据锚：✅（8 项全过）
+
+rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recorded 432`、`errors=[]`、`skipped_no_answer 0`、`failed_scorer 0`、`kernel_external.calls 0`；`ansrs` 432 行且 sha256/字符数逐行自洽；sig 同 `5195df2035d6f748`；特征 1728 例 4 维 ∈[0,1]；split 重算（sorted ids → `Random(20261230).shuffle` → 64/432）逐位 == `split_f1.json`、视图 sha16 `bee9d53ba2295d96`；per-task `score == round(mean(vec),4)` 8×432 行 **0 mismatch**。
+
+### 482.4 G1' 机制锚：**字面 ❌ / 括号操作定义 ✅**
+
+- 过：载体 sha `c47db799ba716cd1…` ✅；B1 sha16 `41a08aa3…` ✅；配对 1728/1728（缺 0）✅；act 逐例 1728/1728 == `predict(x)`，分布 **act0:1 / act1:0 / act2:1727** ✅；`score(B1)_i == mean_j b_ij` 0 mismatch ✅；test 只读一次 ✅（预检 `test_reads 0` / `test_slot_used_for_selection false`；本轮分析读 1 次、打分用 test：`test_reads 1`、`test_used_for_scoring true`）。
+- 不过（字面）：「`power_guard` 全程 AC」——1900 行中 **77 行 Battery Power**（76 分钟 B2 内 + 1 分钟 A3 内）、**0 POWER_ALERT**。
+- **两读并列（不事后改读法）**：*字面* ⇒ G1' ❌ ⇒ **K2（停、只报告）**；*括号*（「`power_guard.log` 无 `POWER_ALERT`」）⇒ G1' ✅ ⇒ 进 G2'（§482.5）。**readings 同时落 `g1_ok_literal false` / `g1_ok_operational true` 与 `kill_literal` / `kill_operational`；K 归属留 638，不自行洗成任一边。**
+- 事实注记：电池两段均未包住任何 pass 起跑点（B2 起 08:58、A3 起 12:55 均在 AC 上），8 pass 全 432/432 `rc=0`；⛔ 以「数据没坏」读掉字面，也 ⛔ 以「字面不过」跳过 G2' 描述读数。
+
+### 482.5 G2' 主判：❌
+
+| 指标 | 读数 |
+|---|---|
+| n | 432 |
+| Δ | **+0.000372048611** |
+| sd / SE / z | 0.007732885168 / 0.000372048611 / 1.0 |
+| 符号计数 | **1↑ / 0↓ / 431=**（m=1，k_up=1） |
+| 单侧精确符号 p | **0.5** |
+| r | 0.002314814815（1/432） |
+| G2' | **false** ⇒ K3；K5（m<5）同触 |
+
+- 唯一非平局题 **`f1q0370`**：A1 轮 `predict(carrier,x)=0` ⇒ 取 `a=0.7143` 而非 `b=0.0714`，题级 d = +0.160725；其余 431 题 d=0。机制：1728 例里仅 1 例 act==0（0.058%），1727 例 act==2（default）⇒ 与 B1（恒打回）几乎同分。
+- 与 V398（旧 test64）对照：n 64→432、Δ +.000651172→+.000372049、1↑/0↓/63=→1↑/0↓/431=、p=.5 同；**非平局题数 1→1**（未随样本放大）。
+- 判决：G2' 不成立；`all_checks' = false`（两读皆 false）；**fresh 未复现**（V372/V373/V386/V398 同向）；**Phase 1 保持停**；K3：⛔ 改口径 / 换 seed / 追加采集重试。
+
+### 482.6 边界 / 不声称
+
+- ⛔ 能力进展 / fresh 复现 / F1 修好 / Phase 1 重启 / L4 / RSI L2+；本轮结论是「**未复现 + 停**」。
+- ⛔ 把 Δ=+0.000372 当正信号（p=.5、m=1）；⛔ 把「G2' 不过」说成功效不足所以可改判；⛔ 把「m=1」当「话音刚落」。
+- ⛔ 把字面 K2 洗成「只是电力小插曲」，也 ⛔ 把它说成「数据无用」——两读与两条 kill 均已落盘、留 638。
+- 预算：本批 48.94h 专项；实测 119582s、余 56602s 留账不花；⛔ 动 #2 线余 1526.75s / 新批 13.03h 未用 0.6113h / V397 批 9.4925h。
+
+### 482.7 预测对账 / 自踩 / 门禁
+
+- P1~P6（`RESULTS_v413.md` §6）：P1 ✅、P2 ⚠️（除电力外全过；字面 ❌）、P3 ✅、P4 ✅、P5 ✅（119582s ≤ 176184s）、P6 ⚠️（探针 **29/30**，其余 ✅）。
+- **W1**：`power_guard` 只记不警、`check_ac` 仅 pass 前 ⇒ 77/1900 Battery、0 POWER_ALERT；G1' 字面 ❌、括号 ✅；探针如实留红，K 归属留 638。
+- **W2**：`analyze_v413.py` 首版 `sig_same` 写成 `len(set(sigs)) == 8`（应 `== 1`）⇒ G0 首跑误报 false；改后重跑 G0 ✅（零费用、只修装置 bug）。
+- **W3**：设计期 r=1/64 的外推再败（本轮 m=1/432，r=0.00231）；⛔ 据此说「F1 已否定」（r 由模型行为定）。
+- **W4**：探针首跑 5 项红（文档未写）之外，修 3 处探针自身口径（timeline 取错列 / 引语子串 `20261230` 不在 V413 PREREG（改查视图 sha `bee9d53ba2295d96`）/ `act_counts` 缺 `"1":0` 键）。
+
+**942.** ⭐ 「全程」类护栏判据必须配**会红的告警**：`power_guard()` 只记录、`check_ac()` 只在 pass 起跑前调用 ⇒ 77/1900 行 Battery 而 0 POWER_ALERT；PREREG 写「全程 AC（无 POWER_ALERT）」字面与括号不等价 ⇒ 两读并写进 readings（literal/operational 两布尔）+ kill 两条（K2 / K3+K5）+ 探针如实留红；⛔ 事后把字面读成括号，也 ⛔ 把字面不过当数据无用。
+**943.** ⭐ 多子句判据逐条布尔落盘（sha / 配对 / act / B1 / test 只读 / power 两读）；探针**独立重算**（不复用分析器代码）逐项对拍；**一子句不过即不许把 all_checks 报 true**（本例两读皆 false 还因 G2' 本身也 false）。
+**944.** ⭐ 功效算术的 r 不能外推：V398 r=1/64（m=1/64）→ V413 r=1/432（m=1/432）；「加题到 429 有 80% 功效」两轮连败 ⇒ 加题前先有 r 的实测或独立来源；复现失败后 ⛔ 改判成「样本还不够」，续做须新 PREREG 新批。
+**945.** ⭐ 「几乎不触发」的载体：strict 终载体 1728 例 act==0 仅 1 例（0.058%）、1727 例回 default≠0 ⇒ 与 B1 只差 1/1728 例；此类载体再堆 n 只是追 δ≈0.16/n 的极小量；⛔ 用同一候选加样本追同 δ。
+
+- 不声称：⛔ 能力进展 / fresh 复现 / Phase 1 重启 / L4 / RSI L2+；⛔ 把 Δ+0.000372 当信号；⛔ 洗字面 K2 / 略 G2'；⛔ 动其它余额；⛔ 改判据 / 换 seed / 追加采集重试；⛔ 改旧读数 / 旧判决。
+- 探针 `probe_v413.py` → `readings_v413_probe.json` **29/30**（`power_guard_ac_only` 红 = 实测字面「全程 AC」不成立；其余 29 项全绿）；`gen_verdicts --check` rc=0（**441** 轮）。
+- 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 441 轮**、3d 396/396）。
+- **CI**：（补记录时填）

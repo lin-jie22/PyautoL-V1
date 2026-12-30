@@ -1,0 +1,162 @@
+{
+  "round": "V413",
+  "section": "§482",
+  "p0": {
+    "passed": 29,
+    "total": 30,
+    "all_checks": false
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg_mtime=1798464710 earliest=readings_v413_preflight.json@1798464713 have=8/8"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "quotes=True miss_checks=[] n=30"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] n_docs=5 n_l169=10 n_l167=45"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "guard_dirs_clean",
+      "ok": true,
+      "detail": "dirty=[] n_guard=34"
+    },
+    {
+      "name": "collect_script_unchanged",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "inputs_unchanged",
+      "ok": true,
+      "detail": "bad=[] rd_ok=True"
+    },
+    {
+      "name": "view_materialized_sha",
+      "ok": true,
+      "detail": "sha=bee9d53ba2295d96 n=432 set_ok=True"
+    },
+    {
+      "name": "passes_all_present",
+      "ok": true,
+      "detail": "missing=[] n=45"
+    },
+    {
+      "name": "timeline_order_and_rc",
+      "ok": true,
+      "detail": "n=8 order=['A1', 'B1', 'A2', 'B2', 'A3', 'B3', 'A4', 'B4'] rd='ROUNDS_DONE 1..8 fail=0 12-30 06:50:23'"
+    },
+    {
+      "name": "elapsed_sum_matches_timeline",
+      "ok": true,
+      "detail": "el=[14852, 13031, 13140, 14158, 20094, 14413, 16556, 13338] sum=119582 tl=[14852, 13031, 13140, 14158, 20094, 14413, 16556, 13338]"
+    },
+    {
+      "name": "copy_check_all_ok",
+      "ok": true,
+      "detail": "lines=16 all_ok=True"
+    },
+    {
+      "name": "power_guard_ac_only",
+      "ok": false,
+      "detail": "lines=1900 ac=1823 battery=77 power_alert=0 (字面『全程 AC』不成立；括号『无 POWER_ALERT』成立)"
+    },
+    {
+      "name": "wall_cap_logic_ok",
+      "ok": true,
+      "detail": "sum=119582 cap=176184 remaining=56602 n_pass=8"
+    },
+    {
+      "name": "test_slot_only_no_val",
+      "ok": true,
+      "detail": "leak=0 ids_bad=0 union_ok=True"
+    },
+    {
+      "name": "g0_pass_all_eight",
+      "ok": true,
+      "detail": "per_ok=True readings_all=True"
+    },
+    {
+      "name": "g0_matches_recompute",
+      "ok": true,
+      "detail": "re={'sig_same': True, 'features_in_range': True, 'features_n': 1728, 'per_task_vec_mismatch': 0, 'test_slot_match': True, 'all_ok': True} all_ok_r=True"
+    },
+    {
+      "name": "g1_matches_recompute",
+      "ok": true,
+      "detail": "re carrier=True b1=True pairs=1728/0 act={'2': 1727, '0': 1} b1mm=0 lit=False op=True"
+    },
+    {
+      "name": "g2_matches_recompute",
+      "ok": true,
+      "detail": "delta=0.000372048611 up=1 tie=431 p=0.5 g2=False"
+    },
+    {
+      "name": "sig_same_all_passes",
+      "ok": true,
+      "detail": "sigs={'5195df2035d6f748'} expect=5195df2035d6f748"
+    },
+    {
+      "name": "per_task_matches_runs",
+      "ok": true,
+      "detail": "vec_mismatch=0 readings=0"
+    },
+    {
+      "name": "features_in_range",
+      "ok": true,
+      "detail": "n=1728 ok=True"
+    },
+    {
+      "name": "delta_metrics_reported",
+      "ok": true,
+      "detail": "keys_ok=True results_repr=True"
+    },
+    {
+      "name": "neg_swap_g2_false",
+      "ok": true,
+      "detail": "orig_delta=0.000372049 swap_delta=-0.000372049 swap_g2=False"
+    },
+    {
+      "name": "neg_zero_delta_g2_false",
+      "ok": true,
+      "detail": "delta=0.0 p=1.0"
+    },
+    {
+      "name": "neg_m4_allup_g2_false",
+      "ok": true,
+      "detail": "m4 p=0.0625 g2=False | m5 p=0.03125 g2=True"
+    },
+    {
+      "name": "neg_missing_pass_fail_closed",
+      "ok": true,
+      "detail": "all8=True miss7=False out_lit=False out_op=False"
+    },
+    {
+      "name": "design_readme_assess_verdicts",
+      "ok": true,
+      "detail": "d_ok=True ci_two=True row=True miss_a=[] vc_ok=True bk_ok=True"
+    },
+    {
+      "name": "results_complete_and_self_hits",
+      "ok": true,
+      "detail": "missing=[] ci=True len=10141"
+    }
+  ],
+  "elapsed_s": 1.1
+}

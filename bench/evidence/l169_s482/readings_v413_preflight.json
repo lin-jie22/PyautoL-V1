@@ -1,0 +1,158 @@
+{
+  "round": "V411",
+  "section": "§480",
+  "kind": "f1_collection_prereg_and_harness_landed_not_collected",
+  "collected": false,
+  "ran": false,
+  "non_verdict": true,
+  "phase1_still_stopped": true,
+  "budget": {
+    "charged_h": 0.0,
+    "charged_s": 0.0,
+    "note": "0h 文书/装置落盘轮：零 LLM、零采集、零网络（预检默认跳过模型探针）；未动任何余额（#2 线余 0.5015h 未动；新批 13.03h 未用 0.6113h 未动；V397 批 9.4925h 未申请）"
+  },
+  "inputs": {
+    "suite_f1.jsonl": "31f95be489955409",
+    "split_f1.json": "8c6e9d68a7a484d8",
+    "prep_v407_summary.json": "dfc9baaeba045c1c",
+    "readings_calib_v407.json": "f9c741236cf5bf62",
+    "gen_f1_meta.json": "6c8096697ce9cb08",
+    "readings_v407.json": "38ff42708c778e49",
+    "readings_v398.json": "1810b54d651d163c",
+    "PREREG_F1_v407_DRAFT.md": "66862b6a225c6d90"
+  },
+  "drafts": {
+    "PREREG_F1_v407_DRAFT.md": "66862b6a225c6d90",
+    "COLLECTION_PROTOCOL_F1_v407_DRAFT.md": "160d66a3eda9cc88"
+  },
+  "constants": {
+    "suite_sha16": "31f95be489955409",
+    "split_sha16": "8c6e9d68a7a484d8",
+    "seed": 20261230,
+    "val_n": 64,
+    "test_n": 432,
+    "n_total": 496,
+    "carrier_sha": "c47db799ba716cd1544bb4166f891e371e834db6398d4ef0cc5be7d0344f3df5",
+    "b1_sha16": "41a08aa3",
+    "calib_evidence_id": "8e288157a7dfd1a9",
+    "passes": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4"
+    ],
+    "wall_cap_s": 176184,
+    "quote_hours": {
+      "tier_a": {
+        "t_old": 46.59,
+        "t_new": 47.82,
+        "t_t3": 45.08,
+        "suggest": 48.94
+      }
+    },
+    "sign_power_r1_64": 0.8051,
+    "exports_n": 19,
+    "suite_view": {
+      "path": "suite_f1_test432.jsonl",
+      "n": 432,
+      "sha16": "bee9d53ba2295d96",
+      "materialized": true,
+      "materialized_sha16": "bee9d53ba2295d96",
+      "materialized_n": 432
+    }
+  },
+  "tamper": {},
+  "preflight": {
+    "passed": 12,
+    "total": 12,
+    "all_checks": true,
+    "checks": [
+      {
+        "name": "suite_sha16",
+        "ok": true,
+        "detail": "got=31f95be489955409 expect=31f95be489955409"
+      },
+      {
+        "name": "suite_shape",
+        "ok": true,
+        "detail": "n=496 uniq=496 err=None tests14=496"
+      },
+      {
+        "name": "split_sha16",
+        "ok": true,
+        "detail": "got=8c6e9d68a7a484d8 expect=8c6e9d68a7a484d8"
+      },
+      {
+        "name": "split_fields",
+        "ok": true,
+        "detail": "seed=20261230 val_n=64 test_n=432 suite=31f95be489955409"
+      },
+      {
+        "name": "split_recompute_match",
+        "ok": true,
+        "detail": "val_eq=True test_eq=True"
+      },
+      {
+        "name": "split_disjoint_union",
+        "ok": true,
+        "detail": "val=64 test=432 inter=0 union=496"
+      },
+      {
+        "name": "test_slot_no_pool128",
+        "ok": true,
+        "detail": "f1_pref=True inter_pool=0 pool_n=128"
+      },
+      {
+        "name": "calib_anchors",
+        "ok": true,
+        "detail": "ok_496=496 margin=1.0 middle=496 ev=8e288157a7dfd1a9"
+      },
+      {
+        "name": "frozen8_8_of_8",
+        "ok": true,
+        "detail": "bad=[]"
+      },
+      {
+        "name": "harness_sha_and_mw_clean",
+        "ok": true,
+        "detail": "harness_sha=b1a08766bafcf29d mw_dirty=False mw_diff=False"
+      },
+      {
+        "name": "no_collection_outputs",
+        "ok": true,
+        "detail": "present=[] n=0"
+      },
+      {
+        "name": "model_probe_and_disk",
+        "ok": true,
+        "detail": "disk_ge_40=True probe=delegated to collect_f1.sh probe() (not run here; zero-network preflight)"
+      }
+    ],
+    "llm_probe_ran": false,
+    "llm_probe": {
+      "ran": false,
+      "detail": "delegated to collect_f1.sh probe() (not run here; zero-network preflight)",
+      "ok": true,
+      "model": "qwen2.5:7b",
+      "speed_min": 13
+    },
+    "disk_free_gb": 173.34
+  },
+  "collection_ran": false,
+  "test_reads": 0,
+  "test_slot_used_for_selection": false,
+  "concl": {
+    "prereg_landed": true,
+    "protocol_landed": true,
+    "harness_landed": true,
+    "harness_executed": false,
+    "preflight_ok": true,
+    "collected": false,
+    "note": "非读数、未采集、未开跑（F1 档 A 待 638 批；采集脚本只落盘 + bash -n）；Phase 1 仍停"
+  },
+  "elapsed_s": 0.076
+}

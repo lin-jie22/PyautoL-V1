@@ -52953,4 +52953,4 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 - 不声称：⛔ 能力进展 / fresh 复现 / Phase 1 重启 / L4 / RSI L2+；⛔ 把 Δ+0.000372 当信号；⛔ 洗字面 K2 / 略 G2'；⛔ 动其它余额；⛔ 改判据 / 换 seed / 追加采集重试；⛔ 改旧读数 / 旧判决。
 - 探针 `probe_v413.py` → `readings_v413_probe.json` **29/30**（`power_guard_ac_only` 红 = 实测字面「全程 AC」不成立；其余 29 项全绿）；`gen_verdicts --check` rc=0（**441** 轮）。
 - 门禁 `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 计数实测 0 漂移、**3c 441 轮**、3d 396/396）。
-- **CI**：（补记录时填）
+- **CI**：主体 `7d3bfce` → run **52690382153**（py3.11/3.12/3.13 三档全绿）。

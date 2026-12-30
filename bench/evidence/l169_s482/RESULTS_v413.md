@@ -134,7 +134,7 @@
 - 探针 `probe_v413.py` → `readings_v413_probe.json`：**29/30**（唯一红 `power_guard_ac_only`：字面「全程 AC」被实测否决，非探针误报）。
 - `./run_tests.sh` rc=0（契约 871/0、锚层 100/0、3b 69 处 0 漂移、3c **441** 轮、3d 396/396）。
 - 冻结 8 8/8；`mw/*` 零改动；`harness_sha` `b1a08766bafcf29d`；`check_counts.py` 0 漂移；`gen_verdicts.py --check` rc=0（441 轮）。
-- CI：主体 `（CI：填于提交后）`；补记录 `（CI：填于提交后）`。
+- CI：主体 `7d3bfce` → run **52690382153**（py3.11/3.12/3.13 三档全绿）；补记录 `（CI：填于提交后）`。
 
 ## 9 不声称
 

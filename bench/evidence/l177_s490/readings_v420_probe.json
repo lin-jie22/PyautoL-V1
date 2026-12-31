@@ -1,0 +1,235 @@
+{
+  "round": "V420",
+  "section": "§490",
+  "ts": "2027-01-01 01:25:37",
+  "elapsed_s": 0.261,
+  "checks_declared": 44,
+  "checks_run": 44,
+  "names_match": true,
+  "passed": 44,
+  "total": 44,
+  "all_checks": true,
+  "red": [],
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg@1798737797 <= earliest run_v420.py@1798737843 n_art=7"
+    },
+    {
+      "name": "prereg_quotes_user_and_scope",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "apparatus_files_exist",
+      "ok": true,
+      "detail": "missing=[] n=4"
+    },
+    {
+      "name": "apparatus_no_mw_import_stdlib_only",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "selftests_42_pass",
+      "ok": true,
+      "detail": "42/42"
+    },
+    {
+      "name": "neg_controls_22_pass",
+      "ok": true,
+      "detail": "22/22"
+    },
+    {
+      "name": "vocab_matches_authority",
+      "ok": true,
+      "detail": "labels=True keys=True rules_58=True tokens_in_src=True"
+    },
+    {
+      "name": "r1_ledger_58",
+      "ok": true,
+      "detail": "n=58 match=58 mism=0 by={'process_failure': 15, 'content_failure': 2, 'not_a_failure': 41, 'double_layer': 0}"
+    },
+    {
+      "name": "r1_detail_file_58",
+      "ok": true,
+      "detail": "rows=58 ok=58"
+    },
+    {
+      "name": "r2_routing_116",
+      "ok": true,
+      "detail": "total=116 allowed=17 denied=99"
+    },
+    {
+      "name": "r2_not_a_failure_82_denied",
+      "ok": true,
+      "detail": "denied=41+41"
+    },
+    {
+      "name": "r3_v402_exact",
+      "ok": true,
+      "detail": "invalid=56 valid=44 br={'i_range->i': 32, 'lit_invalid->lit': 5, 'j_range->j': 19}"
+    },
+    {
+      "name": "r3_v403_exact",
+      "ok": true,
+      "detail": "invalid=3 valid=97 br={'lit_invalid->lit': 3}"
+    },
+    {
+      "name": "r3_detail_file_200",
+      "ok": true,
+      "detail": "rows=200 inval=59 val=141"
+    },
+    {
+      "name": "r4_v405_diag_100",
+      "ok": true,
+      "detail": "loc=100 span=100"
+    },
+    {
+      "name": "r4_pack_400_exact",
+      "ok": true,
+      "detail": "allowed=200 denied=200 valid=300 invalid=100 neg=True"
+    },
+    {
+      "name": "r4_detail_file_100",
+      "ok": true,
+      "detail": "rows=100"
+    },
+    {
+      "name": "r5_enum_16",
+      "ok": true,
+      "detail": "cells=16 consistent=16"
+    },
+    {
+      "name": "neg_live_probe",
+      "ok": true,
+      "detail": "route/classify/locator/route_edit_neg=True"
+    },
+    {
+      "name": "design_490_and_disciplines",
+      "ok": true,
+      "detail": "missing_discs=[]"
+    },
+    {
+      "name": "design_490_no_placeholders",
+      "ok": true,
+      "detail": "len=4956 left=[]"
+    },
+    {
+      "name": "design_490_numbers_match",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "backlog_sec25_added",
+      "ok": true,
+      "detail": "new_has=True old_has=False"
+    },
+    {
+      "name": "backlog_prefix_preserved",
+      "ok": true,
+      "detail": "old_bytes=101985 new_bytes=104770 prefix=True"
+    },
+    {
+      "name": "assess_19_rolling_v420",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "assess_195_anchor_v419",
+      "ok": true,
+      "detail": "title V419 1bb79fc / review V420 / date 2027-01-01"
+    },
+    {
+      "name": "assess_v420_entry_and_zero",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_v420_row_registered",
+      "ok": true,
+      "detail": "tail=§490/纪律 977~981 ci_ok=True"
+    },
+    {
+      "name": "readme_hist_rows_167",
+      "ok": true,
+      "detail": "rows=167 last_prefix=| **V420** | **档 A 延伸 0h 装置轮：B"
+    },
+    {
+      "name": "readme_old_rows_verbatim",
+      "ok": true,
+      "detail": "old=166 kept=166"
+    },
+    {
+      "name": "readme_recent_ci_consistent",
+      "ok": true,
+      "detail": "v=419 sha=57784cc run=53004272907 row=('57784cc', '53004272907') lastv=420"
+    },
+    {
+      "name": "readme_claims_consistent",
+      "ok": true,
+      "detail": "claims=51 contract=43 withdraw=8 bad=[]"
+    },
+    {
+      "name": "readme_1_1_v420",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_1_2_recent4",
+      "ok": true,
+      "detail": "missing=[] has_416=False"
+    },
+    {
+      "name": "readme_l3_diagnose_listed",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_448",
+      "ok": true,
+      "detail": "rc=0 ✅ 判决索引与 DESIGN 一致（448 轮（✗ 25 / ✓ 57 / · 366））"
+    },
+    {
+      "name": "old_evidence_and_guard_unchanged",
+      "ok": true,
+      "detail": "changed=[] n=0"
+    },
+    {
+      "name": "frozen8_harness_mw_clean",
+      "ok": true,
+      "detail": "frozen8=True harness=b1a08766bafcf29d mw_diff=''"
+    },
+    {
+      "name": "neg_old_design_no_490",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_readme_no_v420",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_assess_no_v420",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_backlog_no_sec25",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_import_detector_catches_mw",
+      "ok": true,
+      "detail": "detector_hits_dummy=True"
+    },
+    {
+      "name": "neg_nonstd_detector_catches_os",
+      "ok": true,
+      "detail": "detector_hits_dummy=True"
+    }
+  ]
+}

@@ -962,3 +962,30 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 
 - 装置层：协议 schema / 判据装置**可运行、坏形状必拒、三条既有语料逐位复现**；⛔ 能力判决 / ⛔ L3 修好 / ⛔ L4 打通 / ⛔ Phase 1 重启。
 - **仍待 638**：档 0（停）/ 档 B（T3 P4，须先转正 P4 PREREG；T3/P4 残留按用户决定原地保留、单独开轮）/ 档 C（L3 LLM pilot 新 PREREG）/ 档 D（模型换代新批）；⛔ 把任何余额当可花额度。
+
+## 25 B1 诊断/路由 0h 装置落地记录（V420 / §490；0h 装置轮，已实施）
+
+> 用户 2027-01-01 01:20「继续」⇒ 只落 **0h 装置层**：`bench/l3_diagnose/`（B1 第 2 条诊断先行 + 第 4 条失败类路由的确定性装置；bench 侧、纯 stdlib、零 LLM、零 `mw/*`、不动余额）。
+> 本节只记录落地与读数；**不改 §21~§24**；⛔ 未批 档 B（T3 P4 1.8h / 3.5h）、档 C（L3 LLM pilot 0.15~0.6h 级估算）、档 D（模型换代 ~70h 级）；⛔ 未开 LLM pilot。
+
+### 25.1 已落（`bench/l3_diagnose/`；4 py 文件；纯 stdlib、不 import `mw`）
+
+- `diagnose.py`：`edit_locator`（10 算子 → 载体位置串；不要求 schema 全过；不可定位 ⇒ `None`）、`reason_field`（13 反馈 token → 编辑字段；未知 token ⇒ `(None, token)`）、`diagnose_row`（派生 `{corpus,t,reason,reason_token,reason_field,locator,evidence_span}`；span 过 `bench.l3_protocol.protocol.validate_span`）。
+- `routing.py`：`classify_entry`（`failure_taxonomy_v1` 字段-规则复算；坏条目 `ValueError`）、`ROUTING`（设计选择：`not_a_failure` 无动作 / `content_failure` 只许 `carrier_edit` / `process_failure` 只许 `process_action` / `double_layer` 两者皆可）、`route`（fail-closed 原因串）、`route_edit`（先 schema 后路由）。
+- `selftest.py`：正例 **42/42** + 负控 **22/22**。
+
+### 25.2 读数（`bench/evidence/l177_s490/readings_v420.json`；⛔ 能力判决）
+
+| 项 | 读数 |
+|---|---|
+| 自检 / 负控 | 42/42 · 22/22 |
+| R1 台账 58 条复算 | 58/58 一致；by_class == 台账（15/2/41/0）；篡改 5/5 抛 ValueError |
+| R2 路由判定（116 决策，8 格） | allowed 17（content×carrier 2 + process×process 15）/ denied 99；not_a_failure 82 决策全拒 |
+| R3 V402/V403 诊断派生（200 行） | parse_ok / edit_op / span / locator 各 200/200；无效 59 行 field 非 None 且 ∈ edit 键 59/59；有效 141 行 field None 141/141；token 计数 i_range 32 · j_range 19 · lit_invalid 8 |
+| R4 V405 语料 + 整包（100 × 4 = 400 决策） | locator / span 100/100；route allowed 200 / denied 200；proposal valid 300 / invalid 100；负控 5/5 拒 |
+| R5 组合穷举 | 16/16 与表一致 |
+
+### 25.3 判决与仍待拍板
+
+- 装置层：诊断派生 / 失败类复算 / 路由规则**可运行、坏输入必拒、既有台账与语料逐位复现**；⛔ 能力判决 / ⛔ L3 修好 / ⛔ L4 打通 / ⛔ Phase 1 重启；⛔ 路由表只是装置设计选择、⛔ 当经验结论。
+- **仍待 638**：档 0（停）/ 档 B（T3 P4，须先转正 P4 PREREG；T3/P4 残留按用户决定原地保留、单独开轮）/ 档 C（L3 LLM pilot 新 PREREG）/ 档 D（模型换代新批）；⛔ 把任何余额当可花额度。

@@ -1,0 +1,277 @@
+{
+  "round": "V420",
+  "section": "§490",
+  "kind": "tier_a_ext_0h_apparatus_l3_diagnose_routing",
+  "ts": "2027-01-01 01:24:03",
+  "prereg_mtime": "2027-01-01 01:23:16",
+  "selftests": {
+    "passed": 42,
+    "total": 42,
+    "failed": []
+  },
+  "neg_controls": {
+    "passed": 22,
+    "total": 22,
+    "failed": []
+  },
+  "j": {
+    "j1_selftests": true,
+    "j2_neg_controls": true,
+    "j3_r1_ledger": true,
+    "j4_r2_routing": true,
+    "j5_r3_diagnose": true,
+    "j6_r4_pack": true,
+    "j7_r5_enum": true
+  },
+  "r1_ledger": {
+    "n": 58,
+    "match": 58,
+    "mismatch": 0,
+    "ids_ok": true,
+    "by_class": {
+      "process_failure": 15,
+      "content_failure": 2,
+      "not_a_failure": 41,
+      "double_layer": 0
+    },
+    "ledger_by_class": {
+      "process_failure": 15,
+      "content_failure": 2,
+      "not_a_failure": 41,
+      "double_layer": 0
+    },
+    "by_class_match": true,
+    "tamper": {
+      "missing_key": {
+        "raised": true,
+        "why": "entry 缺字段: ['evidence']"
+      },
+      "extra_key": {
+        "raised": true,
+        "why": "entry 多字段: ['note']"
+      },
+      "bad_round": {
+        "raised": true,
+        "why": "round 越界: 'V999'"
+      },
+      "nonbool_rejection": {
+        "raised": true,
+        "why": "expected_rejection 须为 bool"
+      },
+      "bad_object": {
+        "raised": true,
+        "why": "reviewed_object 越界: 'harness'"
+      }
+    },
+    "tamper_all_raised": true,
+    "ok": true
+  },
+  "r2_routing": {
+    "total_decisions": 116,
+    "allowed": 17,
+    "denied": 99,
+    "cells": {
+      "process_failure": {
+        "carrier_edit": {
+          "allowed": 0,
+          "denied": 15,
+          "reasons": {
+            "mismatch:process_failure:carrier_edit": 15
+          }
+        },
+        "process_action": {
+          "allowed": 15,
+          "denied": 0,
+          "reasons": {}
+        }
+      },
+      "content_failure": {
+        "carrier_edit": {
+          "allowed": 2,
+          "denied": 0,
+          "reasons": {}
+        },
+        "process_action": {
+          "allowed": 0,
+          "denied": 2,
+          "reasons": {
+            "mismatch:content_failure:process_action": 2
+          }
+        }
+      },
+      "not_a_failure": {
+        "carrier_edit": {
+          "allowed": 0,
+          "denied": 41,
+          "reasons": {
+            "no_repair:not_a_failure": 41
+          }
+        },
+        "process_action": {
+          "allowed": 0,
+          "denied": 41,
+          "reasons": {
+            "no_repair:not_a_failure": 41
+          }
+        }
+      },
+      "double_layer": {
+        "carrier_edit": {
+          "allowed": 0,
+          "denied": 0,
+          "reasons": {}
+        },
+        "process_action": {
+          "allowed": 0,
+          "denied": 0,
+          "reasons": {}
+        }
+      }
+    },
+    "invariants_ok": true,
+    "ok": true
+  },
+  "r3_diag": {
+    "per_corpus": {
+      "V402": {
+        "n": 100,
+        "parse_ok": 100,
+        "edit_op_match": 100,
+        "span_ok": 100,
+        "locator_ok": 100,
+        "invalid_n": 56,
+        "invalid_field_mapped": 56,
+        "valid_n": 44,
+        "valid_field_none": 44,
+        "field_in_edit_keys": 56,
+        "reason_breakdown": {
+          "i_range->i": 32,
+          "lit_invalid->lit": 5,
+          "j_range->j": 19
+        }
+      },
+      "V403": {
+        "n": 100,
+        "parse_ok": 100,
+        "edit_op_match": 100,
+        "span_ok": 100,
+        "locator_ok": 100,
+        "invalid_n": 3,
+        "invalid_field_mapped": 3,
+        "valid_n": 97,
+        "valid_field_none": 97,
+        "field_in_edit_keys": 3,
+        "reason_breakdown": {
+          "lit_invalid->lit": 3
+        }
+      }
+    },
+    "ok": true
+  },
+  "r4_pack": {
+    "n": 100,
+    "locator_ok": 100,
+    "span_ok": 100,
+    "by_class": {
+      "process_failure": {
+        "route_allowed": 0,
+        "route_denied": 100,
+        "proposal_valid": 100,
+        "proposal_invalid": 0
+      },
+      "content_failure": {
+        "route_allowed": 100,
+        "route_denied": 0,
+        "proposal_valid": 100,
+        "proposal_invalid": 0
+      },
+      "not_a_failure": {
+        "route_allowed": 0,
+        "route_denied": 100,
+        "proposal_valid": 0,
+        "proposal_invalid": 100
+      },
+      "double_layer": {
+        "route_allowed": 100,
+        "route_denied": 0,
+        "proposal_valid": 100,
+        "proposal_invalid": 0
+      }
+    },
+    "route_allowed": 200,
+    "route_denied": 200,
+    "proposal_valid": 300,
+    "proposal_invalid": 100,
+    "neg_controls": {
+      "bad_edit_under_content": {
+        "rejected": true,
+        "result": "(False, \"edit: unknown_op:'rewrite'\")"
+      },
+      "unknown_class": {
+        "rejected": true,
+        "result": "(False, \"unknown_failure_class:'no_such_class'\")"
+      },
+      "unknown_action": {
+        "rejected": true,
+        "result": "(False, \"unknown_action:'rewrite_all'\")"
+      },
+      "not_a_failure": {
+        "rejected": true,
+        "result": "(False, 'no_repair:not_a_failure')"
+      },
+      "tampered_span": {
+        "rejected": true,
+        "result": "(False, 'span_locator_empty')"
+      }
+    },
+    "neg_all_rejected": true,
+    "ok": true
+  },
+  "r5_enum": {
+    "cells": 16,
+    "consistent": 16,
+    "ok": true
+  },
+  "vocab": {
+    "TAXONOMY_LABELS": [
+      "process_failure",
+      "content_failure",
+      "not_a_failure",
+      "double_layer"
+    ],
+    "ACTIONS": [
+      "carrier_edit",
+      "process_action"
+    ],
+    "ROUTING": {
+      "process_failure": [
+        "process_action"
+      ],
+      "content_failure": [
+        "carrier_edit"
+      ],
+      "not_a_failure": [],
+      "double_layer": [
+        "carrier_edit",
+        "process_action"
+      ]
+    },
+    "REASON_FIELDS": {
+      "edit_not_object": "edit",
+      "unknown_op": "op",
+      "key_mismatch": "keys",
+      "pos_range": "pos",
+      "act_range": "act",
+      "lit_invalid": "lit",
+      "i_range": "i",
+      "j_range": "j",
+      "thr_invalid": "thr",
+      "op2_invalid": "op2",
+      "feat_range": "feat",
+      "to_range": "to",
+      "carrier_invalid": "carrier"
+    }
+  },
+  "elapsed_s": 0.027,
+  "all_checks": true
+}

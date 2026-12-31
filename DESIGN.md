@@ -53259,3 +53259,47 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 **974.** ⭐ 重放既有生成语料须逐位复现「valid/invalid 判定 + 原因串 + cand 对象 + sha + incumbent 链」；任一失配 ⇒ 停记 W，⛔ 事后改判据。
 **975.** ⭐ 修复协议拒 `not_a_failure`（「不是失败」不需要修复动作）；证据 span 必须带 `source/ref/locator` 三件；⛔ 无证据批评进协议。
 **976.** ⭐ 发现实现样本范围小于 PREREG（n≤10 vs n≤12）：⛔ 改 PREREG，把实现补到 PREREG 口径并同时保留两次读数（65→90，如实记 W），⛔ 只报更有利的一次。
+
+## §490（V420）—— 档 A 延伸 0h 装置：B1「诊断先行 + 失败类路由」（`bench/l3_diagnose/`；0 预算、零 LLM、零 `mw/*`、装置轮）
+
+> 用户 2027-01-01 01:20「继续」⇒ 登记为 **只落 0h 装置层**（B1 第 2 条诊断先行 + 第 4 条失败类路由的确定性装置；属 §487 拍板表 档 A「0h 装置」类延伸，bench 侧、零 LLM、零采集、零 `mw/*`、不动余额）；⛔ 未批 档 B（T3 P4 1.8h / 3.5h 草案报价）、档 C（L3 LLM pilot 执行）、档 D（模型换代 ~70h 级）；⛔ 未开 LLM pilot；⛔ 未改旧读数/判决/证据；T3/P4 残留原地保留、不动不提交。
+> 节号 **§490**；证据 `bench/evidence/l177_s490/`：`PREREG_v420.md`（01:23:16 跑前落盘）/ `run_v420.py` → `readings_v420.json` + `replay_ledger_v420.jsonl`（58 行）/ `replay_diag_v420.jsonl`（200 行）/ `replay_pack_v420.jsonl`（100 行）/ `probe_v420.py` → `readings_v420_probe.json` / `RESULTS_v420.md` / `readings_v420_delivery.json`；装置 `bench/l3_diagnose/`（`__init__.py` / `diagnose.py` / `routing.py` / `selftest.py`；纯 stdlib、不 import `mw`、不 import 历史证据；只复用 `bench.l3_protocol.protocol` 的 `validate_edit` / `validate_span`）。
+
+### 490.1 装置定义（PREREG_v420 §1 写死）
+
+- **D1 `diagnose.py`**（诊断先行）：`edit_locator(edit)`（10 算子 → 载体位置串 `rules[i].lits[j].<field>` 等；不要求 schema 全过——诊断的对象正是可能非法的编辑；非 dict / op 未知 / 缺索引字段 / 索引非 int（含 bool）⇒ `None`）；`reason_field(reason)`（反馈 token → 被点名编辑字段；13 token 抄录 `pilot_v403.apply_edit` 返回词表；`apply: `/`schema: ` 去前缀、取首个 `:` 前为 token；未知 token ⇒ `(None, token)` fail-closed）；`diagnose_row(row, corpus, edit)`（派生 `{corpus,t,reason,reason_token,reason_field,locator,evidence_span}`；span = `{source:"run_feedback", ref:"<corpus>:t=<t>", locator:...}`，过 `protocol.validate_span`）。
+- **D2 `routing.py`**（失败类复算 + 路由，F55）：`classify_entry(entry)`（12 键严格相等 + 字段校验 + `failure_taxonomy_v1` 同规则；坏条目 `ValueError`）；`ROUTING` 设计选择：`not_a_failure` 无动作 / `content_failure` 只许 `carrier_edit` / `process_failure` 只许 `process_action` / `double_layer` 两者皆可；`route(failure_class, action)` fail-closed（`unknown_failure_class` / `unknown_action` / `no_repair:not_a_failure` / `mismatch:<class>:<action>`）；`route_edit` **先** schema（`validate_edit`）**后**路由（`carrier_edit`）。
+- **D3 `selftest.py`**：正例 **42/42**、负控 **22/22**。
+
+### 490.2 读数（`readings_v420.json`，0.027s、零 LLM、零网络）
+
+- **J1 / J2**：装置正例 **42/42**、负控 **22/22**。
+- **R1 · 台账 58 条复算**（`l146_s459/entries_v390.json` + `failure_ledger_v1.json`）：逐条 **58/58** 一致（失配 0）；`by_class` 复算 == 台账（process_failure 15 / content_failure 2 / not_a_failure 41 / double_layer 0）；篡改扫描 5/5 抛 `ValueError`。
+- **R2 · 路由判定（58 条 × 2 动作 = 116 决策，8 格）**：allowed **17**（content×carrier 2 + process×process 15）、denied **99**；`not_a_failure` 82 决策全拒（`no_repair:not_a_failure`）；`double_layer` 台账 0 条（格 0/0）。
+- **R3 · V402/V403 诊断派生（200 行）**：parse_ok 200/200、edit_op 对位 200/200、span 过校验 200/200、locator 200/200；无效行 59 行 `reason_field` 非 None 且 ∈ edit 键 59/59（V402: i_range→i 32 · j_range→j 19 · lit_invalid→lit 5；V403: lit_invalid→lit 3）；有效行 141 行 `reason_field is None` 141/141。
+- **R4 · V405 语料 + 整包（100 行 × 4 类 = 400 决策）**：locator / span 100/100；route allowed **200** / denied **200**；protocol proposal valid **300** / invalid 100（content 与 double 各 100 allowed+valid；process 100 denied+valid；not_a_failure 100 denied+invalid）；负控 **5/5** 拒。
+- **R5 · 组合穷举**：**16/16** 与表一致。
+
+### 490.3 判据对账（PREREG_v420 §3）
+
+- J1 过（预测 42/42，实测 42/42）｜J2 过（22/22）｜J3 过（58/58、by_class 等、5/5）｜J4 过（116 / 17 / 99）｜J5 过（200/200 等）｜J6 过（200/200、300/100、5/5）｜J7 过（16/16）｜J8 过（探针：纯 stdlib、词表/规则与权威源相等）。
+- Kill：K1 未触发（0 失配）；K2 未触发（AST import 只 stdlib + `bench.l3_protocol.protocol`）。
+
+### 490.4 边界 / 不声称
+
+- ⛔ 装置读数当能力判决 / 当新实验 / 当 L3 修好 / L4 打通 / L5 自主 / fresh 复现 / Phase 1 重启 / RSI L2+ / AGI；本轮是**装置自检 + 既有台账与语料重放**。
+- ⛔ 路由表（失败类 → 修复动作族）是装置的**设计选择**、⛔ 当经验结论或能力读数；⛔ 诊断派生当归因结论（归因是 Dg-A 的事）。
+- ⛔ 未批开跑 档 B/C/D；⛔ 动任何余额（V414 K6 余 611,163s、V413 余 56,602s、V397 余 9.4925h、#2 线余 1,526.75s 均留账不花）；⛔ 改旧读数/旧判决/旧证据；⛔ 碰 T3/P4 残留文件；⛔ 造新尺子/新题集；⛔ 复活同源自评/自一致金标。
+
+### 490.5 自踩 / 门禁 / CI
+
+- 自踩 W1~W2（见 `RESULTS_v420.md`）：W1 `ROUTING` 字典键序与 `TAXONOMY_LABELS` 不同序 ⇒ 自检 `routing_table_shape` 首跑 41/42 红；改同序（process / content / not_a_failure / double）后 42/42、负控 22/22；W2 `run_v420.py` 首跑 `j3_r1_ledger=false`（`by_class` 未预置 `double_layer: 0` 零键；58/58 已一致、失配 0）⇒ 补零键初始化后重跑 `all_checks=true`（初跑读数未保留，仅记事实，非判据改动）。
+- 门禁（真实工作树，T3/P4 残留文件保留但 mw/* 干净）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 68 处声明 0 漂移、3c **448** 轮、3d 396/396；冻结 8 8/8；`mw/*` 零 diff；`harness_sha` 仍 `b1a08766bafcf29d`。
+- 探针 `probe_v420.py` → **44/44**；`gen_verdicts --check` rc=0（**448** 轮）。
+- **CI**：主体 PENDING（填于提交后）。补记录（本枚）填 CI + README 最近核验→V420 + `readings_v420_delivery.json`。
+
+**977.** ⭐ 诊断装置只做「确定性派生」（位置来自编辑对象 op + 索引字段、根因 token 来自既有反馈词表）；未知 token / 不可定位 ⇒ `None`（fail-closed 不猜）；⛔ 把派生当归因结论（归因是 Dg-A 的事）。
+**978.** ⭐ 路由表（失败类 → 允许的修复动作族）是**装置的设计选择**，写进 PREREG 并在文档显式标注「非经验结论」；重放只证明「规则与既有台账逐位一致」，⛔ 读成能力读数。
+**979.** ⭐ 词表/规则抄录须与权威源同序同义，探针逐项对拍（`LABELS` / `ENTRY_KEYS` / 58 条 `ledger_row` 结果 / reason token 字面量在 `pilot_v403.py` 源可见）；键序不一致即自检红（W1）。
+**980.** ⭐ `route_edit` 固定「先 schema（`validate_edit`）后路由」次序并写进 PREREG；装置复用既有 schema 单一实现（`bench.l3_protocol.protocol`），⛔ 另抄一份 `validate_edit`。
+**981.** ⭐ 聚合字典含零计数类（如 `double_layer` 0 条）须预置零键再与台账 `by_class` 对拍；漏零键的「不过」是统计初始化错、不是重放失配——如实记 W、修初始化后重跑（W2）。

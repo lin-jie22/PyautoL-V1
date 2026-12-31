@@ -1,0 +1,85 @@
+{
+  "round": "V420",
+  "section": "§490",
+  "kind": "tier_a_ext_0h_apparatus_l3_diagnose_routing",
+  "tier": "A-extension",
+  "approval": "user 2027-01-01 01:20 「继续」 ⇒ 只落 0h 装置层（B1 第 2 条诊断先行 + 第 4 条失败类路由的确定性装置 bench/l3_diagnose/；属 V417 拍板表 档 A「0h 装置」类延伸；⛔ 未批 档 B/C/D；⛔ 未开 LLM pilot；⛔ 未动余额）",
+  "llm_round": false,
+  "pilot_only": false,
+  "non_verdict": true,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "0 预算装置轮（零 LLM、零 mw/*、零采集、不动余额）：B1 诊断/路由装置 bench/l3_diagnose/（diagnose.py edit_locator/reason_field/diagnose_row；routing.py classify_entry/ROUTING/route/route_edit；selftest.py；纯 stdlib、不 import mw、只复用 bench.l3_protocol.protocol schema）；自检 42/42、负控 22/22；R1 台账 58 条复算 58/58 + by_class 一致 + 篡改 5/5 抛；R2 路由 116 决策（allowed 17 / denied 99；not_a_failure 82 全拒）；R3 V402/V403 诊断派生 200 行（parse/edit_op/span/locator 各 200/200；无效 59 行 field 非 None 且 ∈ edit 键 59/59；有效 141 行 field None 141/141）；R4 V405 诊断 100/100 + 整包 400 决策（route allowed 200 / denied 200；proposal valid 300 / invalid 100；负控 5/5 拒）；R5 组合穷举 16/16；W1（ROUTING 键序与 TAXONOMY_LABELS 不同序，自检首跑 41/42 → 同序后 42/42）、W2（run 首跑 j3=false：by_class 未预置 double_layer 0 键 → 补零键后 all_checks=true）、W3（探针 token 检查不认 f-string 前缀 unknown_op → AST 常量检查后 44/44）、W4（收尾补填 V419 ASSESSMENT §19.4 探针占位 PENDING→40/40，不改 V419 读数/判决/证据）；⛔ 装置读数当能力判决/路由表非经验结论；DESIGN §490 + 纪律 977~981；backlog §25；ASSESSMENT 滚动 V420 + §19.5 锚 V419 1bb79fc；README 448 轮 / 历史表 167 行 / 最近核验→V420；VERDICTS 448；探针 44/44；真实工作树门禁 rc=0",
+  "probe": {
+    "passed": 44,
+    "total": 44,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 in real worktree (HEAD 4799d66 + delivery text; T3/P4 leftover files kept untouched, mw/ clean): contract 871/0 GREEN, anchor 100/0 GREEN, 3b 68 declarations 0 drift, 3c 448 rounds, 3d 396/396, all pass; frozen 8 8/8, harness_sha b1a08766bafcf29d",
+  "ci": {
+    "subject_sha": "4799d66",
+    "run": 53008596761,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "readings_summary": {
+    "all_checks": true,
+    "j": {
+      "j1_selftests": true,
+      "j2_neg_controls": true,
+      "j3_r1_ledger": true,
+      "j4_r2_routing": true,
+      "j5_r3_diagnose": true,
+      "j6_r4_pack": true,
+      "j7_r5_enum": true
+    },
+    "elapsed_s": 0.027
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/VERDICTS.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "bench/l3_diagnose/__init__.py",
+    "bench/l3_diagnose/diagnose.py",
+    "bench/l3_diagnose/routing.py",
+    "bench/l3_diagnose/selftest.py",
+    "bench/evidence/l177_s490/PREREG_v420.md",
+    "bench/evidence/l177_s490/run_v420.py",
+    "bench/evidence/l177_s490/readings_v420.json",
+    "bench/evidence/l177_s490/replay_ledger_v420.jsonl",
+    "bench/evidence/l177_s490/replay_diag_v420.jsonl",
+    "bench/evidence/l177_s490/replay_pack_v420.jsonl",
+    "bench/evidence/l177_s490/probe_v420.py",
+    "bench/evidence/l177_s490/readings_v420_probe.json",
+    "bench/evidence/l177_s490/RESULTS_v420.md",
+    "bench/evidence/l177_s490/readings_v420_delivery.json"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "1d936453b7620f6c",
+    "DESIGN.md": "b55eed9c01d04ad1",
+    "README.md": "498e952bea6f6150",
+    "docs/VERDICTS.md": "d5699e87e3d4c426",
+    "docs/DESIGN_BACKLOG_2026-12.md": "f909ae2216be972d",
+    "bench/l3_diagnose/__init__.py": "a76937aded78c423",
+    "bench/l3_diagnose/diagnose.py": "bda12d11ba70e30f",
+    "bench/l3_diagnose/routing.py": "5f9916f172f70311",
+    "bench/l3_diagnose/selftest.py": "a52675edb9801971",
+    "bench/evidence/l177_s490/PREREG_v420.md": "af74c9a822661bd0",
+    "bench/evidence/l177_s490/run_v420.py": "fa470475ee4b579e",
+    "bench/evidence/l177_s490/readings_v420.json": "cf6c520b969ca879",
+    "bench/evidence/l177_s490/replay_ledger_v420.jsonl": "41dfc783f3982a7b",
+    "bench/evidence/l177_s490/replay_diag_v420.jsonl": "c3fe512bce55e266",
+    "bench/evidence/l177_s490/replay_pack_v420.jsonl": "208540133472ccb2",
+    "bench/evidence/l177_s490/probe_v420.py": "4b340988e9179a01",
+    "bench/evidence/l177_s490/readings_v420_probe.json": "0500a0a156d6c7a1",
+    "bench/evidence/l177_s490/RESULTS_v420.md": "0bbad5a21c78bb1d"
+  }
+}

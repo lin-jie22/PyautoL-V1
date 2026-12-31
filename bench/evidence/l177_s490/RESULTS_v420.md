@@ -61,5 +61,5 @@
 ## 八、门禁 / 提交 / CI
 
 - 门禁（真实工作树，T3/P4 残留文件保留、`mw/*` 干净）：`./run_tests.sh` **rc=0**——契约 **871/0 GREEN**、锚层 **100/0 GREEN**、3b 68 处声明 **0 漂移**、3c **448** 轮一致、3d 撤回态 **396/396**、全部通过；冻结 8 8/8、`harness_sha` `b1a08766bafcf29d`、`mw/*` 零 diff。
-- 主体：**PENDING**（填于提交后）。
-- 补记录（本枚）：填 CI 5 处 + README 最近核验 → V420 + `readings_v420_delivery.json`；门禁与探针复核。
+- 主体：`4799d66` → run **53008596761**（py3.11 / py3.12 / py3.13 三档全绿）。
+- 补记录（本枚）：填 CI 5 处 + README 最近核验 → V420 + `readings_v420_delivery.json`；门禁 rc=0 与探针 44/44 复核（见 `readings_v420_delivery.json`）。

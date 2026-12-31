@@ -53296,7 +53296,7 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 - 自踩 W1~W2（见 `RESULTS_v420.md`）：W1 `ROUTING` 字典键序与 `TAXONOMY_LABELS` 不同序 ⇒ 自检 `routing_table_shape` 首跑 41/42 红；改同序（process / content / not_a_failure / double）后 42/42、负控 22/22；W2 `run_v420.py` 首跑 `j3_r1_ledger=false`（`by_class` 未预置 `double_layer: 0` 零键；58/58 已一致、失配 0）⇒ 补零键初始化后重跑 `all_checks=true`（初跑读数未保留，仅记事实，非判据改动）。
 - 门禁（真实工作树，T3/P4 残留文件保留但 mw/* 干净）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 68 处声明 0 漂移、3c **448** 轮、3d 396/396；冻结 8 8/8；`mw/*` 零 diff；`harness_sha` 仍 `b1a08766bafcf29d`。
 - 探针 `probe_v420.py` → **44/44**；`gen_verdicts --check` rc=0（**448** 轮）。
-- **CI**：主体 PENDING（填于提交后）。补记录（本枚）填 CI + README 最近核验→V420 + `readings_v420_delivery.json`。
+- **CI**：主体 `4799d66` → run **53008596761**（py3.11 / py3.12 / py3.13 三档全绿）；补记录（本枚）填 CI + README 最近核验→V420 + `readings_v420_delivery.json`。
 
 **977.** ⭐ 诊断装置只做「确定性派生」（位置来自编辑对象 op + 索引字段、根因 token 来自既有反馈词表）；未知 token / 不可定位 ⇒ `None`（fail-closed 不猜）；⛔ 把派生当归因结论（归因是 Dg-A 的事）。
 **978.** ⭐ 路由表（失败类 → 允许的修复动作族）是**装置的设计选择**，写进 PREREG 并在文档显式标注「非经验结论」；重放只证明「规则与既有台账逐位一致」，⛔ 读成能力读数。

@@ -53022,3 +53022,55 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 **947.** ⭐ 预检不过先分辨「本轮 0-LLM 标定产物」与「采集产物」：标定把 `runs.jsonl` 落进证据目录（→ `runs_calib_v414.jsonl`）会让 `no_collection_outputs` 误红；修法 = 预检按文件名显式排除并留档（⛔ 删产物/改采集脚本）；旧池行为向量对非 row-pipeline 题型会抛异常 ⇒ 计算须容错跳过，旧池 sig 计数以实算为准。
 **948.** ⭐ 起跑轮也可单独提交落账：PREREG → 生成 → 切分 → 标定 → 预检 → 起跑产物 + 五处文档（DESIGN / backlog / README 表行占位 / ASSESSMENT 滚动+§19.4/§19.5 / VERDICTS）两枚提交（主体+补记录）；**执行结果须另开新节、不回改起跑节**；监控只看进度面（timeline / elapsed_sum / 日志行数 / power_guard / copy_check），⛔ 看逐题得分。
 **949.** ⭐ 预计 ≠ 承诺：166.086h 是 V413 实测 276.810185 s/题 × 2160，r 仍未知（0-LLM 测不出非平局率）；P3 跑前写死「预计多为 ❌」；若截断按已完成 pass 报；⛔ 把「预计 8 pass 会完」当承诺，⛔ 事后改 r 折算。
+
+## §484（V415）—— 维护轮：查缺补漏（当前态锚 / REPORT 时点横幅 / FRONTIER 12-31 快照 / 待 638 清单；0 预算）
+
+> 用户 2026-12-31 20:48「查缺补漏」。性质：**维护轮**——零 LLM、零 `mw/*`、0 预算（不动余额）、不改任何旧读数/判决/证据、不动 V414 采集、不回改 §483 起跑节。
+> 证据：`bench/evidence/l171_s484/`（`PREREG_v415.md` 跑前落盘）。
+
+### 484.1 审计出的缺（pre 事实见 `readings_v415.json.pre`，只读扫描）
+
+| # | 缺 | pre 事实 | 归类 |
+|---|---|---|---|
+| G1 | `ASSESSMENT.md` §19.5 当前态锚停在 V413 补记录 `1426ade`，实际 HEAD `0416d29`（V414 补记录） | 标题「截至 V413 补记录 `1426ade`」/「HEAD `1426ade`」；距 HEAD 2 提交 = `_MAX_STALE_COMMITS` 上限（再多一枚提交即 3b ❌） | 真缺 → F1 |
+| G2 | `docs/REPORT.md` 无时点标注：正文「172-round」「631 contract + 97 anchor」「212」「67 tasks」「~12.5k-line / 23 modules」「`v6_s*`」全为 2026-11-14 初版时点值 | 页首仅「V1 Technical Report — 2026-11-14」 | 真缺 → F2 |
+| G3 | `docs/FRONTIER_2026-12.md` §6 快照停在 12-27（V398 后），未覆盖 V399~V414 | 末节 = §6 | 真缺 → F3 |
+| G4 | 待 638 拍板项散落于 backlog 各节与记忆索引，无集中清单 | backlog 末节 = §20 | 真缺 → F4 |
+| G5 | §19.5 预算句 V414 括注停在起跑时点（「19:01:05 起跑 pass A1，8 pass 进行中」） | 未记 A1 完（进度面） | 真缺 → F1 |
+| N1 | A1 7 件采集产物 untracked（`l170_s483/`）；`power_guard`/`run_B1`/`console`/`timeline` 追加 | `git status` | 非缺（收尾轮提交，纪律 948） |
+| N2 | `analyze_v414.py` 的 `EXPECT_SIG` 占位；`probe_v414.py` / `RESULTS_v414.md` 未写 | — | 非缺（8 pass 未齐） |
+| N3 | §483.2「8 pass 未完成、未落 runs_/ansrs_/rc_/holdout_ 进仓库」已被 A1 完成推进 | — | 非缺（起跑节不回改，收尾节登记） |
+
+### 484.2 修复（F1~F5；只动文档 + 本轮证据）
+
+- **F1** §19.5：标题/仓库行 → `截至 V414 补记录 `0416d29` 的位置（2026-12-30；V415 收尾时复核）` / `HEAD `0416d29`（V414 补记录后）`；预算句 V414 括注 → 「起跑轮 0-LLM 预备 + 起跑；进度面：A1 完 rc=0、76437s（21.2325h）、copy 2/2 ok；B1 12-31 16:22:29 起；8 pass 未完、未结算、未出读数」+「V415 维护轮 0h、零 LLM」。
+- **F2** `docs/REPORT.md` 页首加「时点说明（2026-12-31，V415 维护轮加）」横幅（初版时点 + 时点值→现态对照 + 现态看 README/ASSESSMENT）；**正文一字不改**。
+- **F3** `docs/FRONTIER_2026-12.md` 文末加 `## 7 2026-12-31 快照（V399~V414 后）`（10 行表 + 不声称）；**§1~§6 零改**。
+- **F4** `docs/DESIGN_BACKLOG_2026-12.md` 文末加 `## 21 待 638 拍板清单（截至 V415；只汇总，不改判决、不动预算）`（21.1 执行中 / 21.2 待拍板 A1~A8 / 21.3 常设约束与余额）。
+- **F5** 五处文档 + 证据：README 表尾 V415 行（CI 填于提交后）+ 第 39 行最近核验→V415（补记录）；`docs/VERDICTS.md` 重生成（**443** 轮）；`ASSESSMENT.md` §19 导语 / §19.4 标题 + 清单 / §19.5 末行 → V415；`readings_v415.json` / `readings_v415_probe.json` / `RESULTS_v415.md` / `readings_v415_delivery.json`。
+
+### 484.3 读数（pre → post 翻转，`audit_v415.py`）
+
+- pre（HEAD `0416d29`，2026-12-30）：`report_banner=false`、`frontier_sec7=false`、`assess_195_head=1426ade`、`backlog_sec21=false`、`design_484=false`、`verdicts_rounds=442`、`readme_v415_row=false`、`readme_recent=414`。
+- post：`report_banner=true`（正文尾段原句仍在）、`frontier_sec7=true`（§1~§6 零改）、`assess_195_head=0416d29`、`assess_195_round=414`、`assess_195_review_date=2026-12-30`（== 锚提交日）、`backlog_sec21=true`、`design_484=true`、`design_disciplines_950_953=true`、`verdicts_rounds=443`、`readme_v415_row=true`、`readme_recent=415`；旧读数/起跑件 sha16 全不变（`l169/readings_v413.json` `c8b3853dc0d2c0aa` 等 11 件）；`mw_diff` 空；冻结 8 8/8；`harness_sha16=b1a08766bafcf29d`。
+
+### 484.4 探针 / 负控
+
+- `probe_v415.py` → `readings_v415_probe.json`（**21/21**，见 §484.6；负控 3：初版 REPORT 文本判 banner=False、旧 §19.5 标题判 anchor_new=False、旧 FRONTIER 文本判 sec7=False）。
+
+### 484.5 边界 / 不声称
+
+- 维护轮 ≠ 读数：⛔ 能力进展 / fresh 复现 / Phase 1 重启 / F1 修好 / L4 / RSI L2+；V414 采集进行中、未出读数。
+- ⛔ 改 §483 起跑节、⛔ 改 `l169_s482` / `l170_s483` 已提交件、⛔ 改 `mw/*` / 冻结 8 / 契约 / 撤回态 CASES；⛔ 动采集进程/运行目录；⛔ 看逐题得分；⛔ 动余额。
+
+### 484.6 自踩 / 门禁 / CI
+
+- 自踩 W1~W5（见 `RESULTS_v415.md`）：W1 REPORT 页眉改写致探针 `report_dels=1` 红 ⇒ 复原页眉、横幅纯增（3 增 0 删）；W2 单行脚本把 `DESIGN.md` 写成 `docs/DESIGN.md`（根目录笔误）FileNotFoundError；W3 `gen_verdicts --check` 在写节后重生成前 rc=1（预期中间态），重生成 443 后 rc=0；W4 门禁首跑 3b 红：§19.5 预算句范围「（V342~V414：…）」未随 README 末行 V415 滚动 ⇒ 改「（V342~V415：」→ 二跑 rc=0；W5 探针以 `HEAD` 为 diff 基线 ⇒ amend 后 diff 空、三项红（18/21）⇒ `BASE="0416d29"` 写死（同 V413 `BASE_REF` 做法）→ 21/21。
+- 探针 `probe_v415.py` → `readings_v415_probe.json` **21/21**；`gen_verdicts --check` rc=0（**443** 轮）。
+- 门禁 `./run_tests.sh`：首跑 rc=1（3b 红：§19 滚动引用「19.5 预算句范围」右端 V414 ≠ 历史表末行 V415，W4）→ 改「（V342~V415：」→ 二跑 **rc=0**（契约 871/0、锚层 100/0、3b 70 处 0 漂移 + §19.5 自洽 + 日期 2026-12-31 == HEAD 提交日、3c **443** 轮、3d 396/396）。
+- **CI**：主体 PENDING（填于提交后）。
+
+**950.** ⭐ 当前态锚（§19.5）指的是「上一枚补记录」，不是 HEAD：主体轮提交后它必落后 1 提交、补记录后落后 2（`_MAX_STALE_COMMITS` 上限）⇒ 下一轮开工先看锚的 `dist`，别等 3b 红；锚的复核日期 == 锚提交日（不是写文档当天）。
+**951.** ⭐ 未重写的公开交付物必须显式标时点：旧报告（REPORT 2026-11-14）正文数字全是时点值 ⇒ 加「时点说明」横幅 + 时点值→现态对照，现态指 README/ASSESSMENT；⛔ 把旧数字当现态，也 ⛔ 静默重写正文（审计价值在原文）。
+**952.** ⭐ 查缺补漏先分「真缺」与「预期非缺」：采集未齐的 untracked 产物、占位符、起跑节字面都是预期（纪律 948）⇒ ⛔ 当缺去修；审计先落 pre 事实（`readings_v415_pre.json`），修后逐项翻转可核。
+**953.** ⭐ 待 638 清单只汇总不改批：把散落未决项集中成表（标来源/量级/备注）便于拍板；⛔ 夹带新批准、⛔ 动余额、⛔ 改旧判决；集中表放新节，旧节零改。

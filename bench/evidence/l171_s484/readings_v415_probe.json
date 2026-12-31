@@ -1,0 +1,117 @@
+{
+  "round": "V415",
+  "section": "§484",
+  "p0": {
+    "passed": 21,
+    "total": 21,
+    "all_checks": true
+  },
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg@1798721521 <= earliest audit_v415.py@1798721533 n_art=6"
+    },
+    {
+      "name": "prereg_quotes_user",
+      "ok": true,
+      "detail": "miss=[] len=4493"
+    },
+    {
+      "name": "pre_gaps_present",
+      "ok": true,
+      "detail": "banner=False sec7=False head=1426ade backlog21=False d484=False v=442"
+    },
+    {
+      "name": "report_banner_added",
+      "ok": true,
+      "detail": "banner=True body_kept=True report_dels=0"
+    },
+    {
+      "name": "frontier_sec7_added",
+      "ok": true,
+      "detail": "sec7=True dels=0 secs=['1', '2', '3', '4', '5', '6', '7']"
+    },
+    {
+      "name": "assess_195_anchor_v414",
+      "ok": true,
+      "detail": "head=0416d29 round=414 rev=2026-12-31 head_cs=2026-12-30"
+    },
+    {
+      "name": "assess_195_v414_progress_note",
+      "ok": true,
+      "detail": "note=起跑轮 0-LLM 预备 + 起跑：续铸 2224、标定 2224/2224、预检 12/12、视图 2160；19:01:05 起跑；进度面：A1 完 rc=0、76437s（21.2325h）、copy 2/2 ok；B1 12-31 16:22:29 起；8 pass 未完、未结算、未出读数；`bench/evidence/l170_s483/`）；V415 维护轮 0h、零 LLM（查缺补"
+    },
+    {
+      "name": "backlog_sec21_added",
+      "ok": true,
+      "detail": "sec21=True len=56676"
+    },
+    {
+      "name": "design_484_added",
+      "ok": true,
+      "detail": "d484=True disc=True"
+    },
+    {
+      "name": "verdicts_443",
+      "ok": true,
+      "detail": "post=443 file=443 check_rc=0"
+    },
+    {
+      "name": "readme_v415_row",
+      "ok": true,
+      "detail": "row_len=1192 head=| **V415** | **维护轮：查缺补漏（当前态锚 / REPORT 时点横幅 / FRONTIER 12-31 快照 / 待 638 清单；0 预算、零 LLM、零 `mw/*`、不改读数）** ① 起因：用户 2026-12-31"
+    },
+    {
+      "name": "old_files_unchanged",
+      "ok": true,
+      "detail": "bad=[] n=11"
+    },
+    {
+      "name": "frozen8_8_of_8",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "harness_sha_same",
+      "ok": true,
+      "detail": "harness_sha=b1a08766bafcf29d"
+    },
+    {
+      "name": "mw_clean",
+      "ok": true,
+      "detail": "diff='' status=''"
+    },
+    {
+      "name": "changed_paths_whitelisted",
+      "ok": true,
+      "detail": "bad=[] docs=['ASSESSMENT.md', 'DESIGN.md', 'README.md', 'docs/DESIGN_BACKLOG_2026-12.md', 'docs/FRONTIER_2026-12.md', 'docs/REPORT.md', 'docs/VERDICTS.md'] n171=7 n170_collect=11"
+    },
+    {
+      "name": "collect_untouched",
+      "ok": true,
+      "detail": "pids=['47647', '47662'] script_sha=1ccba4c4041dc491"
+    },
+    {
+      "name": "neg_old_report_fails_banner",
+      "ok": true,
+      "detail": "banner(old)=False"
+    },
+    {
+      "name": "neg_old_anchor_fails",
+      "ok": true,
+      "detail": "anchor_new(old)=False"
+    },
+    {
+      "name": "neg_old_frontier_fails",
+      "ok": true,
+      "detail": "sec7(old)=False"
+    },
+    {
+      "name": "neg_pre_not_post",
+      "ok": true,
+      "detail": "pre 全 False/442 → post 全 True/443"
+    }
+  ],
+  "elapsed_s": 0.27
+}

@@ -53216,3 +53216,46 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 **969.** ⭐ 重放判据分「主句（既有选择逐位复现）+ 子句（派生统计复算）」两层：派生统计由已舍入字段重算可能 1~2 ulp 失配（输入 9 位 / z 6 位）；子句失配如实记 W，⛔ 事后改判据、⛔ 藏失败（W2）。
 **970.** ⭐ PREREG 的「预测」跑后失准（数量 / 接受率 / 失配步）逐条记 W 并报实测值；⛔ 用跑前草稿数覆盖实测（W1/W3）。
 **971.** ⭐ bench 侧 0h 装置模块：独立目录 `bench/l4_rules/`、纯 stdlib、不 import `mw`、不碰 `mw/*`；探针静态核 import + 冻结 8 + 并行线零触碰；提交用显式 pathspec。
+
+## §489（V419）—— 档 A 延伸 0h 装置：B1 · L2→L3 可核验最小修复接口「协议层」（`bench/l3_protocol/`；0 预算、零 LLM、零 `mw/*`、装置轮）
+
+> 用户 2027-01-01 00:52「继续」⇒ 登记为 **只落 0h 装置层**（B1 协议/判据装置；属 §487 拍板表 档 A「0h 装置」类的延伸，bench 侧、零 LLM、零采集、零 `mw/*`、不动余额）；⛔ 未批 档 B（T3 P4 1.8h / 3.5h 草案报价）、档 C（L3 LLM pilot 执行，0.15~0.6h 级估算）、档 D（模型换代 ~70h 级）；⛔ 未开 LLM pilot；⛔ 未改旧读数/判决/证据；T3/P4 残留按用户 00:51 决定原地保留、不动不提交。
+> 节号 **§489**；证据 `bench/evidence/l176_s489/`：`PREREG_v419.md`（00:53:50 跑前落盘）/ `run_v419.py` → `readings_v419.json` + `replay_v402_v419.jsonl` / `replay_v403_v419.jsonl` / `replay_v405_v419.jsonl`（各 100 行）/ `probe_v419.py` → `readings_v419_probe.json` / `RESULTS_v419.md` / `readings_v419_delivery.json`；装置 `bench/l3_protocol/`（`__init__.py` / `protocol.py` / `eir.py` / `selftest.py`；纯 stdlib、不 import `mw`、不 import 历史证据）。
+
+### 489.1 装置定义（PREREG_v419 §1~§2 写死）
+
+- **D1 `protocol.py`**：协议对象 `{failure_class, evidence_span, edit}`（严格键集）；`FAILURE_CLASSES` 4 类（抄录失败分类口径 v1 `LABELS`）、`REPAIR_CLASSES` 3 类、⛔ `not_a_failure` 不得进修复协议；`evidence_span = {source, ref, locator}`（`source ∈ SPAN_SOURCES` 4 值；ref/locator 非空 str）；`edit` = 10 算子单编辑对象 schema（`EDIT_OPS` / `EDIT_KEYS` 抄录 V403 白名单，只查形状/键集/类型，**值域与可应用性交回应用级 `apply_edit`**）。fail-closed：非 dict / 缺键 / 多键 / 类型错 / 空串一律拒。
+- **D2 `eir.py`**：`should_iterate(acc, ecr, eir)` = F49 判据 `ECR/EIR > Acc/(1−Acc)`（严格大于；`eir=0` 时只看 `ecr>0`；参数域非法 `ValueError`）；`mcnemar_one_sided(b, c)` = 精确单侧 `P(X ≥ b | n=b+c, p=.5)`；`paired_compare(treat, control)` = 两臂配对差 `delta=(b−c)/n` + 单侧 p + `verdict = delta>0 and p<.05`（不等长/空/非 bool ⇒ `ValueError`）。
+- **D3 `selftest.py`**：`run_selftests()` **32/32**、`run_negative_controls()` **32/32**。
+
+### 489.2 读数（`readings_v419.json`，0.04s、零 LLM、零网络）
+
+- **J1 / J2**：装置正例 **32/32**、负控 **32/32**。
+- **R1 · V402 语料重放**（`l158_s471/pilot_raw_v402.jsonl` + `candidates_v402.jsonl`，100 行）：valid **44** / invalid **56**，逐位对拍 `valid` / `apply_ok` / `validate_why` / `invalid_reason` / `cand` / `cand_sha` / `incumbent_sha` 全 **100/100**、失配 0。
+- **R2 · V403 语料重放**（`l159_s472` 同结构，100 行）：valid **97** / invalid **3**（`apply: lit_invalid` ×3），逐位全 **100/100**、失配 0。
+- **R3 · V405 谱系重放**（`candidates_v405.jsonl`，100 行）：schema **100/100**、`apply_edit` **100/100**、`cand` 相等 **100/100**、`cand_sha` **100/100**、`parent_sha` 链 **100/100**、`edit_op` 一致 **100/100**；accepted 步 `[1, 73, 74, 75, 76, 77]`（6 步）；终载体 sha16 `8bb1871d3b900558`。
+- **R4 · 整包协议**：V405 100 条 edit 包壳（循环取 3 修复类 + 合成 span）→ `validate_proposal` **100/100**；负控 **5/5 拒**（`not_a_failure` → `failure_class_not_repairable`；缺 span / 多键 → `proposal_key_mismatch`；span source 越界 → `span_source_invalid`；edit op 未知 → `unknown_op`）。
+- **R5 · 统计装置**：McNemar 对独立穷举（n=1..12，全部 `(b,c)` 共 **90** 对）**0 失配**；`paired_compare` 端点（n=8 全胜：b=8 c=0 delta=1.0 p=1/256 `0.00390625` verdict True）。
+
+### 489.3 判据对账（PREREG_v419 §3）
+
+- J1 过（预测正例 18 条，实测 **32/32** ⇒ W1）｜J2 过（预测 ≥12，实测 32/32）｜J3 过（V402 44/56 逐位 100/100）｜J4 过（V403 97/3 逐位 100/100）｜J5 过（V405 六项全 100/100；accepted 6 步；终载体 `8bb1871d3b900558`）｜J6 过（100/100 + 负控 5/5 拒）｜J7 过（90 对 0 失配）。
+- Kill：K1 未触发（三条语料 0 失配）；K2 未触发（装置 AST 级 import 只 stdlib，且受控词表与权威源逐项相等）。
+
+### 489.4 边界 / 不声称
+
+- ⛔ 装置读数当能力判决 / 当新实验 / 当 L3 修好 / L4 打通 / L5 自主 / fresh 复现 / Phase 1 重启 / RSI L2+ / AGI；本轮是**装置自检 + 既有语料逐位重放**。
+- ⛔ 未批开跑 B/C/D；⛔ 动任何余额（V414 K6 余 611,163s、V413 余 56,602s、V397 余 9.4925h、#2 线余 1,526.75s 均留账不花）；⛔ 改旧读数/旧判决/旧证据；⛔ 碰 T3/P4 残留文件；⛔ 造新尺子/新题集；⛔ 复活同源自评/自一致金标。
+
+### 489.5 自踩 / 门禁 / CI
+
+- 自踩 W1~W4（见 `RESULTS_v419.md`）：W1 预测正例 18 条，实测 32/32（负控预测 ≥12 实测 32/32）；W2 `run_v419.py` 首跑 `SyntaxError`（打印字典字面量写错）——修后跑通，非读数；W3 初版 R5 穷举写 n≤10（`enum_pairs=65`），PREREG 写 n≤12 ⇒ 把实现补到 n≤12 得 `enum_pairs=90`、失配仍 0（两次读数 65→90 均记，未改判据）；W4 装置 `FAILURE_CLASSES` 抄录顺序与权威 `LABELS` 不一致（`double_layer`/`not_a_failure` 对调），探针 `vocab_matches_authority` 首跑即红 ⇒ 改词表为与权威同序后重跑、复跑探针 40/40。
+- 门禁（真实工作树，T3/P4 残留文件保留但 mw/* 干净）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 68 处声明 0 漂移、3c **447** 轮、3d 396/396；冻结 8 8/8；`mw/*` 零 diff；`harness_sha` 仍 `b1a08766bafcf29d`。
+- 探针 `probe_v419.py` → **40/40**；`gen_verdicts --check` rc=0（**447** 轮）。
+- **CI**：主体 PENDING（填于提交后）。补记录（本枚）填 CI + README 最近核验→V419 + `readings_v419_delivery.json`。
+
+**972.** ⭐ 「继续」只落事先在拍板表/设计文档里明列过的 0h 装置项；⛔ 把「继续」读成新批 LLM 采集、新档、新题集（本轮：只落 B1 协议/判据装置，⛔ 未批 档 B/C/D）。
+**973.** ⭐ 协议装置分「schema 层 + 应用层」两层：schema 只查形状/键集/受控词表，值域与可应用性交回既有 `apply_edit`（单一实现）；装置受控词表须与权威源探针逐项相等（`LABELS` / `OPS_NAMES` / `EDIT_KEYS`）。
+**974.** ⭐ 重放既有生成语料须逐位复现「valid/invalid 判定 + 原因串 + cand 对象 + sha + incumbent 链」；任一失配 ⇒ 停记 W，⛔ 事后改判据。
+**975.** ⭐ 修复协议拒 `not_a_failure`（「不是失败」不需要修复动作）；证据 span 必须带 `source/ref/locator` 三件；⛔ 无证据批评进协议。
+**976.** ⭐ 发现实现样本范围小于 PREREG（n≤10 vs n≤12）：⛔ 改 PREREG，把实现补到 PREREG 口径并同时保留两次读数（65→90，如实记 W），⛔ 只报更有利的一次。

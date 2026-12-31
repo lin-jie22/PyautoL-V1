@@ -1,0 +1,215 @@
+{
+  "round": "V419",
+  "section": "§489",
+  "ts": "2027-01-01 00:59:55",
+  "elapsed_s": 0.284,
+  "checks_declared": 40,
+  "checks_run": 40,
+  "names_match": true,
+  "passed": 40,
+  "total": 40,
+  "all_checks": true,
+  "red": [],
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg@1798736030 <= earliest run_v419.py@1798736081 n_art=8"
+    },
+    {
+      "name": "prereg_quotes_user_and_scope",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "apparatus_files_exist",
+      "ok": true,
+      "detail": "missing=[] n=4"
+    },
+    {
+      "name": "apparatus_no_mw_import_stdlib_only",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "selftests_32_pass",
+      "ok": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "neg_controls_32_pass",
+      "ok": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "vocab_matches_authority",
+      "ok": true,
+      "detail": "labels=True ops=True keys=True"
+    },
+    {
+      "name": "r1_v402_exact",
+      "ok": true,
+      "detail": "n=100 valid=44 invalid=56 mism=0"
+    },
+    {
+      "name": "r1_detail_file_100",
+      "ok": true,
+      "detail": "rows=100 valid=44"
+    },
+    {
+      "name": "r2_v403_exact",
+      "ok": true,
+      "detail": "n=100 valid=97 invalid=3 mism=0"
+    },
+    {
+      "name": "r2_detail_file_100",
+      "ok": true,
+      "detail": "rows=100 valid=97"
+    },
+    {
+      "name": "r3_v405_exact",
+      "ok": true,
+      "detail": "per={'schema': 100, 'apply': 100, 'cand_eq': 100, 'cand_sha': 100, 'parent_sha': 100, 'edit_op': 100} acc=[1, 73, 74, 75, 76, 77] final=8bb1871d3b900558"
+    },
+    {
+      "name": "r3_detail_file_100",
+      "ok": true,
+      "detail": "rows=100"
+    },
+    {
+      "name": "r4_protocol_100_and_neg5",
+      "ok": true,
+      "detail": "passed=100 neg=5 allrej=True"
+    },
+    {
+      "name": "r5_eir_enum_90",
+      "ok": true,
+      "detail": "pairs=90 mism=0 ep={'n': 8, 'b': 8, 'c': 0, 'delta': 1.0, 'p_one_sided': 0.00390625, 'verdict': True}"
+    },
+    {
+      "name": "neg_eir_probe",
+      "ok": true,
+      "detail": "strict_equality_false_and_acc1_raises_and_not_a_failure_rej=True"
+    },
+    {
+      "name": "design_489_and_disciplines",
+      "ok": true,
+      "detail": "missing_discs=[]"
+    },
+    {
+      "name": "design_489_no_placeholders",
+      "ok": true,
+      "detail": "len=4625 left=[]"
+    },
+    {
+      "name": "design_489_numbers_match",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "backlog_sec24_added",
+      "ok": true,
+      "detail": "new_has=True old_has=False"
+    },
+    {
+      "name": "backlog_prefix_preserved",
+      "ok": true,
+      "detail": "old_bytes=99773 new_bytes=101985 prefix=True"
+    },
+    {
+      "name": "assess_19_rolling_v419",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "assess_195_anchor_v418",
+      "ok": true,
+      "detail": "title V418 b47a62f / review V419 / date 2027-01-01"
+    },
+    {
+      "name": "assess_v419_entry_and_zero",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_v419_row_registered",
+      "ok": true,
+      "detail": "tail=§489/纪律 972~976 ci_ok=True"
+    },
+    {
+      "name": "readme_hist_rows_166",
+      "ok": true,
+      "detail": "rows=166 last_prefix=| **V419** | **档 A 延伸 0h 装置轮：B"
+    },
+    {
+      "name": "readme_old_rows_verbatim",
+      "ok": true,
+      "detail": "old=165 kept=165"
+    },
+    {
+      "name": "readme_recent_ci_consistent",
+      "ok": true,
+      "detail": "v=418 sha=a9fc80b run=52997773640 row=('a9fc80b', '52997773640') lastv=419"
+    },
+    {
+      "name": "readme_claims_consistent",
+      "ok": true,
+      "detail": "claims=51 contract=43 withdraw=8 bad=[]"
+    },
+    {
+      "name": "readme_1_1_v419",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_1_2_recent4",
+      "ok": true,
+      "detail": "missing=[] has_415=False"
+    },
+    {
+      "name": "readme_l3_protocol_listed",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_447",
+      "ok": true,
+      "detail": "rc=0 ✅ 判决索引与 DESIGN 一致（447 轮（✗ 25 / ✓ 57 / · 365））"
+    },
+    {
+      "name": "old_evidence_and_guard_unchanged",
+      "ok": true,
+      "detail": "changed=[] n=0"
+    },
+    {
+      "name": "frozen8_harness_mw_clean",
+      "ok": true,
+      "detail": "frozen8=True harness=b1a08766bafcf29d mw_diff=''"
+    },
+    {
+      "name": "neg_old_design_no_489",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_readme_no_v419",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_assess_no_v419",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_backlog_no_sec24",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_import_detector_catches_mw",
+      "ok": true,
+      "detail": "detector_hits_dummy=True"
+    }
+  ]
+}

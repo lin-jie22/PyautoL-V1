@@ -1,0 +1,160 @@
+{
+  "round": "V419",
+  "section": "§489",
+  "kind": "tier_a_ext_0h_apparatus_l3_protocol",
+  "ts": "2027-01-01 00:56:39",
+  "prereg_mtime": "2027-01-01 00:53:50",
+  "selftests": {
+    "passed": 32,
+    "total": 32,
+    "failed": []
+  },
+  "neg_controls": {
+    "passed": 32,
+    "total": 32,
+    "failed": []
+  },
+  "j": {
+    "j1_selftests": true,
+    "j2_neg_controls": true,
+    "j3_r1_v402": true,
+    "j4_r2_v403": true,
+    "j5_r3_v405": true,
+    "j6_r4_protocol": true,
+    "j7_r5_eir": true
+  },
+  "replay_r1_v402": {
+    "rows": 100,
+    "valid": 44,
+    "invalid": 56,
+    "mismatch": 0,
+    "per_field": {
+      "t": 100,
+      "incumbent_sha": 100,
+      "parse_ok": 100,
+      "apply_ok": 100,
+      "validate_why": 100,
+      "invalid_reason": 100,
+      "valid": 100,
+      "cand": 100,
+      "cand_sha": 100
+    },
+    "n": 100,
+    "ok": true
+  },
+  "replay_r2_v403": {
+    "rows": 100,
+    "valid": 97,
+    "invalid": 3,
+    "mismatch": 0,
+    "per_field": {
+      "t": 100,
+      "incumbent_sha": 100,
+      "parse_ok": 100,
+      "apply_ok": 100,
+      "validate_why": 100,
+      "invalid_reason": 100,
+      "valid": 100,
+      "cand": 100,
+      "cand_sha": 100
+    },
+    "n": 100,
+    "ok": true
+  },
+  "replay_r3_v405": {
+    "n": 100,
+    "per_field": {
+      "schema": 100,
+      "apply": 100,
+      "cand_eq": 100,
+      "cand_sha": 100,
+      "parent_sha": 100,
+      "edit_op": 100
+    },
+    "accepted_ts": [
+      1,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "final_carrier_sha": "8bb1871d3b900558ce33be9fa1aa11b024ff3f44a3b5763f605af14705143059",
+    "ok": true
+  },
+  "protocol_r4": {
+    "n": 100,
+    "passed": 100,
+    "fails": [],
+    "neg_controls": {
+      "not_a_failure": {
+        "rejected": true,
+        "why": "failure_class_not_repairable:not_a_failure"
+      },
+      "missing_span": {
+        "rejected": true,
+        "why": "proposal_key_mismatch"
+      },
+      "span_source_bad": {
+        "rejected": true,
+        "why": "span: span_source_invalid:'self_review'"
+      },
+      "extra_key": {
+        "rejected": true,
+        "why": "proposal_key_mismatch"
+      },
+      "unknown_op": {
+        "rejected": true,
+        "why": "edit: unknown_op:'rewrite_whole_carrier'"
+      }
+    },
+    "neg_all_rejected": true,
+    "ok": true
+  },
+  "eir_r5": {
+    "enum_pairs": 90,
+    "enum_mismatch": 0,
+    "paired_endpoint": {
+      "n": 8,
+      "b": 8,
+      "c": 0,
+      "delta": 1.0,
+      "p_one_sided": 0.00390625,
+      "verdict": true
+    },
+    "ok": true
+  },
+  "vocab": {
+    "FAILURE_CLASSES": [
+      "process_failure",
+      "content_failure",
+      "not_a_failure",
+      "double_layer"
+    ],
+    "REPAIR_CLASSES": [
+      "process_failure",
+      "content_failure",
+      "double_layer"
+    ],
+    "EDIT_OPS": [
+      "add_rule",
+      "del_rule",
+      "retarget_rule",
+      "add_lit",
+      "del_lit",
+      "edit_thr",
+      "flip_op",
+      "edit_feat",
+      "move_rule",
+      "change_default"
+    ],
+    "SPAN_SOURCES": [
+      "run_feedback",
+      "assertion",
+      "ledger",
+      "exec_trace"
+    ]
+  },
+  "elapsed_s": 0.031,
+  "all_checks": true
+}

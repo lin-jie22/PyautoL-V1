@@ -935,3 +935,30 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 
 - 装置层：三件装置**可运行、自检过、坏账必拒、既有谱系决策逐位复现**；⛔ 能力判决 / ⛔ L4 打通 / ⛔ L3 修好 / ⛔ Phase 1 重启。
 - **仍待 638**：档 0（停）/ 档 B（T3 P4，须先转正 P4 PREREG）/ 档 C（L3 pilot 新 PREREG）/ 档 D（模型换代新批）；⛔ 把 K6 省下 611,163s 或任何余额当可花额度。
+
+## 24 B1 协议层 0h 装置落地记录（V419 / §489；0h 装置轮，已实施）
+
+> 用户 2027-01-01 00:52「继续」⇒ 只落 **0h 装置层**：`bench/l3_protocol/`（B1 协议/判据装置；bench 侧、纯 stdlib、零 LLM、零 `mw/*`、不动余额）。
+> 本节只记录落地与读数；**不改 §21~§23**；⛔ 未批 档 B（T3 P4 1.8h / 3.5h）、档 C（L3 LLM pilot 0.15~0.6h 级估算）、档 D（模型换代 ~70h 级）；⛔ 未开 LLM pilot。
+
+### 24.1 已落（`bench/l3_protocol/`；4 py 文件；纯 stdlib、不 import `mw`）
+
+- `protocol.py`：协议对象 `{failure_class, evidence_span, edit}` 校验；`FAILURE_CLASSES` 4 类（抄录失败分类口径 v1）、`REPAIR_CLASSES` 3 类（拒 `not_a_failure`）；`SPAN_SOURCES` 4 值；`EDIT_OPS` / `EDIT_KEYS` 10 算子 schema（抄录 V403 白名单）；fail-closed。
+- `eir.py`：`should_iterate(acc, ecr, eir)`（F49 `ECR/EIR > Acc/(1−Acc)`，严格大于）；`mcnemar_one_sided(b, c)` 精确单侧；`paired_compare(treat, control)`（delta + p + verdict）。
+- `selftest.py`：正例 **32/32** + 负控 **32/32**。
+
+### 24.2 读数（`bench/evidence/l176_s489/readings_v419.json`；⛔ 能力判决）
+
+| 项 | 读数 |
+|---|---|
+| 自检 / 负控 | 32/32 · 32/32 |
+| R1 V402 语料（100 行） | valid 44 / invalid 56 逐位 100/100（含 validate_why 原因串） |
+| R2 V403 语料（100 行） | valid 97 / invalid 3 逐位 100/100 |
+| R3 V405 谱系（100 行） | schema / apply / cand / cand_sha / parent_sha / edit_op 全 100/100；accepted `[1,73~77]`；终载体 `8bb1871d3b900558` |
+| R4 整包协议 | 100/100 通过；负控 5/5 拒 |
+| R5 McNemar 穷举（n≤12） | 90 对 0 失配；配对端点 n=8 全胜 p=0.00390625 verdict True |
+
+### 24.3 判决与仍待拍板
+
+- 装置层：协议 schema / 判据装置**可运行、坏形状必拒、三条既有语料逐位复现**；⛔ 能力判决 / ⛔ L3 修好 / ⛔ L4 打通 / ⛔ Phase 1 重启。
+- **仍待 638**：档 0（停）/ 档 B（T3 P4，须先转正 P4 PREREG；T3/P4 残留按用户决定原地保留、单独开轮）/ 档 C（L3 LLM pilot 新 PREREG）/ 档 D（模型换代新批）；⛔ 把任何余额当可花额度。

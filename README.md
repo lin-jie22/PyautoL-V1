@@ -2,18 +2,18 @@
 
 [![ci](https://github.com/lin-jie22/PyautoL-V1/actions/workflows/ci.yml/badge.svg)](https://github.com/lin-jie22/PyautoL-V1/actions/workflows/ci.yml)
 
-> **先看哪一份**（本文件只描述**当前状态**；时点：2026-12-31，**V416**「文件整理 + README 重写」维护轮）
+> **先看哪一份**（本文件只描述**当前状态**；时点：2026-12-31，**V417**「前沿检索 + L0→L5 打通设计」设计轮）
 >
 > | 想知道 | 去看 |
 > |---|---|
 > | 现在能做什么、离 AGI 差哪几个环 | `ASSESSMENT.md`（§19.5 = 当前态锚：HEAD / 门禁数 / 预算） |
-> | 逐轮台账：每轮判了什么、读数、自踩 | `DESIGN.md`（§1 ~ §485，纪律 1 ~ 958） |
-> | 一页扫完所有判决 | `docs/VERDICTS.md`（**444 轮**；自动生成，⛔ 手改） |
-> | 2026-12 前沿对照与补检 | `docs/FRONTIER_2026-12.md`（§1~§6 旧表、§7 快照、§8 补检） |
-> | 待办 / 定价 / **待 638 拍板清单** | `docs/DESIGN_BACKLOG_2026-12.md`（§21） |
+> | 逐轮台账：每轮判了什么、读数、自踩 | `DESIGN.md`（§1 ~ §487，纪律 1 ~ 966） |
+> | 一页扫完所有判决 | `docs/VERDICTS.md`（**445 轮**；自动生成，⛔ 手改） |
+> | 2026-12 前沿对照与补检 | `docs/FRONTIER_2026-12.md`（§1~§6 旧表、§7 快照、§8 补检、§9 新坐标 F25~F58） |
+> | 待办 / 定价 / **待 638 拍板清单** | `docs/DESIGN_BACKLOG_2026-12.md`（§21；§22 L0→L5 桥拍板表） |
 > | 早期技术报告（2026-11-14，正文未重写） | `docs/REPORT.md`（页首有时点说明） |
 > | 失败分类台账（58 条） | `docs/FAILURE_LEDGER_2026-12.md` |
-> | 每轮原始证据 | `bench/evidence/<轮名>/`（命名 `lNNN_sNNN`，如 `l172_s485` = 本轮） |
+> | 每轮原始证据 | `bench/evidence/<轮名>/`（命名 `lNNN_sNNN`，如 `l174_s487` = 本轮） |
 
 ---
 
@@ -62,14 +62,14 @@ python3 run.py --goals               # L5 入口：它从**自己的账本**里�
 
 ## 一、当前状态（一页读完）
 
-### 1.1 台账与门禁（V416 时点：2026-12-31）
+### 1.1 台账与门禁（V417 时点：2026-12-31）
 
 | 项 | 当前值 |
 |---|---|
-| 轮次 | **V416**（§485，维护轮：文件整理 + README 重写）；判决索引 **444 轮** |
+| 轮次 | **V417**（§487，设计轮：最新前沿检索 + L0→L5 打通设计）；判决索引 **445 轮** |
 | 最近判决 | **V413（§482）· F1 档 A 执行轮**：G0' ✅；G1' 字面 ❌（power_guard 77/1900 行 Battery、0 `POWER_ALERT`）/ 括号 ✅；**G2' ❌**（Δ +0.000372、1↑/0↓/431=、m=1、p=.5、r=1/432）⇒ **fresh 未复现，Phase 1 仍停** |
 | 上一轮采集 | **V414（§483）· F1 档 A′（2160 题档）**：2026-12-30 19:01 起跑 → **2026-12-31 21:02 用户拍板 K6 中途停**（非 K1~K5）；A1 `rc=0`、76,437s = 21.23h、2160/2160 答；B1 中断；**未出读数**（`analyze_v414.py` 未跑、G0'/G1'/G2' 未评） |
-| 门禁 | `./run_tests.sh` **rc=0**：契约 **871/0**、锚层 **100/0**、撤回态 **396/396**（380 唯一 tag）、3b 计数 0 漂移、3c **444** 轮、3d 396/396 |
+| 门禁 | `./run_tests.sh` **rc=0**：契约 **871/0**、锚层 **100/0**、撤回态 **396/396**（380 唯一 tag）、3b 计数 0 漂移、3c **445** 轮、3d 396/396 |
 | 冻结与指纹 | 冻结 8 文件 8/8；`mw/*` 本轮未动；`harness_sha` = `b1a08766bafcf29d` |
 | 可报量级 | 只有两条，均**开卷**（非部署可报）：V333 +0.1065（MDE .0612）；V359 +0.1315（MDE .1224，余量薄） |
 | 不变的边界 | Phase 1 仍停；可演化载体 fresh 未复现（V372 / V373 / V386 / V398 / V413）；⛔ 不声称 RSI L2+ / AGI |
@@ -78,10 +78,10 @@ python3 run.py --goals               # L5 入口：它从**自己的账本**里�
 
 | 轮 | 性质 | 一句话 |
 |---|---|---|
-| V413（§482） | 执行轮（真实 LLM） | F1 档 A：test 432 × 8 pass 全 `rc=0`、119,582s = 33.22h；G2' ❌ ⇒ fresh 未复现；批余 56,602s 留账不花 |
 | V414（§483） | 起跑 / 采集（真实 LLM） | F1 档 A′：新题 test 2160 × 8 pass（新问题新批 191.0h = 687,600s）；起跑 → **K6 停**（`l170_s483/RESULTS_v414.md`）；实耗 21.23h，省 169.77h，与其余额均**留账不花** |
 | V415（§484） | 维护（0 预算） | 查缺补漏：§19.5 锚 → V414、REPORT 时点横幅、FRONTIER §7 快照、backlog §21 待 638 清单、探针 21/21 |
-| V416（§485，本轮） | 维护（0 预算） | 文件整理（并行落盘件 16 件原样入库）+ README 整体重写（现态 / 仓库地图 / 入口 / 历史表） |
+| V416（§485） | 维护（0 预算） | 文件整理（并行落盘件 16 件原样入库）+ README 整体重写（现态 / 仓库地图 / 入口 / 历史表） |
+| V417（§487，本轮） | 设计（0 预算） | 最新前沿检索 + L0→L5 打通设计：4 次检索 → 34 条坐标 F25~F58；五条桥 B1~B5、V-SLICE-1（7 步 G0~G6）、拍板表 档 0/A/B/C/D（均未批）；⛔ 不产读数、Phase 1 仍停、余额未动 |
 
 ### 1.3 预算（留账，不自动花；每笔逐条记在 `ASSESSMENT.md` §19.5）
 
@@ -171,7 +171,7 @@ V249 为接一个默认关的开关使它从 `3b33bcb8` 变过一次 ⇒ 该点�
 | `mw/`（29 模块 · 18,273 行） | 内核，**零第三方依赖**：`core.py` 七段循环、`planner.py`、`guard.py`、`memory.py`（SQLite）、`verify.py`（判据只从题面派生）、`bench.py`、`ledger.py`、`goals.py`、`reflect.py`、`metacog.py`、`worldmodel.py` … |
 | `tests/`（2 文件 · 19,009 行） | `contract_test.py`（契约 **871** 条）+ `bench_test.py`（锚层 **100** 条），每条配撤回态 |
 | `bench/`（94 个 `.py` · 30,620 行） | 量具 / 装置 / 题集 / 证据（见 3.3） |
-| `docs/`（9 文件） | 报告、索引、backlog、前沿（见 3.2） |
+| `docs/`（10 文件） | 报告、索引、backlog、前沿、L0→L5 桥设计（见 3.2） |
 | `site/index.html` | 单页落地页（零外部请求，由 AZ49 断言） |
 | `pyproject.toml` · `agents.json` · `agents.example.json` · `LICENSE` · `.github/workflows/ci.yml` | 配置、环境变量模板、MIT、CI |
 | `bench_out/` `state/` `logs/` `workspace/` `build/` `__pycache__/` `az32_big.bin` | **运行产物，gitignored、不入库** |
@@ -180,11 +180,12 @@ V249 为接一个默认关的开关使它从 `3b33bcb8` 变过一次 ⇒ 该点�
 
 | 文件 | 体量 | 用途 |
 |---|---|---|
-| `DESIGN.md`（顶层） | 3.48 MB · ~53,000 行 | 逐轮台账 §1 ~ §485；纪律 1 ~ 958 |
-| `ASSESSMENT.md`（顶层） | 424 KB | 横向评估；§19.5 = **当前态锚**（HEAD / 门禁数 / 预算），门禁逐项对拍 |
-| `docs/VERDICTS.md` | 59 KB | 判决索引（**444** 轮；`gen_verdicts.py` 自动生成，`--check` 进门禁 3c） |
-| `docs/FRONTIER_2026-12.md` | 30 KB | 2026-12 前沿对照：§1~§6 旧表、§7 12-31 快照、§8 前沿补检 + K6 补记 |
-| `docs/DESIGN_BACKLOG_2026-12.md` | 95 KB | 待办 / 定价 / 选项表；§21 待 638 拍板清单；P1 前沿对拍设计补丁 |
+| `DESIGN.md`（顶层） | 3.50 MB · ~53,000 行 | 逐轮台账 §1 ~ §487；纪律 1 ~ 966 |
+| `ASSESSMENT.md`（顶层） | 427 KB | 横向评估；§19.5 = **当前态锚**（HEAD / 门禁数 / 预算），门禁逐项对拍 |
+| `docs/VERDICTS.md` | 59 KB | 判决索引（**445** 轮；`gen_verdicts.py` 自动生成，`--check` 进门禁 3c） |
+| `docs/FRONTIER_2026-12.md` | 39 KB | 2026-12 前沿对照：§1~§6 旧表、§7 12-31 快照、§8 前沿补检 + K6 补记、§9 新坐标 F25~F58（V417） |
+| `docs/DESIGN_BACKLOG_2026-12.md` | 98 KB | 待办 / 定价 / 选项表；§21 待 638 拍板清单；P1 前沿对拍设计补丁；§22 L0→L5 桥拍板表（V417） |
+| `docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md` | 28 KB | V417 主设计（**设计，未批**）：L0~L5 现状与断点、前沿四组 + 必读负结果、五条桥 B1~B5、V-SLICE-1、拍板表 档 0/A/B/C/D |
 | `docs/REPORT.md` | 12 KB | 2026-11-14 技术报告（正文未重写，页首有时点说明） |
 | `docs/FAILURE_LEDGER_2026-12.md` | 24 KB | 失败分类台账 58 条（V383 / V390） |
 | `docs/KILL_PROPOSAL_V414_2026-12-31.md` | 6 KB | V414 中途停（K6）提案：检出力算术 + 选项（12-31 21:00 落盘） |
@@ -196,7 +197,7 @@ V249 为接一个默认关的开关使它从 `3b33bcb8` 变过一次 ⇒ 该点�
 
 | 目录 | 内容 |
 |---|---|
-| `bench/evidence/` | **460** 个证据目录（210 MB；入库 7,867 文件）；命名 `l<序号>_s<DESIGN 节号>`：`l169_s482` V413、`l170_s483` V414、`l171_s484` V415、`l172_s485` V416（本轮） |
+| `bench/evidence/` | **459** 个证据目录（210 MB；入库 7,699 文件）；命名 `l<序号>_s<DESIGN 节号>`：`l169_s482` V413、`l170_s483` V414、`l171_s484` V415、`l172_s485` V416、`l174_s487` V417（本轮） |
 | `bench/tasks/` · `bench/heldout/` · `bench/tasks_lang/` | 任务集（9 个 jsonl，46 题）· 9 个 heldout · 1 个语言领域 |
 | `bench/carrier_proto/` | 可演化载体原型；**冻结 8 文件**：`carrier.py` `env.py` `env_v1.py` `evolve.py` `evolve_v1.py` `gate.py` `mutate.py` `run_v369.py` |
 | `bench/theta_layer/` · `bench/attrib/` · `bench/specgen/` · `bench/placebo/` · `bench/scorers/` | θ 慢环 · 反事实归因 · 题面生成 · 安慰剂 · 打分器 |
@@ -280,7 +281,7 @@ RESULTS_*.md    结论 + 自踩 + 边界
 
 ---
 
-## 七、历史轮次表（V248 ~ V416；门禁逐行对拍，⛔ 手改）
+## 七、历史轮次表（V248 ~ V417；门禁逐行对拍，⛔ 手改）
 
 > 本表自 V248 起逐轮一行（V249 / V305 两条保留原格式；V305 已由 V307 勘误）。
 > V304 起每行带 `（CI：`<sha>` → run **<N>**）` 自证段；V343 起尾列带 `§` 引用。
@@ -454,6 +455,7 @@ RESULTS_*.md    结论 + 自踩 + 边界
 | **V414** | **F1 档 A′（2160 题档）起跑轮：新题 test_slot 2160 × 8 pass 已起跑（真实 LLM 采集进行中；`qwen2.5:7b`；新批 191.0h=687,600s；新问题·非 V413 重试；未出读数；Phase 1 仍停）** ① 起因：用户 2026-12-30 18:30「G2' 那题用样本放大重跑一版」→ 成本–功效算术（r=1/432、n 2160 ⇒ E[m]=5、全↑ P(m≥5)≈0.56、≈166h）→ 用户 18:30「**2160 题档开跑，跑完把成本对比发我**」。② 改动：证据 `bench/evidence/l170_s483/`（`PREREG_v414.md` `64ada586b8477068` 18:32:32 最先；`gen_v414_tasks.py` → `suite_f1_2224.jsonl` 2224 道、`d22c6c15b57a7971`；`prep_v414.py` → `split_f1_2224.json` val 64/test 2160、`c9215b361bf82f69`（seed 20261231）；三臂标定 `readings_calib_v414.json` 2224/2224 ok、`40330cc3a37108cd`；`preflight_v414.py` 12/12 + 视图 `suite_f1_test2160.jsonl` `c961215a1f7b9a47`；`collect_f1_v414.sh` / `launch_v414.py` / `analyze_v414.py`（`EXPECT_SIG` 占位待填））；backlog §20；DESIGN §483 + 纪律 946~949。③ 起跑：19:01:05 脱管（pid 47647），probe[A1] 19.15 tok/s，pass A1 19:01:43 起；8 pass 未完成、未出 `readings_v414.json`。④ 结论：**本轮为起跑轮、不起判**；预计 597,910s（166.086h）、墙钟上限 687,600s；预计 2027-01-06 傍晚完；跑完须交**成本对比表**（P7）。⛔ 起跑/标定/预检当读数；⛔ 能力进展 / fresh 复现 / Phase 1 重启（CI：`6da695c` → run **52759820681** 三档全绿） | §483/纪律 946~949 |
 | **V415** | **维护轮：查缺补漏（当前态锚 / REPORT 时点横幅 / FRONTIER 12-31 快照 / 待 638 清单；0 预算、零 LLM、零 `mw/*`、不改读数）** ① 起因：用户 2026-12-31 20:48「查缺补漏」⇒ 只读审计 `audit_v415.py` 得 pre 事实：§19.5 锚停在 V413 `1426ade`（HEAD `0416d29`，dist 2 = `_MAX_STALE_COMMITS` 上限）/ `docs/REPORT.md` 无时点标注（正文 172 轮、631+97、212、67 题、23 模块、`v6_s*` 全是 2026-11-14 时点值）/ `docs/FRONTIER_2026-12.md` §6 停在 12-27（V398 后）/ 待 638 清单散落 / §19.5 预算句 V414 括注停在起跑时点；非缺 N1~N3（A1 7 件 untracked、`EXPECT_SIG` 占位 / `probe_v414` 未写、§483 起跑节不回改）不修。② 改：`ASSESSMENT.md` §19.5 锚→V414 补记录 `0416d29` + 预算句补「A1 完 rc=0 76437s、B1 12-31 16:22:29 起」（进度面非读数）+ §19.4 V415 条；`docs/REPORT.md` 页首「时点说明」横幅（正文零改）；`docs/FRONTIER_2026-12.md` +§7 2026-12-31 快照（§1~§6 零改）；`docs/DESIGN_BACKLOG_2026-12.md` +§21 待 638 清单（只汇总）；DESIGN §484 + 纪律 950~953；证据 `bench/evidence/l171_s484/`（`PREREG_v415.md` 跑前落盘 / `audit_v415.py` → `readings_v415.json` / `probe_v415.py` → `readings_v415_probe.json` / `RESULTS_v415.md` / `readings_v415_delivery.json`）；VERDICTS **443** 轮。③ 读数：pre→post 翻转全过；**未动 V414 采集**（pid 47647 在跑；A1 完、B1 进行中，未出读数）。④ 门禁 rc=0（契约 871/0、锚层 100/0、3b 0 漂移、3c 443 轮、3d 396/396）；冻结 8 8/8、`mw/*` 零 diff、`harness_sha` 仍 `b1a08766bafcf29d`；探针 21/21（CI：`92f03a2` → run **52969317228** 三档全绿） | §484/纪律 950~953 |
 | **V416** | **维护轮：文件整理 + README 重写（0 预算、零 LLM、零 `mw/*`、不改读数/判决/旧证据）** ① 起因：用户 2026-12-31 21:24「整理所有的文件，重写最新的readme」⇒ 先落 `PREREG_v416.md`（21:26，改文档前）与 `inventory_v416.py --stage pre`（`readings_v416_pre.json`）：README 343,525 B / 427 行 / 历史表 162 行；工作树 17 项（16 件并行落盘件 + 本轮证据目录）。② 改：**README 整体重写**（产品摘要、当前状态一页、预算、三条循环、L0~L5、待 638、怎么跑、仓库地图、证据复核、边界、否证精选、历史表）；历史表 162 行**逐字节保留** + 新行 V416（原 427 行 → 新体量见 `readings_v416.json`）；**并行落盘件 16 件原样入库**：K6 停止记账（`bench/evidence/l170_s483/RESULTS_v414.md`、`docs/KILL_PROPOSAL_V414_2026-12-31.md`）、T3 草案（`docs/PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md`）、A1 采集件 11 件（`l170_s483/`：`ansrs_A1.jsonl`/`runs_A1.jsonl`/`run_A1.log`/`run_B1.log`/`power_guard.log`/`console_v414.log`/`timeline.txt`/`elapsed_sum.txt`/`copy_check.txt`/`rc_A1.txt`/`holdout_A1.json`）、`docs/FRONTIER_2026-12.md` §8、`docs/DESIGN_BACKLOG_2026-12.md` P1 补丁；`ASSESSMENT.md` §19 滚动 5 处→V416、§19.4 加 V416 条、§19.5 锚→V415 补记录 `3ff21f6`（复核 V416）+ 预算句 V414 括注→K6 停（实耗 76,437s / 余 611,163s 留账）；DESIGN §485 + 纪律 954~958；`docs/VERDICTS.md` 重生成 **444** 轮；证据 `bench/evidence/l172_s485/`（`inventory_v416.py` → `readings_v416.json` / `probe_v416.py` → `readings_v416_probe.json` / `RESULTS_v416.md` / `readings_v416_delivery.json`）。③ 读数：历史表 162 行逐字节保留 ✅；旧证据/旧读数 sha16 全不变；`mw/*` 零 diff、冻结 8 8/8、`harness_sha` 仍 `b1a08766bafcf29d`；并行件 sha16 入库前后一致。④ 门禁 rc=0（契约 871/0、锚层 100/0、撤回态 396 条、3b 0 漂移、3c 444 轮、3d 396/396）；探针 27/27（CI：`6f02e31` → run **52974892241** 三档全绿） | §485/纪律 954~958 |
+| **V417** | **设计轮：最新前沿检索 + L0→L5 打通设计（0 预算、零 LLM、零 `mw/*`、未实施、未批、不改读数/判决/旧证据）** ① 起因：用户 2026-12-31 23:38「查找最新最前沿资料打通L0到L5」⇒ 先落 `PREREG_v417.md`（mtime 23:43:16）。② 检索：4 次公开检索（自改进/RSI · 自省自诊自修 · 自主目标/自生成课程 · 长期记忆/维护）→ `research_v417.json` 34 条坐标 F25~F58（三档证据等级、二手已标、摘要级未精读）。③ 主设计：`docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md`——L0~L5 现状与断点、前沿四组 + 必读负结果七条、五条桥 B1~B5、最小垂直切片 V-SLICE-1（7 步 G0~G6 拟闸）、拍板表 档 0/A/B/C/D（全未批；建议 0 或 A）。④ 追加：FRONTIER §9（F25~F58 表 + 增量读法 + 不声称）、backlog §22（拍板选项表）、ASSESSMENT §19 滚动 → V417 + §19.4 V417 条 + §19.5 锚 → V416 补记录 `e312a00` + 预算句 0h、DESIGN §487 + 纪律 959~966、VERDICTS 重生成 445 轮、README 1.1/1.2/3.2/历史表。⑤ 读数：34 坐标编号唯一；证据 `bench/evidence/l174_s487/`（`PREREG_v417.md` / `research_v417.json` / `facts_v417.py` / `probe_v417.py` / `readings_v417*.json` / `RESULTS_v417.md` / `readings_v417_delivery.json`）；旧读数/旧证据零改、`mw/*` 零 diff、冻结 8 8/8、`harness_sha` 仍 `b1a08766bafcf29d`。⛔ 能力进展 / L3 修好 / L4 打通 / L5 自主 / fresh 复现 / Phase 1 重启；0h、不动余额（CI：填于提交后） | §487/纪律 959~966 |
 
 ---
 

@@ -74,5 +74,5 @@
 
 ## 八、提交与 CI
 
-- 主体：**PENDING**（填于提交后）
-- 补记录：**PENDING**（填于提交后；CI 5 处 + README 最近核验 → V417 + `readings_v417_delivery.json`）
+- 主体：`7012311` → run **52994190421**（py3.11 / py3.12 / py3.13 三档全绿）
+- 补记录（本枚）：填 CI 5 处 + README 最近核验 → V417 + `readings_v417_delivery.json`；隔离副本门禁与探针复核（见 `readings_v417_delivery.json`）

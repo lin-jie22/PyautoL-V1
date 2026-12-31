@@ -1,0 +1,64 @@
+{
+  "round": "V417",
+  "section": "§487",
+  "kind": "design_round_frontier_search_l0_l5_bridge",
+  "llm_round": false,
+  "non_verdict": true,
+  "pilot_only": false,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "0 预算设计轮：前沿检索（4 次 → research_v417.json 34 坐标 F25~F58，摘要级/二手已标）+ L0→L5 打通设计（docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md 28,171B/237 行：三断点 / 五桥 B1~B5 / V-SLICE-1 / 拍板表 档 0/A/B/C/D 全未批）；FRONTIER §9、backlog §22、DESIGN §487 + 纪律 959~966、ASSESSMENT §19 滚动→V417+§19.5 锚 V416 e312a00、README 445 轮/历史表 164 行、VERDICTS 445；零 LLM/零 mw/*/零采集/不动余额；不改旧读数/旧判决/旧证据；主设计补 §2 标题并修 3 个悬空坐标（W3/W4）、体量同步 27,822B/235L→28,171B/237L（W5）、README 证据目录 459（W6）、pre 重建与 verdicts 444 修正（W1/W2）；门禁/探针/读数在隔离副本（HEAD 7012311 + 补记录文本，mw 还原基线，并行线文件移除）复跑 34/34 rc=0",
+  "probe": {
+    "passed": 34,
+    "total": 34,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 in isolated copy /tmp/v417_gate2 (HEAD 7012311 + 补记录文本, mw/ tests/ restored, parallel-line files removed): contract 871/0, anchor 100/0, 3b 68 declarations 0 drift, 3c 445 rounds, 3d 396/396, all pass; gen_verdicts --check rc=0 (445). Real worktree check_counts rc=1 caused solely by parallel line mw/* changes (harness_sha 25d5f113e62d302a vs declared b1a08766bafcf29d), not by V417 files",
+  "ci": {
+    "subject_sha": "7012311",
+    "run": 52994190421,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/VERDICTS.md",
+    "docs/FRONTIER_2026-12.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md",
+    "bench/evidence/l174_s487/PREREG_v417.md",
+    "bench/evidence/l174_s487/research_v417.json",
+    "bench/evidence/l174_s487/facts_v417.py",
+    "bench/evidence/l174_s487/readings_v417_pre.json",
+    "bench/evidence/l174_s487/readings_v417.json",
+    "bench/evidence/l174_s487/probe_v417.py",
+    "bench/evidence/l174_s487/readings_v417_probe.json",
+    "bench/evidence/l174_s487/RESULTS_v417.md",
+    "bench/evidence/l174_s487/readings_v417_delivery.json"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "bb1b79f631b29465",
+    "DESIGN.md": "be27b5a1a1150390",
+    "README.md": "ca46c1add34064d3",
+    "docs/VERDICTS.md": "01e9633b12554ebf",
+    "docs/FRONTIER_2026-12.md": "95511798217c4f15",
+    "docs/DESIGN_BACKLOG_2026-12.md": "333289bebd51b931",
+    "docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md": "32dcdda2b0e9a86f",
+    "bench/evidence/l174_s487/PREREG_v417.md": "862f645bf0800a20",
+    "bench/evidence/l174_s487/research_v417.json": "83774aa88482a81f",
+    "bench/evidence/l174_s487/facts_v417.py": "61b0809f27848f45",
+    "bench/evidence/l174_s487/readings_v417_pre.json": "0a2c7556c8b6b709",
+    "bench/evidence/l174_s487/readings_v417.json": "659da865f12189a2",
+    "bench/evidence/l174_s487/probe_v417.py": "01975c3524c07db4",
+    "bench/evidence/l174_s487/readings_v417_probe.json": "6c272420403da6ce",
+    "bench/evidence/l174_s487/RESULTS_v417.md": "7eb493073914834f"
+  }
+}

@@ -53252,7 +53252,7 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 - 自踩 W1~W4（见 `RESULTS_v419.md`）：W1 预测正例 18 条，实测 32/32（负控预测 ≥12 实测 32/32）；W2 `run_v419.py` 首跑 `SyntaxError`（打印字典字面量写错）——修后跑通，非读数；W3 初版 R5 穷举写 n≤10（`enum_pairs=65`），PREREG 写 n≤12 ⇒ 把实现补到 n≤12 得 `enum_pairs=90`、失配仍 0（两次读数 65→90 均记，未改判据）；W4 装置 `FAILURE_CLASSES` 抄录顺序与权威 `LABELS` 不一致（`double_layer`/`not_a_failure` 对调），探针 `vocab_matches_authority` 首跑即红 ⇒ 改词表为与权威同序后重跑、复跑探针 40/40。
 - 门禁（真实工作树，T3/P4 残留文件保留但 mw/* 干净）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 68 处声明 0 漂移、3c **447** 轮、3d 396/396；冻结 8 8/8；`mw/*` 零 diff；`harness_sha` 仍 `b1a08766bafcf29d`。
 - 探针 `probe_v419.py` → **40/40**；`gen_verdicts --check` rc=0（**447** 轮）。
-- **CI**：主体 PENDING（填于提交后）。补记录（本枚）填 CI + README 最近核验→V419 + `readings_v419_delivery.json`。
+- **CI**：主体 `57784cc` → run **53004272907**（py3.11 / py3.12 / py3.13 三档全绿）；补记录（本枚）填 CI + README 最近核验→V419 + `readings_v419_delivery.json`。
 
 **972.** ⭐ 「继续」只落事先在拍板表/设计文档里明列过的 0h 装置项；⛔ 把「继续」读成新批 LLM 采集、新档、新题集（本轮：只落 B1 协议/判据装置，⛔ 未批 档 B/C/D）。
 **973.** ⭐ 协议装置分「schema 层 + 应用层」两层：schema 只查形状/键集/受控词表，值域与可应用性交回既有 `apply_edit`（单一实现）；装置受控词表须与权威源探针逐项相等（`LABELS` / `OPS_NAMES` / `EDIT_KEYS`）。

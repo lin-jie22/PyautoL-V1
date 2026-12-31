@@ -1,0 +1,72 @@
+{
+  "round": "V419",
+  "section": "§489",
+  "kind": "tier_a_ext_0h_apparatus_l3_protocol",
+  "tier": "A-extension",
+  "approval": "user 2027-01-01 00:52 「继续」 ⇒ 只落 0h 装置层（B1 协议/判据装置；属 V417 拍板表 档 A「0h 装置」类延伸；⛔ 未批 档 B/C/D；⛔ 未开 LLM pilot；⛔ 未动余额）",
+  "llm_round": false,
+  "pilot_only": false,
+  "non_verdict": true,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "0 预算装置轮（零 LLM、零 mw/*、零采集、不动余额）：B1 协议/判据装置 bench/l3_protocol/（protocol.py 协议 schema；eir.py F49 should_iterate + mcnemar_one_sided + paired_compare；selftest.py；纯 stdlib、不 import mw）；自检 32/32、负控 32/32；重放 R1 V402 语料 valid 44/invalid 56 逐位 100/100（含 validate_why）、R2 V403 valid 97/invalid 3 逐位 100/100、R3 V405 谱系 schema/apply/cand/cand_sha/parent_sha/edit_op 全 100/100（accepted [1,73..77]，终载体 8bb1871d3b900558）、R4 整包协议 100/100 + 负控 5/5 拒、R5 McNemar 穷举 n<=12 90 对 0 失配；W1（预测正例 18 实测 32/32）、W2（run 首跑 SyntaxError）、W3（R5 初版 n<=10 65 对 → 补到 n<=12 90 对，两次均记）、W4（FAILURE_CLASSES 抄录顺序与 LABELS 不一致，探针首跑红 → 同序后复跑 40/40）；⛔ 装置读数当能力判决/L3 修好；DESIGN §489 + 纪律 972~976；backlog §24；ASSESSMENT 滚动 V419 + §19.5 锚 V418 b47a62f；README 447 轮 / 历史表 166 行 / 最近核验→V419；VERDICTS 447；探针 40/40；真实工作树门禁 rc=0",
+  "probe": {
+    "passed": 40,
+    "total": 40,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 in real worktree (HEAD 57784cc + delivery text; T3/P4 leftover files kept untouched, mw/ clean): contract 871/0 GREEN, anchor 100/0 GREEN, 3b 68 declarations 0 drift, 3c 447 rounds, 3d 396/396, all pass; frozen 8 8/8, harness_sha b1a08766bafcf29d",
+  "ci": {
+    "subject_sha": "57784cc",
+    "run": 53004272907,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/VERDICTS.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "bench/l3_protocol/__init__.py",
+    "bench/l3_protocol/protocol.py",
+    "bench/l3_protocol/eir.py",
+    "bench/l3_protocol/selftest.py",
+    "bench/evidence/l176_s489/PREREG_v419.md",
+    "bench/evidence/l176_s489/run_v419.py",
+    "bench/evidence/l176_s489/readings_v419.json",
+    "bench/evidence/l176_s489/replay_v402_v419.jsonl",
+    "bench/evidence/l176_s489/replay_v403_v419.jsonl",
+    "bench/evidence/l176_s489/replay_v405_v419.jsonl",
+    "bench/evidence/l176_s489/probe_v419.py",
+    "bench/evidence/l176_s489/readings_v419_probe.json",
+    "bench/evidence/l176_s489/RESULTS_v419.md",
+    "bench/evidence/l176_s489/readings_v419_delivery.json"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "10e1227bf9b382a4",
+    "DESIGN.md": "494910b21db8ad54",
+    "README.md": "a54d9735495be547",
+    "docs/VERDICTS.md": "f621731bef3b1703",
+    "docs/DESIGN_BACKLOG_2026-12.md": "2770c07e1b9bd91e",
+    "bench/l3_protocol/__init__.py": "3ae012f240b7a59c",
+    "bench/l3_protocol/protocol.py": "ccfbc07a7974fb63",
+    "bench/l3_protocol/eir.py": "9a8ed574dbea19b0",
+    "bench/l3_protocol/selftest.py": "74afa52245d28239",
+    "bench/evidence/l176_s489/PREREG_v419.md": "2a6fc5759810a81a",
+    "bench/evidence/l176_s489/run_v419.py": "99cc554c9cae7ca3",
+    "bench/evidence/l176_s489/readings_v419.json": "3671380910085e82",
+    "bench/evidence/l176_s489/replay_v402_v419.jsonl": "2acd7e281796cd7c",
+    "bench/evidence/l176_s489/replay_v403_v419.jsonl": "57637b18b67a72a2",
+    "bench/evidence/l176_s489/replay_v405_v419.jsonl": "dfaf0e64bff93ee5",
+    "bench/evidence/l176_s489/probe_v419.py": "cb4b5943f023f01f",
+    "bench/evidence/l176_s489/readings_v419_probe.json": "b6630b5887da09b0",
+    "bench/evidence/l176_s489/RESULTS_v419.md": "4e2d3c6e53369490"
+  }
+}

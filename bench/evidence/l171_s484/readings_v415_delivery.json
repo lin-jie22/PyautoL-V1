@@ -1,0 +1,61 @@
+{
+  "round": "V415",
+  "section": "§484",
+  "kind": "maintenance_gap_audit",
+  "llm_round": false,
+  "non_verdict": true,
+  "pilot_only": false,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "维护轮：查缺补漏（0 预算/零 LLM/零 mw/*；不改读数/判决；修 F1~F5：§19.5 锚→V414 0416d29 + A1/B1 进度括注、REPORT 时点横幅、FRONTIER §7 快照、backlog §21 待 638 清单、五处文档+VERDICTS 443）；V414 采集继续（A1 完/B1 进行中，未结算未出读数）",
+  "probe": {
+    "passed": 21,
+    "total": 21,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 (contract 871/0, anchor 100/0, 3b 70 declarations 0 drift, 3c 443 rounds, withdraw 396/396); gen_verdicts --check rc=0 (443); first gate run rc=1 on 3b sec19 rolling ref (V414 vs table row V415) fixed by one-line edit (W4)",
+  "ci": {
+    "subject_sha": "92f03a2",
+    "run": 52969317228,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "docs/FRONTIER_2026-12.md",
+    "docs/REPORT.md",
+    "docs/VERDICTS.md",
+    "bench/evidence/l171_s484/PREREG_v415.md",
+    "bench/evidence/l171_s484/audit_v415.py",
+    "bench/evidence/l171_s484/readings_v415_pre.json",
+    "bench/evidence/l171_s484/readings_v415.json",
+    "bench/evidence/l171_s484/probe_v415.py",
+    "bench/evidence/l171_s484/readings_v415_probe.json",
+    "bench/evidence/l171_s484/RESULTS_v415.md"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "3661a93384446602",
+    "DESIGN.md": "ebff459831593c08",
+    "README.md": "f1a25cbaeb3afb9b",
+    "docs/DESIGN_BACKLOG_2026-12.md": "aeeed895283375d5",
+    "docs/FRONTIER_2026-12.md": "201f9188ae252308",
+    "docs/REPORT.md": "80fc9b27f2b93a88",
+    "docs/VERDICTS.md": "07d32af3e52f44de",
+    "bench/evidence/l171_s484/PREREG_v415.md": "bac8b1f13f281cc9",
+    "bench/evidence/l171_s484/audit_v415.py": "145543dd7e8a3de7",
+    "bench/evidence/l171_s484/readings_v415_pre.json": "1672e930a2642d0c",
+    "bench/evidence/l171_s484/readings_v415.json": "adf919dbdcf85800",
+    "bench/evidence/l171_s484/probe_v415.py": "491fb55a2ed53dc6",
+    "bench/evidence/l171_s484/readings_v415_probe.json": "51e600c8e337fecb",
+    "bench/evidence/l171_s484/RESULTS_v415.md": "ac9d7c2f60bcd997"
+  }
+}

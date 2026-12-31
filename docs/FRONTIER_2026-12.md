@@ -159,3 +159,54 @@
 - 未变：**Phase 1 仍停**；可演化载体 fresh 样本未复现（V372/373/386/398/413）；产品位置 L0~L4 ✅ / L3 ⚠️半 / L5 ⚠️最小；可报量级仍只有 V333 +0.1065（开卷）与 V359 +0.1315（开卷薄余量）。
 - 现状一句话：缺的仍是**上游产生知识**（θ 慢环 / 诊断-抽象 / 自适应），不在底层验证与测量；V414 跑完见 `bench/evidence/l170_s483/RESULTS_v414.md`（届时另开新节）。
 - 不声称：⛔ 把本节当新读数；⛔ RSI L2+ / AGI；⛔ Phase 1 重启；⛔ 称 §1~§3 的旧表已更新（那属 backlog §21 A8，待 638）。
+
+## 8 2026-12-31 前沿补检 + V414 K6 停止补记（V415 维护轮追加）
+
+> 检索日 **2026-12-31**（公开检索，摘要级；未逐篇精读原文）。本节不改 §1~§7；⛔ 把本节当新能力读数。
+> V414 状态更新：**已于 2026-12-31 21:02 经用户拍板 K6 中途停**（非 K1~K5；实耗 21.23h / 上限 191h 的 11.1%，省 169.77h）；停止记录与成本账见 `bench/evidence/l170_s483/RESULTS_v414.md`；检出力算术（r=1/432 下 P(G2' 过) 1.2%~56%、80% 功效需 n≈18,160 题）见 `docs/KILL_PROPOSAL_V414_2026-12-31.md`。
+
+### 8.1 新坐标（2026-12 公开工作，摘要级）
+
+| 编号 | 工作 | 一句话读数 / 主张 |
+|---|---|---|
+| F11 | Surina et al., *Waiting for Gödel: Do Self-Improving Agents Improve at Improving?*（arXiv:2612.06167，2026-12-03） | 把 agent 拆成 **editor（做修改的）与 target（被改的）**两个角色：比较「初始 editor」与「自改后 editor」对**同一批 target** 的编辑质量，才能隔离「改进能力本身」；实测：自改在验证任务上全模型涨分，但**进化后的 editor 并不产出更好的编辑**（5 模型 × 3 基准），只少花 token；且**一个 prompt 改动就大幅收窄已报道的 editor 优势** ⇒ 基准涨分 ≠ 会改进 |
+| F12 | Zhou et al., *CLS-RSI: Complementary Learning Systems for RSI*（arXiv:2612.35114，2026-12-21） | 双速更新：**fast wake** 只在「修好多于修坏」（配对探针：近期失败 + 已解任务，量 negative flip）时收 scoped skill/code；**slow sleep** 只在留出集损失 ≤ 重评噪声时把 skill 升入常驻核。9 基准胜 12 个自改进方法（均分 77.11 vs 68.35） |
+| F13 | Yu & Choi, *PESCO-RSI: Constitutional Multi-Order RSI*（arXiv:2612.11856，2026-12-07） | 不可变 **SHA-256 钉死的验证内核（Ring 0）** vs 可变策略（Order 1/2/3）；单次暴露 holdout 账本、online FDR、fail-closed kill-switch；实测拦截「+14.06pp 截断假象掩盖 −24.62pp 完成率崩塌」 |
+| F14 | *RSIBench: Can AI Agents Improve Their Own Harnesses?*（arXiv:2612.41450，2026-12-24；61 作者） | harness-RSI 基准，**RSI lift = 最终 harness 留出分 − 初始留出分**：Claude Opus 5 +8.33pp；GPT-5.5 仅 +0.55pp 且 Science 留出 **−8.33pp** ⇒ lift 强依赖模型，训练任务涨分普遍不代表泛化 |
+| F15 | *Language Models Can Rewrite Their Own Weights*（arXiv:2611.21885，2026-11；UIUC/CMU/Stanford 等） | self-rewriting：27B 无梯度自改权重，490 道预固定留出题 +6.6pp；**规模阈值：2B 不改、4B/9B 把自己改坏、只有 27B 有效**（Qwen3.5 系）⇒ 自改能力在该家族呈规模涌现 |
+| F16 | Zhang et al., *Who Verifies the Verifier? Co-Evolving Inspectable Graders*（arXiv:2610.11464，NeurIPS 2026 WS） | 自演化 agent 卡点集中在 grader；同系列 Double-Ratchet / Ratchet：锚点关掉后评测器全放行、下游照涨分 |
+| F17 | Wang et al., *CUA-SEE: Self-Evolving Evaluation Environments*（arXiv:2611.30962） | 评测环境与 agent 共演化：任务扩展 + 诊断分辨率 + **可执行 verifier 共演化（对抗验证）**三目标解耦 |
+| F19 | Xu et al., *Experience Rot*（arXiv:2611.20922，2026-11-16） | 工具静默变更后，**有经验的 agent 23% vs 新手 63%**：照抄旧调用、还报成功；经验量越大越糟 ⇒ 经验是可测量的负债（负迁移） |
+| F20 | *STRATA: Self-Maintaining Structured Experience Graphs*（arXiv:2610.19386） | 单层经验池随题集增长急剧退化 + 灾难性负迁移；三层图（原子 skill/工作流/元框架）+ **对比边**（方向相反的可混经验）修复：ScienceWorld 78.7→96.7 |
+| F21 | Diei, *When Does Query Expansion Help Agent Memory?*（arXiv:2611.40323） | 「**query 与记忆写在不同的语言里**」（trace↔自然语言问题）——与 V1 V319 判定同型；实测：扩查询只帮 5.3% 的 query、伤 4.2%，top-1 闸无可靠增益 ⇒ **读端扩查询上限极低** |
+| F22 | Liu, *Agents Cannot Hand Over What They Have Not Yet Understood*（arXiv:2611.18642） | 交接摘要丢掉的规则多因「尚未理解」；让写者看原始记录（而非只看上一条摘要）恢复 44~83% 差距 ⇒ 蒸馏应从原始记录重写，不该链式蒸馏 |
+| F23 | 张江等， *Self-Reference in LLMs: The Introspection Threshold*（arXiv:2607.04277） | 理论线：持续自演化需要跨越「自省阈值」——自指 → 自省 → 自我改进；与 V1 V79/V87 的同源墙在理论上同构 |
+| F24 | SealedLoop 批评（redreamality 2026-12，72 万条执行记录账本） | 密封裁判防的是「对尺子做手脚」，**不防「尺子测错了能力」**：捷径本来就在评测集里时，密封照样奖励它 ⇒ 闸 ≠ 效度 |
+
+### 8.2 对照更新（在 §2 表之上的增量；不改旧表）
+
+| 新坐标 | 对 V1 的增量读法 |
+|---|---|
+| F15 | **直接背书「模型换代主实验」**：自改能力呈规模阈值（2B 不改 / 4B 9B 改坏 / 27B 才行），V1 冻结 7b 处于阈值之下是**可检验预测**——把 14b（V236 已有 2/8 vs 7b 0/8）升格为主实验的优先级因此上调 |
+| F11 | 给 L3「改」半提供了**可隔离的方法论**：editor/target 分离测「改进能力本身」，与 V235「闭环能转 ≠ 变强」互证；V1 的 O3 诊断-抽象线（D7）可按 editor/target 口径重述 |
+| F12 | 与 D3 θ-B 双速设计**同构且给了具体闸判据**（wake：修>坏配对探针 + negative flip；sleep：留出损失 ≤ 重评噪声）——θ-B 设计文档可对拍补丁 |
+| F13 | V1 三区分离 + 冻结 sha16 + K1~K5 与 Ring 0 + kill-switch 同型（独立收敛）；其「单次暴露 holdout 账本」与 V1「test 只读一次」同纪律 |
+| F21 | **坐实 V319 是公认难题且方向明确**：读端扩查询上限 5.3% ⇒ 修复应走**写端结构化**（F20 typed edges / 对比边），不是调查询 |
+| F19 | V1 累积线的**新增风险项**：知识/技能跨版本复用需带「接口变更检测」；V1 的 withdrawal 态只证「撤了会红」，未测「环境变了经验变毒」 |
+| F22 | 对 V87（惯例承载物被蒸馏器删掉）的增量解法：**从原始记录重写**而非链式蒸馏——V1 的 distill() 可对照修补 |
+| F24 | D4 verifier 边界设计的**新增前提**：B1~B6 防篡改 ≠ 防效度；需补「尺子测的是不是想要的能力」这一层（捷径检测） |
+
+### 8.3 修复清单（补全修复；按可执行性分层，⛔ 均未实施）
+
+| 层 | 项 | 依据 | 状态 |
+|---|---|---|---|
+| **T0 已做（本轮 0 预算）** | ① V414 K6 停 + RESULTS 记账 ② 本节前沿补检 + 修复清单 | 检出力算术；F11~F24 | ✅ 本轮落盘 |
+| **T1 0 预算、待点头即可做** | ① D3 θ-B 设计补丁：对拍 F12 wake/sleep 闸判据（negative flip 探针 + 重评噪声阈）② O3/D7 按 F11 editor/target 口径重述 ③ D4 补 F24 前提（闸≠效度 → 捷径检测层）④ distill() 修补设计按 F22（从原始记录重写） | F11/F12/F22/F24 | ⛔ 设计文档补丁，0 预算，待拍板 |
+| **T2 花钱、待 638 拍板** | ① **14b 模型换代 L3 主实验**（~70h 折算）：F15 把「模型阈值」从猜测变成文献坐标；V236 已有 14b 2/8 vs 7b 0/8 的先导读数 ② T3 新题集（64/64，13.81h）：F14 坐实「lift 必须在 held-out 上量」，新题集是一切累积/自省读数的分母 | F15/F14 | ⛔ 未批不开跑 |
+| **T3 结构修复（大、须立项）** | ① 检索写读词汇域不相交（V319）→ 按 F20/F21 走**写端结构化**（typed 边 + 对比边），先解耦 AZ26 契约再动 `mw/memory.py` ② bench/evidence 209MB 分层（读数+摘要入 git，原始件外置）③ `mw/core.py` 3676 行拆分 ④ 文档可读性（README/ASSESSMENT 单行 >2000 字符 → 索引层拆分） | F20/F21 + 本轮架构评审 | ⛔ 动 `mw/*` 须换代 `harness_sha` + 用户拍板 |
+
+### 8.4 不声称
+
+- ⛔ 本节引用只作**坐标**（摘要级、未精读原文），不等于 V1 已验证其任何主张；
+- ⛔ 不声称任何缺口被补上 / RSI L2+ / AGI / Phase 1 重启（Phase 1 仍停；fresh 未复现 V372/373/386/398/413 不变）；
+- ⛔ 8.2 的「读法」是对照性看法（已标注），不是 V1 读数；8.3 全部 ⛔ 未实施。

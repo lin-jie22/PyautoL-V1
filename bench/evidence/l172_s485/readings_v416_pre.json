@@ -1,0 +1,193 @@
+{
+  "pre": {
+    "stage": "pre",
+    "ts": "2026-12-31 21:27:20",
+    "git_head": "3ff21f6",
+    "git_head_date": "2026-12-31",
+    "git_status": [
+      " M bench/evidence/l170_s483/console_v414.log",
+      " M bench/evidence/l170_s483/power_guard.log",
+      " M bench/evidence/l170_s483/run_A1.log",
+      " M bench/evidence/l170_s483/timeline.txt",
+      " M docs/DESIGN_BACKLOG_2026-12.md",
+      " M docs/FRONTIER_2026-12.md",
+      "?? bench/evidence/l170_s483/RESULTS_v414.md",
+      "?? bench/evidence/l170_s483/ansrs_A1.jsonl",
+      "?? bench/evidence/l170_s483/copy_check.txt",
+      "?? bench/evidence/l170_s483/elapsed_sum.txt",
+      "?? bench/evidence/l170_s483/holdout_A1.json",
+      "?? bench/evidence/l170_s483/rc_A1.txt",
+      "?? bench/evidence/l170_s483/run_B1.log",
+      "?? bench/evidence/l170_s483/runs_A1.jsonl",
+      "?? bench/evidence/l172_s485/",
+      "?? docs/KILL_PROPOSAL_V414_2026-12-31.md",
+      "?? docs/PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md"
+    ],
+    "readme": {
+      "bytes": 343525,
+      "lines": 427,
+      "sha16": "f1a25cbaeb3afb9b",
+      "hist_rows": 162,
+      "hist_first": "| **V248** | **动作空间压到一行**：只输出 `LINE:` / `EXPR:`，替换由装置执行 | **10/16** 达 6/6（对照臂 A/N 均 **0/16**） | **首次转正** |",
+      "hist_last": "| **V415** | **维护轮：查缺补漏（当前态锚 / REPORT 时点横幅 / FRONTIER 12-31 快照 / 待 638 清单；0 预算、零 LLM、零 `mw/*`、不改读数）** ① 起因：用户 2026-12-31",
+      "has_v416_row": false,
+      "recent_ci_line": "| `.github/workflows/ci.yml` | ✅ **三档全绿**（badge 实时；逐轮 run 见下方历史表；最近核验：V415 `92f03a2` → run **52969317228**；V270 时点为 run 46426099817 / `32689cc`） | py3.11 / 3.12",
+      "arms_line_count": 1,
+      "sections": [
+        "## 产品摘要（30 秒读完）",
+        "## 一、现在到底走到了哪一步",
+        "## 二、自省：把「改不动」拆成三步之后",
+        "## 三、怎么跑",
+        "## 四、证据怎么复核",
+        "## 五、目录",
+        "## 六、边界（先读再评估）",
+        "## 七、已否证的假设（summary，省得重开）",
+        "## 八、许可"
+      ]
+    },
+    "docs": [
+      {
+        "name": "DESIGN_BACKLOG_2026-12.md",
+        "bytes": 94837,
+        "lines": 879,
+        "sha16": "4a2d69a3dd4d94a4",
+        "tracked": true
+      },
+      {
+        "name": "FAILURE_LEDGER_2026-12.md",
+        "bytes": 24076,
+        "lines": 99,
+        "sha16": "f172e4b4036ed0aa",
+        "tracked": true
+      },
+      {
+        "name": "FRONTIER_2026-12.md",
+        "bytes": 30255,
+        "lines": 212,
+        "sha16": "453ca37728abed6e",
+        "tracked": true
+      },
+      {
+        "name": "KILL_PROPOSAL_V414_2026-12-31.md",
+        "bytes": 5949,
+        "lines": 76,
+        "sha16": "0b18e255ff15e4a1",
+        "tracked": false
+      },
+      {
+        "name": "PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md",
+        "bytes": 6971,
+        "lines": 95,
+        "sha16": "ec4ded06ca969a61",
+        "tracked": false
+      },
+      {
+        "name": "REPORT.md",
+        "bytes": 12140,
+        "lines": 256,
+        "sha16": "80fc9b27f2b93a88",
+        "tracked": true
+      },
+      {
+        "name": "VERDICTS.md",
+        "bytes": 59052,
+        "lines": 467,
+        "sha16": "07d32af3e52f44de",
+        "tracked": true
+      },
+      {
+        "name": "gen_verdicts.py",
+        "bytes": 7203,
+        "lines": 158,
+        "sha16": "a98c06e28f634706",
+        "tracked": true
+      }
+    ],
+    "evidence_dirs": 460,
+    "tracked_total": 7921,
+    "top_level": [
+      ".DS_Store",
+      ".github",
+      ".gitignore",
+      ".workbuddy",
+      "ASSESSMENT.md",
+      "DESIGN.md",
+      "LICENSE",
+      "README.md",
+      "__pycache__",
+      "agents.example.json",
+      "agents.json",
+      "az32_big.bin",
+      "bench",
+      "bench_out",
+      "build",
+      "demo",
+      "docs",
+      "external",
+      "logs",
+      "mw",
+      "pyautol_v1.egg-info",
+      "pyproject.toml",
+      "quickstart.sh",
+      "run.py",
+      "run_tests.sh",
+      "site",
+      "state",
+      "tests",
+      "workspace"
+    ],
+    "mw_diff": "",
+    "frozen8_ok": true,
+    "harness_sha16": "b1a08766bafcf29d",
+    "key_sha16": {
+      "bench/evidence/l169_s482/readings_v413.json": "c8b3853dc0d2c0aa",
+      "bench/evidence/l169_s482/RESULTS_v413.md": "38e0b08f557a822a",
+      "bench/evidence/l171_s484/readings_v415.json": "adf919dbdcf85800",
+      "bench/evidence/l171_s484/PREREG_v415.md": "bac8b1f13f281cc9",
+      "bench/evidence/l171_s484/RESULTS_v415.md": "6332ecda0bfd9059",
+      "bench/evidence/l170_s483/PREREG_v414.md": "64ada586b8477068",
+      "bench/evidence/l170_s483/collect_f1_v414.sh": "1ccba4c4041dc491",
+      "bench/evidence/l170_s483/analyze_v414.py": "7edc5d804c0dccfe",
+      "bench/evidence/l170_s483/readings_v414_preflight.json": "d2b93d55f7c5bf5c",
+      "bench/evidence/l170_s483/suite_f1_test2160.jsonl": "c961215a1f7b9a47",
+      "bench/evidence/l154_s467/readings_v398.json": "1810b54d651d163c",
+      "bench/evidence/l163_s476/suite_f1.jsonl": "31f95be489955409"
+    },
+    "pending_expect_present": {
+      "docs/KILL_PROPOSAL_V414_2026-12-31.md": true,
+      "docs/PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md": true,
+      "docs/FRONTIER_2026-12.md": true,
+      "docs/DESIGN_BACKLOG_2026-12.md": true,
+      "bench/evidence/l170_s483/RESULTS_v414.md": true,
+      "bench/evidence/l170_s483/ansrs_A1.jsonl": true,
+      "bench/evidence/l170_s483/runs_A1.jsonl": true,
+      "bench/evidence/l170_s483/run_A1.log": true,
+      "bench/evidence/l170_s483/run_B1.log": true,
+      "bench/evidence/l170_s483/power_guard.log": true,
+      "bench/evidence/l170_s483/console_v414.log": true,
+      "bench/evidence/l170_s483/rc_A1.txt": true,
+      "bench/evidence/l170_s483/copy_check.txt": true,
+      "bench/evidence/l170_s483/elapsed_sum.txt": true,
+      "bench/evidence/l170_s483/holdout_A1.json": true,
+      "bench/evidence/l170_s483/timeline.txt": true
+    },
+    "pending_tracked": {
+      "docs/KILL_PROPOSAL_V414_2026-12-31.md": false,
+      "docs/PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md": false,
+      "docs/FRONTIER_2026-12.md": true,
+      "docs/DESIGN_BACKLOG_2026-12.md": true,
+      "bench/evidence/l170_s483/RESULTS_v414.md": false,
+      "bench/evidence/l170_s483/ansrs_A1.jsonl": false,
+      "bench/evidence/l170_s483/runs_A1.jsonl": false,
+      "bench/evidence/l170_s483/run_A1.log": true,
+      "bench/evidence/l170_s483/run_B1.log": false,
+      "bench/evidence/l170_s483/power_guard.log": true,
+      "bench/evidence/l170_s483/console_v414.log": true,
+      "bench/evidence/l170_s483/rc_A1.txt": false,
+      "bench/evidence/l170_s483/copy_check.txt": false,
+      "bench/evidence/l170_s483/elapsed_sum.txt": false,
+      "bench/evidence/l170_s483/holdout_A1.json": false,
+      "bench/evidence/l170_s483/timeline.txt": true
+    }
+  }
+}

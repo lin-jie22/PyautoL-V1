@@ -1,3 +1,8 @@
 arm=F1_tierA_test2160_T08_k4 harness_sha=b1a08766bafcf29d suite_sha16=c961215a1f7b9a47 start=2026-12-30 19:01:05
   probe[A1] samples=[19.17, 19.14, 19.15] median=19.15
 === pass A1 (holdout=off) start 12-30 19:01:43 ===
+pass=A1 arm=A rc=0 secs=76437 rc_file=0 rc_check=ok
+  probe[B1] samples=[9.96, 10.04, 10.42] median=10.04
+  speed<13 => cooldown 300s then re-probe
+  probe[B1 again] samples=[16.42, 16.23, 16.16] median=16.23
+=== pass B1 (holdout=/Users/linshaojie/V1/bench/evidence/l152_s465/suite_pool128.jsonl) start 12-31 16:22:29 ===

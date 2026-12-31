@@ -1,0 +1,377 @@
+{
+  "round": "V418",
+  "section": "§488",
+  "kind": "b3_l4_rules_0h_apparatus",
+  "ts": "2027-01-01 00:12:24",
+  "elapsed_s": 0.216,
+  "llm_round": false,
+  "pilot_only": false,
+  "non_verdict": true,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "inputs_sha16": {
+    "PREREG_v418.md": "15d598348f3a9a5c",
+    "l161_s474/lineage_v405.jsonl": "31a667989f6b789c",
+    "l161_s474/candidates_v405.jsonl": "7b29fe7b792957bd",
+    "l161_s474/pilot_meta_v405.json": "1cde4cb7412d4224",
+    "l127_s440/z_lineages_concat_sha16": "93871185d2501e3f",
+    "l169_s482/readings_v413.json": "c8b3853dc0d2c0aa",
+    "l167_s480/runs_A1.jsonl": "2dd088c55b871413",
+    "l170_s483/readings_v414_launch.json": "aa2df769245853a2",
+    "l170_s483/elapsed_sum.txt": "0280e43fe41428c8",
+    "l163_s476/suite_f1.jsonl": "31f95be489955409",
+    "l163_s476/split_f1.json": "8c6e9d68a7a484d8",
+    "l154_s467/readings_v398.json": "1810b54d651d163c"
+  },
+  "selftests": {
+    "passed": 18,
+    "total": 18,
+    "all_checks": true,
+    "checks": [
+      {
+        "name": "eb_partition",
+        "ok": true,
+        "detail": "gain=['a', 'f'] fix=['b'] tie=['c', 'd', 'e'] delta=0.09999999999999999"
+      },
+      {
+        "name": "eb_stats",
+        "ok": true,
+        "detail": "delta=0.0 se=0.408248290463863 (want 0.408248290463863) z=0.0"
+      },
+      {
+        "name": "eb_audit_ok",
+        "ok": true,
+        "detail": "ok=True reasons=[]"
+      },
+      {
+        "name": "eb_gate_zero_floor",
+        "ok": true,
+        "detail": "res=[(True, True), (False, False), (False, False), (True, True), (False, False)]"
+      },
+      {
+        "name": "eb_gate_floor",
+        "ok": true,
+        "detail": "a=True b=False c=True"
+      },
+      {
+        "name": "eb_calibrate_noise",
+        "ok": true,
+        "detail": "(0.004, 0.002, 0.004, 0.01)"
+      },
+      {
+        "name": "eb_zcrit_sane",
+        "ok": true,
+        "detail": "Z_CRIT=4.214799669993037"
+      },
+      {
+        "name": "dc_split_sorted",
+        "ok": true,
+        "detail": "A=['a', 'c'] B=['b', 'd']"
+      },
+      {
+        "name": "dc_accept_both_pos",
+        "ok": true,
+        "detail": "decision=True da=0.15000000000000002 db=0.25 full=0.2"
+      },
+      {
+        "name": "dc_reject_zero",
+        "ok": true,
+        "detail": "decision=False da=0.0 db=0.0"
+      },
+      {
+        "name": "dc_covers_all",
+        "ok": true,
+        "detail": "|A|=3 |B|=3 union_ok=True"
+      },
+      {
+        "name": "dc_stats_full",
+        "ok": true,
+        "detail": "full=0.25 mean=0.25"
+      },
+      {
+        "name": "bl_charge_ok",
+        "ok": true,
+        "detail": "r1=90.0 r2=70.0 rem=70.0 audit=True []"
+      },
+      {
+        "name": "bl_remaining_v405",
+        "ok": true,
+        "detail": "rem=1805.512"
+      },
+      {
+        "name": "bl_remaining_v413_v414",
+        "ok": true,
+        "detail": "v413=56602.0 v414=611163.0"
+      },
+      {
+        "name": "bl_zero_budget",
+        "ok": true,
+        "detail": "r=0.0 audit=True"
+      },
+      {
+        "name": "bl_dict_verify_ok",
+        "ok": true,
+        "detail": "ok=True reasons=[]"
+      },
+      {
+        "name": "bl_dict_roundtrip",
+        "ok": true,
+        "detail": "rem=3.0 ok=True"
+      }
+    ]
+  },
+  "neg_controls": {
+    "passed": 15,
+    "total": 15,
+    "all_checks": true,
+    "checks": [
+      {
+        "name": "neg_eb_tamper_gain_fix",
+        "ok": true,
+        "detail": "ok=False reasons=['gain_book_mismatch', 'fix_book_mismatch', 'count_sum_mismatch']"
+      },
+      {
+        "name": "neg_eb_missing_item",
+        "ok": true,
+        "detail": "ok=False reasons=['n_mismatch', 'gain_book_mismatch', 'delta_mismatch', 'se_mismatch', 'z_mismatch']"
+      },
+      {
+        "name": "neg_eb_dup_id",
+        "ok": true,
+        "detail": "ValueError: duplicate item id"
+      },
+      {
+        "name": "neg_eb_delta_tamper",
+        "ok": true,
+        "detail": "ok=False reasons=['delta_mismatch']"
+      },
+      {
+        "name": "neg_eb_empty",
+        "ok": true,
+        "detail": "ValueError: need >= 2 items"
+      },
+      {
+        "name": "neg_eb_noise_floor_blocks",
+        "ok": true,
+        "detail": "floor=0.006"
+      },
+      {
+        "name": "neg_dc_half_opposite",
+        "ok": true,
+        "detail": "decision=False da=0.5 db=-0.5"
+      },
+      {
+        "name": "neg_dc_dup_id",
+        "ok": true,
+        "detail": "ValueError: duplicate item id"
+      },
+      {
+        "name": "neg_dc_half_too_few",
+        "ok": true,
+        "detail": "ValueError: each half needs >= 2 items"
+      },
+      {
+        "name": "neg_bl_overdraft",
+        "ok": true,
+        "detail": "BudgetError: overdraft"
+      },
+      {
+        "name": "neg_bl_negative_amount",
+        "ok": true,
+        "detail": "BudgetError: bad amount: -1.0"
+      },
+      {
+        "name": "neg_bl_unknown_loop",
+        "ok": true,
+        "detail": "BudgetError: unregistered loop: L2"
+      },
+      {
+        "name": "neg_bl_dup_register",
+        "ok": true,
+        "detail": "BudgetError: duplicate loop: L1"
+      },
+      {
+        "name": "neg_bl_tamper_record",
+        "ok": true,
+        "detail": "dict=False ['claimed_remaining_mismatch'] ledger=False ['remaining_mismatch']"
+      },
+      {
+        "name": "neg_bl_replay_overdraft",
+        "ok": true,
+        "detail": "BudgetError: overdraft"
+      }
+    ]
+  },
+  "replay_r1_v405": {
+    "n": 100,
+    "val_n": 64,
+    "anchors_ok": true,
+    "b0_val": 0.631148047,
+    "b1_val": 0.718426953,
+    "delta_mismatch": 0,
+    "strict_mismatch": 0,
+    "audit_bad": 0,
+    "strict_accepted": 6,
+    "strict_accepted_ts": [
+      1,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "dc_accepted": 5,
+    "dc_accepted_ts": [
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "dc_agree_strict": 99,
+    "dc_agree_rate": 0.99,
+    "dc_subset_of_strict": true,
+    "final_val_replay": 0.718426953,
+    "final_val_expect": 0.718426953,
+    "ok": true
+  },
+  "replay_r2_zgate": {
+    "files": 12,
+    "rows": 48000,
+    "accepted": 69,
+    "mismatch": 0,
+    "z_exact_mismatch": 14300,
+    "z_exact_ok": 33700,
+    "z_max_abs_diff": 4.631279e-06,
+    "gate_vs_accept_z_mismatch": 0,
+    "per_file": {
+      "lineage_v371_env1_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 11,
+        "mism": 0,
+        "z_exact_mism": 2691
+      },
+      "lineage_v371_env1_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 4,
+        "mism": 0,
+        "z_exact_mism": 271
+      },
+      "lineage_v371_env2_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 12,
+        "mism": 0,
+        "z_exact_mism": 2031
+      },
+      "lineage_v371_env2_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 1,
+        "mism": 0,
+        "z_exact_mism": 92
+      },
+      "lineage_v371_env3_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 9,
+        "mism": 0,
+        "z_exact_mism": 1847
+      },
+      "lineage_v371_env3_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 4,
+        "mism": 0,
+        "z_exact_mism": 293
+      },
+      "lineage_v371_env4_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 7,
+        "mism": 0,
+        "z_exact_mism": 2593
+      },
+      "lineage_v371_env4_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 3,
+        "mism": 0,
+        "z_exact_mism": 76
+      },
+      "lineage_v371_env5_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 3,
+        "mism": 0,
+        "z_exact_mism": 1798
+      },
+      "lineage_v371_env5_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 2,
+        "mism": 0,
+        "z_exact_mism": 517
+      },
+      "lineage_v371_env6_val4096_z.jsonl": {
+        "rows": 4000,
+        "accepted": 10,
+        "mism": 0,
+        "z_exact_mism": 1849
+      },
+      "lineage_v371_env6_val512_z.jsonl": {
+        "rows": 4000,
+        "accepted": 3,
+        "mism": 0,
+        "z_exact_mism": 242
+      }
+    },
+    "floor": 0.0,
+    "ok_decision": true,
+    "ok_literal": false,
+    "ok": true
+  },
+  "replay_r3_v413": {
+    "n": 432,
+    "delta": 0.00037204861111111125,
+    "up": 1,
+    "down": 0,
+    "tie": 431,
+    "m": 1,
+    "p": 0.5,
+    "g2": false,
+    "missing_pairs": 0,
+    "match_readings_v413": true,
+    "ok": true
+  },
+  "replay_r4_budget": {
+    "v405": {
+      "line_start_s": 2395.825,
+      "smoke_s": 8.812,
+      "pilot_s": 581.501,
+      "remaining": 1805.512,
+      "remaining_expect": 1805.512,
+      "ok": true
+    },
+    "v413": {
+      "budget_s": 176184,
+      "charged_s": 119582,
+      "remaining": 56602.0,
+      "remaining_expect": 56602,
+      "ok": true
+    },
+    "v414": {
+      "budget_s": 687600,
+      "charged_s": 76437,
+      "remaining": 611163.0,
+      "remaining_expect": 611163.0,
+      "ok": true
+    },
+    "ok": true
+  },
+  "zcrit": {
+    "apparatus": 4.214799669993037,
+    "gate_py": 4.214799669993037,
+    "equal": true
+  },
+  "files_sha16": {
+    "bench/l4_rules/__init__.py": "8e92a7f92ed22fe4",
+    "bench/l4_rules/error_book.py": "d50ed6acd713e253",
+    "bench/l4_rules/double_checked.py": "b3cb63d6f54492c3",
+    "bench/l4_rules/budget_ledger.py": "7bc3243bc4d97039",
+    "bench/l4_rules/selftest.py": "0e48a23299693823"
+  }
+}

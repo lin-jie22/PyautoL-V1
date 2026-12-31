@@ -53173,3 +53173,46 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 **964.** ⭐ 设计轮的成本口径只做派生估算（写死出处与假设），⛔ 精算承诺；V1 报价须另出 PREREG 与定价。
 **965.** ⭐ 新 § 号 / 证据目录前先查并行线是否已占（本轮 §486 / l173_s486 被 P4 占 ⇒ 取 §487 / l174_s487）；冲突时登记事实，⛔ 覆盖或复用并行线编号。
 **966.** ⭐ 设计轮不写新读数：正文每个 V1 数字指回权威处（README §1.5 / DESIGN 判决节 / 本轮坐标 JSON）；新写正文前先跑 `check_counts._scan`（声明条数 == 51 且全对），⛔ 在叙述里出现会被读成计数声明的句式。
+
+## §488（V418）—— 档 A：B3 L4 维护与接受规则 0h 装置三件（`error_book` / `double_checked` / `budget_ledger`；0 预算、零 LLM、零 `mw/*`、装置轮）
+
+> 用户 2027-01-01 00:05「继续」⇒ 登记为 V417（§487）拍板表 **档 A 被拍板**（只落档 A：B3 三件 0h 装置；⛔ 未批 B/C/D；⛔ 未动余额）。**装置轮**（非能力判决、非 LLM 轮、非采集）。
+> 节号 **§488**；证据 `bench/evidence/l175_s488/`：`PREREG_v418.md`（00:08 跑前落盘）/ `run_v418.py` → `readings_v418.json` + `replay_v405_v418.jsonl`（100 行）/ `probe_v418.py` → `readings_v418_probe.json` / `RESULTS_v418.md` / `readings_v418_delivery.json`；装置 `bench/l4_rules/`（`__init__.py` / `error_book.py` / `double_checked.py` / `budget_ledger.py` / `selftest.py`；纯 stdlib、不 import `mw`）。
+
+### 488.1 装置定义（PREREG_v418 §2 写死）
+
+- **D1 `error_book`**（F26 双账 + 噪声校准门）：条目 `{id, d}`，`d = score_cand − score_parent`；`gain_book = [d > 1e-12]`、`fix_book = [d < −1e-12]`、`tie` 其余；`delta/se/z` 同配对差口径；`audit(book, items)` 逐字段复算 + 分区不变量（坏账/错配必拒）；`calibrate_noise(null, q)` = `|null|` 升序第 `ceil(q·n)−1` 位；`gate(delta, se, floor, z_crit)` = `(se>0: delta > z_crit·se；se=0: delta>0) 且 delta > floor`，`Z_CRIT = Φ⁻¹(1−0.05/4000)`（与 `bench/carrier_proto/gate.py` 逐位同：4.214799669993037）。
+- **D2 `double_checked`**（F27 半批选/半批评）：按 id 字典序 `A = [0::2]`、`B = [1::2]`；`decision = (delta_A > 0) and (delta_B > 0)`；⛔ 不改 strict / z 闸定义。
+- **D3 `budget_ledger`**（F28 共享纠错预算）：`register` / `charge(loop, amount, ref)`（有限非负、已登记、不超支否则 `BudgetError`）/ `remaining` / `audit` / `verify_dict` / `replay`。
+
+### 488.2 读数（`readings_v418.json`，0.27s、零 LLM、零网络）
+
+- **自检 J1**：`selftest.run_selftests()` **18/18**（error_book 7、double_checked 5、budget_ledger 6）；**负控 J2**：`run_negative_controls()` **15/15**（error_book 6：篡改 gain/fix、缺条目、重复 id、delta 篡改、空表、噪声地板拦小增益；double_checked 3：半批反向、重复 id、半批不足 2 条；budget_ledger 6：超支、负额、未登记 loop、重复登记、篡改账本、replay 超支）。
+- **R1 · V405 strict 谱系 100 行**：逐题 d（val64 × `env_v5.task_scores`）→ 双账：`delta` 对拍 **100/100**（|差| ≤ 1e-9）、strict 决策 **100/100**、分区不变量 **100/100**；锚 B0 `0.631148047` / B1 `0.718426953`、终载体 val `0.718426953` 逐位复现；strict 接受 6 步 `[1, 73, 74, 75, 76, 77]`。
+- **R1b · 双检行为（J7，如实报）**：`double_checked` 接受 **5/6**（`[73, 74, 75, 76, 77]`）、与 strict 一致 **99/100**、失配仅 `t=1`（半批 A delta = 0.0、半批 B = 0.00625；strict 仅看全批 delta = 0.003125）；接受集 ⊆ strict 成立。
+- **R2 · z 闸谱系 12 文件 × 4000 = 48,000 行**（`l127_s440/lineage_v371_env*_z.jsonl`）：`gate(floor=0)` 决策重算 **48,000/48,000**（与存储 `accepted` 0 失配；与 `accept_z` 0 失配）；接受 69。**子句 z 舍入**：`round(delta/se, 6) == 存储 z` **33,700/48,000**（14,300 行差 1~2 ulp，max |Δz| = `4.631279e-06`）——谱系 `z` 由未舍入 delta/se 算得，重算用 9 位舍入输入 ⇒ 字面不变式不可达，记 W2（⛔ 改判据）。
+- **R3 · V413 轮次（8 pass × 432 题）**：复算 G2' = `n 432 · Δ 0.00037204861111111125 · 1↑ / 0↓ / 431= · m 1 · p 0.5 · g2 False`，与 `readings_v413.json` G2 段逐位一致。
+- **R4 · 既有预算账 3 本**：V405 `2395.825 − (8.812 + 581.501) = 1805.512`；V413 `176,184 − 119,582 = 56,602`；V414 `687,600 − 76,437 = 611,163`（K6 停）→ `budget_ledger.replay` 3/3 逐位一致。
+
+### 488.3 判据对账（PREREG_v418 §4）
+
+- J1 过（18/18；预测「自检 ≥ 20 条」失准 ⇒ W1）｜J2 过（15/15）｜J3 过（100/100）｜**J4 主句过（48,000/48,000 决策）、字面子句不过（z 33,700/48,000）⇒ W2**｜J5 过｜J6 过（3/3）｜J7 过（⊆ 成立；接受 5/6、一致 99/100；预测 3/6、97/100 失准 ⇒ W3）。
+- Kill：K1 未触发（自检/负控全过）；K2 未触发于决策面（既有选择在 R1 100/100、R2 48,000/48,000 逐位复现；z 子句为派生统计舍入失配，如实记 W2，⛔ 改重放目标/判据）；K3 不适用（⛔ 读成能力判决）。
+
+### 488.4 边界 / 不声称
+
+- ⛔ 装置读数当能力判决 / 当新实验 / 当 L4 已打通 / L3 修好 / L5 自主 / fresh 复现 / Phase 1 重启 / RSI L2+ / AGI；本轮是**既有谱系的离线复算 + 装置自检**。
+- ⛔ 未批开跑 B/C/D；⛔ 动任何余额（V414 K6 余 611,163s、V413 余 56,602s、V397 余 9.4925h、#2 线余 1,526.75s 均留账不花）；⛔ 改旧读数/旧判决/旧证据；⛔ 改并行线文件；⛔ 造新尺子/新题集；⛔ 复活同源自评。
+
+### 488.5 自踩 / 门禁 / CI
+
+- 自踩 W1~W3（见 `RESULTS_v418.md`）：W1 预测自检 ≥20 实测 18/18（正例）；W2 J4 z 子句字面不可达（33,700/48,000；max |Δz| 4.63e-6）记 W 不改判据；W3 预测双检 3/6、97/100（跑前草稿用按序半分）实测（预注册按 id 字典序半分）5/6、99/100，失配仅 t=1。
+- 门禁（隔离副本，HEAD 提交后）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 计数 0 漂移、3c **446** 轮、3d 396/396；冻结 8 8/8；`mw/*` 零 diff；`harness_sha` 仍 `b1a08766bafcf29d`。
+- 探针 `probe_v418.py` → **39/39**；`gen_verdicts --check` rc=0（**446** 轮）。
+- **CI**：主体 PENDING（填于提交后）。补记录（本枚）填 CI + README 最近核验→V418 + `readings_v418_delivery.json`。
+
+**967.** ⭐ 拍板表转「继续」须显式登记「只落哪一档 + ⛔ 未批哪些档」，并写进 PREREG §0（授权语义）；档 A（0h 装置）可直接落，⛔ 把「继续」读成批花钱档（B/C/D）。
+**968.** ⭐ 0h 装置轮的「读数」只许三类：装置自检 / 负控必拒 / 既有谱系重放（逐位复现既有决策）＋一条候选规则的诚实行为读数；⛔ 当能力判决、⛔ 叫新实验。
+**969.** ⭐ 重放判据分「主句（既有选择逐位复现）+ 子句（派生统计复算）」两层：派生统计由已舍入字段重算可能 1~2 ulp 失配（输入 9 位 / z 6 位）；子句失配如实记 W，⛔ 事后改判据、⛔ 藏失败（W2）。
+**970.** ⭐ PREREG 的「预测」跑后失准（数量 / 接受率 / 失配步）逐条记 W 并报实测值；⛔ 用跑前草稿数覆盖实测（W1/W3）。
+**971.** ⭐ bench 侧 0h 装置模块：独立目录 `bench/l4_rules/`、纯 stdlib、不 import `mw`、不碰 `mw/*`；探针静态核 import + 冻结 8 + 并行线零触碰；提交用显式 pathspec。

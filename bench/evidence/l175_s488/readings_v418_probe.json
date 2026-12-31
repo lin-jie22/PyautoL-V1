@@ -1,0 +1,210 @@
+{
+  "round": "V418",
+  "section": "§488",
+  "ts": "2027-01-01 00:12:24",
+  "elapsed_s": 0.265,
+  "checks_declared": 39,
+  "checks_run": 39,
+  "names_match": true,
+  "passed": 39,
+  "total": 39,
+  "all_checks": true,
+  "red": [],
+  "checks": [
+    {
+      "name": "prereg_before_artifacts",
+      "ok": true,
+      "detail": "prereg@1798733293 <= earliest run_v418.py@1798733385 n_art=5"
+    },
+    {
+      "name": "prereg_quotes_user_tierA",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "apparatus_files_exist",
+      "ok": true,
+      "detail": "missing=[] n=5"
+    },
+    {
+      "name": "apparatus_no_mw_import_stdlib_only",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "selftests_18_pass",
+      "ok": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "neg_controls_15_pass",
+      "ok": true,
+      "detail": "15/15"
+    },
+    {
+      "name": "zcrit_matches_gate_formula",
+      "ok": true,
+      "detail": "{'apparatus': 4.214799669993037, 'gate_py': 4.214799669993037, 'equal': True}"
+    },
+    {
+      "name": "r1_v405_exact",
+      "ok": true,
+      "detail": "n=100 dm=0 sm=0 audit=0 acc=[1, 73, 74, 75, 76, 77]"
+    },
+    {
+      "name": "r1_detail_file_100",
+      "ok": true,
+      "detail": "rows=100 delta_ok=True"
+    },
+    {
+      "name": "r1_dc_behavior_recorded",
+      "ok": true,
+      "detail": "dc=5 ts=[73, 74, 75, 76, 77] agree=99 subset=True"
+    },
+    {
+      "name": "r2_decision_exact_48000",
+      "ok": true,
+      "detail": "rows=48000 mism=0 eqz=0 acc=69"
+    },
+    {
+      "name": "r2_z_literal_failure_recorded",
+      "ok": true,
+      "detail": "ok_literal=False z_exact=33700 mism=14300 max=4.631279e-06 in_design=True in_results=True"
+    },
+    {
+      "name": "r3_v413_g2_replay",
+      "ok": true,
+      "detail": "ok=True n=432 delta=0.00037204861111111125 up=1 down=0 tie=431 p=0.5"
+    },
+    {
+      "name": "r4_budgets_3_exact",
+      "ok": true,
+      "detail": "v405=1805.512 v413=56602.0 v414=611163.0"
+    },
+    {
+      "name": "neg_budget_overdraft_probe",
+      "ok": true,
+      "detail": "overdraft_rejected_and_tamper_rejected=True"
+    },
+    {
+      "name": "design_488_and_disciplines",
+      "ok": true,
+      "detail": "missing_discs=[]"
+    },
+    {
+      "name": "design_488_no_placeholders",
+      "ok": true,
+      "detail": "len=4473 left=[]"
+    },
+    {
+      "name": "design_488_numbers_match",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "backlog_sec23_added",
+      "ok": true,
+      "detail": "new_has=True old_has=False"
+    },
+    {
+      "name": "backlog_prefix_preserved",
+      "ok": true,
+      "detail": "old_bytes=97544 new_bytes=99773 prefix=True"
+    },
+    {
+      "name": "assess_19_rolling_v418",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "name": "assess_195_anchor_v417",
+      "ok": true,
+      "detail": "title V417 f0253fd / review V418 / date 2027-01-01"
+    },
+    {
+      "name": "assess_v418_entry_and_zero",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_v418_row_registered",
+      "ok": true,
+      "detail": "tail=§488/纪律 967~971 ci_ok=True"
+    },
+    {
+      "name": "readme_hist_rows_165",
+      "ok": true,
+      "detail": "rows=165 last_prefix=| **V418** | **档 A 装置轮：B3 L4 维"
+    },
+    {
+      "name": "readme_old_rows_verbatim",
+      "ok": true,
+      "detail": "old=164 kept=164"
+    },
+    {
+      "name": "readme_recent_ci_consistent",
+      "ok": true,
+      "detail": "v=417 sha=7012311 run=52994190421 row=('7012311', '52994190421') lastv=418"
+    },
+    {
+      "name": "readme_claims_consistent",
+      "ok": true,
+      "detail": "claims=51 contract=43 withdraw=8 bad=[]"
+    },
+    {
+      "name": "readme_1_1_v418",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "readme_1_2_recent4",
+      "ok": true,
+      "detail": "missing=[] has_414=False"
+    },
+    {
+      "name": "readme_l4_rules_listed",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "verdicts_446",
+      "ok": true,
+      "detail": "rc=0 ✅ 判决索引与 DESIGN 一致（446 轮（✗ 25 / ✓ 57 / · 364））"
+    },
+    {
+      "name": "old_evidence_and_guard_unchanged",
+      "ok": true,
+      "detail": "changed=[] n=0"
+    },
+    {
+      "name": "frozen8_harness_mw_clean",
+      "ok": true,
+      "detail": "frozen8=True harness=b1a08766bafcf29d mw_diff=''"
+    },
+    {
+      "name": "neg_old_design_no_488",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_readme_no_v418",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_assess_no_v418",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_old_backlog_no_sec23",
+      "ok": true,
+      "detail": "old_has=False new_has=True"
+    },
+    {
+      "name": "neg_import_detector_catches_mw",
+      "ok": true,
+      "detail": "detector_hits_dummy=True"
+    }
+  ]
+}

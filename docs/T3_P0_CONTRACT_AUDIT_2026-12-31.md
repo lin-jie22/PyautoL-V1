@@ -37,18 +37,25 @@ AZ29 = 默认关不变、struct-on 臂预注册新口径；无任何锚要求修
 
 | key_type=error_class 值 | 定义 | 挂键点 |
 |---|---|---|
-| `verify_fail` | 自检未过/超限交付一族（子形态——缺定义/编译失败/语言标签——只进 fact 正文，**不进键**，保词表最小） | distill / remember |
+| `verify_fail` | 自检未过/超限交付一族（子形态——缺定义/编译失败/语言标签——只进 fact 正文，**不进键**，保词表最小） | distill / note |
 | `outcome_mismatch` | teachable 失配（预演 vs 实际不一致） | worldmodel learn() |
-| `action_fail` | 工具调用失败（未知工具/缺参数/执行异常/外部 error 四子类进正文不进键） | distill / remember |
+| `action_fail` | 工具调用失败（未知工具/缺参数/执行异常/外部 error 四子类进正文不进键） | distill / note |
 
 **排除项（写明理由）**：
 - `text_mismatch` 不设：learn() 对 text 失配不写语义层（V1 纪律：措辞差异写规则 = 造噪声），不会有 fact 携带它；
-- 无法归类的失败：**不给键**、计数 `error_class=other` 只进读数不进词表（⛔ 不许猜，与 remember 缺键同纪律）。
+- 无法归类的失败：**不给键**、计数 `error_class=other` 只进读数不进词表（⛔ 不许猜，与 note 缺键同纪律）。
 
 ## 3. 风险登记（P0 新识别）
 
 - **R1**：AZ29 的「恰好 4 条」在 struct=1 臂下必然被并集改写 ⇒ 不是违约，是**口径必须换代**。落点：P4 PREREG 预注册 struct-on 的 `[语义记忆]` 条数上限（建议 = 散文命中 + struct 命中去重 ≤ recall_k，与 §1.2 排序规则一致），且 AZ29 在 default-off 下必须仍绿。
-- **R2**：`mm_tag` 在生产 episodes 里全空（583 条 outcome 无 tag）——V322 的身份标签在 record 时未落 meta。P1 挂键以 `mm.action` 的 head 为准（episodes meta 有 `action` 字段，实测存在），不依赖 mm_tag；若 P1 实现时发现 `Mismatch.features` 在 learn() 时点不可得，以 action head 单键兜底并在 P1 自检中声明。
+- **R2**：`mm_tag` 在生产 episodes 里全空（583 条 outcome 无 tag）——V322 的身份标签在 record 时未落 meta。~~P1 挂键以 `mm.action` 的 head 为准~~ **已于 2026-12-31 处理（用户拍板）**：
+  - **写路径无需修**：核实 `run.py:2626 → core.py:1882 → worldmodel.py:588/599` 链路，features 传递正确；空 tag 全部来自 V322 接线（12 月中）**之前**的历史数据（该库 mtime 2026-11-25，全部 episodes 为 10~11 月）。
+  - **回填（只补可确定性重算的行）**：tag = `_semantic_tag(feature_set({"prompt": <配对 goal 文本>}))[0]`——纯函数重算；每行带溯源标记 `mm_tag_backfill="goal_prompt_recompute_v1"`。
+  - **结果**：145 条回填（嵌套/深层 142、转换/编码 1、排序/合并 1、解析 1）；**438 条 outcome 诚实保持空**（features 未命中 5 个 op_ 键——AZ174「判不出身份就不写」纪律，⛔ 不许造）；57 条 text 类不碰（按设计无身份）；`facts` 表零改动（8 条）；`PRAGMA integrity_check` ok。
+  - **备份**：`/tmp/memory.db.bak_mm_tag_2026-12-31`（sha16 `660e92843042077b`，与原库逐字节一致）。
+  - ⛔ `bench/evidence/**` 下的历史 mem 副本**不改写**（证据不可回写）；本回填只及生产库 `state/memory.db`。
+  - **复核（2026-12-31，用户要求再核）**：① 142 条「嵌套/深层」**不是优先级伪影**——141/142 条的 goal 文本**只**命中 `op_nest`（关键词「嵌套/展平」逐字出现在题面：flatten 类任务），仅 1 条同时命中 `op_convert`（双身份，按 `_SEMANTIC_TAG` 优先级取嵌套——钉死契约行为）；② 其余 **438 条诚实空全部零 op_ 命中**（词表覆盖缺口 = 0，当前词表下无可再提取的身份）。
+  - P1 挂键仍以 `mm.action` head 为主键来源，`mm_tag` 作为身份辅助（145 条已可用）。
 - **R3**：旧库（存量 memory.db）打开时会触发 `facts_fts_char` 回填写库（纪律 31）——P1 新增 `fact_keys` 表是 `CREATE TABLE IF NOT EXISTS`，对旧库幂等；P1 自检必须含「旧库副本打开后 recall() 行为不变」冒烟（用 `/tmp/p0_scan_live.db` 同源副本）。
 
 ## 4. 不变式测试清单（P1/P2 换代 `harness_sha` 时逐项执行）

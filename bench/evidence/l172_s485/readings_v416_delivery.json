@@ -1,0 +1,57 @@
+{
+  "round": "V416",
+  "section": "§485",
+  "kind": "maintenance_file_tidy_readme_rewrite",
+  "llm_round": false,
+  "non_verdict": true,
+  "pilot_only": false,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "维护轮：文件整理 + README 重写（0 预算/零 LLM/零 mw/*；不改读数/判决/旧证据；README 343525B/427L -> 306474B/462L（主体时点），历史表 162 行逐字节保留 + V416 行；并行落盘件 16 件 + T3 P0 审计原样入库；DESIGN §485 + 纪律 954~958；VERDICTS 444 轮）。补记录填 CI、最近核验→V416、W5（并行线 21:40/21:47/21:54 更新 T3 审计原样入库；21:50 起并行线改 mw/* 实现 T3 P1 未暂存、不入本轮）；门禁与探针在隔离副本（HEAD+本轮暂存、mw 基线）复跑 27/27 与 rc=0",
+  "probe": {
+    "passed": 27,
+    "total": 27,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 in isolated copy /tmp/v416_verify (HEAD 6f02e31 + V416 staged content, mw/ restored to baseline because parallel line edits mw/* live): contract 871/0, anchor 100/0, 3b 68 declarations 0 drift, 3c 444 rounds, 3d 396/396, all pass; gen_verdicts --check rc=0 (444). Real worktree gate attempt rc=1 caused solely by parallel line mw/* changes (probe_stallpath P1), not by V416 files",
+  "ci": {
+    "subject_sha": "6f02e31",
+    "run": 52974892241,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/VERDICTS.md",
+    "docs/T3_P0_CONTRACT_AUDIT_2026-12-31.md",
+    "bench/evidence/l172_s485/PREREG_v416.md",
+    "bench/evidence/l172_s485/inventory_v416.py",
+    "bench/evidence/l172_s485/readings_v416_pre.json",
+    "bench/evidence/l172_s485/readings_v416.json",
+    "bench/evidence/l172_s485/probe_v416.py",
+    "bench/evidence/l172_s485/readings_v416_probe.json",
+    "bench/evidence/l172_s485/RESULTS_v416.md"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "cfa25ed2f9f35929",
+    "DESIGN.md": "fe4725608df4df79",
+    "README.md": "87b16d139a3d0dae",
+    "docs/VERDICTS.md": "72d3a10751025751",
+    "docs/T3_P0_CONTRACT_AUDIT_2026-12-31.md": "dd4372cfd62d4430",
+    "bench/evidence/l172_s485/PREREG_v416.md": "b13731fa8e1fa3e9",
+    "bench/evidence/l172_s485/inventory_v416.py": "b3707e13b7078d24",
+    "bench/evidence/l172_s485/readings_v416_pre.json": "e469a4901ecee378",
+    "bench/evidence/l172_s485/readings_v416.json": "226a7f37c09fdfa9",
+    "bench/evidence/l172_s485/probe_v416.py": "3688818962d95589",
+    "bench/evidence/l172_s485/readings_v416_probe.json": "cbf4f8143fe0236b",
+    "bench/evidence/l172_s485/RESULTS_v416.md": "bc15b22341c30114"
+  }
+}

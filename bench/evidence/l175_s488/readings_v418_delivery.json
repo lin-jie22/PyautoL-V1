@@ -1,0 +1,70 @@
+{
+  "round": "V418",
+  "section": "§488",
+  "kind": "tier_a_b3_l4_rules_0h_apparatus",
+  "tier": "A",
+  "approval": "user 2027-01-01 00:05 「继续」 ⇒ 登记为 V417 拍板表 档 A 被拍板（只落档 A；⛔ 未批 B/C/D；⛔ 未动余额）",
+  "llm_round": false,
+  "pilot_only": false,
+  "non_verdict": true,
+  "budget_spent": false,
+  "capability_progress": false,
+  "phase1_still_stopped": true,
+  "note": "0 预算装置轮（零 LLM、零 mw/*、零采集、不动余额）：B3 三件 0h 装置 bench/l4_rules/（error_book + double_checked + budget_ledger + selftest；纯 stdlib、不 import mw）；自检 18/18、负控 15/15；重放 R1 V405 strict 100/100（delta/strict/分区；B0/B1 锚逐位；接受 6 步 [1,73..77]）、R1b 双检 5/6（⊆ strict）一致 99/100 失配仅 t=1、R2 z 闸 48,000/48,000 决策（与 accept_z 0 失配；接受 69；z 舍入子句 33,700/48,000 即 W2，max|Δz| 4.63e-6）、R3 V413 G2' 逐位（Δ .00037204861111111125、1↑/0↓/431=、p=.5）、R4 三本预算账 1805.512/56,602/611,163 逐位；W1（自检预测≥20 实测 18/18）、W2（z 子句字面不可达，记 W 不改判据）、W3（双检预测 3/6·97/100 实测 5/6·99/100）；⛔ 装置读数当能力判决/L4 打通；DESIGN §488 + 纪律 967~971；backlog §23；ASSESSMENT 滚动 V418 + §19.5 锚 V417 f0253fd；README 446 轮 / 历史表 165 行 / 最近核验→V418；VERDICTS 446；探针 39/39；隔离副本门禁 rc=0（HEAD 提交后，mw 还原基线，并行线文件移除）",
+  "probe": {
+    "passed": 39,
+    "total": 39,
+    "all_checks": true,
+    "red": []
+  },
+  "gate": "./run_tests.sh rc=0 in isolated copy (HEAD = V418 subject a9fc80b + delivery text, mw/ tests/ restored to baseline, parallel-line files removed): contract 871/0, anchor 100/0, 3b 68 declarations 0 drift, 3c 446 rounds, 3d 396/396; frozen 8 8/8, harness_sha b1a08766bafcf29d",
+  "ci": {
+    "subject_sha": "a9fc80b",
+    "run": 52997773640,
+    "conclusion": "success",
+    "jobs": {
+      "py3.11": "success",
+      "py3.12": "success",
+      "py3.13": "success"
+    }
+  },
+  "files": [
+    "ASSESSMENT.md",
+    "DESIGN.md",
+    "README.md",
+    "docs/VERDICTS.md",
+    "docs/DESIGN_BACKLOG_2026-12.md",
+    "bench/l4_rules/__init__.py",
+    "bench/l4_rules/error_book.py",
+    "bench/l4_rules/double_checked.py",
+    "bench/l4_rules/budget_ledger.py",
+    "bench/l4_rules/selftest.py",
+    "bench/evidence/l175_s488/PREREG_v418.md",
+    "bench/evidence/l175_s488/run_v418.py",
+    "bench/evidence/l175_s488/readings_v418.json",
+    "bench/evidence/l175_s488/replay_v405_v418.jsonl",
+    "bench/evidence/l175_s488/probe_v418.py",
+    "bench/evidence/l175_s488/readings_v418_probe.json",
+    "bench/evidence/l175_s488/RESULTS_v418.md",
+    "bench/evidence/l175_s488/readings_v418_delivery.json"
+  ],
+  "sha16": {
+    "ASSESSMENT.md": "4cd76bb7a72dba49",
+    "DESIGN.md": "6652f3701541f2d1",
+    "README.md": "1b2d013d919ba354",
+    "docs/VERDICTS.md": "4405acfc5bbed5b5",
+    "docs/DESIGN_BACKLOG_2026-12.md": "d0414efa7ab6eb69",
+    "bench/l4_rules/__init__.py": "8e92a7f92ed22fe4",
+    "bench/l4_rules/error_book.py": "d50ed6acd713e253",
+    "bench/l4_rules/double_checked.py": "b3cb63d6f54492c3",
+    "bench/l4_rules/budget_ledger.py": "7bc3243bc4d97039",
+    "bench/l4_rules/selftest.py": "0e48a23299693823",
+    "bench/evidence/l175_s488/PREREG_v418.md": "15d598348f3a9a5c",
+    "bench/evidence/l175_s488/run_v418.py": "5b8230f75b802bbc",
+    "bench/evidence/l175_s488/readings_v418.json": "f53cf73acacecd1e",
+    "bench/evidence/l175_s488/replay_v405_v418.jsonl": "1af22b15648da760",
+    "bench/evidence/l175_s488/probe_v418.py": "1494d09a93e3ba0c",
+    "bench/evidence/l175_s488/readings_v418_probe.json": "0f215a72208d1c33",
+    "bench/evidence/l175_s488/RESULTS_v418.md": "7508e9e441e0ade7"
+  }
+}

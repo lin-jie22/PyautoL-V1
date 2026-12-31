@@ -48,5 +48,5 @@
 
 - 隔离副本（`mw/` 还原基线、并行线文件移除、HEAD 提交后）：`./run_tests.sh` rc=0——契约 871/0、锚层 100/0、3b 计数 0 漂移、3c **446** 轮、3d 396/396；冻结 8 8/8；`harness_sha` `b1a08766bafcf29d`。
 - 探针 `probe_v418.py` → **39/39**。
-- 主体：**PENDING**（填于提交后）。
-- 补记录（本枚）：填 CI 5 处 + README 最近核验 → V418 + `readings_v418_delivery.json`；隔离副本门禁与探针复核。
+- 主体：`a9fc80b` → run **52997773640**（py3.11 / py3.12 / py3.13 三档全绿）。
+- 补记录（本枚）：填 CI 5 处 + README 最近核验 → V418 + `readings_v418_delivery.json`；隔离副本门禁 rc=0 与探针 39/39 复核（见 `readings_v418_delivery.json`）。

@@ -1,0 +1,54 @@
+{
+ "event": "CAP_KILL_B2_RERUN",
+ "when": "2027-01-01 18:58:09",
+ "cap_s": 3000,
+ "elapsed_s": 3000,
+ "rc": 143,
+ "cap_sizing_basis": "01:31 基线轮实测 2562s（⛔ 异配置：无 struct）",
+ "observed_pace_s_per_task": 71.4,
+ "a_arm_pace_s_per_task": 43.1,
+ "tasks_started": 42,
+ "final_lines": 41,
+ "device_facts": {
+  "harness_before": "25d5f113e62d302a",
+  "harness_after": "25d5f113e62d302a",
+  "suite_sha16": "6c9c43fad3f69f7c",
+  "probe_median_tok_s": 16.32,
+  "battery": "100% 全程",
+  "rundir": "~/p4_ab_test64_b2",
+  "fact_keys_table": true,
+  "fact_keys_rows": 4,
+  "inj_positive": 25,
+  "inj_sum": 36,
+  "V1_RECALL_STRUCT=1": true
+ },
+ "copy_check": {
+  "runs": "ok=0（跑完才写，预期缺失）",
+  "ansrs": "ok=0（同上）",
+  "corelog": "ok=1 sha16=1bc99bdcc8fafb5d",
+  "memdb": "ok=1 sha16=e6e91abbc1e10c6c"
+ },
+ "verdict": "K3_STOP",
+ "s1_read": false,
+ "why": "PREREG_v423 K3：超帽 ⇒ 停、不读 S1、不追加跑批；装置面（fact_keys/注入）有效但 64 题未齐 ⇒ 无 S1/M1",
+ "evidence": [
+  "timeline_b2.txt",
+  "elapsed_b2.txt",
+  "rc_b2.txt",
+  "copy_check_b2.txt",
+  "corelog_b2.log",
+  "memory_b2.db",
+  "run_b2.log",
+  "power_guard_b2.log",
+  "harness_sha_b2.txt"
+ ],
+ "sha16": {
+  "timeline_b2.txt": "b2f718a8a22e74f2",
+  "elapsed_b2.txt": "f5aee7df0c39c948",
+  "rc_b2.txt": "9d9b18720961e9b4",
+  "copy_check_b2.txt": "95ca83acf9fefba0",
+  "corelog_b2.log": "1bc99bdcc8fafb5d",
+  "memory_b2.db": "e6e91abbc1e10c6c",
+  "run_b2.log": "0e22d9f69df81aa9"
+ }
+}

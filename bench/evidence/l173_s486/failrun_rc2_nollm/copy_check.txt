@@ -1,0 +1,8 @@
+copy pass=a kind=runs ok=0 src=/Users/linshaojie/p4_ab_test64_T0/a/bench/runs.jsonl attempts=2
+copy pass=a kind=ansrs ok=0 src=/Users/linshaojie/p4_ab_test64_T0/a/bench/answers.jsonl attempts=2
+copy pass=a kind=corelog ok=0 src=/Users/linshaojie/p4_ab_test64_T0/a/log/core.log attempts=2
+copy pass=a kind=memdb ok=1 sha16=b55e722e29f4c7dd attempts=1
+copy pass=b kind=runs ok=0 src=/Users/linshaojie/p4_ab_test64_T0/b/bench/runs.jsonl attempts=2
+copy pass=b kind=ansrs ok=0 src=/Users/linshaojie/p4_ab_test64_T0/b/bench/answers.jsonl attempts=2
+copy pass=b kind=corelog ok=0 src=/Users/linshaojie/p4_ab_test64_T0/b/log/core.log attempts=2
+copy pass=b kind=memdb ok=1 sha16=b55e722e29f4c7dd attempts=1

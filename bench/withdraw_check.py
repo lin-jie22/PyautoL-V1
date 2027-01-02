@@ -426,8 +426,15 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     #:    判空再 commit（「判不出身份就不写」），旧锚点 `commit_fact(mm.as_heuristic(), …)`
     #:    在源码里**出现 0 次** ⇒ 驱动器只能报「锚点出现 [0] 次」，而不是「目标未转红」。
     #:    ⚠️ 这类失败**只有跑全量才看得见**：V322 当时只单跑了新增的 `AZ174`。
+    #: ★ V421（§491，T3 P1 落地）：`commit_fact` 由单行变**多行挂键调用**
+    #:    （`action_head(mm.action)` + `error_class="outcome_mismatch"`，PREREG §1.1）
+    #:    ⇒ 旧单行锚点在源码里出现 0 次（静态 3d 抓到）⇒ 锚点随实现换代、**撤回语义不变**
+    #:    （仍是「不调 commit_fact ⇒ 失配不再沉淀为语义事实」）。定向演练 `withdraw_check.py AX1`。
     ("AX1", "mw/worldmodel.py",
-     '        self.memory.commit_fact(text, source="worldmodel", confidence=0.7)',
+     '        self.memory.commit_fact(\n'
+     '            text, source="worldmodel", confidence=0.7,\n'
+     '            keys=[("action", action_head(mm.action)),\n'
+     '                  ("error_class", "outcome_mismatch")])',
      '        _ = text  # 撤回态：失配不再沉淀为语义事实'),
     # ── AX2：开关被无视（allow_learn=False 也沉淀）──────────────────────────
     ("AX2", "mw/worldmodel.py",
@@ -459,8 +466,10 @@ CASES: tuple[tuple[str, str, str | tuple[str, ...], str | tuple[str, ...]], ...]
     #:    ③ 因此**有两个**来源可打红（AX5 换身份 / AX1 不沉淀），这与
     #:    「AX1 只咬 ③」不冲突：一条断言被多条变异打红是合理的，只要每次
     #:    只有一个**断言**变红（AZ96 是单条断言）。
+    #: ★ V421（§491，T3 P1）：`Mismatch.category` 的 head 抽取改调 `action_head()`（单一
+    #:    事实源，输出逐字节同旧式）⇒ 首行锚点换代；撤回语义不变（身份退回载荷切词）。
     ("AX5", "mw/worldmodel.py",
-     '        head = (self.action or "").strip().split("(", 1)[0].strip()\n'
+     '        head = action_head(self.action)\n'
      '        parts = head.split()\n'
      '        return (parts[0].strip("\'\\"") if parts else "") or "该动作"',
      '        return " ".join(sorted(_tokens(self.action))[:4]) or "该动作"'),

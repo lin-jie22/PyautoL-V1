@@ -1,6 +1,7 @@
 # T3 PREREG 草案 v2：检索写端结构化（修复 V319 词汇域不相交）
 
-> **状态：DRAFT / 未批准水印**。本文只是方案，⛔ 未批准不开跑、不动 `mw/*`。
+> **状态：APPROVED（正式 PREREG）** —— 2027-01-01 01:40 用户「档 B T3 P4，先走 T3/P4 单独开轮」⇒ 档 B 被 638 批准，本文由草案转正（转正记录见 §8）。
+> （原文 DRAFT 水印「本文只是方案，⛔ 未批准不开跑、不动 `mw/*`」自转正起解除；历史文件名 `*_DRAFT_2026-12-31.md` 沿用，转正不改名。）
 > 起草 2026-12-31；**v2 同日改版**：钉实读端改动点、词表单一事实源、回填策略、多命中排序、对比边读端语义、注入口径。
 > 依据：V319/V320/V321（ASSESSMENT §16~§18）、FRONTIER §8（F20/F21/F22）、DESIGN_BACKLOG P1-d。
 > 属 `mw/*` 语义变更 ⇒ 每阶段实施前须换代 `harness_sha` + 用户拍板。
@@ -65,7 +66,7 @@ CREATE INDEX IF NOT EXISTS idx_fact_keys ON fact_keys(key, key_type);
 | 调用点 | 挂键规则 |
 |---|---|
 | `worldmodel.py:635` `learn()` | 动作 head（现成）+ 失配的 error_class |
-| `tools.py:209` `remember` 工具 | 调用方显式给的键；缺省不给则不挂键并计数，**不许猜** |
+| `tools.py` `note` 工具（P1 实施更正：原写 remember，实际工具名为 note） | 调用方显式给的键；缺省不给则不挂键并计数，**不许猜** |
 | `abstractor.py:221` `distill()` | 按 P1-d：从原始记录（blobs 满分实现）重写时抽取动作 head + error_class；每条 fact 必带 `origin_ptr`（blob sha），读端可达性进契约断言（召回 ≥ 阈值才可声称累积通道通） |
 
 **对比边**（F20）：同一动作 head 的「何时成立 / 何时翻车」两条 fact 互指
@@ -122,3 +123,84 @@ AZ26 五项契约在换代后的 harness 上**必须仍全绿**（回归项，�
 - ⛔ F20/F21/F22 只作设计坐标（摘要级），不等于本机已验证其主张。
 - ⛔ 错误类词表在 P0 盘点定稿前是占位；⛔ 在 P0 之前引用具体分类。
 - ⛔ 本轮零实施：`mw/*`、`harness_sha`、生产默认值全部未动。
+
+---
+
+## 5 P1 实施记录（2026-12-31，用户拍板「按现有结果定，继续往下做」）
+
+> 本节是实施台账，不改上文设计。`harness_sha`：`b1a08766` → `81361619`（mw 四文件，diff 全为追加/等价替换）。
+
+| 项 | 落点 | 状态 |
+|---|---|---|
+| `fact_keys` 表 + `key_stats()` + `key_rejected` 计数 | `mw/memory.py`（SCHEMA 只追加；`commit_fact` 加可选 `keys=` 参数，键与 fact **同一事务**落盘） | ✅ |
+| 受控词表单一事实源 | `mw/memory.py`：`ERROR_CLASSES`（P0 v1.0 三类）/ `KEY_TYPES` / `action_head()`（`Mismatch.category` 已改用之，输出逐字节不变） | ✅ |
+| `worldmodel.learn()` 挂键 | action head + `error_class="outcome_mismatch"`；⛔ mm_tag 不进键（P0 R2 结论） | ✅ |
+| `note` 工具可选键 | `action_key`/`error_class` 进 params 目录 + `optional` 集合（⛔ 必须同时进 optional——dispatch 缺参检查只认它，自检抓到） | ✅ |
+| `distill()` origin 指针 | 每条 fact 带 `ep#<id>`（P0 R2 修订口径：现装置蒸馏原料是 episodes 非 blobs；blob 化链接属 P1-d） | ✅ |
+| 对比边 | **只建通道不产出**（`contrast` 类型 + direction 列已就位；两侧齐备前不造半条边——宁缺勿造） | ✅ 通道就绪 |
+| 读端 `recall_structured` | 属 P2，本轮未实施 | ⛔ |
+
+**自检**：`bench/probe_t3_p1_selfcheck.py` 13/13 绿（表存在/旧库幂等/learn 挂键/note 可选键/distill 指针可达/词表越界反证 2 处拒/散文通道逐字节不变/去重路径键不重复/对比边为空）。
+**未实施声明**：⛔ P2 读端未动；⛔ `V1_RECALL_STRUCT` 门不存在；⛔ 本记录不读成任何能力读数。全量契约测试结果另记。
+
+---
+
+## 6 P2 实施记录（2026-12-31，用户「继续」授权推进）
+
+> 实施台账，不改上文设计。`harness_sha`：`81361619` → `b15596ea`（mw 五文件 +267/−5）。
+
+| 项 | 落点 | 状态 |
+|---|---|---|
+| `recall_structured(keys, k)` | `mw/memory.py`：**只许 `key=?` 精确匹配**（OR 展开），禁子串/LIKE；排序 confidence→hits→ts（error_class 优先与 contrast 成对由命中集合表达）；越界键拒收+`key_rejected`；零有效键/零命中⇒`[]`+`struct_misses` | ✅ |
+| `recent_struct_keys()` | `mw/memory.py`：从 episodes 派生查询键（最近可教 mismatch 的 action head + `outcome_mismatch`），text 类跳过回溯（scan 上限 200），无可教⇒`[]` 诚实空 | ✅ |
+| 读端唯一改动点 | `mw/core.py:2468` recall 行后：门 `V1_RECALL_STRUCT`（同 `V1_ANSWER_CLEAN`/`V1_RECALL_CHAR` 模式：**进 `ENV_KEYS` 登记**（A1 锚要求——自检抓到首次未登记即红），但不进 `Limits`/`sig`）；并集去重（散文在前，按 fact.id）；合并长度落 V327 `注入`（语义层唯一口径） | ✅ |
+| 三计数分列 | `struct_hits` / `struct_misses` / `contrast_half_hits`（R41：分列不留静默；单边 contrast 不注入只计数） | ✅ |
+| contrast 配对 | 同 key 双 direction ⇒ 成对注入；单边 ⇒ `contrast_half_hits`+1 且排除（P1 不产出边，通道休眠但语义已验证） | ✅ |
+
+### 6.1 偏差声明（一处，如实登记）
+
+PREREG §1.2 写「query = 当前候选动作 head + 最近失败动作 head + 最近 error_class」。实测 `core.py` 两处 `_state()` 调用点（主循环 :1269 / 收尾补救 :3144）都在**候选产出之前**——「当前回合候选动作」在查询时点不存在。⛔ 不造这个字段（造假调用点 = 本项目红线）。实际键源 = episodes 现成字段（最近可教 mismatch 的 action head + error_class），已写入 `recent_struct_keys` docstring 与 core.py 注释。**候选动作挂键属 P4 之后的能力（规划器提出候选时的结构化查询），不属 P2。**
+
+### 6.2 自检与回归
+
+- `bench/probe_t3_p2_selfcheck.py` **21/21 绿**：计数器分列 / outcome 派生+text 跳过回溯+诚实空 / 精确键命中 / **子串反证 2 处**（`fin`/`http_` 均 ⇒ `[]`，V319 误命中类机制性消灭）/ 词表越界拒收 2 处 / 并集去重 / **contrast 成对与单边计数** / default-off 门静态三证（调用行原样、注入口径唯一、门形）。
+- 全量契约 + bench 结果另记（后台运行中）。
+- **未实施声明**：⛔ P3 通电检查未跑（装置另设计）；⛔ `V1_RECALL_STRUCT` 生产未通电（default 关）；⛔ 本记录不读成任何能力读数。
+
+### 6.3 收口补记（同日）
+
+- 首轮契约 **A1 红 1 处**：`V1_RECALL_STRUCT` 未登记 `ENV_KEYS`——自检探针没覆盖这条锚（它查的是全库源码扫描，探针只查了 core.py 局部），**契约层抓到的**。修正：按 `V1_RECALL_CHAR` 同款登记进 `ENV_KEYS`（`mw/config.py`），不进 `Limits`/`ZERO_OK_KEYS`；core.py 与本文件 §6 的门描述同步更正。
+- **最终 `harness_sha`：`2dfbdf9d`**（含 config.py 登记；链：`b1a08766` →（P1）`81361619` →（P2 初）`b15596ea` →（A1 修正）`2dfbdf9d`）。
+- 最终回归：契约 **871/871 GREEN**（rc=0）+ bench **100/100 GREEN**（rc=0）+ P2 自检 **21/21**。
+
+### 6.4 P3 装置暴露的排序语义修订（2026-12-31，含证据）
+
+P3 装置首跑实测暴露 P2 排序语义缺陷：`error_class=outcome_mismatch` 是**全库同值**键（P1 写路径每条 fact 都挂它）⇒ OR 并集里单键子句匹配全部 fact，k 截断靠 ts 运气 ⇒ **false 18/20**。修订：`recall_structured` 从「OR 并集 + 排序截断」改为**命中键数分层**——只返回最高命中层（双键皆中 > 仅单键），层内 confidence/hits/ts 排序。这才是 §1.2「防同动作不同错误类的无关注入」的机制性形式。探针补第 9 项（双键 > 单键，k=1 断言）。`harness_sha` 链追加：`2dfbdf9d` → `25d5f113`。
+
+## 7 P3 通电检查记录（2026-12-31，用户拍板「P3 先做，组装和通电等 P3 结果」）
+
+> 装置与完整读数：`bench/evidence/l172_s485/`（`analyze_t3_p3.py` + `readings_t3_p3.json` + `RESULTS_t3_p3.md`）。
+
+| 判据（预注册 §3） | 结果 | 状态 |
+|---|---|---|
+| 正确命中 ≥8/20 | **15/20**（15 个有身份 outcome 题全部命中自身 tag × 同动作 fact） | ✅ |
+| 误命中 ≤1/20 | **0/20** | ✅ |
+| 散文自检（V319 命门 P5） | 36/36 | ✅ |
+| AZ26 等锚全绿 | 契约 871/871 GREEN（含 AZ26/AZ23/AZ29/AZ30） | ✅ |
+| 注入口径 | 静态三证（探针 7a/7b/7c）+ 契约；运行时读数属 P4 | ✅（静态档） |
+
+装置口径（预声明）：20 真实题面（l65_s371，V319 同源）× top-3 tag × 12 动作名 = 36 条**全程经真 `learn()`** 生成；每题独立库副本（checkpoint 后 copy + facts 数硬断言）；预声明调度 4 题 text 类（诚实空路径）+ 1 题空 tag（`no_identity` 单列）。
+
+**判决：GATE_PASS**。⛔ 三条不许读过头：接线 ≠ 有效（分数判决属 P4）；15/20 是装置调度的产物不是召回率；生产仍 default 关。
+
+**装置与代码的真缺陷（本轮实际产出）**：① WAL 拷贝假阳性——shutil.copy 不带 WAL ⇒ 副本库全空、15 条「正确」全是自写现读，读数作废重跑；② OR+k 截断判别力稀释 ⇒ false 18/20 ⇒ §6.4 分层修订。两处都已在装置与探针里留下永久断言。
+
+---
+
+## 8 转正记录（2027-01-01，V421 / §491）
+
+- **拍板**：用户 2027-01-01 01:40「档 B T3 P4，先走 T3/P4 单独开轮」⇒ 档 B（V417 拍板表）被 638 批准；本文由 DRAFT 转正为正式 PREREG（证据 `bench/evidence/l178_s491/`）。
+- **状态变更（仅水印行）**：标题下「状态：DRAFT / 未批准水印」→「APPROVED」；§0.5~§7 的设计、判据（§2 表、§3 P3 行、Kill criteria）、红线 §3 逐字未动。
+- **实施进度（转正时点）**：P0 ✅ / P1 ✅（2026-12-31）/ P2 ✅（2026-12-31，含 §6.4 分层修订）/ P3 ✅ GATE_PASS（15/20 · 0/20 · 36/36）/ P4 见 `docs/PREREG_P4_AB_DRAFT_2026-12-31.md` §9~§10。
+- **代码与指纹**：`mw/*` 6 件 + `tests/contract_test.py`（AZ29b + AZ112 基线换代）；`harness_sha` 链 `b1a08766` → 81361619 → b15596ea → 2dfbdf9d → `25d5f113e62d302a`；2027-01-01 00:40 曾按用户令还原回基线、V421 由补丁备份 `git apply` 恢复（见 DESIGN §491）。
+- ⛔ 本记录不改上文任何设计/判据/读数。

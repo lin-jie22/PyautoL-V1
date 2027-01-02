@@ -218,7 +218,13 @@ def distill(memory: MemoryStore, llm: LLM, *,
         if not line:
             st.dropped_invalid += 1
             continue
-        memory.commit_fact(line, source=ABSTRACT_SOURCE, confidence=0.5)
+        # ★ T3 P1（2026-12-31）：每条蒸馏 fact 必带**原始记录指针**（PREREG §1.1
+        #   origin_ptr；F22：蒸馏不许链式丢规则，读端可达性进契约断言）。
+        #   ⚠️ P0 R2 修订口径：现装置的蒸馏原料是 episodes（`_source_episodes`），
+        #   故指针 = `ep#<id>`；观测原文 blob 化链接属 P1-d 重写范围。
+        #   ⛔ 读端可达性：`ep#<id>` 必须能在 episodes 表回查到——自检断言项。
+        memory.commit_fact(line, source=ABSTRACT_SOURCE, confidence=0.5,
+                           keys=[("origin", f"ep#{int(getattr(ep, 'id', 0) or 0)}")])
         st.kept += 1
     return st
 

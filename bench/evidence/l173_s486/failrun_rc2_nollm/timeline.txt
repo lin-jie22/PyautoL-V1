@@ -1,0 +1,12 @@
+start 2026-12-31 23:13:13 suite=/Users/linshaojie/V1/bench/evidence/l173_s486/suite_test64.jsonl cap=9000s
+pass=a arm=A rc=2 secs=89 rc_file=2 rc_check=ok
+COPYFAIL pass=a kind=runs src=/Users/linshaojie/p4_ab_test64_T0/a/bench/runs.jsonl 12-31 23:14:46
+COPYFAIL pass=a kind=ansrs src=/Users/linshaojie/p4_ab_test64_T0/a/bench/answers.jsonl 12-31 23:14:50
+COPYFAIL pass=a kind=corelog src=/Users/linshaojie/p4_ab_test64_T0/a/log/core.log 12-31 23:14:54
+armA_done rc=2 elapsed_total=101s
+pass=b arm=B rc=2 secs=86 rc_file=2 rc_check=ok
+COPYFAIL pass=b kind=runs src=/Users/linshaojie/p4_ab_test64_T0/b/bench/runs.jsonl 12-31 23:16:24
+COPYFAIL pass=b kind=ansrs src=/Users/linshaojie/p4_ab_test64_T0/b/bench/answers.jsonl 12-31 23:16:28
+COPYFAIL pass=b kind=corelog src=/Users/linshaojie/p4_ab_test64_T0/b/log/core.log 12-31 23:16:32
+armB_done rc=2 elapsed_total=199s
+done 2026-12-31 23:16:32 rcA=2 rcB=2

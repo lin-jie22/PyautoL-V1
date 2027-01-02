@@ -1,0 +1,160 @@
+{
+ "suite": {
+  "sha16": "6c9c43fad3f69f7c",
+  "n": 64
+ },
+ "harness_sha_txt": "harness_sha=25d5f113e62d302a",
+ "A": {
+  "rc": "0",
+  "elapsed_s": 2759,
+  "runs": {
+   "exists": true,
+   "rows": 1,
+   "per_task": 64,
+   "mean": null,
+   "sha16": "2dc361c6bcc8a1aa"
+  },
+  "ansrs": {
+   "exists": true,
+   "rows": 65,
+   "answers": 64
+  },
+  "corelog": {
+   "exists": true,
+   "tasks_started": 64,
+   "final_lines": 64,
+   "inj_total_occ": 64,
+   "inj_positive": 3,
+   "inj_sum": 3,
+   "has_struct_kw": false,
+   "first_ts": "23:20:16",
+   "last_ts": "00:05:04",
+   "sha16": "9365fad24ea9507d"
+  },
+  "tables_has_fact_keys": true,
+  "key_stats": {
+   "facts": 4,
+   "keyed": 4,
+   "by_type": {
+    "action": 4,
+    "error_class": 4
+   },
+   "key_rejected": 0,
+   "struct_hits": 0,
+   "struct_misses": 0,
+   "contrast_half_hits": 0
+  },
+  "memory_mtime": "2027-01-01 00:05:04"
+ },
+ "B_attempt2_baseline": {
+  "rc": "0",
+  "elapsed_s": 2562,
+  "timeline_b": [
+   "start 2027-01-01 00:48:36 suite=/Users/linshaojie/V1/bench/evidence/l173_s486/suite_test64.jsonl cap=9000s (B-only rerun after SIGTERM)",
+   "pass=b arm=B rc=0 secs=2562 rc_file=0 rc_check=ok",
+   "done 2027-01-01 01:31:57 rcB=0"
+  ],
+  "runs": {
+   "exists": true,
+   "rows": 1,
+   "per_task": 64,
+   "mean": null,
+   "sha16": "6dcdfb06c39e2766"
+  },
+  "ansrs": {
+   "exists": true,
+   "rows": 65,
+   "answers": 64
+  },
+  "corelog": {
+   "exists": true,
+   "tasks_started": 64,
+   "final_lines": 64,
+   "inj_total_occ": 64,
+   "inj_positive": 4,
+   "inj_sum": 4,
+   "has_struct_kw": false,
+   "first_ts": "00:49:53",
+   "last_ts": "01:31:57",
+   "sha16": "9ebbbbfc9c030012"
+  },
+  "tables": [
+   "blobs",
+   "episodes",
+   "facts",
+   "facts_fts",
+   "facts_fts_char",
+   "facts_fts_char_config",
+   "facts_fts_char_content",
+   "facts_fts_char_data",
+   "facts_fts_char_docsize",
+   "facts_fts_char_idx",
+   "facts_fts_config",
+   "facts_fts_content",
+   "facts_fts_data",
+   "facts_fts_docsize",
+   "facts_fts_idx",
+   "sqlite_sequence"
+  ],
+  "tables_has_fact_keys": false,
+  "key_stats": {
+   "facts": 5,
+   "keyed": 0,
+   "by_type": {},
+   "key_rejected": 0,
+   "struct_hits": 0,
+   "struct_misses": 0,
+   "contrast_half_hits": 0
+  },
+  "memory_mtime": "2027-01-01 01:31:57"
+ },
+ "B_attempt1_sigterm": {
+  "incident_dir": "/Users/linshaojie/V1/bench/evidence/l173_s486/sigterm_incident_o1i1f1U",
+  "rc_file_exists": true,
+  "timeline_armB_done": false,
+  "partial_rundir": {
+   "rundir": "/Users/linshaojie/p4_ab_test64_T0/b",
+   "core_log_mtime": "2027-01-01 00:44:57",
+   "last_run_log_mtime": "2027-01-01 00:44:57",
+   "runs_jsonl_exists": false,
+   "memory_mtime": "2027-01-01 01:42:49"
+  }
+ },
+ "baseline_probe": {
+  "baseline_sha": "cd49fa8",
+  "baseline_core_has_V1_RECALL_STRUCT": false,
+  "baseline_memory_has_fact_keys": false,
+  "baseline_memory_has_key_stats": false
+ },
+ "validity": {
+  "A_valid": true,
+  "B_attempt1_valid": false,
+  "B_attempt1_why": "SIGTERM 截断（~00:44:57），无 rc/无 64 题",
+  "B_attempt2_valid_as_treatment": false,
+  "B_attempt2_why": "跑在还原后的基线代码上：memory_b.db 无 fact_keys、corelog_b 无 struct、基线 mw/core.py 无 V1_RECALL_STRUCT 门、基线 mw/memory.py 无 fact_keys；启动 00:48:36 晚于 00:40:22 还原",
+  "s1_verdict_from_existing": false,
+  "needs_B_rerun": true
+ },
+ "budget": {
+  "old_F_A": {
+   "batch": "F-A（PREREG_P4 §9，2026-12-31 23:07）",
+   "cap_s": 9000,
+   "items": {
+    "failrun_rc2_nollm": 199,
+    "A_arm_valid": 2759,
+    "B_attempt1_sigterm": 2392,
+    "B_only_attempt1_norunpy": 53,
+    "B_only_attempt2_baseline": 2562
+   },
+   "spent_s": 7965,
+   "remaining_s": 1035,
+   "valid_s": 2759
+  },
+  "new_tierB_batch": {
+   "approved": "用户 2027-01-01 01:40「档 B T3 P4，先走 T3/P4 单独开轮」",
+   "cap_s": 3000,
+   "purpose": "B 臂重跑 1 次（V1_RECALL_STRUCT=1，冷启空库，T=0）",
+   "basis": "01:31 轮实测 B-only 2562s"
+  }
+ }
+}

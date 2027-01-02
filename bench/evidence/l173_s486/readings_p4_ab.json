@@ -1,0 +1,820 @@
+{
+ "G0": {
+  "rc_a": "0",
+  "view_sha": "6c9c43fad3f69f7c",
+  "rc_b": "0",
+  "copy_ok": 0,
+  "per_task_a": 64,
+  "per_task_b": 64,
+  "n_answers_a": 64,
+  "n_answers_b": 64,
+  "done_lines_a": 51,
+  "done_lines_b": 52,
+  "missing_tasks": 0
+ },
+ "S1": {
+  "n_up": 6,
+  "n_down": 3,
+  "n_tie": 55,
+  "m": 9,
+  "p_one_sided": 0.253906,
+  "delta_mean": 0.023122,
+  "r_obs": 0.1406,
+  "MDE_r_F_A": 0.105,
+  "below_MDE": false
+ },
+ "M1": {
+  "struct_tasks": 48,
+  "first_fork": "s03_tx_journal",
+  "coupled_non_tie": 9,
+  "diverged_answers": 28,
+  "keyed_A": 4,
+  "keyed_B": 3,
+  "by_type_B": {
+   "action": 3,
+   "error_class": 3
+  },
+  "inj_curve_head": [
+   {
+    "i": 0,
+    "id": "t01_parse_duration",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 1,
+    "id": "t03_commas",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 2,
+    "id": "t04_merge_ranges",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 3,
+    "id": "t05_top_k",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 4,
+    "id": "t06_rle",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 5,
+    "id": "g7t3_encode_attrs",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 6,
+    "id": "g7n3_spiral_order",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 7,
+    "id": "g7s1_flatten_nested",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 8,
+    "id": "g7s2_parse_headers",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   },
+   {
+    "i": 9,
+    "id": "g7s3_csv_row",
+    "struct": 0,
+    "injB": 0,
+    "injA": 0
+   }
+  ]
+ },
+ "verdict": {
+  "gate": "S1_FAIL_direction",
+  "attribution": "B 检出力不足/方向混合"
+ },
+ "per_task": [
+  {
+   "id": "t01_parse_duration",
+   "A": 0.3333,
+   "B": 0.3333,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "t03_commas",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "t04_merge_ranges",
+   "A": 0.3333,
+   "B": 0.3333,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "t05_top_k",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "t06_rle",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "g7t3_encode_attrs",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "g7n3_spiral_order",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "g7s1_flatten_nested",
+   "A": 0.8,
+   "B": 0.8,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "g7s2_parse_headers",
+   "A": 0.4,
+   "B": 0.4,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "g7s3_csv_row",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "y04_gcd_lcm",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "y05_median",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "z01_flatten",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "z02_to_csv",
+   "A": 0.6,
+   "B": 0.6,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "z03_parse_query",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 0,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "s02_limiter",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 1,
+   "struct_replay": 0,
+   "same_answer": true
+  },
+  {
+   "id": "s03_tx_journal",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 1,
+   "struct_replay": 1,
+   "same_answer": true
+  },
+  {
+   "id": "m02_vfs",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 1,
+   "struct_replay": 1,
+   "same_answer": false
+  },
+  {
+   "id": "m03_tiered",
+   "A": 0.2,
+   "B": 1.0,
+   "delta": 0.8,
+   "verdict": "up",
+   "injA": 0,
+   "injB": 1,
+   "struct_replay": 1,
+   "same_answer": false
+  },
+  {
+   "id": "x01_slugify",
+   "A": 1.0,
+   "B": 0.0,
+   "delta": -1.0,
+   "verdict": "down",
+   "injA": 0,
+   "injB": 1,
+   "struct_replay": 1,
+   "same_answer": false
+  },
+  {
+   "id": "x03_word_freq",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 1,
+   "same_answer": false
+  },
+  {
+   "id": "x04_truncate",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 1,
+   "same_answer": false
+  },
+  {
+   "id": "at01",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 1,
+   "same_answer": true
+  },
+  {
+   "id": "at03",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "at04",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "at05",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 2,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "at07",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 1,
+   "injB": 2,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "ct01",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 2,
+   "same_answer": true
+  },
+  {
+   "id": "ct03",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "e1wi",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 2,
+   "same_answer": false
+  },
+  {
+   "id": "e2ni",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 2,
+   "same_answer": true
+  },
+  {
+   "id": "e2wi",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "e3wi",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "ex01",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "ex02",
+   "A": 0.125,
+   "B": 0.125,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "ex06",
+   "A": 0.0625,
+   "B": 1.0,
+   "delta": 0.9375,
+   "verdict": "up",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "ex07",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "g7d2_dedupe_keep",
+   "A": 0.6,
+   "B": 0.6,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "g7e3_dedupe_last",
+   "A": 0.4,
+   "B": 0.4,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "h01_int_to_roman",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "nc01",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "nc03",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "p1sk",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "p1wi",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "p20_split_nested",
+   "A": 0.1667,
+   "B": 0.6667,
+   "delta": 0.5,
+   "verdict": "up",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "p21_fmt_bytes",
+   "A": 0.3333,
+   "B": 0.6667,
+   "delta": 0.3334,
+   "verdict": "up",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "p2ni",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "p2sk",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "p3bf",
+   "A": 0.0625,
+   "B": 0.0,
+   "delta": -0.0625,
+   "verdict": "down",
+   "injA": 1,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "p3ni",
+   "A": 0.0,
+   "B": 0.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "p3wi",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": 0,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "sg01",
+   "A": 1.0,
+   "B": 0.0714,
+   "delta": -0.9286,
+   "verdict": "down",
+   "injA": -1,
+   "injB": 3,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "sg04",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "sg08",
+   "A": 0.5,
+   "B": 1.0,
+   "delta": 0.5,
+   "verdict": "up",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "n02_chunk_list",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "n04_initials",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "n05_transpose",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "n08_is_anagram",
+   "A": 0.6,
+   "B": 1.0,
+   "delta": 0.4,
+   "verdict": "up",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "n09_flatten_deep",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "n11_zip_longest_pairs",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "n12_max_subarray_sum",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  },
+  {
+   "id": "n13_first_unique",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "n14_rotate_right",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": false
+  },
+  {
+   "id": "n16_digital_root",
+   "A": 1.0,
+   "B": 1.0,
+   "delta": 0.0,
+   "verdict": "tie",
+   "injA": -1,
+   "injB": -1,
+   "struct_replay": 3,
+   "same_answer": true
+  }
+ ]
+}

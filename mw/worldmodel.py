@@ -44,6 +44,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .llm import LLM, Message, parse_json
+from .memory import action_head
 
 _MISMATCH_THRESHOLD = 0.34  # **文本比对**的失配门槛（只在"同种东西"之间用，见 observe）
 _FORESIGHT_FLOOR = 0.35     # 置信度低于此值 ⇒ 不进入决策链
@@ -338,7 +339,7 @@ class Mismatch:
         `hits` 合计 **571** —— 同一类动作写了 571 遍，只偶然聚成 7 行。
         这不是"记住了 571 次教训"，是**把动作的内容当成了动作的身份**。
         """
-        head = (self.action or "").strip().split("(", 1)[0].strip()
+        head = action_head(self.action)
         parts = head.split()
         return (parts[0].strip("'\"") if parts else "") or "该动作"
 
@@ -632,7 +633,13 @@ class WorldModel:
             self.facts_skipped_no_tag += 1
             return
         # 成败是**观测到的事实**，不是文本相似度的函数 ⇒ 置信度不跟 agreement 走。
-        self.memory.commit_fact(text, source="worldmodel", confidence=0.7)
+        # ★ T3 P1（2026-12-31）：挂结构化键——写侧用读端受控词汇（PREREG §1.1）。
+        #   动作键 = action_head（单一事实源）；error_class 按 P0 定稿枚举。
+        #   ⛔ mm_tag 不进键：它是身份辅助（类别标签），不是检索键（P0 R2 结论）。
+        self.memory.commit_fact(
+            text, source="worldmodel", confidence=0.7,
+            keys=[("action", action_head(mm.action)),
+                  ("error_class", "outcome_mismatch")])
 
     # ------------------------------------------------------------------
     # ⛔ 这里曾经有一个 `foresight_filter(preds)` —— 2026-10-17 接线审计发现

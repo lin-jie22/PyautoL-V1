@@ -2466,6 +2466,22 @@ class Core:
             mem_items += len(recent)
             mem_chars += len(block)
         recalled = self.memory.recall(goal, k=self.s.limits.recall_k)
+        # ★T3 P2（PREREG 2026-12-31 §1.2）：结构化**追加通道**，门 `V1_RECALL_STRUCT`
+        #   （同 `V1_ANSWER_CLEAN`/`V1_RECALL_CHAR` 模式：进 `ENV_KEYS` 登记
+        #     （A1 锚要求），但**不是** `Limits` 字段 ⇒ 不进 `sig`；
+        #     口径由本行注释与 PREREG 承担）。默认关 ⇒ 下面整块不执行，
+        #     生产行为逐位不变。
+        #   ⛔ 与散文通道**并集去重**（按 fact.id，散文在前——追加不是替换）；
+        #     合并后的 `len(recalled)` 落进下方 V327 的 `注入` 读数
+        #     （语义层唯一口径，⛔ 不开第二条计数字段）。
+        #   查询键来自 episodes 现成字段（最近可教 mismatch 的动作 head）——
+        #     ⛔ goal 散文不进结构化通道（V319/V320 判死）。
+        if os.environ.get("V1_RECALL_STRUCT", "").strip().lower() in ("1", "true", "yes"):
+            _sres = self.memory.recall_structured(
+                self.memory.recent_struct_keys(), k=self.s.limits.recall_k)
+            if _sres:
+                _seen = {f.id for f in recalled}
+                recalled = recalled + [f for f in _sres if f.id not in _seen]
         #: ★V327（§396）：**本题最多一次注入了几条语义记忆**（= `len(recalled)`）。
         #: ⛔ 为什么必须只记这一项、不能用 `mem_items`：后者是
         #:    **工作记忆 + 语义记忆 + 外部评审**三层的合计（下面三处 `mem_items +=`），

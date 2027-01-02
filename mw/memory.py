@@ -51,6 +51,28 @@ _TOKEN = re.compile(r"[A-Za-z0-9_\u4e00-\u9fff]+")
 _CJK_RUN = re.compile(r"[\u4e00-\u9fff]+")
 _ASCII_WORD = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 
+# ── 结构化检索键（T3 写端结构化，P1；PREREG 2026-12-31 §1.1）────────────────
+#: ⛔ 词表封闭：error_class 只许枚举内取值（P0 定稿 v1.0，见
+#:   docs/T3_P0_CONTRACT_AUDIT_2026-12-31.md §2）。运行时不得动态扩充——
+#:   词汇域再漂移 = V319 复发。子形态（缺定义/编译失败/语言标签等）只进
+#:   fact 正文，**不进键**，保词表最小。
+ERROR_CLASSES: tuple[str, ...] = ("verify_fail", "outcome_mismatch", "action_fail")
+
+#: key_type 合法集。`origin` = 原始记录指针（distill 产出 `ep#<id>`，
+#: 观测原文可达 blob 时用其 sha）；`contrast` = 对比边（P1 只建通道，
+#: 产出待 distill 重写两侧齐备后才写——宁缺勿造，不许造半条边）。
+KEY_TYPES: tuple[str, ...] = ("action", "error_class", "origin", "contrast")
+
+
+def action_head(action: str) -> str:
+    """动作的**受控身份** = 最外层调用名（`finish({'answer': …})` ⇒ `finish`）。
+
+    ★ 单一事实源：`Mismatch.category`（worldmodel）与各挂键点共用本函数，
+    ⛔ 各处自写拆法会让"同一动作"在写读两侧得到两个词 —— 那正是 V319 的根因。
+    """
+    head = (str(action) or "").strip().split("(", 1)[0].strip()
+    return head
+
 
 def char_grams(text: str, *, cap: int = 24, ascii_cap: int = 8) -> list[str]:
     """把自然语言切成「2 字链 + ASCII 词」（按出现顺序去重）。
@@ -202,6 +224,19 @@ CREATE TABLE IF NOT EXISTS blobs (
     text  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_blobs_sha ON blobs(sha);
+
+-- 结构化检索键（T3 P1）。**追加通道**：不改 facts 既有列、不动 facts_fts*，
+--   AZ26 锚（一级检索命中数 [1,1,1,1]/[4,4,4,4]）原样成立。
+--   ⛔ 读端只许精确键匹配（key = ?），禁子串/LIKE —— V319 的 3 例误命中
+--     全是子串拆分（`http_get` 靠 `get`），精确键在机制上消灭这一类。
+CREATE TABLE IF NOT EXISTS fact_keys (
+    fact_id   INTEGER NOT NULL,
+    key       TEXT NOT NULL,
+    key_type  TEXT NOT NULL,
+    direction TEXT NOT NULL DEFAULT '',
+    UNIQUE(fact_id, key, key_type, direction)
+);
+CREATE INDEX IF NOT EXISTS idx_fact_keys ON fact_keys(key, key_type);
 """
 
 
@@ -213,6 +248,14 @@ class MemoryStore:
         # FTS 降级计数：**不许静默兜底**（R41）。检索退回 LIKE 是允许的，
         # 但必须留痕，否则"检索质量下降"会变成一个没人知道的慢性病。
         self.fts_fallbacks = 0
+        #: 结构化键的越界拒绝计数（T3 P1）。⛔ 不许静默：词表越界必须可见。
+        self.key_rejected = 0
+        #: 结构化读端三计数（T3 P2，R41 同款分列）：`struct_misses` = 键全无效
+        #: 或精确查无命中；`struct_hits` = 实际返回条数；`contrast_half_hits` =
+        #: 单边 contrast（不注入）。⛔ 三数分开，否则"试了但空手"与"没试"同混。
+        self.struct_misses = 0
+        self.struct_hits = 0
+        self.contrast_half_hits = 0
         # 第二级（字级 2 字链）的两个计数器。⛔ **不许静默兜底**（同 R41）：
         #   `char_fallbacks` = 第一级零命中后**走了**第二级；`char_hits` = 第二级**真的返回了东西**。
         #   两个数分开，否则"试了但空手"与"根本没试"会被读成同一件事。
@@ -420,11 +463,16 @@ class MemoryStore:
         return out
 
     # ---------------- semantic ----------------
-    def commit_fact(self, text: str, *, source: str, confidence: float) -> tuple[str, bool]:
+    def commit_fact(self, text: str, *, source: str, confidence: float,
+                    keys: list | None = None) -> tuple[str, bool]:
         """写语义记忆。返回 (key, 是否新建)。
 
         ⚠️ 重复写入**只**累加 hits 并把 confidence 取 max —— 不新增行。
         这是"同一内容存 39 次"的正面修复，且是 DB 约束而非调用方约定。
+
+        `keys`（T3 P1，可选）：结构化检索键，元素为 `(key_type, key)` 或
+        `(key_type, key, direction)`。词表校验见 `_attach_keys`——越界拒绝
+        并计数，⛔ 不抛异常中断写侧主流程，但拒绝必须可见（`key_stats`）。
         """
         text = normalize(text)
         if not text:
@@ -458,8 +506,193 @@ class MemoryStore:
             self.conn.execute("DELETE FROM facts_fts_char WHERE rowid=?", (fid,))
             self.conn.execute("INSERT INTO facts_fts_char(rowid, text) VALUES (?,?)",
                               (fid, _spaced(text)))
+        if keys:
+            # 结构化键与事实**同一事务**落盘：fact 在、键必须在，不许出现
+            # "fact 写了、键丢了"的半条状态（与 V82「写了但没送达」同型的坑）。
+            self._attach_keys(fid, keys)
         self.conn.commit()
         return key, is_new
+
+    def _attach_keys(self, fid: int, keys: list) -> None:
+        """挂结构化键。词表封闭：越界**拒绝并计数**，不猜、不造近义词。"""
+        if not fid:
+            return
+        for item in keys:
+            try:
+                kt, key = str(item[0]), str(item[1] or "").strip()
+                direction = str(item[2]).strip() if len(item) > 2 else ""
+            except (TypeError, ValueError, IndexError):
+                self.key_rejected += 1
+                continue
+            if kt not in KEY_TYPES or not key:
+                self.key_rejected += 1
+                continue
+            if kt == "error_class" and key not in ERROR_CLASSES:
+                self.key_rejected += 1
+                continue
+            self.conn.execute(
+                "INSERT OR IGNORE INTO fact_keys(fact_id,key,key_type,direction) "
+                "VALUES (?,?,?,?)", (fid, key, kt, direction))
+
+    def key_stats(self) -> dict:
+        """结构化键读数。**有消费者**：P1 自检与运行读数行。
+        覆盖率（keyed/facts）是「写端结构化」通电与否的第一读数。"""
+        facts = int(self.conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0])
+        by_type: dict[str, int] = {}
+        for r in self.conn.execute(
+                "SELECT key_type, COUNT(*) c FROM fact_keys GROUP BY key_type"):
+            by_type[r["key_type"]] = int(r["c"])
+        keyed = int(self.conn.execute(
+            "SELECT COUNT(DISTINCT fact_id) FROM fact_keys").fetchone()[0])
+        return {"facts": facts, "keyed": keyed, "by_type": by_type,
+                "key_rejected": int(self.key_rejected),
+                "struct_hits": int(self.struct_hits),
+                "struct_misses": int(self.struct_misses),
+                "contrast_half_hits": int(self.contrast_half_hits)}
+
+    # ── 结构化检索读端（T3 P2；PREREG 2026-12-31 §1.2）─────────────────────
+    def recent_struct_keys(self, *, scan: int = 200) -> list[tuple[str, str]]:
+        """从 episodes 现场派生结构化查询键（**零新内核字段**）。
+
+        来源 = 最近一条**可教** mismatch（`mm_kind=="outcome"`）：
+          · `("action", action_head(meta.action))` —— 写端挂键同一抽取器；
+          · `("error_class", "outcome_mismatch")` —— P1 `learn()` 唯一挂的类。
+        ⛔ 两条诚实边界：
+          ① `mm_kind=="text"` 的 mismatch **不可教**（learn() 不写语义层），
+             不会携带 fact，跳过继续向前找最近的 outcome 条（上限 `scan`
+             条，防大库全扫）；
+          ② 没有 outcome mismatch ⇒ 返回 `[]` —— 零键是**诚实信号**
+             （与 `recall` 的 V84 判决同纪律），不拿 goal 散文顶替
+             （V319 判死散文进结构化通道）。
+        ⚠️ 「当前回合候选动作 head」在 `_state()` 构建时点**不存在**
+           （候选在 state 之后才由规划器产出，`core.py` 两处调用点实测）——
+           不造这个字段，见 PREREG §6 P2 实施记录的偏差声明。
+        """
+        rows = self.conn.execute(
+            "SELECT id, meta FROM episodes WHERE kind='mismatch' "
+            "ORDER BY id DESC LIMIT ?", (int(scan),),
+        ).fetchall()
+        for r in rows:
+            try:
+                meta = json.loads(r["meta"] or "{}")
+            except Exception:
+                continue
+            if meta.get("mm_kind") != "outcome":
+                continue
+            head = action_head(str(meta.get("action") or ""))
+            if not head:
+                continue
+            return [("action", head), ("error_class", "outcome_mismatch")]
+        return []
+
+    def recall_structured(self, keys: Sequence[tuple[str, str]],
+                          k: int = 6) -> list[Fact]:
+        """精确键检索（**追加通道**，与散文通道并集去重在调用方做）。
+
+        ⛔ 只许 `key = ?` 精确匹配——禁子串/LIKE/模糊（V319 的 3 例误命中
+           全是子串拆分，精确键机制性消灭该类）。零有效键/零命中都返回
+           `[]`（V84 判决：诚实空比假命中好），**计数器分列不留静默**：
+          · `struct_misses`：键全无效或查无命中（每次调用至多 +1）；
+          · `struct_hits`：实际返回条数；
+          · `contrast_half_hits`：contrast 键命中但**配对方向缺失**的条数
+            ——单边不许注入（负迁移可检测的前提是两边都看得见）。
+        排序（PREREG §1.2 + §6.4 实现化修订）：**命中键数分层**——只返回
+        最高命中层（多键皆中 > 仅单键；`error_class` 全库同值时字面排序无
+        判别力，且 OR 并集 + k 截断会让单键 fact 当填充物进场，P3 装置
+        首跑实测 false 18/20）→ 层内 confidence desc → hits desc → ts desc；
+        截 `k`。
+        """
+        k = max(1, int(k))
+        # ① 词表封闭校验：越界键**拒收并计数**，不静默丢弃（R41 同款）
+        clean: list[tuple[str, str]] = []
+        for kt, key in keys or ():
+            kt = str(kt); key = str(key)
+            if kt not in KEY_TYPES or not key:
+                self.key_rejected += 1
+                continue
+            if kt == "error_class" and key not in ERROR_CLASSES:
+                self.key_rejected += 1
+                continue
+            clean.append((kt, key))
+        if not clean:
+            self.struct_misses += 1
+            return []
+        # ② 精确键命中（OR 展开为若干 `key=? AND key_type=?`）；
+        #    逐 (fact, key) 对取回，命中键集合在 Python 侧聚合（供 ④ 排序）。
+        where = " OR ".join(["(fk.key = ? AND fk.key_type = ?)"] * len(clean))
+        args: list[Any] = []
+        for kt, key in clean:
+            args.extend([key, kt])
+        try:
+            rows = self.conn.execute(
+                f"""SELECT f.*, 0.0 AS score, fk.key_type AS kt, fk.key AS kk
+                    FROM fact_keys fk JOIN facts f ON f.id = fk.fact_id
+                    WHERE {where}
+                    LIMIT {max(k * 32, 256)}""",
+                args,
+            ).fetchall()
+        except sqlite3.OperationalError:
+            # 表缺失（旧库未迁移）等结构性故障：留痕，不静默兜底成散文
+            self.struct_misses += 1
+            return []
+        if not rows:
+            self.struct_misses += 1
+            return []
+        best: dict[int, Any] = {}
+        matched: dict[int, set[tuple[str, str]]] = {}
+        for r in rows:
+            fid = int(r["id"])
+            matched.setdefault(fid, set()).add((str(r["kt"]), str(r["kk"])))
+            if fid not in best:
+                best[fid] = r
+        facts = [self._fact(r, r["score"]) for r in best.values()]
+        by_id = {f.id: f for f in facts}
+        # ③ contrast 成对性检查：同 key 不同 direction 才成对；单边计数不注入
+        half = 0
+        paired_ids: set[int] = set()
+        for kt, key in clean:
+            if kt != "contrast":
+                continue
+            dirs: dict[str, list[int]] = {}
+            for r in self.conn.execute(
+                    "SELECT fact_id, direction FROM fact_keys "
+                    "WHERE key = ? AND key_type = 'contrast'", (key,)):
+                dirs.setdefault(str(r["direction"] or ""), []).append(int(r["fact_id"]))
+            for own, lst in dirs.items():
+                others = [i for d, l2 in dirs.items() if d != own for i in l2]
+                for fid in lst:
+                    if fid not in by_id:
+                        continue
+                    if any(i in by_id for i in others):
+                        paired_ids.add(fid)
+                        paired_ids.update(i for i in others if i in by_id)
+                    else:
+                        half += 1
+        if half:
+            self.contrast_half_hits += half
+        # 成对集合存在 ⇒ 只留成对（contrast）；不存在 ⇒ 滤掉所有单边 contrast
+        if paired_ids:
+            out = [f for f in facts if f.id in paired_ids]
+        else:
+            out = [f for f in facts if not self._has_contrast_key(f.id)]
+        # ④ **命中键数分层**（§6.4）：只返回最高命中层——OR 并集 + k 截断会让
+        #    单键 fact 当填充物进场（P3 装置首跑实测：error_class 全库同值时
+        #    36 条全命中，false 18/20）；分层才是「防同动作不同错误类无关注入」
+        #    的机制性形式。零命中层不可能（②已挡）。
+        clean_set = set(clean)
+        if out:
+            best_n = max(len(matched.get(f.id, set()) & clean_set) for f in out)
+            out = [f for f in out
+                   if len(matched.get(f.id, set()) & clean_set) == best_n]
+        # 次级排序：confidence → hits → ts
+        out.sort(key=lambda f: (-f.confidence, -f.hits, -f.ts))
+        self.struct_hits += len(out[:k])
+        return out[:k]
+
+    def _has_contrast_key(self, fid: int) -> bool:
+        return self.conn.execute(
+            "SELECT 1 FROM fact_keys WHERE fact_id = ? AND key_type = 'contrast'",
+            (fid,)).fetchone() is not None
 
     def recall(self, query: str, k: int = 6) -> list[Fact]:
         """语义检索：FTS5 优先，语法错误/零命中时退回 LIKE。**永不抛异常**。

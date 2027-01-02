@@ -7752,6 +7752,69 @@ check(RS, "AZ29 ★7j 第 1 步的 `[语义记忆]` 块必须**真的存在**且
       f"state={len(_AZ29_ST)}字 语义块={'有空' if _AZ29_BLOCK else '❌空'} "
       f"条数={_AZ29_N}（期望 4）")
 
+# ── AZ29b：struct-on 臂的 `[语义记忆]` 条数口径（P4 PREREG §4 预注册，R1 收口）──
+#: 预注册口径（PREREG_P4_AB_DRAFT_2026-12-31 §4）：struct-on 条数 =
+#: |散文命中 ∪ struct 命中|（按 fact.id 去重），上限 = 散文 k + struct k = 12。
+#: 本锚三证（走真实路径 Core + StubLLM，两臂各用模板库的独立副本——
+#: checkpoint 后复制，P3 装置的 WAL 教训；环境门用后即恢复）：
+#: ① 门关 ⇒ 仍恰 4 条（库里有挂键 fact 不影响散文口径，default-off 逐位不变）；
+#: ② 门开 + 库里有可教 mismatch ⇒ 散文不命中、仅键命中的第 5 条被追加 ⇒ 5 条；
+#: ③ 追加条确实出现在块内（不是计数幻觉）。
+import shutil as _sh29b  # noqa: E402
+
+_AZ29B_DIR = Path(tempfile.mkdtemp(prefix="v1_az29b_"))
+_AZ29B_TPL = MemoryStore(_AZ29B_DIR / "tpl.db")
+for _v in _AZ26_FACTS.values():
+    _AZ29B_TPL.commit_fact(_v, source=ABSTRACT_SOURCE, confidence=0.5)
+_AZ29B_TPL.commit_fact(
+    "分页抓取先取总页数再并发限流退避（ZK5）", source=ABSTRACT_SOURCE,
+    confidence=0.6,
+    keys=[("action", "http_get"), ("error_class", "outcome_mismatch")])
+_AZ29B_TPL.record("mismatch", "AZ29b 装置预置可教失配",
+                  mm_kind="outcome", action="http_get({'u': 'x'})")
+_AZ29B_TPL.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+_AZ29B_TPL.close()
+
+
+def _az29b_count(db_path, gate):
+    _m = MemoryStore(Path(db_path))
+    _c = Core(llm=StubLLM(), memory=_m, memory_mode="raw")
+    _old = os.environ.get("V1_RECALL_STRUCT")
+    if gate:
+        os.environ["V1_RECALL_STRUCT"] = gate
+    elif _old is not None:
+        del os.environ["V1_RECALL_STRUCT"]
+    try:
+        _c.run(_AZ29_T["prompt"], task_id=_AZ29_T["id"])
+    finally:
+        if _old is None:
+            os.environ.pop("V1_RECALL_STRUCT", None)
+        else:
+            os.environ["V1_RECALL_STRUCT"] = _old
+    _st = _c.state_log[0][1] if _c.state_log else ""
+    _m.close()
+    _blk = ""
+    for _line in _st.splitlines():
+        if _line.startswith("[语义记忆]"):
+            _blk = _line[len("[语义记忆]"):].strip()
+            break
+    return len(re.findall(r"（ZK\d）", _blk)), _blk
+
+
+_sh29b.copy(_AZ29B_DIR / "tpl.db", _AZ29B_DIR / "off.db")
+_sh29b.copy(_AZ29B_DIR / "tpl.db", _AZ29B_DIR / "on.db")
+_AZ29B_N_OFF, _AZ29B_BLK_OFF = _az29b_count(_AZ29B_DIR / "off.db", None)
+_AZ29B_N_ON, _AZ29B_BLK_ON = _az29b_count(_AZ29B_DIR / "on.db", "1")
+check(RS, "AZ29b ★struct-on 条数口径（P4 PREREG §4）：门关 ⇒ 仍恰 4 条\n"
+          "          （库含挂键 fact 不影响散文口径）；门开 + 可教 mismatch ⇒\n"
+          "          仅键命中的第 5 条被追加 ⇒ 5 条（≤12 cap）且追加条真在块内。\n"
+          "          两臂模板库独立副本；⛔ 本锚不测召回率，只测条数口径。",
+      _AZ29B_N_OFF == 4 and _AZ29B_N_ON == 5 and _AZ29B_N_ON <= 12
+      and "分页" in _AZ29B_BLK_ON,
+      f"off={_AZ29B_N_OFF}（期望4） on={_AZ29B_N_ON}（期望5） cap=12 "
+      f"追加条在块={'是' if '分页' in _AZ29B_BLK_ON else '❌否'} "
+      f"off块={'有空' if not _AZ29B_BLK_OFF else '有'}")
+
 
 # ── AZ30：同一个 R1 预检必须**有分辨力** ──────────────────────────────────
 #: 只证明"7j 通过"等于只说"现在是绿的"，挡不住"预检恒真"。
@@ -11953,8 +12016,13 @@ _AZ112_REAL = json.loads((V1 / "agents.json").read_text(encoding="utf-8"))[
 _AZ112_NEW = _AZ112_REAL.get("description", "")
 _AZ112_AP_JSON = _AZ112_REAL.get("applies_regex", "")
 #: 改前实测（PREREG §3，**改描述之前**跑的）—— 两个口径各一个定标值。
-_AZ112_SHA_EXT_BEFORE = "2cc3b0225ee03223"
-_AZ112_SHA_NOEXT_BEFORE = "8decb60895d4a972"
+#: ★ T3 P1 口径换代（2026-12-31，用户拍板 P1）：`note` 工具目录行新增可选键
+#:   `action_key`/`error_class`（写端结构化，PREREG §1.1）⇒ 目录指纹合法变更，
+#:   两个基线按取证程序重定。旧值（P1 前，harness_sha b1a08766）：
+#:   `_AZ112_SHA_EXT_BEFORE = "2cc3b0225ee03223"` / `_AZ112_SHA_NOEXT_BEFORE = "8decb60895d4a972"`。
+#:   本断言的**机制**（改描述只动一行、96 格口径不随描述变、真实口径随描述变）原样保留。
+_AZ112_SHA_EXT_BEFORE = "0229403bcb18a86f"
+_AZ112_SHA_NOEXT_BEFORE = "79a1ae60a4963d02"
 _AZ112_DIR = Path(tempfile.mkdtemp(prefix="az112_"))
 
 

@@ -1,0 +1,419 @@
+{
+  "library": {
+    "target": "3 tags × 12 cats",
+    "tags": [
+      "嵌套/深层",
+      "排序/合并",
+      "转换/编码"
+    ],
+    "written": 36,
+    "texts": 36
+  },
+  "selfhit_prose": "36/36",
+  "prose_nonempty": "7/20",
+  "struct": {
+    "correct": 15,
+    "false": 0,
+    "honest_empty": 4,
+    "no_identity": 1
+  },
+  "per_task": [
+    {
+      "id": "t01_parse_duration",
+      "tag": "解析",
+      "cat": "finish",
+      "kind": "text",
+      "keys": [],
+      "n_struct": 0,
+      "n_prose": 0,
+      "verdict": "honest_empty"
+    },
+    {
+      "id": "t04_merge_ranges",
+      "tag": "排序/合并",
+      "cat": "python_exec",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "python_exec"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7t1_split_top_level",
+      "tag": "嵌套/深层",
+      "cat": "note",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "note"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7t2_parse_pairs",
+      "tag": "解析",
+      "cat": "recall",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "recall"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 4,
+      "n_prose": 1,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7t3_encode_attrs",
+      "tag": "转换/编码",
+      "cat": "run_shell",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "run_shell"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7t4_quote_join",
+      "tag": "",
+      "cat": "shell",
+      "kind": "text",
+      "keys": [],
+      "n_struct": 0,
+      "n_prose": 0,
+      "verdict": "honest_empty"
+    },
+    {
+      "id": "g7n2_next_permutation",
+      "tag": "排序/合并",
+      "cat": "read_file",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "read_file"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7s1_flatten_nested",
+      "tag": "嵌套/深层",
+      "cat": "write_file",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "write_file"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 6,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7s2_parse_headers",
+      "tag": "解析",
+      "cat": "http_get",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "http_get"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 4,
+      "n_prose": 1,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7s3_csv_row",
+      "tag": "转换/编码",
+      "cat": "agent",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "agent"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "g7s4_xml_escape_attrs",
+      "tag": "转换/编码",
+      "cat": "exec",
+      "kind": "text",
+      "keys": [],
+      "n_struct": 0,
+      "n_prose": 0,
+      "verdict": "honest_empty"
+    },
+    {
+      "id": "y03_base_convert",
+      "tag": "转换/编码",
+      "cat": "apply_patch",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "apply_patch"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "z01_flatten",
+      "tag": "嵌套/深层",
+      "cat": "finish",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "finish"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "z02_to_csv",
+      "tag": "条件/退化输入",
+      "cat": "python_exec",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "python_exec"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 4,
+      "n_prose": 1,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "z04_deep_get",
+      "tag": "嵌套/深层",
+      "cat": "note",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "note"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "s01_kv_expiry",
+      "tag": "排序/合并",
+      "cat": "recall",
+      "kind": "text",
+      "keys": [],
+      "n_struct": 0,
+      "n_prose": 0,
+      "verdict": "honest_empty"
+    },
+    {
+      "id": "s02_limiter",
+      "tag": "条件/退化输入",
+      "cat": "run_shell",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "run_shell"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 4,
+      "n_prose": 0,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "s03_tx_journal",
+      "tag": "排序/合并",
+      "cat": "shell",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "shell"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 3,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "m02_vfs",
+      "tag": "嵌套/深层",
+      "cat": "read_file",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "read_file"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 6,
+      "own_tag_hit": true,
+      "false_n": 0,
+      "verdict": "correct"
+    },
+    {
+      "id": "m03_tiered",
+      "tag": "",
+      "cat": "write_file",
+      "kind": "outcome",
+      "keys": [
+        [
+          "action",
+          "write_file"
+        ],
+        [
+          "error_class",
+          "outcome_mismatch"
+        ]
+      ],
+      "n_struct": 3,
+      "n_prose": 3,
+      "verdict": "no_identity"
+    }
+  ],
+  "checks": {
+    "P3_correct_ge8": {
+      "ok": true,
+      "value": "15/20"
+    },
+    "P3_false_le1": {
+      "ok": true,
+      "value": "0/20"
+    },
+    "P5_selfhit_all": {
+      "ok": true,
+      "value": "36/36"
+    },
+    "honest_empty_path": {
+      "ok": true,
+      "value": "4/4（预声明调度）"
+    },
+    "no_identity_path": {
+      "ok": true,
+      "value": "1/1（m03_tiered，V322 宁缺勿造）"
+    }
+  },
+  "verdict": "GATE_PASS"
+}

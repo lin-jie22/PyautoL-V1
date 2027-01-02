@@ -25,6 +25,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+from .memory import action_head
+
 
 @dataclass(frozen=True)
 class ToolSpec:
@@ -206,10 +208,21 @@ def register_core_tools(reg: ToolRegistry, *, memory: Any = None,
             return "\n".join(f.as_line() for f in facts)
 
         def _note(args: dict) -> str:
+            # ★ T3 P1（2026-12-31）：调用方可显式给结构化键；缺省不给则不挂键
+            #   —— ⛔ 不许从文本猜键（猜 = 词汇域再漂移）。
+            #   未挂键的事实可用 `key_stats()` 的覆盖率读数事后审计（R41 替代形）。
+            built: list = []
+            ka = str(args.get("action_key") or "").strip()
+            ec = str(args.get("error_class") or "").strip()
+            if ka:
+                built.append(("action", action_head(ka)))
+            if ec:
+                built.append(("error_class", ec))
             key, is_new = memory.commit_fact(
                 str(args.get("text", "")),
                 source=str(args.get("source", "agent")),
                 confidence=float(args.get("confidence", 0.6)),
+                keys=built or None,
             )
             return f"{'新增' if is_new else '已存在(仅累加引用)'} key={key}"
 
@@ -219,8 +232,13 @@ def register_core_tools(reg: ToolRegistry, *, memory: Any = None,
         if allow_note:
             _put(ToolSpec(
                 "note", "写入一条语义记忆（自动去重）",
-                {"text": "事实文本", "source": "来源", "confidence": "0~1 可信度"},
+                {"text": "事实文本", "source": "来源", "confidence": "0~1 可信度",
+                 "action_key": "可选：动作名（受控词汇，写侧结构化键）",
+                 "error_class": "可选：错误类别（枚举 verify_fail/outcome_mismatch/action_fail）"},
                 _note, mutating=True,
+                # ★ T3 P1：结构化键是**可选**参数（缺省不给则不挂、不猜）。
+                #   ⛔ 必须同时进 `optional`——dispatch 的缺参检查只认它。
+                optional=frozenset({"action_key", "error_class"}),
             ))
 
     def _run_shell(args: dict) -> str:

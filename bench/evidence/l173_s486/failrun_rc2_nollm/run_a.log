@@ -1,0 +1,173 @@
+==========================================================================
+V1 外部锚层 —— 先证明尺子能分辨，再用它量
+==========================================================================
+  任务集  suite_test64  n=64  suite_sha=41836a55d9408a3db311ac62965c6884
+  打分器  code_exec  scorer_sha=6062bd622cc52edb0d5a1eb496ea7b35
+
+--- 第 1 步  校准：尺子自证有分辨力（最常缺的就是这道闸）---
+校准通过 margin=+1.0000 中段检查=64/64
+  t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  t03_commas: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  t04_merge_ranges: oracle=1.0000 partial=0.8333 null=0.0000 ✅
+  t05_top_k: oracle=1.0000 partial=0.2500 null=0.0000 ✅
+  t06_rle: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7t3_encode_attrs: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7n3_spiral_order: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  g7s3_csv_row: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  y04_gcd_lcm: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  y05_median: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z01_flatten: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  z03_parse_query: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000 ✅
+  s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  x01_slugify: oracle=1.0000 partial=0.6667 null=0.0000 ✅
+  x03_word_freq: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  x04_truncate: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  at01: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  at03: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  at04: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  at05: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  at07: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  ct01: oracle=1.0000 partial=0.1250 null=0.0000 ✅
+  ct03: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  e1wi: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  e2ni: oracle=1.0000 partial=0.3750 null=0.0000 ✅
+  e2wi: oracle=1.0000 partial=0.3750 null=0.0000 ✅
+  e3wi: oracle=1.0000 partial=0.2500 null=0.0000 ✅
+  ex01: oracle=1.0000 partial=0.1250 null=0.0000 ✅
+  ex02: oracle=1.0000 partial=0.8750 null=0.0000 ✅
+  ex06: oracle=1.0000 partial=0.1875 null=0.0000 ✅
+  ex07: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  g7d2_dedupe_keep: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  g7e3_dedupe_last: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  h01_int_to_roman: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  nc01: oracle=1.0000 partial=0.6875 null=0.0000 ✅
+  nc03: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  p1sk: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  p1wi: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000 ✅
+  p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000 ✅
+  p2ni: oracle=1.0000 partial=0.6250 null=0.0000 ✅
+  p2sk: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  p3bf: oracle=1.0000 partial=0.3125 null=0.0000 ✅
+  p3ni: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  p3wi: oracle=1.0000 partial=0.4375 null=0.0000 ✅
+  sg01: oracle=1.0000 partial=0.2857 null=0.0000 ✅
+  sg04: oracle=1.0000 partial=0.2857 null=0.0000 ✅
+  sg08: oracle=1.0000 partial=0.4286 null=0.0000 ✅
+  n02_chunk_list: oracle=1.0000 partial=0.6667 null=0.0000 ✅
+  n04_initials: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  n05_transpose: oracle=1.0000 partial=0.2000 null=0.0000 ✅
+  n08_is_anagram: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  n09_flatten_deep: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  n11_zip_longest_pairs: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  n12_max_subarray_sum: oracle=1.0000 partial=0.6000 null=0.0000 ✅
+  n13_first_unique: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  n14_rotate_right: oracle=1.0000 partial=0.8000 null=0.0000 ✅
+  n16_digital_root: oracle=1.0000 partial=0.4000 null=0.0000 ✅
+  理由: 全部 64 条两极可分，其中 64 条中段有序；margin +1.0000 > +0.0000
+
+evidence_id=3e156253ebe8e1e0
+  [观察]
+    - t01_parse_duration: oracle=1.0000 partial=0.8333 null=0.0000
+    - t03_commas: oracle=1.0000 partial=0.6000 null=0.0000
+    - t04_merge_ranges: oracle=1.0000 partial=0.8333 null=0.0000
+    - t05_top_k: oracle=1.0000 partial=0.2500 null=0.0000
+    - t06_rle: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7t3_encode_attrs: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7n3_spiral_order: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7s1_flatten_nested: oracle=1.0000 partial=0.6000 null=0.0000
+    - g7s2_parse_headers: oracle=1.0000 partial=0.8000 null=0.0000
+    - g7s3_csv_row: oracle=1.0000 partial=0.6000 null=0.0000
+    - y04_gcd_lcm: oracle=1.0000 partial=0.8000 null=0.0000
+    - y05_median: oracle=1.0000 partial=0.8000 null=0.0000
+    - z01_flatten: oracle=1.0000 partial=0.8000 null=0.0000
+    - z02_to_csv: oracle=1.0000 partial=0.8000 null=0.0000
+    - z03_parse_query: oracle=1.0000 partial=0.6000 null=0.0000
+    - s02_limiter: oracle=1.0000 partial=0.7500 null=0.0000
+    - s03_tx_journal: oracle=1.0000 partial=0.8000 null=0.0000
+    - m02_vfs: oracle=1.0000 partial=0.8000 null=0.0000
+    - m03_tiered: oracle=1.0000 partial=0.4000 null=0.0000
+    - x01_slugify: oracle=1.0000 partial=0.6667 null=0.0000
+    - x03_word_freq: oracle=1.0000 partial=0.8000 null=0.0000
+    - x04_truncate: oracle=1.0000 partial=0.6000 null=0.0000
+    - at01: oracle=1.0000 partial=0.4375 null=0.0000
+    - at03: oracle=1.0000 partial=0.8750 null=0.0000
+    - at04: oracle=1.0000 partial=0.6250 null=0.0000
+    - at05: oracle=1.0000 partial=0.3125 null=0.0000
+    - at07: oracle=1.0000 partial=0.8750 null=0.0000
+    - ct01: oracle=1.0000 partial=0.1250 null=0.0000
+    - ct03: oracle=1.0000 partial=0.6250 null=0.0000
+    - e1wi: oracle=1.0000 partial=0.4375 null=0.0000
+    - e2ni: oracle=1.0000 partial=0.3750 null=0.0000
+    - e2wi: oracle=1.0000 partial=0.3750 null=0.0000
+    - e3wi: oracle=1.0000 partial=0.2500 null=0.0000
+    - ex01: oracle=1.0000 partial=0.1250 null=0.0000
+    - ex02: oracle=1.0000 partial=0.8750 null=0.0000
+    - ex06: oracle=1.0000 partial=0.1875 null=0.0000
+    - ex07: oracle=1.0000 partial=0.5000 null=0.0000
+    - g7d2_dedupe_keep: oracle=1.0000 partial=0.2000 null=0.0000
+    - g7e3_dedupe_last: oracle=1.0000 partial=0.4000 null=0.0000
+    - h01_int_to_roman: oracle=1.0000 partial=0.4000 null=0.0000
+    - nc01: oracle=1.0000 partial=0.6875 null=0.0000
+    - nc03: oracle=1.0000 partial=0.3125 null=0.0000
+    - p1sk: oracle=1.0000 partial=0.6250 null=0.0000
+    - p1wi: oracle=1.0000 partial=0.3125 null=0.0000
+    - p20_split_nested: oracle=1.0000 partial=0.5000 null=0.0000
+    - p21_fmt_bytes: oracle=1.0000 partial=0.1667 null=0.0000
+    - p2ni: oracle=1.0000 partial=0.6250 null=0.0000
+    - p2sk: oracle=1.0000 partial=0.4375 null=0.0000
+    - p3bf: oracle=1.0000 partial=0.3125 null=0.0000
+    - p3ni: oracle=1.0000 partial=0.4375 null=0.0000
+    - p3wi: oracle=1.0000 partial=0.4375 null=0.0000
+    - sg01: oracle=1.0000 partial=0.2857 null=0.0000
+    - sg04: oracle=1.0000 partial=0.2857 null=0.0000
+    - sg08: oracle=1.0000 partial=0.4286 null=0.0000
+    - n02_chunk_list: oracle=1.0000 partial=0.6667 null=0.0000
+    - n04_initials: oracle=1.0000 partial=0.4000 null=0.0000
+    - n05_transpose: oracle=1.0000 partial=0.2000 null=0.0000
+    - n08_is_anagram: oracle=1.0000 partial=0.8000 null=0.0000
+    - n09_flatten_deep: oracle=1.0000 partial=0.6000 null=0.0000
+    - n11_zip_longest_pairs: oracle=1.0000 partial=0.4000 null=0.0000
+    - n12_max_subarray_sum: oracle=1.0000 partial=0.6000 null=0.0000
+    - n13_first_unique: oracle=1.0000 partial=0.8000 null=0.0000
+    - n14_rotate_right: oracle=1.0000 partial=0.8000 null=0.0000
+    - n16_digital_root: oracle=1.0000 partial=0.4000 null=0.0000
+  [推断]
+    - 尺子 code_exec 在 64 条任务上两极可分
+    - 中段有序检查 64 条，全部通过
+    - 分辨力 margin=+1.0000（门槛 +0.0000）
+  [未知]
+    - 未测：两个**都接近满分**的答案（如 0.9 与 0.95）是否可分 —— 校准用的是间距很大的档位
+    - 未测：真实候选的得分分布（校准用人工构造的三档，不代表模型实际分布）
+  [局限]
+    - 校准覆盖 好/中/坏 三档 ⇒ 保证'能分出对错'与'中段有序'，但不保证任意两个相近分数可分
+    - 尺子身份 scorer_sha=6062bd622cc5、suite_sha=41836a55d940；换任一者本校准即失效，必须重做
+  外部交付  handoff=off（off=只交题面原文 / blocks=题面后追加累积块，评审+语义记忆）  外部能力=关
+  评审混编  mix=self-only（self-only=只放本题（默认，V286）/ with-others=本题1条+别题尾2条）  投喂=off ⇒ 本项无效
+  评审投喂  carry-code=off（on=评审行后附 `[上版代码]` 原文 / off=只给 score+why）
+  评审写端  freeze-pass=off（on=满分不覆盖、保留产生满分的输入 / off=按键覆盖）
+  评审写端  freeze-best=off（on=新分不高于旧分就不覆盖、账本单调不降 / off=按键覆盖）
+  评审自省  reflect=off（on=`[上版代码]` 后附 `[自我修订]`：Reflector 写的根因+动作 / off=只有代码与 why）
+  提议采纳  promote=off（on=候选实现离线判分、严格更好才写进账本 / off=不提议）
+  提议采样  k=1（promote=on 时每题提议几次，取同一判分器下的最优；1=V233 行为）
+  执行轨迹  trace=off（on=提议的入参多一段「走过哪几行+当时变量」/ off=只有 why 与实测值）
+
+  ℹ️ 未配置真模型（V1_LLM_API_KEY）⇒ 本轮跑的是**参照点**，不是模型成绩。
+
+--- 第 2 步  跑任务集  solver=oracle（上界参照）  预算档=1x  repeat=1 ---
+  oracle（上界参照）@1x n=1 mean=1.0000 std=0.0000 [1.0000,1.0000] 极差=0.0000
+  attempted=64 recorded=64 skipped_no_answer=0 failed_scorer=0 对账=✅ 可信=✅
+  评审     落盘=64 条  投喂=0（0 次筛选）  拒绝={'self': 0, 'cross_scorer': 0, 'cross_suite': 0}
+  规划器    调用=0 失败=0（json=0 截断响应=0 无工具=0 空计划=0） 率=n/a 重问=0 补救=0/0 修复=0/0（补完=0）
+  候选宽度  收=0 条 截断=0 条 进执行器=0 条（截断率=n/a 轮数=0 不适配=0）
+  候选让位  开关=0 用=0 救回=答案0/步骤0（finish=0 外部=0） 答案率=n/a ｜代价：额外失败=0 无弹药=0
+
+  ⛔ 血缘显示本轮**不是**真模型（llm_of_record=unknown） ⇒ 拒绝出分／判定／写基线。
+  判据读回  —（rc=2：本次没进入测量，没有可判读的运行）
+  运行日志  /Users/linshaojie/p4_ab_test64_T0/a/bench/last_run.log

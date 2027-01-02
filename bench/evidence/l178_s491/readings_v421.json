@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "model": "qwen2.5:7b",
+  "k_target": 100,
+  "k_done": 100,
+  "stop_reason": "completed",
+  "cap_s": 3600.0,
+  "elapsed_s": 1161.43,
+  "call_fail": 0,
+  "call_fail_rate": 0.0,
+  "parent_sha16": "8bb1871d3b900558",
+  "parent_sha16_expected": "8bb1871d3b900558",
+  "inc_val": 0.30712890625,
+  "inc_train_err": 361,
+  "n_train": 512,
+  "n_val": 4096,
+  "temperature": 0.2,
+  "seed": 20261224,
+  "prereg": "docs/PREREG_L3_PILOT_2027-01-01.md"
+ },
+ "repair": {
+  "n": 100,
+  "parse_ok": 78,
+  "p1_valid": 0.37,
+  "p2_locator": 0.9230769230769231,
+  "success": 7,
+  "success_rate": 0.07,
+  "regressed_net": 8,
+  "fixed_total": 2027,
+  "broken_total": 734
+ },
+ "blind": {
+  "n": 100,
+  "parse_ok": 100,
+  "p1_valid": 0.99,
+  "p2_locator": null,
+  "success": 22,
+  "success_rate": 0.22,
+  "regressed_net": 10,
+  "fixed_total": 7949,
+  "broken_total": 3351
+ },
+ "paired": {
+  "n_pairs": 100,
+  "up": 2,
+  "down": 17,
+  "m": 19,
+  "p_one_sided": 0.999962
+ }
+}

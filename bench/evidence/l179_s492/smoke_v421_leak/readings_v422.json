@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "model": "qwen2.5:7b",
+  "k_target": 2,
+  "k_done": 2,
+  "stop_reason": "completed",
+  "cap_s": 600.0,
+  "elapsed_s": 22.989,
+  "call_fail": 0,
+  "call_fail_rate": 0.0,
+  "parent_sha16": "8bb1871d3b900558",
+  "parent_sha16_expected": "8bb1871d3b900558",
+  "inc_val": 0.30712890625,
+  "inc_train_err": 361,
+  "n_train": 512,
+  "n_val": 4096,
+  "temperature": 0.2,
+  "seed": 20261224,
+  "protocol": "two-stage (v422): diag/fill first call + edit second call",
+  "prereg": "docs/PREREG_L3_PILOT_V422_2027-01-01.md"
+ },
+ "repair": {
+  "n": 2,
+  "diag_parse_ok": 2,
+  "edit_parse_ok": 2,
+  "p1_valid": 0.5,
+  "p2_locator": 1.0,
+  "success": 0,
+  "success_rate": 0.0,
+  "regressed_net": 0,
+  "fixed_total": 124,
+  "broken_total": 51,
+  "apply_why": {
+   "apply": 1,
+   "OK": 1
+  }
+ },
+ "blind": {
+  "n": 2,
+  "diag_parse_ok": 0,
+  "edit_parse_ok": 2,
+  "p1_valid": 1.0,
+  "p2_locator": null,
+  "success": 1,
+  "success_rate": 0.5,
+  "regressed_net": 0,
+  "fixed_total": 285,
+  "broken_total": 131,
+  "apply_why": {
+   "OK": 2
+  }
+ },
+ "paired": {
+  "n_pairs": 2,
+  "up": 0,
+  "down": 1,
+  "m": 1,
+  "p_one_sided": 1.0
+ }
+}

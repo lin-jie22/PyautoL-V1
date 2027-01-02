@@ -2,18 +2,18 @@
 
 [![ci](https://github.com/lin-jie22/PyautoL-V1/actions/workflows/ci.yml/badge.svg)](https://github.com/lin-jie22/PyautoL-V1/actions/workflows/ci.yml)
 
-> **先看哪一份**（本文件只描述**当前状态**；时点：2027-01-02，**V425** 32b 速度探针 KILL_before_PREREG：「32b 三点规模读数」作废）
+> **先看哪一份**（本文件只描述**当前状态**；时点：2027-01-02，**V426** 0h 装置+设计轮：W3′ 键词汇升级「操作语义级封闭词表 + 封闭性反证」（装置已过、草案已写；未实施、未动 mw））
 >
 > | 想知道 | 去看 |
 > |---|---|
 > | 现在能做什么、离 AGI 差哪几个环 | `ASSESSMENT.md`（§19.5 = 当前态锚：HEAD / 门禁数 / 预算） |
-> | 逐轮台账：每轮判了什么、读数、自踩 | `DESIGN.md`（§1 ~ §495，纪律 1 ~ 991） |
-> | 一页扫完所有判决 | `docs/VERDICTS.md`（**453 轮**；自动生成，⛔ 手改） |
+> | 逐轮台账：每轮判了什么、读数、自踩 | `DESIGN.md`（§1 ~ §496，纪律 1 ~ 995） |
+> | 一页扫完所有判决 | `docs/VERDICTS.md`（**454 轮**；自动生成，⛔ 手改） |
 > | 2026-12 前沿对照与补检 | `docs/FRONTIER_2026-12.md`（§1~§6 旧表、§7 快照、§8 补检、§9 新坐标 F25~F58） |
-> | 待办 / 定价 / **待 638 拍板清单** | `docs/DESIGN_BACKLOG_2026-12.md`（§21；§22 L0→L5 桥拍板表；§23 档 A 落地记录；§24 B1 协议层落地；§25 B1 诊断/路由落地） |
+> | 待办 / 定价 / **待 638 拍板清单** | `docs/DESIGN_BACKLOG_2026-12.md`（§21；§22 L0→L5 桥拍板表；§23 档 A 落地记录；§24 B1 协议层落地；§25 B1 诊断/路由落地；§26 T3/P4 K3 停待拍板；§27 W3′ 待拍板） |
 > | 早期技术报告（2026-11-14，正文未重写） | `docs/REPORT.md`（页首有时点说明） |
 > | 失败分类台账（58 条） | `docs/FAILURE_LEDGER_2026-12.md` |
-> | 每轮原始证据 | `bench/evidence/<轮名>/`（命名 `lNNN_sNNN`，如 `l177_s490` = 本轮） |
+> | 每轮原始证据 | `bench/evidence/<轮名>/`（命名 `lNNN_sNNN`，如 `l183_s496` = 本轮） |
 
 ---
 
@@ -62,15 +62,15 @@ python3 run.py --goals               # L5 入口：它从**自己的账本**里�
 
 ## 一、当前状态（一页读完）
 
-### 1.1 台账与门禁（V425 时点：2027-01-02）
+### 1.1 台账与门禁（V426 时点：2027-01-02）
 
 | 项 | 当前值 |
 |---|---|
-| 轮次 | **V425**（§495，qwen2.5:32b 速度探针 KILL_before_PREREG：「32b 三点规模读数」作废）；判决索引 **453 轮** |
-| 最近判决 | **V425（§495）· 32b 速度探针 KILL_before_PREREG**：24 GB 统一内存装不下 19 GB 权重 + 16K KV（offload 72% GPU / 28% CPU）⇒ 实测 ≈0.08 tok/s（14b ~10 tok/s，慢两个数量级）⇒ 「32b 三点规模读数」本机不可行、待批项作废（探针即判决、不落 PREREG）；19 GB 模型按拍板已 `ollama rm`；规模曲线维持 7b/14b 两点。前轮：V424 T3/P4 开轮（B 臂重跑 CAP_KILL K3 停；P4 F-A S1 断在写端键覆盖） |
+| 轮次 | **V426**（§496，0h 装置+设计轮：W3′ 键词汇升级「操作语义级封闭词表 + 封闭性反证」，装置 `bench/l3_keyvocab/`，设计草案未批）；判决索引 **454 轮** |
+| 最近判决 | **V426（§496）· W3′ 键词汇升级 0h 装置+设计（未批、未实施）**：32 家族封闭词表（== 冻结 pool_fx64 32/32）+ 写读同源派生（64/64）+ 封闭性反证（OOV 22/22 拒、粒度反事实 family 32/32 vs variant 0/32、旧池作用域 0/128）；自检 26/26、负控 30/30；设计草案 `docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md`（未批）；⛔ 能力判决 / ⛔ L3 修好。前轮：V425 32b 速度探针 KILL_before_PREREG |
 | 上一轮采集 | **V414（§483）· F1 档 A′（2160 题档）**：2026-12-30 19:01 起跑 → **2026-12-31 21:02 用户拍板 K6 中途停**（非 K1~K5）；A1 `rc=0`、76,437s = 21.23h、2160/2160 答；B1 中断；**未出读数**（`analyze_v414.py` 未跑、G0'/G1'/G2' 未评） |
-| 门禁 | `./run_tests.sh` **rc=0**：契约 **872/0**、锚层 **100/0**、撤回态 **396/396**（380 唯一 tag）、3b 计数 0 漂移、3c **453** 轮、3d 396/396 |
-| 冻结与指纹 | 冻结 8 文件 8/8；`mw/*` 本轮未动；`harness_sha` = `25d5f113e62d302a` |
+| 门禁 | `./run_tests.sh` **rc=0**：契约 **872/0**、锚层 **100/0**、撤回态 **396/396**（380 唯一 tag）、3b 计数 0 漂移、3c **454** 轮、3d 396/396 |
+| 冻结与指纹 | 冻结 8 文件 8/8；`mw/*` 本轮未动；`harness_sha` 当前 `25d5f113e62d302a` |
 | 可报量级 | 只有两条，均**开卷**（非部署可报）：V333 +0.1065（MDE .0612）；V359 +0.1315（MDE .1224，余量薄） |
 | 不变的边界 | Phase 1 仍停；可演化载体 fresh 未复现（V372 / V373 / V386 / V398 / V413）；⛔ 不声称 RSI L2+ / AGI |
 
@@ -78,10 +78,10 @@ python3 run.py --goals               # L5 入口：它从**自己的账本**里�
 
 | 轮 | 性质 | 一句话 |
 |---|---|---|
-| V422（§492） | LLM pilot（档 C 终判） | 三修生效：两段式 parse 100/100 断裂清零；P1 0.75 ❌K2（残余=schema 精度模型能力）；P3 18% vs 22% ❌K5 两版同负即终「L3 改半仍未通」；P2 0.92 跨版复现 |
 | V423（§493） | LLM pilot（档 D 阶段 0） | 14b 同装置同判据只换模型：P1 0.79 ❌H0 反证 ⇒ 70h 不批；P2 0.99 三版最高；P3 平局真实；失败模式迁移到 apply 细节合规；wedge 事故 + 离线复算如实入账 |
 | V424（§494） | T3/P4 开轮（审计 + K3 停） | 开轮审计 + T3 补丁恢复（harness 25d5f113、契约 872）+ B 臂重跑 CAP_KILL（42/64、装置面有效）⇒ K3 停；P4 S1 判决入账：断在写端键覆盖；W1 帽基数取错配置 W2 让号撞号 W5 探针误报 |
-| V425（§495，本轮） | 探针（0 预算） | qwen2.5:32b 速度探针 KILL_before_PREREG：24 GB 内存放不下 19 GB 权重 + 16K KV，实测 ≈0.08 tok/s（14b ~10，慢两个数量级）⇒ 「32b 三点规模读数」作废；19 GB 模型按拍板已删；规模曲线维持 7b/14b 两点 |
+| V425（§495） | 探针（0 预算） | qwen2.5:32b 速度探针 KILL_before_PREREG：24 GB 内存放不下 19 GB 权重 + 16K KV，实测 ≈0.08 tok/s（14b ~10，慢两个数量级）⇒ 「32b 三点规模读数」作废；19 GB 模型按拍板已删；规模曲线维持 7b/14b 两点 |
+| V426（§496，本轮） | 0h 装置+设计（未实施） | W3′ 键词汇升级「操作语义级封闭词表 + 封闭性反证」：自检 26/26、负控 30/30；词表==冻结池 32/32；写读同源 64/64；粒度反事实 family 32/32 vs variant 0/32；OOV 22/22 拒；旧池 0/128；设计草案未批 |
 ### 1.3 预算（留账，不自动花；每笔逐条记在 `ASSESSMENT.md` §19.5）
 
 | 批 / 线 | 批准 | 已耗 | 余 / 状态 |
@@ -171,7 +171,7 @@ V249 为接一个默认关的开关使它从 `3b33bcb8` 变过一次 ⇒ 该点�
 | `mw/`（29 模块 · 18,273 行） | 内核，**零第三方依赖**：`core.py` 七段循环、`planner.py`、`guard.py`、`memory.py`（SQLite）、`verify.py`（判据只从题面派生）、`bench.py`、`ledger.py`、`goals.py`、`reflect.py`、`metacog.py`、`worldmodel.py` … |
 | `tests/`（2 文件 · 19,009 行） | `contract_test.py`（契约 **872** 条）+ `bench_test.py`（锚层 **100** 条），每条配撤回态 |
 | `bench/`（94 个 `.py` · 30,620 行） | 量具 / 装置 / 题集 / 证据（见 3.3） |
-| `docs/`（10 文件） | 报告、索引、backlog、前沿、L0→L5 桥设计（见 3.2） |
+| `docs/`（17 文件） | 报告、索引、backlog、前沿、L0→L5 桥设计与 PREREG/草案（见 3.2） |
 | `site/index.html` | 单页落地页（零外部请求，由 AZ49 断言） |
 | `pyproject.toml` · `agents.json` · `agents.example.json` · `LICENSE` · `.github/workflows/ci.yml` | 配置、环境变量模板、MIT、CI |
 | `bench_out/` `state/` `logs/` `workspace/` `build/` `__pycache__/` `az32_big.bin` | **运行产物，gitignored、不入库** |
@@ -180,30 +180,32 @@ V249 为接一个默认关的开关使它从 `3b33bcb8` 变过一次 ⇒ 该点�
 
 | 文件 | 体量 | 用途 |
 |---|---|---|
-| `DESIGN.md`（顶层） | 3.54 MB · 53,451 行 | 逐轮台账 §1 ~ §495；纪律 1 ~ 991 |
+| `DESIGN.md`（顶层） | 3.54 MB · 53,491 行 | 逐轮台账 §1 ~ §496；纪律 1 ~ 995 |
 | `ASSESSMENT.md`（顶层） | 431 KB | 横向评估；§19.5 = **当前态锚**（HEAD / 门禁数 / 预算），门禁逐项对拍 |
-| `docs/VERDICTS.md` | 60 KB | 判决索引（**453** 轮；`gen_verdicts.py` 自动生成，`--check` 进门禁 3c） |
+| `docs/VERDICTS.md` | 60 KB | 判决索引（**454** 轮；`gen_verdicts.py` 自动生成，`--check` 进门禁 3c） |
 | `docs/FRONTIER_2026-12.md` | 39 KB | 2026-12 前沿对照：§1~§6 旧表、§7 12-31 快照、§8 前沿补检 + K6 补记、§9 新坐标 F25~F58（V417） |
-| `docs/DESIGN_BACKLOG_2026-12.md` | 105 KB | 待办 / 定价 / 选项表；§21 待 638 拍板清单；P1 前沿对拍设计补丁；§22 L0→L5 桥拍板表（V417）；§23 档 A 落地记录（V418）；§24 B1 协议层落地（V419）；§25 B1 诊断/路由落地（V420） |
+| `docs/DESIGN_BACKLOG_2026-12.md` | 108 KB | 待办 / 定价 / 选项表；§21 待 638 拍板清单；P1 前沿对拍设计补丁；§22 L0→L5 桥拍板表（V417）；§23 档 A 落地记录（V418）；§24 B1 协议层落地（V419）；§25 B1 诊断/路由落地（V420）；§26 T3/P4 K3 停待拍板（V424）；§27 W3′ 待拍板（V426） |
 | `docs/L0_L5_BRIDGE_DESIGN_2026-12-31.md` | 28 KB | V417 主设计（**设计，未批**）：L0~L5 现状与断点、前沿四组 + 必读负结果、五条桥 B1~B5、V-SLICE-1、拍板表 档 0/A/B/C/D |
 | `docs/REPORT.md` | 12 KB | 2026-11-14 技术报告（正文未重写，页首有时点说明） |
 | `docs/FAILURE_LEDGER_2026-12.md` | 24 KB | 失败分类台账 58 条（V383 / V390） |
 | `docs/KILL_PROPOSAL_V414_2026-12-31.md` | 6 KB | V414 中途停（K6）提案：检出力算术 + 选项（12-31 21:00 落盘） |
 | `docs/PREREG_T3_WRITE_SIDE_DRAFT_2026-12-31.md` | 11 KB | T3「检索写端结构化」PREREG 草案（**DRAFT / 未批准**；21:33 并行线更新 error_class 定稿 v1.0） |
 | `docs/T3_P0_CONTRACT_AUDIT_2026-12-31.md` | 8 KB | 契约普查（T3 P0 阶段；并行线 21:33 落盘，其后 21:40 / 21:47 / 21:54 补记 R2 回填与复核，未实施） |
+| `docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md` | 8 KB | V426 设计草案（**DRAFT / 未批 / 未实施**）：W3′ 键词汇升级——32 家族封闭词表、写读两侧改动清单、封闭性反证程序、待批清单 |
 | `docs/gen_verdicts.py` | 7 KB | VERDICTS 生成器（含漏 0 出口检查） |
 
 ### 3.3 `bench/` 子目录
 
 | 目录 | 内容 |
 |---|---|
-| `bench/evidence/` | **473** 个证据目录（221 MB；入库 7,867 文件）；命名 `l<序号>_s<DESIGN 节号>`：`l169_s482` V413、`l170_s483` V414、`l171_s484` V415、`l174_s487` V417、`l175_s488` V418、`l176_s489` V419、`l177_s490` V420、`l178_s491` V421、`l179_s492` V422、`l180_s493` V423、`l181_s494` V424、`l182_s495` V425（本轮；另入库 `l173_s486` P4 F-A 全链与 `l172_s485` T3 P3 残档三件） |
+| `bench/evidence/` | **474** 个证据目录（221 MB；入库 7,874 文件）；命名 `l<序号>_s<DESIGN 节号>`：`l169_s482` V413、`l170_s483` V414、`l171_s484` V415、`l174_s487` V417、`l175_s488` V418、`l176_s489` V419、`l177_s490` V420、`l178_s491` V421、`l179_s492` V422、`l180_s493` V423、`l181_s494` V424、`l182_s495` V425、`l183_s496` V426（本轮；另入库 `l173_s486` P4 F-A 全链与 `l172_s485` T3 P3 残档三件） |
 | `bench/tasks/` · `bench/heldout/` · `bench/tasks_lang/` | 任务集（9 个 jsonl，46 题）· 9 个 heldout · 1 个语言领域 |
 | `bench/carrier_proto/` | 可演化载体原型；**冻结 8 文件**：`carrier.py` `env.py` `env_v1.py` `evolve.py` `evolve_v1.py` `gate.py` `mutate.py` `run_v369.py` |
 | `bench/theta_layer/` · `bench/attrib/` · `bench/specgen/` · `bench/placebo/` · `bench/scorers/` | θ 慢环 · 反事实归因 · 题面生成 · 安慰剂 · 打分器 |
 | `bench/l4_rules/`（V418） | 档 A B3 三件 0h 装置（纯 stdlib、不 import `mw`）：`error_book.py` 双账 + 噪声门 · `double_checked.py` 两半交叉 · `budget_ledger.py` 共享预算账本 · `selftest.py`（18 正例 + 15 负控） |
 | `bench/l3_protocol/`（V419） | 档 A 延伸 B1 协议/判据 0h 装置（纯 stdlib、不 import `mw`）：`protocol.py` 协议 schema（4 类失败 / 3 修复类拒 `not_a_failure` / span 3 件 / 10 算子白名单）· `eir.py` F49 阈值 + McNemar 精确单侧 + 配对比较 · `selftest.py`（32 正例 + 32 负控） |
 | `bench/l3_diagnose/`（V420） | 档 A 延伸 B1 诊断/路由 0h 装置（纯 stdlib、不 import `mw`）：`diagnose.py` 位置+根因证据派生（`edit_locator` / `reason_field` / `diagnose_row`，复用 `l3_protocol` span schema）· `routing.py` 失败类复算 + 动作路由（`classify_entry` / `ROUTING` / `route` / `route_edit`）· `selftest.py`（42 正例 + 22 负控） |
+| `bench/l3_keyvocab/`（V426） | 档 A 延伸 W3′ 键词汇升级 0h 装置（纯 stdlib、不 import `mw`）：`vocab.py` 32 家族封闭词表 + 写读同源派生 + `validate_keys` fail-closed · `closure.py` R1~R6 反证 + OOV 电池 22 条 · `selftest.py`（26 正例 + 30 负控） |
 | `bench/*.py`（94 个） | 量具、探针、审计器：`check_counts.py`（文档计数单源）、`withdraw_check.py`（撤回态）、`taskspec.py` / `gen_spec_tasks.py`（题面生成器）、`probe_*.py` … |
 
 ### 3.4 V416 整理记录（并行落盘件 16 件 + T3 P0 审计 1 件，原样入库，⛔ 内容未改）
@@ -284,7 +286,7 @@ RESULTS_*.md    结论 + 自踩 + 边界
 
 ---
 
-## 七、历史轮次表（V248 ~ V425；门禁逐行对拍，⛔ 手改）
+## 七、历史轮次表（V248 ~ V426；门禁逐行对拍，⛔ 手改）
 
 > 本表自 V248 起逐轮一行（V249 / V305 两条保留原格式；V305 已由 V307 勘误）。
 > V304 起每行带 `（CI：`<sha>` → run **<N>**）` 自证段；V343 起尾列带 `§` 引用。
@@ -473,3 +475,4 @@ MIT，见 `LICENSE`。
 | **V423** | **档 D 阶段 0：14b 重跑 L3 pilot（同装置/同判据/同题例只换模型）——H0 反证：阈值下，70h 主实验不批**（装置 `run_l3_pilot_v423.py` = V422 逐字复用、唯一变更 MODEL 参数化 env；零 `mw/*`；代提交转写 2027-01-02，判决原文 `bench/evidence/l180_s493/RESULTS_v423.md`） ① 授权：用户 2027-01-02 00:15「继续」批档 D；PREREG `docs/PREREG_D_STAGE0_V423_2027-01-02.md`（判决树 §5 跑前冻结；⛔ 与 V422 K5 终判不冲突——该条款禁 7b 上改口径续跑，模型换代属结构前置变更）。 ② 运行：00:43 首跑 34/100 对后 Ollama 14b runner 永久 wedge（Stopping 挂起、`ollama stop` 无响应）⇒ 杀卡死 llama-server PID 49711 + 重载探针 2.3s 恢复，部分产物归档 `ollama_wedge_incident_0051/`；重跑 00:54–02:30 完成、100/100、5858.6s（帽 7200s）、call_fail=1。 ③ 读数：P1 0.79 ❌**H0 反证**（门槛 0.90；7b 0.37/0.75）⇒ Qwen2.5 14b 不足以解锁 L3「改」半环、**70h 主实验不批**；P2 **0.99 ✅ 三版最高**（99/100）；P3 22% vs 24% ❌（up0/down2、p=1.0——两臂成功样本全 edit_thr、net_fixed 分布几乎重合 ⇒ 平局真实，7b「verify-first 抑制」解释在 14b 不成立）；P4 ❌（14%/10%）。 ④ 机制：失败模式整体迁移——14b 两段式下 parse 100/100（结构崩坏清零），残余 21 例全在 apply 层（其中 4 例自创算子名 `edit_act`：语义对、命名错）；死在「细节合规」不再死在「结构」。 ⑤ 装置缺陷与事故如实入账：`_readings` 未处理 call_error 崩溃 ⇒ `recompute_v423.py` 离线复算（只读 raw、不改冻结装置）；meta `prereg` 字段沿袭 V422 路径（sed 漏网）声明。 ⑥ 对全账：档 D 阶段 0 关闭；L3 判决维持（7b/14b 双模型三版装置一致）；T3 三源指向题池结构 + 写端键覆盖；两份未批草案随轮入库（覆盖方案 **V425 候选**、pool_fx64 DRAFT ⛔ 不造题）；待拍板：27b 评估 / 换任务形态（CI：`26958a5` → run **53285785502** 三档全绿） | §493/纪律 985~986 |
 | **V424** | **T3/P4 开轮 + B 臂重跑 CAP_KILL（K3 停）；P4 F-A S1 断在写端键覆盖入账（S1_FAIL_direction）**（三次让号 01:56/17:26/00:37→V424/§494/`l181_s494`；`harness_sha` 换代 `b1a08766bafcf29d`→**`25d5f113e62d302a`**；契约 871→**872**） ① 授权：用户 2027-01-01 01:40「档 B T3 P4，先走 T3/P4 单独开轮」；PREREG `bench/evidence/l181_s494/PREREG_v424.md`（01:47 跑前落盘，头部三次让号改版记录）。 ② 开轮审计（零 LLM 只读）：A 臂有效 / B 两轮无效（SIGTERM 截断、跑还原后基线）⇒ needs_B_rerun=true；旧 F-A 批 7965s 余 1035s 留账。 ③ 补丁恢复：mw 6 文件 + tests/contract_test.py（与 `/tmp` 备份逐字节一致）；撤回态 AX1/AX5 锚随实装改写（定向演练仍转红）；契约 872 声明面同步；门禁 rc=0；P1 13/13、P2 21/21；P3 复算逐位全同。 ④ B 臂重跑（新批帽 3000s + 硬看门狗）：18:07:27 起跑预检全绿（suite sha16 `6c9c43fad3f69f7c`、电池 100%、probe 16.32 tok/s）⇒ **18:58:09 CAP_KILL**（rc=143、42/64 题、41 收尾行）；处理臂装置面有效（fact_keys 4 行 keyed、注入>0 25/41、合计 36）但 64 题未齐 ⇒ **K3：不读 S1、不追加跑批**；`analyze_p4_v424.py` 不跑（J6 未过）；新批实耗 3000s 余 0。 ⑤ P4 F-A S1/M1 判决入账（档 C 线对称重跑对产出、本线审计核验；判决文件 `l173_s486/RESULTS_P4_AB_2027-01-01.md` 随轮入库）：S1_FAIL_direction（6/3/55、p=0.2539、Δ+0.0231、r_obs>MDE_R）§6-B 检出力不足/方向混合；M1：注入 48/64、耦合 9==m、keyed A4/B3 ⇒ 断在写端键覆盖；运行条件偏差 6 条 + 干扰窗口（本线 B2 与其 A 臂重叠 ≈24min）留痕。 ⑥ 自踩：W1 帽基数取错配置（按无 struct 基线 2562s 定，处理臂实测 71.4s/题 ⇒ 必截停）；W2 让号声明未入库被复用（三次撞号根源）；W5 探针裸 mtime 检查在让号改版下失效。 ⛔ 不声称 P4 S1/M1 为本线自产 / 64 题有效性已测 / L3 已通 / 动其他余额；`l178_s491`/`l179_s492`/`l180_s493` 并行线文件原样未碰（CI：`6162f32` → run **53287255696** 三档全绿） | §494/纪律 987~990 |
 | **V425** | **qwen2.5:32b 吞吐探针 KILL_before_PREREG：24 GB 统一内存装不下 — 「32b 三点规模读数」待批项作废**（代提交转写 2027-01-02，原文 `bench/evidence/l182_s495/PROBE_32B_2027-01-02.md`；0 预算、零 `mw/*`、不落 PREREG） ① 起因：qwen2.5:32b 下载完成（19 GB）⇒ 待批项「32b 三点规模读数」批前先跑最小速度探针给报价基数。② 硬件：Mac15,13 / 24 GB 统一内存；runner 分配 24 GB（28% CPU / 72% GPU），ctx 16384；冷加载 ≈207 s。③ 吞吐：256-token 生成 900s 超时未返回；流式 80-token **20m30s 仅 95 tokens ≈ 0.08 tok/s**（对照 14b ~10 tok/s，慢两个数量级）。④ 归因：19 GB 权重 + 16K KV 装不下 24 GB ⇒ 72% 层上 GPU / 28% 留 CPU 反复搬运 ⇒ 硬件容量墙非装置 bug。⑤ 判决：**KILL_before_PREREG**（探针即判决）⇒ 「32b 三点规模读数」作废；规模曲线维持 7b/14b 两点；19 GB 模型按用户拍板 `ollama rm` 已执行。⛔ 无能力判决 / 无 32b 任务读数 / 未动批余额（CI：`67cb406` → run **53291378628** 三档全绿） | §495/纪律 991 |
+| **V426** | **0h 装置+设计轮：W3′ 键词汇升级「操作语义级封闭词表 + 封闭性反证」（`bench/l3_keyvocab/`；未实施、未动 mw）**（0 预算、零 LLM、零 `mw/*`、不动余额；设计草案 `docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md` **DRAFT 未批**） ① 起因：用户 2027-01-02「继续」+ 拍板「代提交 V425 再做 V426」⇒ 只落 0h 装置 + 设计草案；PREREG `bench/evidence/l183_s496/PREREG_v426.md`（跑前落盘）。② 装置：`bench/l3_keyvocab/`（4 文件、纯 stdlib、不 import `mw`）—— `vocab.py` 32 家族封闭词表（= 冻结 pool_fx64 `meta.family`）/ 写读同源单一派生器（仅认 `meta.family`+`variant`，⛔ 不从题名派生）/ `validate_keys` fail-closed；`closure.py` R1~R6 封闭性反证 + OOV 电池 22 条；`selftest.py` 正例 26/26 + 负控 30/30。③ 读数（`readings_v426.json`，0.026s）：词表 == 池 32/32；派生 64/64、写读同源 64/64；粒度反事实 family 级跨变体同键 32/32 vs variant 级 0/32；OOV 22/22 拒、合法 32/32 收；旧池作用域 0/128（尾名巧合 4 不采信）；现行 4 类键 == `mw.memory` 权威源、旧 action 键与词表交集 0。④ 文档：DESIGN §496 + 纪律 992~995；backlog §27；ASSESSMENT §19 滚动 → V426 + §19.4 V426 条 + §19.5 锚 → V425 补记录 `88d959b`；README 1.1/1.2/3.2/3.3/历史表；VERDICTS 重生成 454 轮。⛔ 装置读数当能力判决 / 未实施 / L3 修好 / 跨变体命中已在跑批成立 / Phase 1 重启；未批 W1/W2/P3′/P4′（CI：填于提交后） | §496/纪律 992~995 |

@@ -1,0 +1,148 @@
+{
+ "round": "V426",
+ "section": 496,
+ "prereg_mtime": "2027-01-02 19:34:22",
+ "elapsed_s": 0.025,
+ "pool": {
+  "path": "bench/evidence/l181_s494/pool_fx64.jsonl",
+  "rows": 64,
+  "sha16": "8cea614bb9b3aedf",
+  "sha16_expected": "8cea614bb9b3aedf",
+  "sha_match": true
+ },
+ "j1_positive": {
+  "passed": 26,
+  "total": 26,
+  "failed": []
+ },
+ "j2_negative": {
+  "passed": 30,
+  "total": 30,
+  "failed": []
+ },
+ "R": {
+  "R1": {
+   "rows": 64,
+   "families_distinct": 32,
+   "families_match_vocab": true,
+   "vocab_len": 32,
+   "vocab_sorted_unique": true
+  },
+  "R2": {
+   "rows": 64,
+   "derived": 64,
+   "write_eq_query": 64,
+   "families_with_a_and_b": 32,
+   "unique_write_keys": 32
+  },
+  "R3": {
+   "pairs": 32,
+   "family_level_same": 32,
+   "variant_level_same": 0,
+   "cross_variant_hits": 32,
+   "family_level_unique_keys": 32,
+   "variant_level_unique_keys": 64
+  },
+  "R4": {
+   "oov_total": 22,
+   "oov_rejected": 22,
+   "positive_total": 32,
+   "positive_accepted": 32,
+   "validate_oov_rejected": 22,
+   "validate_positive_accepted": 32
+  },
+  "R5": {
+   "old_rows": 128,
+   "old_derivable": 0,
+   "old_meta_family_named": 31,
+   "old_family_values": [
+    "artifact"
+   ],
+   "id_tail_coincide": 4
+  },
+  "R6": {
+   "old_action_keys": [
+    "finish",
+    "recall"
+   ],
+   "overlap_with_vocab": 0
+  }
+ },
+ "auth": {
+  "key_types_equal": true,
+  "error_classes_equal": true,
+  "mw_key_types": [
+   "action",
+   "error_class",
+   "origin",
+   "contrast"
+  ],
+  "mw_error_classes": [
+   "verify_fail",
+   "outcome_mismatch",
+   "action_fail"
+  ],
+  "db_action_keys_now": [
+   "finish",
+   "recall"
+  ],
+  "db_error_class_now": [
+   "outcome_mismatch"
+  ]
+ },
+ "db_keys": {
+  "memory_a.db": {
+   "facts": 4,
+   "keys": [
+    [
+     "action",
+     "finish"
+    ],
+    [
+     "action",
+     "recall"
+    ],
+    [
+     "error_class",
+     "outcome_mismatch"
+    ]
+   ]
+  },
+  "memory_b.db": {
+   "facts": 3,
+   "keys": [
+    [
+     "action",
+     "finish"
+    ],
+    [
+     "error_class",
+     "outcome_mismatch"
+    ]
+   ]
+  },
+  "memory_b2.db": {
+   "facts": 2,
+   "keys": [
+    [
+     "action",
+     "finish"
+    ],
+    [
+     "error_class",
+     "outcome_mismatch"
+    ]
+   ]
+  }
+ },
+ "J": {
+  "J1_selftest_positive": true,
+  "J2_selftest_negative": true,
+  "J3_R1_vocab_eq_pool": true,
+  "J4_R2_derive": true,
+  "J5_R3_granularity": true,
+  "J6_R4_oov": true,
+  "J7_scope_and_auth": true
+ },
+ "all_checks": true
+}

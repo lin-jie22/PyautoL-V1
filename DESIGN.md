@@ -53449,3 +53449,43 @@ rc 8/8 `rc=0`；per_task 432/432 且 ids == test_slot；`attempted 432`、`recor
 - ⛔ 不声称：32b 的能力结论（没跑过任何题）；⛔ 与 7b/14b 读数并列；⛔ 视为档 D 替代；⛔ 把「探针判死」读成「规模曲线已测三点」。
 
 **991.** ⭐ 模型换代/规模读数批前先跑「最小速度探针」（0 预算、无判决、跑前 kill 不进 PREREG）：实测吞吐低于可用阈值（或加载即塌方）⇒ 待批项直接作废，别拿数天量级跑批赌硬件容量墙。本机容量墙边界：24 GB 统一内存封顶 14b（≈10 tok/s）；32b（19 GB 权重 + 16K KV）实测 ≈0.08 tok/s。
+
+---
+
+## §496（V426）0h 装置+设计轮：W3′ 键词汇升级「操作语义级封闭词表 + 封闭性反证」（`bench/l3_keyvocab/`；未实施、未动 mw）
+
+> 授权：用户 2027-01-02 19:20「继续」+ 19:22 拍板「代提交 V425 再做 V426」。0 预算、零 LLM、零 `mw/*`（harness 仍 `25d5f113e62d302a`）、不动余额；未批 W1/W2、未批任何跑批。设计草案 `docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md`（**未批、未实施**）。证据 `bench/evidence/l183_s496/`：`PREREG_v426.md`（跑前）/ `run_v426.py` → `readings_v426.json` + `replay_keys_v426.jsonl` / `probe_v426.py` → `readings_v426_probe.json` / `RESULTS_v426.md`。
+
+### 496.1 范围（W3′）：词表 + 派生 + 反证（装置层）
+
+- `bench/l3_keyvocab/` 4 文件（纯 stdlib、不 import `mw`、不 import 历史证据）：
+  - `vocab.py`：`FAMILIES` = 冻结 `pool_fx64` 的 32 个家族 token（封闭、字典序）；`KEY_TYPES_NOW`（抄录现行 4 类）/ `KEY_TYPES_UPGRADED`（提议 +`operation`，未实施）；`task_family`（仅认 `meta.family`+`variant`；⛔ 不从题名/题面派生）；`write_key_for_task`/`query_key_for_task` 同一派生器（写读同源）；`validate_keys`（operation 值 ∈ FAMILIES；越界/坏形进 rejected，fail-closed）。
+  - `closure.py`：`falsify()` 六段反证 R1~R6；`OOV_STRINGS` 16 + `OOV_NONSTR` 6 电池（22 条）。
+  - `selftest.py`：正例 26/26 + 负控 30/30。
+- 设计草案（`docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md`）：词表定义 / 闭合规则、写读两侧改动清单（`mw/memory.py:64 KEY_TYPES` + `_attach_keys`（516）/ `recall_structured`（588）校验点、`mw/worldmodel.py:641 learn()` 挂键、`mw/memory.py:554 recent_struct_keys()`、家族来源 `run.py --family-field tag`（pool_fx64 `meta.tags == meta.family` 64/64）—— **全部未实施**）、封闭性反证程序、W1/W2 依赖边界、验收判据议案、待批清单。
+
+### 496.2 读数（`readings_v426.json`；0.026s、零 LLM）
+
+| 项 | 读数 |
+|---|---|
+| J1 装置正例 / J2 负控 | **26/26** · **30/30** |
+| R1 词表 ↔ 冻结池 | 64 行 distinct 家族 **32/32** == FAMILIES；池 sha16 `8cea614bb9b3aedf` 未变 |
+| R2 派生 | 64/64；家族 a+b 32/32；唯一写键 32；**写读同源 64/64** |
+| R3 粒度反事实 | family 级跨变体同键 **32/32**；variant 级 **0/32**（唯一键 32 vs 64）；a 写→b 读命中模拟 32/32 |
+| R4 OOV 电池 | 合法 32/32 收；OOV **22/22** 拒（`operation_key` 与 `validate_keys` 各 22/22）；validate 合法 32/32 收 |
+| R5 作用域 | 旧池 pool128 可派生 **0/128**（`meta.family` 31/128 仅值 `artifact`）；id 尾名巧合 4/128 **不采信** |
+| R6 旧键对位 | 现行 P4 三库 action 键值 ⊆ {finish, recall}、与词表交集 **0**；error_class ⊆ {outcome_mismatch}；`KEY_TYPES_NOW`/`ERROR_CLASSES_NOW` == `mw.memory` 权威源 |
+
+判据 J1~J7 全过（`all_checks=true`）；K1/K2 未触发。六段读数全由 `run_v426.py` 一次跑出（0.026s，零网络）。
+
+### 496.3 判决与边界
+
+- 装置层：封闭词表 / 写读同源派生 / 封闭性反证**可运行、自检过、越界必拒、冻结池逐项复现**；设计草案落盘（未批）。
+- ⛔ 不声称：W3′ 已实施 / mw 已改 / L3 修好 / L4 打通 / Phase 1 重启 / 跨变体命中已在跑批成立（装置层只是「键相等」模拟）。
+- 待 638：W3′ 实施（动 mw，harness 换代双绿 + 契约/探针同步）、W1 机制挂键、W2 提示引导、P3′/P4′ 跑批（pool_fx64，须新批）。
+- 「离可测更近了吗？」：有 —— 把「键词汇粒度」从口头提议变成可自检、可反证、可逐项对拍的装置 + 设计草案（词表闭合规则 / 写读两侧改动点 / 粒度反事实 / 作用域边界），下一步「W3′ 是否实施」有可审材料。
+
+**992.** ⭐ 封闭词表的「封闭」要能证伪：正控（域内全收）+ 负控（越界电池全拒）+ 粒度反事实（粗一级同键 32/32、细一级 0/32）三件齐才可判读；只写「词表 = list(...)」不算。
+**993.** ⭐ 词表作用域声明到池：同一词表对别池零可派生（旧池 0/128）；id 尾名巧合 4/128 不采信 —— 不做题名派生（防脆性）。
+**994.** ⭐ 写读两侧键必须同源一个派生器（写读同源 64/64）；两侧各写一份 = V319「同一动作两个词」复发面。
+**995.** ⭐ 设计草案 + 可判读装置可 0 预算落地（0 LLM、不动 mw、harness 不变）；⛔ 把「装置已过 / 草案已写」读成「已实施」或能力判决 —— 实施须另批（动 mw ⇒ harness 换代）。

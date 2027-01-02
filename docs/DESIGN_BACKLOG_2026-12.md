@@ -1009,3 +1009,26 @@ gap `+.16823325`）、z 闸 **0 接受**（饿死）；V372 gap `+.165509`、V37
 ### 26.3 纪律落点
 
 - 纪律 987（帽基数须同配置）、988（看门狗是 K 条款执行面）、989（让号声明尽早落公共事实源）、990（对称换防入账）。
+
+---
+
+## 27 W3′ 键词汇升级 0h 装置+设计后的待拍板（V426 / §496）
+
+### 27.1 已落（装置层，0 预算、零 LLM、零 `mw/*`）
+
+- 装置 `bench/l3_keyvocab/`（4 文件，纯 stdlib、不 import `mw`）：`vocab.py`（32 家族封闭词表 / 写读同源派生 / `validate_keys` fail-closed）、`closure.py`（R1~R6 反证 + OOV 电池 22 条）、`selftest.py`（正例 26/26、负控 30/30）。
+- 读数（`bench/evidence/l183_s496/readings_v426.json`）：R1 词表==冻结池 32/32；R2 派生 64/64、写读同源 64/64；R3 粒度反事实 family 32/32 vs variant 0/32；R4 OOV 22/22 拒；R5 旧池 0/128；R6 现行 4 类键 == `mw.memory` 权威源、旧 action 键与词表交集 0。
+- 设计草案：`docs/KEY_VOCAB_UPGRADE_DESIGN_2027-01-02.md`（**DRAFT，未批、未实施**）：词表定义 / 写读两侧改动清单（`mw/memory.py:64 KEY_TYPES`、`_attach_keys`、`recall_structured`、`mw/worldmodel.py:641 learn()`、`mw/memory.py:554 recent_struct_keys`、`mw/core.py:2479-2481`、`run.py --family-field tag`、两件探针断言）/ 反证程序 / 验收判据草案。
+- ⛔ 装置读数不是能力判决；⛔ 未声称 W3′ 已实施 / L3 修好 / 跨变体命中已在跑批成立。
+
+### 27.2 待拍板（须 638）
+
+- **W3′ 实施**：动 `mw`（`KEY_TYPES` 4→5 类 + 写端 `operation` 键 + 读端校验 + 家族来源 `--family-field`），须 harness 换代双绿 + 契约/撤回态/两件探针断言同步；工时待报价。
+- **W1 机制挂键**：在 W3′ 之上把 `operation` 键接入 `learn()` 写端与检索读端（须先 W3′ 落地）。
+- **W2 提示引导**：读侧提示/查询引导（依赖 W1）。
+- **P3′ / P4′ 跑批**（pool_fx64 冻结题池，须新批 + 新 PREREG；⛔ 不造题、⛔ 把任何余额当可花额度）。
+- 或维持停（档 0）。
+
+### 27.3 纪律落点
+
+- 纪律 992（封闭词表三件齐：正控+负控+粒度反事实）、993（词表作用域到池、不做题名派生）、994（写读同源单一派生器）、995（装置+草案 0 预算 ≠ 已实施/能力判决）。

@@ -1,0 +1,104 @@
+{
+ "n_pairs": 100,
+ "repair": {
+  "n_scoreable": 100,
+  "diag_parse_ok": 100,
+  "edit_parse_ok": 100,
+  "edit_valid": 79,
+  "locator_hit": 99,
+  "locator_scored": 100,
+  "success": 22,
+  "regressed_net": 14,
+  "fixed_total": 6004,
+  "broken_total": 2729,
+  "p1": 0.79,
+  "p2": 0.99,
+  "p3_rate": 0.22,
+  "apply_why": {
+   "apply": 21,
+   "OK": 57
+  }
+ },
+ "blind": {
+  "n_scoreable": 99,
+  "diag_parse_ok": 0,
+  "edit_parse_ok": 98,
+  "edit_valid": 97,
+  "locator_hit": 0,
+  "locator_scored": 0,
+  "success": 24,
+  "regressed_net": 10,
+  "fixed_total": 8397,
+  "broken_total": 3543,
+  "p1": 0.9798,
+  "p2": 0.0,
+  "p3_rate": 0.2424,
+  "apply_why": {
+   "OK": 73,
+   "edit_parse_fail": 1,
+   "apply": 1
+  }
+ },
+ "paired": {
+  "up": 0,
+  "down": 2,
+  "m": 2,
+  "p_one_sided": 1.0
+ },
+ "repair_ops": {
+  "edit_thr": 22
+ },
+ "repair_net_fixed": [
+  38,
+  49,
+  53,
+  53,
+  53,
+  59,
+  60,
+  65,
+  71,
+  71,
+  73,
+  76,
+  77,
+  78,
+  79,
+  80,
+  84,
+  84,
+  85,
+  86,
+  87,
+  88
+ ],
+ "blind_ops": {
+  "edit_thr": 24
+ },
+ "blind_net_fixed": [
+  36,
+  49,
+  53,
+  53,
+  57,
+  60,
+  62,
+  62,
+  63,
+  65,
+  71,
+  71,
+  73,
+  75,
+  77,
+  78,
+  79,
+  80,
+  84,
+  84,
+  85,
+  87,
+  88,
+  90
+ ]
+}
